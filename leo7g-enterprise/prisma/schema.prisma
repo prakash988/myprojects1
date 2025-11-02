@@ -1,0 +1,318 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url = env("DATABASE_URL")
+}
+
+model User {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  name             String
+  email            String   @unique
+  emailVerified    DateTime?
+  password         String?
+  image            String?
+  role             Role     @default(CUSTOMER)
+  phone            String?
+  address          String?
+  city             String?
+  state            String?
+  pincode          String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  // Relations
+  accounts         Account[]
+  sessions         Session[]
+  orders           Order[]
+  leads            Lead[]
+  assignedLeads    Lead[]          @relation("AssignedTo")
+  supportTickets   SupportTicket[] 
+  assignedTickets  SupportTicket[] @relation("AssignedTo")
+  ticketMessages   TicketMessage[]
+  videoCallSessions VideoCallSession[]
+  hostingSessions  VideoCallSession[] @relation("Host")
+
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(auto()) @map("_id") @db.ObjectId
+  userId            String  @db.ObjectId
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.String
+  access_token      String? @db.String
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.String
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  sessionToken String   @unique
+  userId       String   @db.ObjectId
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model Product {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  name           String
+  description    String
+  category       String
+  price          Float
+  comparePrice   Float?
+  images         String[]
+  specifications Json?
+  inStock        Boolean  @default(true)
+  stockQuantity  Int      @default(0)
+  sku            String?  @unique
+  tags           String[]
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  // Relations
+  orderItems     OrderItem[]
+  leads          Lead[]
+
+  @@map("products")
+}
+
+model Order {
+  id            String      @id @default(auto()) @map("_id") @db.ObjectId
+  orderNumber   String      @unique
+  customerId    String      @db.ObjectId
+  status        OrderStatus @default(PENDING)
+  totalAmount   Float
+  shippingCost  Float       @default(0)
+  taxAmount     Float       @default(0)
+  discountAmount Float      @default(0)
+  paymentStatus PaymentStatus @default(PENDING)
+  paymentMethod String?
+  razorpayOrderId String?
+  razorpayPaymentId String?
+  shippingAddress Json?
+  billingAddress  Json?
+  trackingNumber  String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  shippedAt     DateTime?
+  deliveredAt   DateTime?
+
+  // Relations
+  customer      User        @relation(fields: [customerId], references: [id])
+  items         OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String @id @default(auto()) @map("_id") @db.ObjectId
+  orderId   String @db.ObjectId
+  productId String @db.ObjectId
+  quantity  Int
+  price     Float
+  totalPrice Float
+
+  // Relations
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id])
+
+  @@map("order_items")
+}
+
+model Lead {
+  id              String     @id @default(auto()) @map("_id") @db.ObjectId
+  indiaMartId     String?    @unique
+  name            String
+  contact         String
+  email           String
+  phone           String
+  alternatePhone  String?
+  company         String?
+  address         String?
+  city            String?
+  state           String?
+  pincode         String?
+  country         String?
+  productInquiry  String?
+  message         String?
+  queryType       String?
+  queryTime       DateTime?
+  source          String
+  status          LeadStatus @default(NEW)
+  priority        Priority   @default(MEDIUM)
+  estimatedValue  Float      @default(0)
+  assignedToId    String?    @db.ObjectId
+  productId       String?    @db.ObjectId
+  notes           String?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  // Relations
+  assignedTo      User?      @relation("AssignedTo", fields: [assignedToId], references: [id])
+  product         Product?   @relation(fields: [productId], references: [id])
+  createdBy       User?      @relation(fields: [assignedToId], references: [id])
+
+  @@map("leads")
+}
+
+model SupportTicket {
+  id              String        @id @default(auto()) @map("_id") @db.ObjectId
+  ticketNumber    String        @unique
+  title           String
+  description     String
+  priority        Priority      @default(MEDIUM)
+  status          TicketStatus  @default(OPEN)
+  category        TicketCategory @default(GENERAL)
+  customerId      String        @db.ObjectId
+  assignedToId    String?       @db.ObjectId
+  tags            String[]
+  attachments     String[]
+  firstResponseAt DateTime?
+  resolvedAt      DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  // Relations
+  customer        User          @relation(fields: [customerId], references: [id])
+  assignedTo      User?         @relation("AssignedTo", fields: [assignedToId], references: [id])
+  messages        TicketMessage[]
+
+  @@map("support_tickets")
+}
+
+model TicketMessage {
+  id          String      @id @default(auto()) @map("_id") @db.ObjectId
+  ticketId    String      @db.ObjectId
+  senderId    String      @db.ObjectId
+  senderType  SenderType
+  message     String
+  attachments String[]
+  isInternal  Boolean     @default(false)
+  createdAt   DateTime    @default(now())
+
+  // Relations
+  ticket      SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  sender      User          @relation(fields: [senderId], references: [id])
+
+  @@map("ticket_messages")
+}
+
+model VideoCallSession {
+  id            String            @id @default(auto()) @map("_id") @db.ObjectId
+  channelName   String            @unique
+  type          CallType          @default(demo)
+  status        CallStatus        @default(scheduled)
+  hostId        String            @db.ObjectId
+  customerId    String            @db.ObjectId
+  productId     String?           @db.ObjectId
+  scheduledTime DateTime
+  startedAt     DateTime?
+  endedAt       DateTime?
+  duration      Int?              // in minutes
+  agenda        String?
+  notes         String?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  // Relations
+  host          User              @relation("Host", fields: [hostId], references: [id])
+  customer      User              @relation(fields: [customerId], references: [id])
+
+  @@map("video_call_sessions")
+}
+
+// Enums
+enum Role {
+  CUSTOMER
+  EMPLOYEE
+  SUPPORT
+  ADMIN
+  CEO
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  RETURNED
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  PROPOSAL_SENT
+  NEGOTIATION
+  CONVERTED
+  WON
+  LOST
+  ASSIGNED
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  PENDING_CUSTOMER
+  RESOLVED
+  CLOSED
+}
+
+enum TicketCategory {
+  TECHNICAL
+  BILLING
+  PRODUCT
+  SHIPPING
+  GENERAL
+}
+
+enum SenderType {
+  CUSTOMER
+  SUPPORT
+  SYSTEM
+}
+
+enum CallType {
+  demo
+  support
+  consultation
+}
+
+enum CallStatus {
+  scheduled
+  active
+  ended
+}
