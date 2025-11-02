@@ -1,0 +1,27 @@
+/*
+  This script inserts records to ESY_DEALER_GROUP
+
+  (c) 2011 Baader Computer, Roman Kunovsky
+*/
+
+
+update DSC_TROPHY_STEP
+set TROPHY_TYPE_IMAGE_CODE = 'TROPHY_TYPE_POINTS'
+where TROPHY_ID in (100, 200, 210, 300);
+
+update DSC_TROPHY_STEP
+set TROPHY_TYPE_IMAGE_CODE = 'TROPHY_TYPE_POINTS_BONUS'
+where TROPHY_STEP_ID in (202, 203, 204, 205);
+
+update DSC_TROPHY_STEP
+set TROPHY_TYPE_IMAGE_CODE = 'TROPHY_TYPE_DOUBLE_POINTS'
+where TROPHY_ID in (510, 520);
+
+update DSC_TROPHY_STEP
+set TROPHY_TYPE_IMAGE_CODE = 'TROPHY_TYPE_SALESMAN_TRAINING'
+where TROPHY_ID in (400);
+
+update DSC_TROPHY_SE_GROUP
+set TROPHY_EVALUATION_START_DATE = to_date('2010-12-24', 'yyyy-mm-dd');
+
+commit;

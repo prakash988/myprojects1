@@ -1,0 +1,97 @@
+$imgResourcePath: get_resource_path('images');
+
+.selected-rank {
+	background-color: $seat-rank-bg-color !important;
+
+	.x-gridcell-seasc-grid-body-el {
+		color: black !important;
+		font-weight: bold !important;
+	}
+}
+
+.ranking-list-hightighted-type-winner {
+	background-color: $seat-ranklist-winner-bg-color;
+}
+
+.ranking-list-hightighted-type-winner-contender {
+	background-color: $seat-ranklist-contender-bg-color;
+}
+
+.sales-registration-grid {
+	.x-list-outer-ct {
+		overflow-y: hidden !important;
+	}
+}
+
+.competition-ranking-grid {
+	.x-listitem-seasc-grid.x-pressed {
+		background-color: $seat-competition-grid-color !important;
+
+		.x-gridcell-seasc-grid-body-el {
+			color: $seat-competition-grid-bg-color !important;
+			font-weight: unset !important;
+		}
+	}
+}
+
+.highlighted-NONE {
+	background-color: lightgrey;
+}
+
+.highlighted-WINNER_CONTENDER {
+	background-color: lightgreen;
+}
+
+.highlighted-WINNER {
+	background-color: lightblue;
+}
+
+.agreement-accepted {
+	.x-gridcell-body-el {
+		&::after {
+			color: red;
+			content: "\f06a";
+			font-family: $font-icon-font-family-solid;
+		}
+	}
+}
+
+//.trophy-NEUTRAL {
+//	.x-gridcell-body-el {
+//		&::after {
+//			color: red;
+//			content: "\f091";
+//			font-family: $font-icon-font-family-solid;
+//		}
+//	}
+//}
+
+.trophy-SILVER {
+	.x-gridcell-body-el {
+		&::after {
+			color: silver;
+			content: "\f091";
+			font-family: $font-icon-font-family-solid;
+		}
+	}
+}
+
+.trophy-GOLD {
+	.x-gridcell-body-el {
+		&::after {
+			color: gold;
+			content: "\f091";
+			font-family: $font-icon-font-family-solid;
+		}
+	}
+}
+
+.trophy-PLATINUM {
+	.x-gridcell-body-el {
+		&::after {
+			color: #e5e4e2;
+			content: "\f091";
+			font-family: $font-icon-font-family-solid;
+		}
+	}
+}

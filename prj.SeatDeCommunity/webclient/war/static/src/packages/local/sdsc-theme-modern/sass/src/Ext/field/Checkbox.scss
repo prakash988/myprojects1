@@ -1,0 +1,39 @@
+.sdsc-main-responsive-container {
+	.x-checkboxfield:hover {
+		.x-font-icon {
+			cursor: pointer !important;
+		}
+
+		.x-input-el {
+			cursor: pointer !important;
+		}
+
+		.x-box-label-el {
+			cursor: pointer !important;
+		}
+
+		.x-label-text-el {
+			cursor: pointer !important;
+		}
+	}
+}
+
+.x-checkboxfield.x-checked .x-icon-el:before {
+	content: '\f058';
+	font-family: $font-icon-font-family-solid !important;
+	color: $seat-checkboxfield-color;
+}
+
+.x-checkboxfield .x-icon-el:before {
+	content: '\f111';
+	font-family: $font-icon-font-family-light !important;
+	color: $seat-checkboxfield-color;
+}
+
+.x-checkboxfield.x-disabled .x-icon-el:before {
+	color: $seat-grey-light;
+}
+
+.x-checkboxfield .x-icon-el {
+	height: 20px;
+}

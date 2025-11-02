@@ -1,0 +1,28 @@
+.combo-picker-prize_parameter_sm_cupra {
+
+	.x-boundlist-selected {
+		background-color: $sm-cupra-base-color !important;
+		border-color: $sm-cupra-base-color !important;
+	}
+
+	.x-boundlist-item-over {
+		background-color: $sm-cupra-base-color !important;
+		border-color: $sm-cupra-base-color !important;
+	}
+
+	color: $sm-cupra-base-color;
+}
+
+.combo-picker-prize_parameter_sm_seat {
+	.x-boundlist-selected {
+		background-color: $sm-seat-base-color !important;
+		border-color: $sm-seat-base-color !important;
+	}
+
+	.x-boundlist-item-over {
+		background-color: $sm-seat-base-color !important;
+		border-color: $sm-seat-base-color !important;
+	}
+
+	color: $sm-seat-base-color;
+}

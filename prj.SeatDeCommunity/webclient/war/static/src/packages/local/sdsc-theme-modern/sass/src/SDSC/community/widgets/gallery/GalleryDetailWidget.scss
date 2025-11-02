@@ -1,0 +1,11 @@
+.gallery-hide-scrollbar {
+	.x-dataview-body-el {
+		scrollbar-width: none; /* Firefox */
+		-ms-overflow-style: none; /* IE 10+ */
+
+		&::-webkit-scrollbar { /* WebKit */
+			width: 0;
+			height: 0;
+		}
+	}
+}

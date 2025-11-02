@@ -1,0 +1,10 @@
+$imgResourcePath: get_resource_path('images');
+
+
+.homepage-welcome-new_cars {
+	background: url($imgResourcePath + '/community/widgets/member/tocNotification/homepage_welcome_new_cars.jpg') no-repeat left center;
+}
+
+.homepage-welcome-after_sales {
+	background: url($imgResourcePath + '/community/widgets/member/tocNotification/homepage_welcome_after_sales.jpg') no-repeat left center;
+}

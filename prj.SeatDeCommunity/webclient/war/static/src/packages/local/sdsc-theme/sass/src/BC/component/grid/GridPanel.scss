@@ -1,0 +1,30 @@
+.x-grid-cell.x-grid-td {
+
+	vertical-align: middle;
+	height: 100%;
+
+	&.sdsc-grid-td-align-top {
+		vertical-align: top;
+	}
+}
+
+.sdsc-article-grid {
+
+	.#{$prefix}grid-item-over {
+
+		background-color: transparent;
+
+		&.#{$prefix}grid-item-alt {
+			background-color: $grid-row-cell-alt-background-color;
+		}
+	}
+
+	.#{$prefix}grid-item-selected {
+
+		background-color: transparent;
+
+		&.#{$prefix}grid-item-alt {
+			background-color: $grid-row-cell-alt-background-color;
+		}
+	}
+}

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	   xmlns:aop="http://www.springframework.org/schema/aop"
+	   xmlns:task="http://www.springframework.org/schema/task"
+	   xsi:schemaLocation="http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd
+	http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+	http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+	http://www.springframework.org/schema/task http://www.springframework.org/schema/task/spring-task.xsd">
+
+	<!-- DEFAULT CONFIGS -->
+
+	<import
+		resource="classpath:/com/bcpraha/common/spring/common/default-global-config.xml"/>
+	<import
+		resource="classpath:/com/bcpraha/common/spring/common/default-application-config.xml"/>
+	<import resource="classpath:/com/bcpraha/prj/sdsc/dal/database-config.xml"/>
+
+	<context:component-scan base-package="com.bcpraha.prj.sdsc.bl.common"/>
+	<context:component-scan base-package="com.bcpraha.prj.sdsc.bl.core"/>
+
+	<!-- Session object -->
+
+	<bean name="sdscSession" class="com.bcpraha.prj.sdsc.bl.core.session.BCcSession"
+		  scope="session">
+		<aop:scoped-proxy proxy-target-class="false"/>
+	</bean>
+
+	<bean name="sdscProxySession" primary="true"
+		  class="com.bcpraha.prj.sdsc.bl.core.session.BCcProxySession"/>
+
+	<bean
+		class="${seatSsoService.class:com.bcpraha.prj.sdsc.bl.core.extsys.sso.BCcSeatdescSsoDefaultService}">
+		<property name="userDatabaseFileName" value="${seatSsoService.userDatabaseFileName:}"/>
+	</bean>
+
+	<bean id="applicationLinkConfiguration"
+		  class="com.bcpraha.prj.sdsc.bl.core.system.BCcApplicationLinkConfiguration">
+		<property name="applicationUrl" value="${applicationLink.url}"/>
+	</bean>
+	<!-- cache -->
+
+	<bean id="globalStateCache"
+		  class="com.bcpraha.common.util.cache.state.BCcGlobalStateCache"/>
+	<bean id="processCache"
+		  class="com.bcpraha.common.util.cache.process.BCcProcessCache">
+		<property name="globalStateCache" ref="globalStateCache"/>
+	</bean>
+
+	<!-- support for scheduled/asynchronous processes -->
+
+	<task:scheduler id="myScheduler" pool-size="10"/>
+
+	<bean id="myExecutor" class="org.springframework.core.task.SimpleAsyncTaskExecutor">
+		<property name="concurrencyLimit" value="100"/>
+	</bean>
+
+	<task:annotation-driven executor="myExecutor"
+							scheduler="myScheduler"/>
+
+	<!-- support for export -->
+
+<!--	<bean id="xslTransformator"-->
+<!--		  class="com.bcpraha.common.util.xslt.BCcXslTransformator">-->
+<!--		&lt;!&ndash; this reference is defined in Spring default XML configuration &ndash;&gt;-->
+<!--		<property name="resourceLoader" ref="resourceLoader"/>-->
+<!--	</bean>-->
+
+<!--	<bean id="xlsExportService"-->
+<!--		  class="com.bcpraha.prj.sdsc.bl.core.common.export.BCcSeatdescXlsDataExportService">-->
+<!--		<property name="xslTransformator" ref="xslTransformator"/>-->
+<!--	</bean>-->
+
+	<bean id="xlsExportService"
+		  class="com.bcpraha.prj.sdsc.bl.core.common.export.BCcSeatdescSxssfDataExportService">
+	</bean>
+
+	<!-- Bean validation -->
+	<bean
+		class="org.springframework.validation.beanvalidation.MethodValidationPostProcessor"/>
+</beans>

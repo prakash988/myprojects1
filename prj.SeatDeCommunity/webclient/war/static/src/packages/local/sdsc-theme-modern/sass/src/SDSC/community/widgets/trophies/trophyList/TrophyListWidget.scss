@@ -1,0 +1,79 @@
+.trophy-component-dataview > .x-dataview-body-el > .x-selected {
+	border-left: 2px solid var(--accent-color) !important;
+}
+
+.trophy-component-dataview > .x-dataview-body-el > .x-dataitem {
+	border-left: 2px solid $seat-white;
+}
+
+.STATE-CLOSED {
+	background-color: $seat-warm-grey !important;
+
+	.x-container-body-el {
+		.x-innerhtml {
+			color: $seat-grey-medium !important;
+		}
+	}
+}
+
+.STATE-NOT-CLOSED {
+	.x-container-body-el {
+		.x-innerhtml {
+			color: $seat-white !important;
+		}
+	}
+}
+
+.green-text {
+	.x-innerhtml {
+		color: #6e9640
+	}
+}
+
+.bottom-margin-0 {
+	margin-bottom: 0px;
+}
+
+.bottom-margin-15 {
+	margin-bottom: 15px;
+}
+
+.trophy-title {
+	.x-innerhtml {
+		color: $seat-grey-dark
+	}
+}
+
+.award-description {
+	.x-innerhtml {
+		color: $seat-grey-light
+	}
+}
+
+.award-field-list {
+	.x-label-text-el {
+		color: $seat-grey-dark
+	}
+
+	.x-input-el {
+		color: $seat-grey-dark
+	}
+}
+
+.award-custom-field-list {
+	.x-input-el {
+		color: $seat-grey-light
+	}
+}
+
+.no-border {
+	border-bottom: 0 !important;
+}
+
+.trophy-separator {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 1px;
+	background-color: #eff2f0;
+}

@@ -1,0 +1,43 @@
+.default-padding {
+	padding: 1.5em; //$default-box-margin;
+}
+
+.default-margin {
+	margin: 1.5em; //$default-box-margin;
+}
+
+.default-margin-tlr {
+	margin-left: 1.5em; //$default-box-margin;
+	margin-top: 1.5em; //$default-box-margin;
+	margin-right: 1.5em; //$default-box-margin;
+}
+
+.default-margin-lrb {
+	margin-left: 1.5em; //$default-box-margin;
+	margin-right: 1.5em; //$default-box-margin;
+	margin-bottom: 1.5em; //$default-box-margin;
+}
+
+.default-margin-lr {
+	margin-left: 1.5em; //$default-box-margin;
+	margin-right: 1.5em; //$default-box-margin;
+}
+
+.default-margin-right {
+	margin-right: 1.5em;
+}
+
+.default-margin-bottom {
+	margin-bottom: 1.5em;
+}
+
+.default-button-margin-right {
+	margin-right: 0.5em;
+	margin-left: 0;
+}
+
+.default-button-margin-left {
+	margin-left: 0.5em;
+	margin-right: 0;
+
+}

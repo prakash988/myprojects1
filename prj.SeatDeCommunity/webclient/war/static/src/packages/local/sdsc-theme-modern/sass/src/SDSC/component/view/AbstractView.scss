@@ -1,0 +1,25 @@
+
+
+.sdsc-single-layout-column {
+
+}
+
+.sdsc-first-layout-column {
+	//padding-right: $widget-padding !important;
+	border-right: $widget-padding solid $seat-main-bg-color !important;
+}
+
+.sdsc-last-layout-column {
+	//padding-left: $widget-padding !important;
+	border-left: $widget-padding solid $seat-main-bg-color !important;
+}
+
+.sdsc-middle-layout-column {
+	//padding-left: $widget-padding !important;;
+
+	border-left: $widget-padding solid $seat-main-bg-color !important;
+
+	//padding-right: $widget-padding !important;;
+
+	border-right: $widget-padding solid $seat-main-bg-color !important;
+}

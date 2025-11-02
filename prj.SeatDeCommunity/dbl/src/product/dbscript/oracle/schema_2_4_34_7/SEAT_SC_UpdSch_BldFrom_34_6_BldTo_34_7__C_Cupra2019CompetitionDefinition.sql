@@ -1,0 +1,363 @@
+/*
+  This script creates new CUPRA ATACE 2019 competition
+
+  (c) 2018 Baader Computer, Simon Kohout
+*/
+
+/* Change the sort order of previous competitions */
+
+update DSC_COMPETITION
+set SORT_ORDER = SORT_ORDER + 1
+where SORT_ORDER between 2 and 100;
+
+
+/* Insert new competition SPRING 2018 */
+
+insert into DSC_COMPETITION (
+  COMPETITION_ID,
+  COMPETITION_NAME,
+  COMPETITION_SHORT_NAME,
+  COMPETITION_CODE,
+  COMPETITION_TYPE,
+  DISPLAY_START_DATE,
+  DISPLAY_END_DATE,
+  EVALUATION_START_DATE,
+  EVALUATION_END_DATE,
+  SORT_ORDER
+)
+values (
+  53,
+  'CUPRA ATECA 2019',
+  'CUPRA ATECA 2019',
+  'SCA2019',
+  'S',
+  to_date('2018-12-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2019-03-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2018-12-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2019-03-06 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  2
+);
+
+insert into DSC_SALES_COMPETITION (
+  COMPETITION_ID,
+  SALE_REGISTRATION_START_DATE,
+  SALE_REGISTRATION_END_DATE,
+  SELLING_START_DATE,
+  SELLING_END_DATE,
+  SALESMAN_REG_START_DATE,
+  SALESMAN_REG_END_DATE,
+  SALE_REPORTING_START_DATE,
+  SALE_REPORTING_END_DATE
+)
+values (
+  53,
+  to_date('2018-12-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2019-03-06 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2018-12-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2019-02-28 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2018-12-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2019-03-06 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null
+);
+
+
+insert into DSC_SALE_EVALUATION_GROUP (
+  SALE_EVALUATION_GROUP_ID,
+  COMPETITION_ID,
+  SALE_EVALUATION_CODE,
+  SALE_EVALUATION_TYPE
+)
+values (
+  53001,
+  53,
+  'SCA2019_R',
+  'R'
+);
+
+insert into DSC_SALE_EVALUATION_GROUP (
+  SALE_EVALUATION_GROUP_ID,
+  COMPETITION_ID,
+  SALE_EVALUATION_CODE,
+  SALE_EVALUATION_TYPE
+)
+values (
+  53002,
+  53,
+  'SCA2019_W',
+  'W'
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  530011,
+  53001,
+  'VK Einzelkunden ñ Gruppe 1',
+  'EK1',
+  'R',
+  0,
+  119,
+  5,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  530012,
+  53001,
+  'VK Einzelkunden ñ Gruppe 2',
+  'EK2',
+  'R',
+  120,
+  199,
+  5,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  530013,
+  53001,
+  'VK Einzelkunden ñ Gruppe 3',
+  'EK3',
+  'R',
+  200,
+  399,
+  5,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  530014,
+  53001,
+  'VK Einzelkunden ñ Gruppe 4',
+  'EK4',
+  'R',
+  400,
+  99999,
+  5,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  530021,
+  53002,
+  'VK Groﬂkunden ñ Gruppe 5',
+  'GK',
+  'W',
+  null,
+  null,
+  5,
+  1,
+  1
+);
+
+
+insert into DSC_SALE_EVALUATION_PERIOD (
+  SALE_EVALUATION_PERIOD_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALE_REGISTRATION_START_DATE,
+  SALE_REGISTRATION_END_DATE,
+  SELLING_START_DATE,
+  SELLING_END_DATE,
+  SALE_REPORTING_START_DATE,
+  SALE_REPORTING_END_DATE
+)
+values (
+  5300101,
+  53001,
+  to_date('2018-12-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2019-03-06 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2018-12-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2019-02-28 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null
+);
+
+insert into DSC_SALE_EVALUATION_PERIOD (
+  SALE_EVALUATION_PERIOD_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALE_REGISTRATION_START_DATE,
+  SALE_REGISTRATION_END_DATE,
+  SELLING_START_DATE,
+  SELLING_END_DATE,
+  SALE_REPORTING_START_DATE,
+  SALE_REPORTING_END_DATE
+)
+values (
+  5300201,
+  53002,
+  to_date('2018-12-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2019-03-06 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2018-12-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2019-02-28 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null
+);
+
+insert into DSC_COMPETITION_SHORTCUT (
+  COMPETITION_SHORTCUT_ID,
+  COMPETITION_ID,
+  COMPETITION_VIEW_TYPE,
+  COMPETITION_SHORTCUT_NAME
+)
+values (
+  21,
+  53,
+  'N',
+  'CUPRA ATECA 2019'
+);
+
+/* Lottery definition */
+insert into DSC_LOTTERY (
+  LOTTERY_ID,
+  LOTTERY_NAME,
+  LOTTERY_CODE,
+  LOTTERY_TYPE
+)
+values (
+  8,
+  'CUPRA ATECA 2019',
+  'SCA2019_SML',
+  'S'
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  8001,
+  8,
+  53001
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  8002,
+  8,
+  53002
+);
+
+/*
+  Inserts the extra lottery definition / actions 
+
+*/
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  COINS,
+  LOTTERY_TICKETS
+)
+values (
+  800101,
+  8001,
+  'C',
+  1,
+  0
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 800101,
+ 'SCA2019_SML_EXTRA_DRAW_R'
+);
+
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  COINS,
+  LOTTERY_TICKETS
+)
+values (
+  800201,
+  8002,
+  'C',
+  1,
+  0
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 800201,
+ 'SCA2019_SML_EXTRA_DRAW_W'
+);
+
+
+commit;

@@ -1,0 +1,63 @@
+package com.bcpraha.prj.sdsc.bl.core.community.forum;
+
+import com.bcpraha.common.spring.common.security.BCiSecurityAction;
+
+/**
+ * <p>
+ * Title: {@link BCnForumSecurityAction}
+ * </p>
+ * <p>
+ * Description: Forum security action
+ * </p>
+ * <p>
+ * Copyright: Copyright (c) 2016 Baader Computer
+ * </p>
+ * <p>
+ * Company: Baader Computer
+ * </p>
+ *
+ * @author Roman Kunovsky
+ * @version $Rev: 939 $
+ * @date 17.10.2016 10:51:18
+ */
+public enum BCnForumSecurityAction implements BCiSecurityAction {
+
+	VIEW_FORUM_LIST,
+	VIEW_FORUM,
+	CREATE_FORUM,
+	DELETE_FORUM,
+	TOGGLE_FORUM_ACTIVITY,
+	TOGGLE_FORUM_VISIBILITY,
+	ORDER_FORUM_LIST,
+
+	VIEW_FORUM_CATEGORY_LIST,
+	VIEW_FORUM_CATEGORY,
+	CREATE_FORUM_CATEGORY,
+	DELETE_FORUM_CATEGORY,
+	TOGGLE_FORUM_CATEGORY_ACTIVITY,
+	TOGGLE_FORUM_CATEGORY_VISIBILITY,
+	TOGGLE_FORUM_CATEGORY_PIN,
+
+	VIEW_FORUM_TOPIC_LIST,
+	VIEW_FORUM_TOPIC,
+	CREATE_FORUM_TOPIC,
+	DELETE_FORUM_TOPIC,
+	TOGGLE_FORUM_TOPIC_ACTIVITY,
+	TOGGLE_FORUM_TOPIC_VISIBILITY,
+	TOGGLE_FORUM_TOPIC_PIN,
+	TOGGLE_FORUM_TOPIC_FAVOURITE_FLAG,
+	TOGGLE_FORUM_TOPIC_NOTIFICATION,
+
+	VIEW_FORUM_ARTICLE,
+	CREATE_FORUM_ARTICLE,
+	MODIFY_FORUM_ARTICLE,
+	DELETE_FORUM_ARTICLE,
+	LIKE_FORUM_ARTICLE,
+
+	VIEW_FAVOURITE_FORUM_TOPIC_LIST,
+
+	VIEW_FORUM_ARTICLE_SEARCH_RESULT,
+
+	UPDATE_FORUM_ARTICLE_DATA
+
+}

@@ -1,0 +1,17 @@
+.icon-boolean-column-true {
+	@extend .fa;
+	@extend .fa-lg;
+	@extend .fa-check-square-o;
+	text-align: center;
+	width: 100%;
+	color: green;
+}
+
+.icon-boolean-column-false {
+	@extend .fa;
+	@extend .fa-lg;
+	@extend .fa-square-o;
+	text-align: center;
+	width: 100%;
+	color: #aaaaaa;
+}

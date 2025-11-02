@@ -1,0 +1,15 @@
+.activity-item {
+	.item-separator {
+		height: 8px;
+		background-color: $seat-main-bg-color;
+	}
+
+	.section-separator {
+		left: 0;
+		margin: 0;
+		padding: 0;
+		width: 100%;
+		height: 1px;
+		background-color: $seat-main-bg-color;
+	}
+}

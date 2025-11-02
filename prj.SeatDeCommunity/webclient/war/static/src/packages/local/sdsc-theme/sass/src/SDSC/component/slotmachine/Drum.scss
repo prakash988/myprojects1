@@ -1,0 +1,27 @@
+.slotMachineBlurFast {
+	-webkit-filter: blur(5px);
+	opacity: 0.7;
+	filter: blur(5px);
+	filter: progid:DXImageTransform.Microsoft.Blur(PixelRadius='5');
+}
+
+.slotMachineBlurMedium {
+	-webkit-filter: blur(3px);
+	opacity: 0.8;
+	filter: blur(3px);
+	filter: progid:DXImageTransform.Microsoft.Blur(PixelRadius='3');
+}
+
+.slotMachineBlurSlow {
+	-webkit-filter: blur(2px);
+	opacity: 0.9;
+	filter: blur(2px);
+	filter: progid:DXImageTransform.Microsoft.Blur(PixelRadius='2');
+}
+
+.slotMachineBlurTurtle {
+	-webkit-filter: blur(1px);
+	opacity: 0.9;
+	filter: blur(1px);
+	filter: progid:DXImageTransform.Microsoft.Blur(PixelRadius='1');
+}

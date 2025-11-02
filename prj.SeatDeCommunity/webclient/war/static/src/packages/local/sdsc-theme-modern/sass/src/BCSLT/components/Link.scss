@@ -1,0 +1,24 @@
+// global link color
+a {
+	color: $seat-link-color;
+}
+
+.primary-link {
+	a {
+		color: $seat-link-color;
+		text-decoration: none;
+		font-weight: bold;
+
+		&::before {
+			color: $seat-link-color;
+			content: '\f178';
+			font-family: $font-icon-font-family-solid !important;
+		}
+	}
+}
+
+.secondary-link {
+	a {
+		color: $seat-link-color;
+	}
+}

@@ -1,0 +1,51 @@
+/*
+  This script generates new database objects
+
+  (c) 2012 Baader Computer, Roman Kunovsky
+*/
+
+ALTER TABLE "DSC_MULTIPLIER_TROPHY" add (
+  "CAR_DIRECT_DELIVERY_REQUIRED" Number(1,0) NULL
+)
+/
+
+update DSC_MULTIPLIER_TROPHY
+set CAR_DIRECT_DELIVERY_REQUIRED = 0;
+
+commit;
+/
+
+ALTER TABLE "DSC_MULTIPLIER_TROPHY" modify 
+  "CAR_DIRECT_DELIVERY_REQUIRED" NOT NULL
+/
+
+
+ALTER TABLE "DSC_CAR_TROPHY" add (
+  "CAR_DIRECT_DELIVERY_REQUIRED" Number(1,0) NULL
+)
+/
+
+update DSC_CAR_TROPHY
+set CAR_DIRECT_DELIVERY_REQUIRED = 0;
+
+commit;
+/
+
+ALTER TABLE "DSC_CAR_TROPHY" modify 
+  "CAR_DIRECT_DELIVERY_REQUIRED" NOT NULL
+/
+
+
+ALTER TABLE "DSC_SALE_REGISTRATION" add (
+  "IS_CAR_DELIVERED_DIRECTLY" Number(1,0)
+)
+/
+
+update DSC_SALE_REGISTRATION
+set IS_CAR_DELIVERED_DIRECTLY = 0
+where CAR_MODEL_CODE is not null;
+/
+
+commit;
+/
+

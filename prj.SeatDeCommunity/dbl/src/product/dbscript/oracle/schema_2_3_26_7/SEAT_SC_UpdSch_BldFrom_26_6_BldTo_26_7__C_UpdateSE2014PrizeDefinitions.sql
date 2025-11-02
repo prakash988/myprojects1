@@ -1,0 +1,148 @@
+/*
+  New prize categories and prizes (update)
+
+  (c) 2014 Baader Computer, Roman Kunovsky
+*/
+
+
+insert into DSC_LOTTERY_PRIZE_KIND (
+  LOTTERY_PRIZE_KIND_ID,
+  LOTTERY_PRIZE_ID,
+  PRIZE_KIND_NAME,
+  PRIZE_KIND_CODE,
+  PRIZE_COUNT,
+  SORT_ORDER
+)
+values (
+  2003021,
+  200302,
+  'S',
+  'SE2014_SML_3_02_S',
+  1,
+  1
+);
+
+insert into DSC_LOTTERY_PRIZE_KIND (
+  LOTTERY_PRIZE_KIND_ID,
+  LOTTERY_PRIZE_ID,
+  PRIZE_KIND_NAME,
+  PRIZE_KIND_CODE,
+  PRIZE_COUNT,
+  SORT_ORDER
+)
+values (
+  2003022,
+  200302,
+  'M',
+  'SE2014_SML_3_02_M',
+  4,
+  2
+);
+
+insert into DSC_LOTTERY_PRIZE_KIND (
+  LOTTERY_PRIZE_KIND_ID,
+  LOTTERY_PRIZE_ID,
+  PRIZE_KIND_NAME,
+  PRIZE_KIND_CODE,
+  PRIZE_COUNT,
+  SORT_ORDER
+)
+values (
+  2003023,
+  200302,
+  'L',
+  'SE2014_SML_3_02_L',
+  2,
+  3
+);
+
+insert into DSC_LOTTERY_PRIZE_KIND (
+  LOTTERY_PRIZE_KIND_ID,
+  LOTTERY_PRIZE_ID,
+  PRIZE_KIND_NAME,
+  PRIZE_KIND_CODE,
+  PRIZE_COUNT,
+  SORT_ORDER
+)
+values (
+  2003024,
+  200302,
+  'XL',
+  'SE2014_SML_3_02_XL',
+  5,
+  4
+);
+
+insert into DSC_LOTTERY_PRIZE_KIND (
+  LOTTERY_PRIZE_KIND_ID,
+  LOTTERY_PRIZE_ID,
+  PRIZE_KIND_NAME,
+  PRIZE_KIND_CODE,
+  PRIZE_COUNT,
+  SORT_ORDER
+)
+values (
+  2003025,
+  200302,
+  'XXL',
+  'SE2014_SML_3_02_XXL',
+  1,
+  5
+);
+
+
+
+insert into DSC_LOTTERY_PRIZE_KIND (
+  LOTTERY_PRIZE_KIND_ID,
+  LOTTERY_PRIZE_ID,
+  PRIZE_KIND_NAME,
+  PRIZE_KIND_CODE,
+  PRIZE_COUNT,
+  SORT_ORDER
+)
+values (
+  2003031,
+  200303,
+  'S',
+  'SE2014_SML_3_03_S',  
+  3,
+  1
+);
+
+insert into DSC_LOTTERY_PRIZE_KIND (
+  LOTTERY_PRIZE_KIND_ID,
+  LOTTERY_PRIZE_ID,
+  PRIZE_KIND_NAME,
+  PRIZE_KIND_CODE,
+  PRIZE_COUNT,
+  SORT_ORDER
+)
+values (
+  2003032,
+  200303,
+  'L',
+  'SE2014_SML_3_03_L',  
+  3,
+  2
+);
+
+insert into DSC_LOTTERY_PRIZE_KIND (
+  LOTTERY_PRIZE_KIND_ID,
+  LOTTERY_PRIZE_ID,
+  PRIZE_KIND_NAME,
+  PRIZE_KIND_CODE,
+  PRIZE_COUNT,
+  SORT_ORDER
+)
+values (
+  2003033,
+  200303,
+  'XL',
+  'SE2014_SML_3_03_XL',  
+  1,
+  3
+);
+
+
+
+commit;

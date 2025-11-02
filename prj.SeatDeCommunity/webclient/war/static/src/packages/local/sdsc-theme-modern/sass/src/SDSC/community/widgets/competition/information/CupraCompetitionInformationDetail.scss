@@ -1,0 +1,23 @@
+$imgResourcePath: get_resource_path('images');
+
+.ateca-2019-logo {
+	background: url($imgResourcePath + '/component/competition/sca2019/ateca2019header.jpg') no-repeat left center;
+	background-size: contain !important;
+	height: 0;
+	padding-bottom: 25%;
+}
+
+.competition-cupra-ateca-2019 {
+	font-size: 14px;
+	line-height: 1.7em;
+}
+
+.sdsc-competition-info {
+	.x-panel-body-wrap-el {
+		border-top: 0 !important;
+	}
+}
+
+.text-dark-grey {
+	color: $seat-competition-color
+}

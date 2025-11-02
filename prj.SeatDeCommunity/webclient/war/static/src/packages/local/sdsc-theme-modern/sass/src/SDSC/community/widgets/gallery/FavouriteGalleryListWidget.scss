@@ -1,0 +1,32 @@
+.favourite-gallery-list-widget {
+	cursor: pointer;
+	float: left;
+	width: 100%;
+	height: 100%;
+	margin-bottom: 10px;
+}
+
+.favourite-gallery-list-widget-image {
+	border-radius: 50%;
+	background-size: 100% 100%;
+	float: left;
+	max-height: 50px;
+	max-width: 50px;
+	height: 50px;
+	width: 50px;
+}
+
+.favourite-gallery-list-widget-txt {
+	float: left;
+	width: 70%;
+	height: auto;
+	margin: 0 0 0 20px;
+	display: inline-block;
+}
+
+.favourite-gallery-list-widget-galleryName {
+	float: left;
+	font-weight: bold;
+	text-align: left;
+	padding-top: 5px
+}

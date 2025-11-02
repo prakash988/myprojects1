@@ -1,0 +1,16 @@
+
+.sca-2024-logo {
+	background: url($imgResourcePath + '/component/competition/sca2024/sca2024header.png') no-repeat left center;
+	background-size: contain !important;
+	height: 0;
+	padding-bottom: 25%;
+}
+
+.sca-2024-text {
+	line-height: 1.7em;
+	font-size: 14px;
+}
+
+.text-dark-grey {
+	color: $seat-competition-color
+}

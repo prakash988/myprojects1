@@ -1,0 +1,13 @@
+$imgResourcePath: get_resource_path('images');
+.header-logo {
+	background: transparent;
+	background: url($imgResourcePath + '/component/main/header_logo.png') no-repeat left center;
+}
+
+.avatar-img {
+	width: 35px;
+	height: 35px;
+	padding: 0;
+	border: none;
+}
+

@@ -1,0 +1,143 @@
+/*
+  Alter objects
+
+  (c) 2016 Baader Computer, Roman Kunovsky
+*/
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  1,
+  'P2062R100',
+  'ADMINISTRATOR'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  2,
+  'P2062R110',
+  'ANALYST'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  3,
+  'P2062R200',
+  'SALES COMPETITION STAFF'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  4,
+  'P2062R210',
+  'REGIONAL REPRESENTATIVE'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  5,
+  'P2062R220',
+  'DISTRICT MANAGER'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  6,
+  'P2062R230',
+  'TIP GAME COMPETITOR'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  7,
+  'P2062R300',
+  'PRIVATE SALESMAN'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  8,
+  'P2062R310',
+  'BUSINESS SALESMAN'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  9,
+  'P2062R320',
+  'USED CARS SALESMAN'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  10,
+  'P2062R330',
+  'DEALER MANAGER'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  11,
+  'P2062R340',
+  'SALES COMPETITION 2015'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  12,
+  'P2062R350',
+  'SERVICE_CLERK'
+);
+
+	
+
+
+
+commit;

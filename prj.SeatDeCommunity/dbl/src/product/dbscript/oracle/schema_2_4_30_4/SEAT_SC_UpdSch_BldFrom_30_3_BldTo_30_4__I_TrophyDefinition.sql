@@ -1,0 +1,28 @@
+/*
+  Update trophy definitions
+
+  (c) 2015 Baader Computer, Roman Kunovsky
+*/
+
+update DSC_TROPHY_STEP
+set TROPHY_STEP_AWARD = 'EINSTIEG "REFERENCE"'
+where TROPHY_STEP_ID = 5001;
+
+update DSC_TROPHY_STEP
+set TROPHY_STEP_AWARD = 'EINSTIEG "STYLE"'
+where TROPHY_STEP_ID = 5101;
+
+update DSC_TROPHY_STEP
+set TROPHY_STEP_AWARD = 'EINSTIEG "CONNECT"'
+where TROPHY_STEP_ID = 5201;
+
+update DSC_TROPHY_STEP
+set TROPHY_STEP_AWARD = 'EINSTIEG "DOPPELTE PUNKTZAHL"'
+where TROPHY_STEP_ID = 5301;
+
+
+commit;
+
+
+
+

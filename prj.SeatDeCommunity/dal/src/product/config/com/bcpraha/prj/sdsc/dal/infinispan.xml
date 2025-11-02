@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<infinispan xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+			xmlns="urn:infinispan:config:9.4" xmlns:jdbc="urn:infinispan:config:store:jdbc:9.4"
+			xsi:schemaLocation="urn:infinispan:config:9.4 http://www.infinispan.org/schemas/infinispan-config-9.4.xsd
+                    urn:infinispan:config:store:jdbc:9.4  https://infinispan.org/schemas/infinispan-cachestore-jdbc-config-9.4.xsd">
+
+	<!-- *************************** -->
+	<!-- System-wide global settings -->
+	<!-- *************************** -->
+
+	<cache-container name="HibernateSearch" statistics="false" shutdown-hook="DONT_REGISTER" default-cache="local">
+		<!-- Duplicate domains are allowed so that multiple deployments with default configuration
+			of Hibernate Search applications work - if possible it would be better to use JNDI to share
+			the CacheManager across applications -->
+		<jmx duplicate-domains="true"/>
+
+		<local-cache name="local"/>
+
+		<local-cache name="LUCANE_INDEXES_METADATA">
+			<transaction mode="NONE"/>
+			<persistence passivation="false">
+				<jdbc:string-keyed-jdbc-store shared="true" preload="true"
+											  key-to-string-mapper="org.infinispan.lucene.LuceneKey2StringMapper">
+					<jdbc:string-keyed-table drop-on-exit="false" create-on-start="false" prefix="EIS">
+						<jdbc:id-column name="ID" type="VARCHAR(255)"/>
+						<jdbc:data-column name="DATA" type="BLOB"/>
+						<jdbc:timestamp-column name="TIMESTAMP" type="NUMBER(38,0)"/>
+					</jdbc:string-keyed-table>
+					<jdbc:connection-pool connection-url="${infinispan.db.jdbcUrl}" username="${infinispan.db.user}"
+										  password="${infinispan.db.password}" driver="${infinispan.db.driverClass}"/>
+				</jdbc:string-keyed-jdbc-store>
+			</persistence>
+			<indexing index="NONE"/>
+		</local-cache>
+
+		<local-cache name="LUCANE_INDEXES_DATA">
+			<transaction mode="NONE"/>
+			<persistence passivation="false">
+				<jdbc:string-keyed-jdbc-store shared="true" key-to-string-mapper="org.infinispan.lucene.LuceneKey2StringMapper">
+					<jdbc:string-keyed-table drop-on-exit="false" create-on-start="false" prefix="EIS">
+						<jdbc:id-column name="ID" type="VARCHAR(255)"/>
+						<jdbc:data-column name="DATA" type="BLOB"/>
+						<jdbc:timestamp-column name="TIMESTAMP" type="NUMBER(38,0)"/>
+					</jdbc:string-keyed-table>
+					<jdbc:connection-pool connection-url="${infinispan.db.jdbcUrl}" username="${infinispan.db.user}"
+										  password="${infinispan.db.password}" driver="${infinispan.db.driverClass}"/>
+				</jdbc:string-keyed-jdbc-store>
+			</persistence>
+			<indexing index="NONE"/>
+		</local-cache>
+
+		<local-cache name="LUCANE_INDEXES_LOCKING">
+			<transaction mode="NONE"/>
+			<indexing index="NONE"/>
+		</local-cache>
+	</cache-container>
+
+</infinispan>

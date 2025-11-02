@@ -1,0 +1,8 @@
+$toolbar-font-size: dynamic(14px);
+$toolbar-font-weight: dynamic(500);
+$toolbar-line-height: dynamic(18px);
+
+$toolbar-footer-ui: dynamic((
+	background-color: $seat-panel-body-bg-color,
+	padding: $content-padding,
+));

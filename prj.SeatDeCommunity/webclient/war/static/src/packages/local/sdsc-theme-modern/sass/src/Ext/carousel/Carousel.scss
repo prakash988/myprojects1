@@ -1,0 +1,6 @@
+$imgResourcePath: get_resource_path('images');
+
+.slide-one-background {
+	background: url($imgResourcePath + '/component/carousel/SEAT-Tarraco_005_820.jpg') no-repeat center center;
+	background-size: cover;
+}

@@ -1,0 +1,112 @@
+/*
+  Deletes sale registrations
+
+  (c) 2010 Baader Computer, Jiri Pergl
+*/
+
+SET SERVEROUTPUT ON size 1000000;
+
+declare
+  type SALE_REGISTRATIONS_DATA_ARRAY is table of varchar2(150);
+  type SALE_REGISTRATIONS_LIST is table of SALE_REGISTRATIONS_DATA_ARRAY; 
+  
+  locSaleRegistrationsDataList SALE_REGISTRATIONS_LIST;
+  
+  locSaleRegistrationId int;
+  locCommissionNumber varchar2(6 BYTE);
+  locCommissionYear int;
+  
+  function findSaleRegistration(aCommissionNumber IN varchar2, aCommissionYear IN int) return int is
+    locSaleRegistrationId int;
+  begin
+    select SALE_REGISTRATION_ID into locSaleRegistrationId from DSC_SALE_REGISTRATION
+    where COMMISSION_NUMBER = aCommissionNumber and COMMISSION_YEAR = aCommissionYear;
+    return locSaleRegistrationId;
+  exception
+    when NO_DATA_FOUND then return null;
+  end;
+   
+begin
+    locSaleRegistrationsDataList := SALE_REGISTRATIONS_LIST (
+      SALE_REGISTRATIONS_DATA_ARRAY(1080962,	'610014',	2011),
+      SALE_REGISTRATIONS_DATA_ARRAY(1080940,	'610153',	2011),
+      SALE_REGISTRATIONS_DATA_ARRAY(1080961,	'610159',	2011),
+      SALE_REGISTRATIONS_DATA_ARRAY(1080980,	'610503',	2011),
+      SALE_REGISTRATIONS_DATA_ARRAY(1074781,	'613171',	2011),
+      SALE_REGISTRATIONS_DATA_ARRAY(1031259,	'601117',	2011),
+      SALE_REGISTRATIONS_DATA_ARRAY(1080960,	'610507',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1079960,	'612309',	2011),
+      SALE_REGISTRATIONS_DATA_ARRAY(1060780,	'620422',	2009),
+      SALE_REGISTRATIONS_DATA_ARRAY(1036080,	'269019',	2009),
+      SALE_REGISTRATIONS_DATA_ARRAY(1034960,	'676703',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1051320,	'675806',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1040540,	'601487',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1031330,	'610055',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1080963,	'616472',	2011),
+      SALE_REGISTRATIONS_DATA_ARRAY(1081820,	'601769',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1033980,	'601782',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1033981,	'620100',	2009),
+      SALE_REGISTRATIONS_DATA_ARRAY(1013701,	'620062',	2009),
+      SALE_REGISTRATIONS_DATA_ARRAY(1026501,	'601799',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1049180,	'623566',	2009),
+      SALE_REGISTRATIONS_DATA_ARRAY(1049160,	'601730',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1035920,	'623662',	2009),
+      SALE_REGISTRATIONS_DATA_ARRAY(1033960,	'623705',	2009),
+      SALE_REGISTRATIONS_DATA_ARRAY(1031327,	'601721',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1035900,	'619329',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1031332,	'669329',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1061000,	'668311',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1060021,	'678783',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1035143,	'609275',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1031328,	'670563',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1031321,  '667843',	2010),
+      
+      SALE_REGISTRATIONS_DATA_ARRAY(1044361,	'619138',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1001547,	'601216',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1001545,	'601217',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1035181,	'606648',	2011),
+      SALE_REGISTRATIONS_DATA_ARRAY(1082000,	'610932',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1033380,	'603110',	2011),
+      SALE_REGISTRATIONS_DATA_ARRAY(1079762,	'623987',	2011),
+      SALE_REGISTRATIONS_DATA_ARRAY(1031320,	'615041',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1035780,	'614086',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1017580,	'614132',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1033180,	'601711',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1001530,	'692274',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1082001,	'610182',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1035180,	'609350',	2011),
+      SALE_REGISTRATIONS_DATA_ARRAY(1032461,	'669629',	2010),
+      SALE_REGISTRATIONS_DATA_ARRAY(1030060,	'610895',	2010)
+    );
+  
+    
+  for i in locSaleRegistrationsDataList.first..locSaleRegistrationsDataList.last loop
+  
+    locSaleRegistrationId := locSaleRegistrationsDataList(i)(1);
+    locCommissionNumber := locSaleRegistrationsDataList(i)(2);
+    locCommissionYear := locSaleRegistrationsDataList(i)(3);
+
+    if (locSaleRegistrationId is null) then       
+      locSaleRegistrationId := findSaleRegistration(locCommissionNumber, locCommissionYear);
+      if (locSaleRegistrationId is null) then       
+          dbms_output.put_line(locCommissionNumber || ';' || locCommissionYear || ';NOT EXIST');
+      end if;
+    end if;
+    
+    if (locSaleRegistrationId is not null) then
+
+      delete DSC_TROPHY_SALE_EVALUATION where SALE_EVALUATION_ID in (select SALE_EVALUATION_ID from DSC_SALE_EVALUATION where SALE_REGISTRATION_ID = locSaleRegistrationId);     
+      delete DSC_SALE_EVALUATION where SALE_REGISTRATION_ID = locSaleRegistrationId;     
+      delete DSC_SALE_REGISTRATION where SALE_REGISTRATION_ID = locSaleRegistrationId;     
+      
+      dbms_output.put_line(locSaleRegistrationId || ';' || locCommissionNumber || ';' || locCommissionYear || ';DELETED');
+      
+    end if;
+         
+  end loop;
+  
+  commit;
+end;
+
+
+

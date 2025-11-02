@@ -1,0 +1,23 @@
+.highlight {
+	border-top:1px solid darkgray;
+	margin-top: 2px !important;
+	padding-top: 2px !important;
+}
+
+.highlight-bottom {
+	border-bottom:1px solid darkgray;
+}
+
+.sdscSlotMachineConfigImage {
+	background: #f6f6f6;
+	//margin-top: 3px;
+	//margin-bottom: 3px;
+	//padding-top: 3px;
+	//padding-bottom: 3px;
+}
+
+.slotMachineConfigImageInvalid div:first-child {
+	input[type=text] {
+		border: solid #cf4c35 1px;
+	}
+}

@@ -1,0 +1,367 @@
+/*
+  This script creates new CUPRA SUMMIT 2022 competition
+
+  (c) 2022 Baader Computer, Marketa Jarkovska
+*/
+
+/* Change the sort order of previous competitions */
+
+update DSC_COMPETITION
+set SORT_ORDER = SORT_ORDER + 1
+where SORT_ORDER between 2 and 100;
+
+
+/* Insert new competition CUPRA SUMMIT 2022 */
+
+insert into DSC_COMPETITION (
+  COMPETITION_ID,
+  COMPETITION_NAME,
+  COMPETITION_SHORT_NAME,
+  COMPETITION_CODE,
+  COMPETITION_TYPE,
+  DISPLAY_START_DATE,
+  DISPLAY_END_DATE,
+  EVALUATION_START_DATE,
+  EVALUATION_END_DATE,
+  SORT_ORDER,
+  DEPARTMENT_ID
+)
+values (
+  57,
+  'CUPRA SUMMIT 2022',
+  'CUPRA SUMMIT 2022',
+  'SCS2022',
+  'S',
+  to_date('2022-01-20 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2022-03-15 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2022-01-10 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2022-03-01 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  2,
+  1
+);
+
+insert into DSC_SALES_COMPETITION (
+  COMPETITION_ID,
+  SALE_REGISTRATION_START_DATE,
+  SALE_REGISTRATION_END_DATE,
+  SELLING_START_DATE,
+  SELLING_END_DATE,
+  SALESMAN_REG_START_DATE,
+  SALESMAN_REG_END_DATE,
+  SALE_REPORTING_START_DATE,
+  SALE_REPORTING_END_DATE,
+  IS_PRIZE_GENERATION_EXECUTED
+)
+values (
+  57,
+  to_date('2022-01-10 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2022-02-28 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2022-01-10 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2022-02-28 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2022-01-10 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2022-02-28 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null,
+  0
+);
+
+
+insert into DSC_SALE_EVALUATION_GROUP (
+  SALE_EVALUATION_GROUP_ID,
+  COMPETITION_ID,
+  SALE_EVALUATION_CODE,
+  SALE_EVALUATION_TYPE
+)
+values (
+  57001,
+  57,
+  'SCS2022_R',
+  'R'
+);
+
+insert into DSC_SALE_EVALUATION_GROUP (
+  SALE_EVALUATION_GROUP_ID,
+  COMPETITION_ID,
+  SALE_EVALUATION_CODE,
+  SALE_EVALUATION_TYPE
+)
+values (
+  57002,
+  57,
+  'SCS2022_W',
+  'W'
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  570011,
+  57001,
+  'Gruppe 1 (S)',
+  'EK1',
+  'R',
+  37,
+  53,
+  3,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  570012,
+  57001,
+  'Gruppe 2 (M1)',
+  'EK2',
+  'R',
+  54,
+  106,
+  6,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  570013,
+  57001,
+  'Gruppe 3 (M2)',
+  'EK3',
+  'R',
+  107,
+  213,
+  6,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  570014,
+  57001,
+  'Gruppe 4 (L)',
+  'EK4',
+  'R',
+  214,
+  10999,
+  3,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  570021,
+  57002,
+  'Gruppe 5 (Groﬂkunden)',
+  'GK',
+  'W',
+  null,
+  null,
+  3,
+  1,
+  1
+);
+
+
+insert into DSC_SALE_EVALUATION_PERIOD (
+  SALE_EVALUATION_PERIOD_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALE_REGISTRATION_START_DATE,
+  SALE_REGISTRATION_END_DATE,
+  SELLING_START_DATE,
+  SELLING_END_DATE,
+  SALE_REPORTING_START_DATE,
+  SALE_REPORTING_END_DATE
+)
+values (
+  5700101,
+  57001,
+  to_date('2022-01-10 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2022-02-28 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2022-01-10 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2022-02-28 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null
+);
+
+insert into DSC_SALE_EVALUATION_PERIOD (
+  SALE_EVALUATION_PERIOD_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALE_REGISTRATION_START_DATE,
+  SALE_REGISTRATION_END_DATE,
+  SELLING_START_DATE,
+  SELLING_END_DATE,
+  SALE_REPORTING_START_DATE,
+  SALE_REPORTING_END_DATE
+)
+values (
+  5700201,
+  57002,
+  to_date('2022-01-10 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2022-02-28 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2022-01-10 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2022-02-28 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null
+);
+
+insert into DSC_COMPETITION_SHORTCUT (
+  COMPETITION_SHORTCUT_ID,
+  COMPETITION_ID,
+  COMPETITION_VIEW_TYPE,
+  COMPETITION_SHORTCUT_NAME
+)
+values (
+  26,
+  57,
+  'I',
+  'CUPRA SUMMIT 2022'
+);
+
+/* Lottery definition */
+insert into DSC_LOTTERY (
+  LOTTERY_ID,
+  LOTTERY_NAME,
+  LOTTERY_CODE,
+  LOTTERY_TYPE
+)
+values (
+  12,
+  'CUPRA SUMMIT 2022',
+  'SCS2022_SML',
+  'S'
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  12001,
+  12,
+  57001
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  12002,
+  12,
+  57002
+);
+
+/*
+  Inserts the extra lottery definition / actions 
+
+*/
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  COINS,
+  LOTTERY_TICKETS
+)
+values (
+  1200101,
+  12001,
+  'C',
+  1,
+  0
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 1200101,
+ 'SCS2022_SML_EXTRA_DRAW_R'
+);
+
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  COINS,
+  LOTTERY_TICKETS
+)
+values (
+  1200201,
+  12002,
+  'C',
+  1,
+  0
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 1200201,
+ 'SCS2022_SML_EXTRA_DRAW_W'
+);
+
+
+commit;

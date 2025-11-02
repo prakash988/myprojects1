@@ -1,0 +1,451 @@
+/*
+  This script generates new database objects
+
+  (c) 2011 Baader Computer, Roman Kunovsky
+*/
+
+ALTER TABLE "DSC_DEALER_AGREEMENT" add (
+  "ACCEPTED_BY_DEALER_ID" Number(38,0) NULL
+)
+/
+
+update DSC_DEALER_AGREEMENT
+set ACCEPTED_BY_DEALER_ID = DEALER_ID;
+
+commit;
+
+ALTER TABLE "DSC_DEALER_AGREEMENT" modify (
+  "ACCEPTED_BY_DEALER_ID" Number(38,0) NOT NULL
+)
+/
+
+
+CREATE TABLE "ESY_DEALER_GROUP"(
+  "DEALER_GROUP_ID" Number(38,0) NOT NULL,
+  "MAIN_DEALER_NUMBER" NVarchar2(10),
+  "CREATE_DATE" Timestamp(3),
+  "CREATE_USER_ID" Number(38,0),
+  "CHANGE_DATE" Timestamp(3),
+  "CHANGE_USER_ID" Number(38,0)
+)
+/
+
+CREATE UNIQUE INDEX "UIDX_ESY_DEALER_GROUP_1" ON "ESY_DEALER_GROUP" ("DEALER_GROUP_ID")
+/
+
+ALTER TABLE "ESY_DEALER_GROUP" ADD CONSTRAINT "PK_ESY_DEALER_GROUP" PRIMARY KEY ("DEALER_GROUP_ID")
+   USING INDEX "UIDX_ESY_DEALER_GROUP_1"
+/
+
+CREATE TRIGGER "TI_ESY_DEALER_GROUP"
+  BEFORE INSERT
+  ON "ESY_DEALER_GROUP"
+ FOR EACH ROW
+  declare 
+  locMs int; 
+  loc_current_timestamp TIMESTAMP(3); 
+begin 
+  loc_current_timestamp := current_timestamp; 
+  if ( (:new.CREATE_DATE is null) or (:new.CREATE_DATE > loc_current_timestamp) ) then 
+    :new.CREATE_DATE := loc_current_timestamp; 
+  end if; 
+ 
+  locMs := mod(extract(second from :new.CREATE_DATE) * 1000, 1000); 
+  if (locMs = 0) then 
+    :new.CREATE_DATE := :new.CREATE_DATE + numtodsinterval(0.001, 'SECOND'); 
+  end if; 
+ 
+  :new.CHANGE_DATE := :new.CREATE_DATE; 
+  :new.CHANGE_USER_ID := :new.CREATE_USER_ID; 
+  
+end;
+/
+
+CREATE TRIGGER "TU_ESY_DEALER_GROUP"
+  BEFORE UPDATE
+  ON "ESY_DEALER_GROUP"
+ FOR EACH ROW
+  declare  
+  locMs int;  
+  loc_current_timestamp TIMESTAMP(3);  
+  locCount int;  
+  locNewVarchar VARCHAR2(255);  
+  locOldVarchar VARCHAR2(255);  
+begin 
+  loc_current_timestamp := current_timestamp;  
+  :new.CHANGE_DATE := loc_current_timestamp;  
+  
+  locMs := mod(extract(second from :new.CHANGE_DATE) * 1000, 1000);  
+  if (locMs = 0) then  
+    :new.CHANGE_DATE := :new.CHANGE_DATE + numtodsinterval(0.001, 'SECOND');  
+  end if;  
+  
+  :new.CREATE_DATE := :old.CREATE_DATE;  
+  
+  if ( (  
+        ( (:old.CREATE_USER_ID is not null) and (:new.CREATE_USER_ID = :old.CREATE_USER_ID) )  
+        or ( (:old.CREATE_USER_ID is null) and (:new.CREATE_USER_ID is null) )  
+      ) ) then  
+    :new.CREATE_USER_ID := :old.CREATE_USER_ID;  
+  else  
+    if ((:old.CREATE_USER_ID is not null) and ((:new.CREATE_USER_ID is null) or (:new.CREATE_USER_ID <> :old.CREATE_USER_ID))) then  
+      begin 
+        select 1  
+        into locCount  
+        from dual  
+        where exists (select * from DSY_USER where USER_ID = :old.CREATE_USER_ID);  
+      exception 
+        when NO_DATA_FOUND then locCount := 0; 
+      end; 
+  
+      if (locCount > 0) then  
+        raise_application_error(-20005, 'Unable change value of field CREATE_USER_ID from '||:old.CREATE_USER_ID||' to '||:new.CREATE_USER_ID||'!', TRUE);  
+      end if;  
+  
+    else  
+      raise_application_error(-20005, 'Unable change value of field CREATE_USER_ID from '||:old.CREATE_USER_ID||' to '||:new.CREATE_USER_ID||'!', TRUE);  
+    end if;  
+  end if;  
+  
+end;
+/
+
+CREATE INDEX "IDX_DSC_DEALER_AGREEMENT_3" ON "DSC_DEALER_AGREEMENT" ("ACCEPTED_BY_DEALER_ID") 
+/
+ALTER TABLE "DSC_DEALER_AGREEMENT" ADD CONSTRAINT "REL_DSC_DEALER_AGREEMENT_3" FOREIGN KEY ("ACCEPTED_BY_DEALER_ID") REFERENCES "DSY_DEALER" ("DEALER_ID")
+/
+
+CREATE OR REPLACE VIEW "V_SC_CLUB_REPORT"
+  (DEALER_NUMBER, 
+DEALER_NAME,
+CITY,
+ZIP,
+DISTRICT_NAME,
+DEALER_GROUP_ID,
+ANNUAL_SALES_TARGET,
+LAST_NAME,
+FIRST_NAME,
+EMAIL,
+SEAT_NUMBER,
+SEAT_BANK_NUMBER,
+REGISTRATION_DATE,
+SALESMAN_TYPE,
+SALES_COUNT,
+SALES_POINTS,
+TROPHY_POINTS,
+TOTAL_POINTS,
+TROPHY1_SALES_COUNT,
+TROPHY1_POINTS,
+TROPHY1_BONUS,
+TROPHY2_SALES_COUNT,
+TROPHY2_POINTS,
+TROPHY2_BONUS,
+TROPHY3_SALES_COUNT,
+TROPHY3_POINTS,
+TROPHY3_BONUS,
+TROPHY51_SALES_COUNT,
+TROPHY51_POINTS,
+TROPHY51_BONUS,
+TROPHY52_SALES_COUNT,
+TROPHY52_POINTS,
+TROPHY52_BONUS)
+
+ AS
+    SELECT d.DEALER_NUMBER,
+    d.DEALER_NAME,
+    d.CITY, 
+    d.ZIP,
+    d.DISTRICT_NAME,
+    extd.DEALER_GROUP_ID,
+    extdst.ANNUAL_SALES_TARGET,
+    u.LAST_NAME,
+    u.FIRST_NAME,
+    u.EMAIL,
+    s.SEAT_NUMBER,
+    s.SEAT_BANK_NUMBER,
+    s.CREATE_DATE AS REGISTRATION_DATE,
+    s.SALESMAN_TYPE,
+    COUNT(se.SALE_EVALUATION_ID)                  AS SALES_COUNT,
+    SUM(se.POINTS)                                AS SALES_POINTS,
+    COALESCE(trophy.POINTS, 0)                    AS TROPHY_POINTS,
+    (SUM(se.POINTS) + COALESCE(trophy.POINTS, 0)) AS TOTAL_POINTS,
+    trophy1_sales.SALES_COUNT                     AS TROPHY1_SALES_COUNT,
+    trophy1_points.TROPHY_POINTS                  AS TROPHY1_POINTS,
+    trophy1_points.TROPHY_BONUS                   AS TROPHY1_BONUS,
+    trophy2_sales.SALES_COUNT                     AS TROPHY2_SALES_COUNT,
+    trophy2_points.TROPHY_POINTS                  AS TROPHY2_POINTS,
+    trophy2_points.TROPHY_BONUS                   AS TROPHY2_BONUS,
+    trophy3_sales.SALES_COUNT                     AS TROPHY3_SALES_COUNT,
+    trophy3_points.TROPHY_POINTS                  AS TROPHY3_POINTS,
+    trophy3_points.TROPHY_BONUS                   AS TROPHY3_BONUS,
+    trophy51_sales.SALES_COUNT                    AS TROPHY51_SALES_COUNT,
+    trophy51_points.TROPHY_POINTS                 AS TROPHY51_POINTS,
+    trophy51_points.TROPHY_BONUS                  AS TROPHY51_BONUS,
+    trophy52_sales.SALES_COUNT                    AS TROPHY52_SALES_COUNT,
+    trophy52_points.TROPHY_POINTS                 AS TROPHY52_POINTS,
+    trophy52_points.TROPHY_BONUS                  AS TROPHY52_BONUS
+  FROM DSY_SALESMAN s
+  JOIN DSY_USER u
+  ON (u.USER_ID = s.SALESMAN_ID)
+  JOIN DSY_DEALER d
+  ON (d.DEALER_ID = s.DEALER_ID)
+  LEFT OUTER JOIN V_ESR_GS_DEALER extd
+  ON (extd.DEALER_ID = d.EXTERNAL_DEALER_ID)
+  LEFT OUTER JOIN V_ESR_GS_DEALER_SALES_TARGET extdst
+  ON ((extd.DEALER_ID = extdst.DEALER_ID)
+  AND (extdst.YEAR    = 2010))
+  LEFT OUTER JOIN DSC_SALE_REGISTRATION sr
+  ON (sr.SALESMAN_ID = s.SALESMAN_ID)
+  LEFT OUTER JOIN DSC_SALE_EVALUATION se
+  ON (se.SALE_REGISTRATION_ID = sr.SALE_REGISTRATION_ID)
+  LEFT OUTER JOIN DSC_SALE_EVALUATION_GROUP seg
+  ON (seg.SALE_EVALUATION_GROUP_ID = se.SALE_EVALUATION_GROUP_ID)
+  LEFT OUTER JOIN
+    (SELECT te.SALESMAN_ID,
+      tseg.SALE_EVALUATION_GROUP_ID,
+      SUM(te.POINTS) AS POINTS
+    FROM DSC_TROPHY_SE_GROUP tseg
+    JOIN DSC_TROPHY_EVALUATION te
+    ON (te.TROPHY_SE_GROUP_ID = tseg.TROPHY_SE_GROUP_ID)
+    GROUP BY te.SALESMAN_ID,
+      tseg.SALE_EVALUATION_GROUP_ID
+    ) trophy ON (trophy.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID
+  AND trophy.SALESMAN_ID                         = s.SALESMAN_ID)
+  LEFT OUTER JOIN
+    (SELECT tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      sr.SALESMAN_ID,
+      COUNT(tse.TROPHY_SALE_EVALUATION_ID) AS SALES_COUNT
+    FROM DSC_TROPHY_SE_GROUP tseg
+    JOIN DSC_SALE_EVALUATION_GROUP seg
+    ON (tseg.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID)
+    LEFT OUTER JOIN DSC_TROPHY_SALE_EVALUATION tse
+    ON (tse.TROPHY_SE_GROUP_ID = tseg.TROPHY_SE_GROUP_ID)
+    LEFT OUTER JOIN DSC_SALE_EVALUATION se
+    ON (tse.SALE_EVALUATION_ID = se.SALE_EVALUATION_ID)
+    LEFT OUTER JOIN DSC_SALE_REGISTRATION sr
+    ON (se.SALE_REGISTRATION_ID = sr.SALE_REGISTRATION_ID)
+    GROUP BY tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      sr.SALESMAN_ID
+    ) trophy1_sales ON (trophy1_sales.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID
+  AND trophy1_sales.SALESMAN_ID                                = s.SALESMAN_ID
+  AND trophy1_sales.TROPHY_ID                                  = 100)
+  LEFT OUTER JOIN
+    (SELECT tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      te.SALESMAN_ID,
+      SUM(te.POINTS) AS TROPHY_POINTS,
+      MAX(ts.BONUS)  AS TROPHY_BONUS
+    FROM DSC_TROPHY_SE_GROUP tseg
+    JOIN DSC_SALE_EVALUATION_GROUP seg
+    ON (tseg.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID)
+    LEFT OUTER JOIN DSC_TROPHY_EVALUATION te
+    ON (te.TROPHY_SE_GROUP_ID = tseg.TROPHY_SE_GROUP_ID)
+    LEFT OUTER JOIN DSC_TROPHY_STEP ts
+    ON (ts.TROPHY_STEP_ID = te.TROPHY_STEP_ID)
+    GROUP BY tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      te.SALESMAN_ID
+    ) trophy1_points ON (trophy1_points.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID
+  AND trophy1_points.SALESMAN_ID                                 = s.SALESMAN_ID
+  AND trophy1_points.TROPHY_ID                                   = 100)
+  LEFT OUTER JOIN
+    (SELECT tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      sr.SALESMAN_ID,
+      COUNT(tse.TROPHY_SALE_EVALUATION_ID) AS SALES_COUNT
+    FROM DSC_TROPHY_SE_GROUP tseg
+    JOIN DSC_SALE_EVALUATION_GROUP seg
+    ON (tseg.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID)
+    LEFT OUTER JOIN DSC_TROPHY_SALE_EVALUATION tse
+    ON (tse.TROPHY_SE_GROUP_ID = tseg.TROPHY_SE_GROUP_ID)
+    LEFT OUTER JOIN DSC_SALE_EVALUATION se
+    ON (tse.SALE_EVALUATION_ID = se.SALE_EVALUATION_ID)
+    LEFT OUTER JOIN DSC_SALE_REGISTRATION sr
+    ON (se.SALE_REGISTRATION_ID = sr.SALE_REGISTRATION_ID)
+    GROUP BY tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      sr.SALESMAN_ID
+    ) trophy2_sales ON (trophy2_sales.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID
+  AND trophy2_sales.SALESMAN_ID                                = s.SALESMAN_ID
+  AND trophy2_sales.TROPHY_ID                                  = 200)
+  LEFT OUTER JOIN
+    (SELECT tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      te.SALESMAN_ID,
+      SUM(te.POINTS) AS TROPHY_POINTS,
+      MAX(ts.BONUS)  AS TROPHY_BONUS
+    FROM DSC_TROPHY_SE_GROUP tseg
+    JOIN DSC_SALE_EVALUATION_GROUP seg
+    ON (tseg.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID)
+    LEFT OUTER JOIN DSC_TROPHY_EVALUATION te
+    ON (te.TROPHY_SE_GROUP_ID = tseg.TROPHY_SE_GROUP_ID)
+    LEFT OUTER JOIN DSC_TROPHY_STEP ts
+    ON (ts.TROPHY_STEP_ID = te.TROPHY_STEP_ID)
+    GROUP BY tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      te.SALESMAN_ID
+    ) trophy2_points ON (trophy2_points.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID
+  AND trophy2_points.SALESMAN_ID                                 = s.SALESMAN_ID
+  AND trophy2_points.TROPHY_ID                                   = 200)
+  LEFT OUTER JOIN
+    (SELECT tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      sr.SALESMAN_ID,
+      COUNT(tse.TROPHY_SALE_EVALUATION_ID) AS SALES_COUNT
+    FROM DSC_TROPHY_SE_GROUP tseg
+    JOIN DSC_SALE_EVALUATION_GROUP seg
+    ON (tseg.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID)
+    LEFT OUTER JOIN DSC_TROPHY_SALE_EVALUATION tse
+    ON (tse.TROPHY_SE_GROUP_ID = tseg.TROPHY_SE_GROUP_ID)
+    LEFT OUTER JOIN DSC_SALE_EVALUATION se
+    ON (tse.SALE_EVALUATION_ID = se.SALE_EVALUATION_ID)
+    LEFT OUTER JOIN DSC_SALE_REGISTRATION sr
+    ON (se.SALE_REGISTRATION_ID = sr.SALE_REGISTRATION_ID)
+    GROUP BY tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      sr.SALESMAN_ID
+    ) trophy3_sales ON (trophy3_sales.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID
+  AND trophy3_sales.SALESMAN_ID                                = s.SALESMAN_ID
+  AND trophy3_sales.TROPHY_ID                                  = 300)
+  LEFT OUTER JOIN
+    (SELECT tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      te.SALESMAN_ID,
+      SUM(te.POINTS) AS TROPHY_POINTS,
+      MAX(ts.BONUS)  AS TROPHY_BONUS
+    FROM DSC_TROPHY_SE_GROUP tseg
+    JOIN DSC_SALE_EVALUATION_GROUP seg
+    ON (tseg.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID)
+    LEFT OUTER JOIN DSC_TROPHY_EVALUATION te
+    ON (te.TROPHY_SE_GROUP_ID = tseg.TROPHY_SE_GROUP_ID)
+    LEFT OUTER JOIN DSC_TROPHY_STEP ts
+    ON (ts.TROPHY_STEP_ID = te.TROPHY_STEP_ID)
+    GROUP BY tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      te.SALESMAN_ID
+    ) trophy3_points ON (trophy3_points.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID
+  AND trophy3_points.SALESMAN_ID                                 = s.SALESMAN_ID
+  AND trophy3_points.TROPHY_ID                                   = 300)
+  LEFT OUTER JOIN
+    (SELECT tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      sr.SALESMAN_ID,
+      COUNT(tse.TROPHY_SALE_EVALUATION_ID) AS SALES_COUNT
+    FROM DSC_TROPHY_SE_GROUP tseg
+    JOIN DSC_SALE_EVALUATION_GROUP seg
+    ON (tseg.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID)
+    LEFT OUTER JOIN DSC_TROPHY_SALE_EVALUATION tse
+    ON (tse.TROPHY_SE_GROUP_ID = tseg.TROPHY_SE_GROUP_ID)
+    LEFT OUTER JOIN DSC_SALE_EVALUATION se
+    ON (tse.SALE_EVALUATION_ID = se.SALE_EVALUATION_ID)
+    LEFT OUTER JOIN DSC_SALE_REGISTRATION sr
+    ON (se.SALE_REGISTRATION_ID = sr.SALE_REGISTRATION_ID)
+    GROUP BY tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      sr.SALESMAN_ID
+    ) trophy51_sales ON (trophy51_sales.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID
+  AND trophy51_sales.SALESMAN_ID                                 = s.SALESMAN_ID
+  AND trophy51_sales.TROPHY_ID                                   = 510)
+  LEFT OUTER JOIN
+    (SELECT tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      te.SALESMAN_ID,
+      SUM(te.POINTS) AS TROPHY_POINTS,
+      MAX(ts.BONUS)  AS TROPHY_BONUS
+    FROM DSC_TROPHY_SE_GROUP tseg
+    JOIN DSC_SALE_EVALUATION_GROUP seg
+    ON (tseg.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID)
+    LEFT OUTER JOIN DSC_TROPHY_EVALUATION te
+    ON (te.TROPHY_SE_GROUP_ID = tseg.TROPHY_SE_GROUP_ID)
+    LEFT OUTER JOIN DSC_TROPHY_STEP ts
+    ON (ts.TROPHY_STEP_ID = te.TROPHY_STEP_ID)
+    GROUP BY tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      te.SALESMAN_ID
+    ) trophy51_points ON (trophy51_points.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID
+  AND trophy51_points.SALESMAN_ID                                  = s.SALESMAN_ID
+  AND trophy51_points.TROPHY_ID                                    = 510)
+  LEFT OUTER JOIN
+    (SELECT tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      sr.SALESMAN_ID,
+      COUNT(tse.TROPHY_SALE_EVALUATION_ID) AS SALES_COUNT
+    FROM DSC_TROPHY_SE_GROUP tseg
+    JOIN DSC_SALE_EVALUATION_GROUP seg
+    ON (tseg.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID)
+    LEFT OUTER JOIN DSC_TROPHY_SALE_EVALUATION tse
+    ON (tse.TROPHY_SE_GROUP_ID = tseg.TROPHY_SE_GROUP_ID)
+    LEFT OUTER JOIN DSC_SALE_EVALUATION se
+    ON (tse.SALE_EVALUATION_ID = se.SALE_EVALUATION_ID)
+    LEFT OUTER JOIN DSC_SALE_REGISTRATION sr
+    ON (se.SALE_REGISTRATION_ID = sr.SALE_REGISTRATION_ID)
+    GROUP BY tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      sr.SALESMAN_ID
+    ) trophy52_sales ON (trophy52_sales.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID
+  AND trophy52_sales.SALESMAN_ID                                 = s.SALESMAN_ID
+  AND trophy52_sales.TROPHY_ID                                   = 520)
+  LEFT OUTER JOIN
+    (SELECT tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      te.SALESMAN_ID,
+      SUM(te.POINTS) AS TROPHY_POINTS,
+      MAX(ts.BONUS)  AS TROPHY_BONUS
+    FROM DSC_TROPHY_SE_GROUP tseg
+    JOIN DSC_SALE_EVALUATION_GROUP seg
+    ON (tseg.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID)
+    LEFT OUTER JOIN DSC_TROPHY_EVALUATION te
+    ON (te.TROPHY_SE_GROUP_ID = tseg.TROPHY_SE_GROUP_ID)
+    LEFT OUTER JOIN DSC_TROPHY_STEP ts
+    ON (ts.TROPHY_STEP_ID = te.TROPHY_STEP_ID)
+    GROUP BY tseg.TROPHY_ID,
+      seg.SALE_EVALUATION_GROUP_ID,
+      te.SALESMAN_ID
+    ) trophy52_points ON (trophy52_points.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID
+  AND trophy52_points.SALESMAN_ID                                  = s.SALESMAN_ID
+  AND trophy52_points.TROPHY_ID = 520)
+  
+  where (sr.SALE_REGISTRATION_ID is null) or 
+        (not exists (
+            select 1 
+            from DSC_SALE_REGISTRATION sr2
+                 LEFT OUTER JOIN DSC_SALE_EVALUATION se2 ON (se2.SALE_REGISTRATION_ID = sr2.SALE_REGISTRATION_ID)
+                 LEFT OUTER JOIN DSC_SALE_EVALUATION_GROUP seg2 on (seg2.SALE_EVALUATION_GROUP_ID = se2.SALE_EVALUATION_GROUP_ID)
+            where (sr2.SALESMAN_ID = s.SALESMAN_ID) and (seg2.COMPETITION_ID = 1)
+         )) or
+         (seg.COMPETITION_ID = 1)  
+  GROUP BY d.DEALER_NUMBER,
+    d.DEALER_NAME,
+    d.CITY,
+    d.ZIP,
+    d.DISTRICT_NAME,
+    extd.DEALER_GROUP_ID,
+    extdst.ANNUAL_SALES_TARGET,
+    u.LAST_NAME,
+    u.FIRST_NAME,
+    u.EMAIL,
+    s.SEAT_NUMBER,
+    s.SEAT_BANK_NUMBER,
+    s.CREATE_DATE,
+    s.SALESMAN_TYPE,
+    COALESCE(trophy.POINTS, 0),
+    trophy1_sales.SALES_COUNT,
+    trophy1_points.TROPHY_POINTS,
+    trophy1_points.TROPHY_BONUS,
+    trophy2_sales.SALES_COUNT,
+    trophy2_points.TROPHY_POINTS,
+    trophy2_points.TROPHY_BONUS,
+    trophy3_sales.SALES_COUNT,
+    trophy3_points.TROPHY_POINTS,
+    trophy3_points.TROPHY_BONUS,
+    trophy51_sales.SALES_COUNT,
+    trophy51_points.TROPHY_POINTS,
+    trophy51_points.TROPHY_BONUS,
+    trophy52_sales.SALES_COUNT,
+    trophy52_points.TROPHY_POINTS,
+    trophy52_points.TROPHY_BONUS
+  ORDER BY u.LAST_NAME, u.FIRST_NAME
+/
+

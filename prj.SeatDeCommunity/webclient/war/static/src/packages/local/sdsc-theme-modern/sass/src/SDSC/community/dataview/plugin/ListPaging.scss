@@ -1,0 +1,24 @@
+/*
+ * SEASC-1165 ListPaging plugin - customization (PL)
+ * https://issues.bcpraha.com/browse/SEASC-1165
+*/
+
+.x-listpaging .x-message {
+	border-radius: 36px;
+	border: 1px solid $seat-listpaging-border-color;
+	color: $seat-listpaging-color;
+	height: 36px;
+	margin: 0 20%;
+	padding-top: 8px;
+
+	&:hover {
+		color: $seat-listpaging-color;
+		border-color: $seat-listpaging-color;
+	}
+}
+
+.x-listpaging.x-disabled .x-message {
+	border: 1px solid transparent;
+	color: $seat-listpaging-color;
+}
+

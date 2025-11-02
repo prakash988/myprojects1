@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- For assistance related to logback-translator or configuration -->
+<!-- files in general, please contact the logback user mailing list -->
+<!-- at http://www.qos.ch/mailman/listinfo/logback-user -->
+<!-- -->
+<!-- For professional support please see -->
+<!-- http://www.qos.ch/shop/products/professionalSupport -->
+<!-- -->
+<configuration>
+
+	<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>%d{HH:mm:ss.SSS,CET} %-5p [%c{1}] %m%n</pattern>
+		</encoder>
+	</appender>
+
+	<appender name="LOGFILE"
+		class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<!--See http://logback.qos.ch/manual/appenders.html#RollingFileAppender -->
+		<!--and http://logback.qos.ch/manual/appenders.html#TimeBasedRollingPolicy -->
+		<!--for further documentation -->
+		<File>V:/prj/SeatDeCommunity/git/webclient/run/product/application.log
+		</File>
+		<Encoding>UTF-8</Encoding>
+		<encoder>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS, CET} %-5p [%c{1}] %m%n</pattern>
+		</encoder>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- daily rollover -->
+			<fileNamePattern>V:/prj/SeatDeCommunity/git/webclient/run/product/application.log%d{yyyy-MM-dd}
+			</fileNamePattern>
+		</rollingPolicy>
+	</appender>
+
+	<!-- LOGGERS -->
+
+	<!-- IMPORTANT!!! Note, this configuration is global for all appenders (incl. 
+		DB appender). If you want to configure any logger thresholds for DB appender 
+		separately, use a Spring bean "dbLoggingConfigurationProvider" in application-config.xml. -->
+
+	<!-- Level of loggers in de.seat.praemien package -->
+	<logger name="com.bcpraha.prj.sdsc" level="ALL" />
+
+	<!-- View beans to get information about user response. -->
+	<logger name="com.bcpraha.common.spring.web.view" level="ALL" />
+	<!-- Limiting the response logging in order to reduce log verboseness -->
+	<logger name="com.bcpraha.common.spring.web.view.BCcMappingJacksonJsonView"
+		level="INFO" />
+
+	<!-- Logs the SQL, post-execution, including timing statistics on how long
+		the SQL took to execute -->
+	<logger name="jdbc.sqltiming" level="OFF" />
+
+	<!-- Logs connection open and close events as well as dumping all open connection
+		numbers. This is very useful for hunting down connection leak problems -->
+	<logger name="jdbc.connection" level="OFF" />
+
+	<!-- Logs ALL JDBC calls except for ResultSets. This is a very voluminous
+		output, and is not normally needed unless tracking down a specific JDBC problem -->
+	<logger name="jdbc.audit" level="OFF" />
+
+	<!-- Logs only SQL. SQL executed within a prepared statement is automatically
+		shown with it's bind arguments replaced with the data bound at that position,
+		for greatly increased readability -->
+	<logger name="jdbc.sqlonly" level="OFF" />
+
+	<!-- Even more voluminous than jdbc.audit, because all calls to ResultSet
+		objects are logged -->
+	<logger name="jdbc.resultset" level="OFF" />
+
+	<!-- Logs all errors regarding JSON data (serialization process) -->
+	<logger name="net.sf.json.JSONObject" level="INFO" />
+
+	<!-- Logging level for other loggers than the previous once -->
+	<root level="INFO">
+		<appender-ref ref="CONSOLE" />
+	</root>
+	<!-- <root level="INFO">
+				<appender-ref ref="LOGFILE" />
+			</root>
+		 -->
+</configuration>

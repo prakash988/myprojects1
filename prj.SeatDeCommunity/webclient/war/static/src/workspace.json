@@ -1,0 +1,29 @@
+{
+	"frameworks": {
+		"ext": {
+			"path": "packages/release/lib_Sencha_ext",
+			//"path": "packages/snapshot/lib_Sencha_ext",
+			"version": "7.2.0.067"
+		}
+	},
+	/**
+	 * This is the folder for build outputs in the workspace.
+	 */
+	"build": {
+		"dir": "${workspace.dir}/build"
+	},
+	/**
+	 * These configs determine where packages are generated and extracted to (when downloaded).
+	 */
+	"packages": {
+		/**
+		 * This folder contains all local packages.
+		 * If a comma-separated string is used as value the first path will be used as the path to generate new packages.
+		 */
+		"dir": "${workspace.dir}/packages/local,${workspace.dir}/packages/release,${workspace.dir}/packages/snapshot,${workspace.dir}/packages",
+		/**
+		 * This folder contains all extracted (remote) packages.
+		 */
+		"extract": "${workspace.dir}/packages/remote"
+	}
+}

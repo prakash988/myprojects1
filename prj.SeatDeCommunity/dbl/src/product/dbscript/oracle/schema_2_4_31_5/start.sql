@@ -1,0 +1,66 @@
+spool output__SEAT_SC_UpdSch.log 
+whenever sqlerror exit sql.sqlcode 
+-- 
+--
+PROMPT SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__A_CheckCurrentSchemaVersion.sql - starting
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as START_TIMESTAMP from dual;
+@@SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__A_CheckCurrentSchemaVersion.sql
+PROMPT SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__A_CheckCurrentSchemaVersion.sql - finished
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as FINISH_TIMESTAMP from dual;
+--
+PROMPT SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__B_TDA2016CompetitionDefinition.sql - starting
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as START_TIMESTAMP from dual;
+@@SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__B_TDA2016CompetitionDefinition.sql
+PROMPT SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__B_TDA2016CompetitionDefinition.sql - finished
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as FINISH_TIMESTAMP from dual;
+--
+PROMPT SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__C_UpdateTDA2016Competition.sql - starting
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as START_TIMESTAMP from dual;
+@@SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__C_UpdateTDA2016Competition.sql
+PROMPT SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__C_UpdateTDA2016Competition.sql - finished
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as FINISH_TIMESTAMP from dual;
+--
+PROMPT SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__D_UpdateTDA2016Competition.sql - starting
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as START_TIMESTAMP from dual;
+@@SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__D_UpdateTDA2016Competition.sql
+PROMPT SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__D_UpdateTDA2016Competition.sql - finished
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as FINISH_TIMESTAMP from dual;
+--
+PROMPT SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__E_UpdateTDA2016Competition.sql - starting
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as START_TIMESTAMP from dual;
+@@SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__E_UpdateTDA2016Competition.sql
+PROMPT SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__E_UpdateTDA2016Competition.sql - finished
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as FINISH_TIMESTAMP from dual;
+--
+PROMPT SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__F_UpdateTDA2016Competition.sql - starting
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as START_TIMESTAMP from dual;
+@@SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__F_UpdateTDA2016Competition.sql
+PROMPT SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__F_UpdateTDA2016Competition.sql - finished
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as FINISH_TIMESTAMP from dual;
+--
+PROMPT SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__Z_CurrentVersion.sql - starting
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as START_TIMESTAMP from dual;
+@@SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__Z_CurrentVersion.sql
+PROMPT SEAT_SC_UpdSch_BldFrom_31_4_BldTo_31_5__Z_CurrentVersion.sql - finished
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as FINISH_TIMESTAMP from dual;
+-- 
+--
+PROMPT SEAT_SC_UpdProduct_BldFrom_31_4_BldTo_31_5__01_AlterObjects.sql - starting
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as START_TIMESTAMP from dual;
+@@SEAT_SC_UpdProduct_BldFrom_31_4_BldTo_31_5__01_AlterObjects.sql
+PROMPT SEAT_SC_UpdProduct_BldFrom_31_4_BldTo_31_5__01_AlterObjects.sql - finished
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as FINISH_TIMESTAMP from dual;
+--
+PROMPT SEAT_SC_UpdProduct_BldFrom_31_4_BldTo_31_5__02_AlterObjects.sql - starting
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as START_TIMESTAMP from dual;
+@@SEAT_SC_UpdProduct_BldFrom_31_4_BldTo_31_5__02_AlterObjects.sql
+PROMPT SEAT_SC_UpdProduct_BldFrom_31_4_BldTo_31_5__02_AlterObjects.sql - finished
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as FINISH_TIMESTAMP from dual;
+--
+PROMPT SEAT_SC_UpdProduct_BldFrom_31_4_BldTo_31_5__03_CreateDealerAgreement.sql - starting
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as START_TIMESTAMP from dual;
+@@SEAT_SC_UpdProduct_BldFrom_31_4_BldTo_31_5__03_CreateDealerAgreement.sql
+PROMPT SEAT_SC_UpdProduct_BldFrom_31_4_BldTo_31_5__03_CreateDealerAgreement.sql - finished
+select to_char(current_timestamp,'YYYY-MM-DD HH24:MI:SS.FF3') as FINISH_TIMESTAMP from dual;
+-- 
+spool off 

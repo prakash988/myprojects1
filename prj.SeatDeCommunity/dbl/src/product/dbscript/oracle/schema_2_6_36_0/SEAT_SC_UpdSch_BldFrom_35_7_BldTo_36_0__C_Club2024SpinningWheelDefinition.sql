@@ -1,0 +1,179 @@
+/*
+  C2024 spinning wheel definition
+
+  (c) 2017 Baader Computer, Simon Kohout
+*/
+
+/* CUPRA */
+insert into DSC_LOTTERY (
+  LOTTERY_ID,
+  LOTTERY_NAME,
+  LOTTERY_CODE,
+  LOTTERY_TYPE
+)
+values (
+  22,
+  'TOP VERKÄUFER 2024 CUPRA',
+  'CC2024_SWL',
+  'W'
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  22001,
+  22,
+  64001
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  22002,
+  22,
+  64002
+);
+
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  COINS,
+  LOTTERY_TICKETS
+)
+values (
+  2200101,
+  22001,
+  'C',
+  1,
+  0
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 2200101,
+ 'CC2024_SWL_EXTRA_DRAW_R'
+);
+
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  COINS,
+  LOTTERY_TICKETS
+)
+values (
+  2200201,
+  22002,
+  'C',
+  1,
+  0
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 2200201,
+ 'CC2024_SWL_EXTRA_DRAW_W'
+);
+
+/* SEAT */
+insert into DSC_LOTTERY (
+  LOTTERY_ID,
+  LOTTERY_NAME,
+  LOTTERY_CODE,
+  LOTTERY_TYPE
+)
+values (
+  23,
+  'TOP VERKÄUFER 2024 SEAT',
+  'CS2024_SWL',
+  'W'
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  23001,
+  23,
+  65001
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  23002,
+  23,
+  65002
+);
+
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  COINS,
+  LOTTERY_TICKETS
+)
+values (
+  2300101,
+  23001,
+  'C',
+  1,
+  0
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 2300101,
+ 'CS2024_SWL_EXTRA_DRAW_R'
+);
+
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  COINS,
+  LOTTERY_TICKETS
+)
+values (
+  2300201,
+  23002,
+  'C',
+  1,
+  0
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 2300201,
+ 'CS2024_SWL_EXTRA_DRAW_W'
+);
+
+commit;

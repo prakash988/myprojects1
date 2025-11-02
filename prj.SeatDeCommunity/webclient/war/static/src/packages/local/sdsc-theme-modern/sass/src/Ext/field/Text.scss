@@ -1,0 +1,35 @@
+.x-textfield:not(.x-textareafield)  {
+	.x-underline-el {
+		visibility: hidden;
+	}
+
+	.x-input-wrap-el {
+		border: 1px solid $seat-input-border-color !important;
+		border-radius: 34px;
+	}
+
+	input {
+		padding-left: 10px !important;
+	}
+}
+
+.x-textfield.x-disabled {
+	input.x-input-el {
+		padding-left: 0px !important;
+	}
+
+	div.x-expandtrigger.x-trigger {
+		display: none;
+	}
+
+	.x-input-wrap-el {
+		border-color: transparent !important;
+	}
+}
+
+.x-textfield.x-invalid:not(.x-textareafield)  {
+	.x-input-wrap-el {
+		border: 1px solid red !important;
+		border-radius: 34px;
+	}
+}

@@ -1,0 +1,67 @@
+.slotMachinePanel {
+	font-family: $sm-font-family;
+	line-height: 1.1;
+}
+
+@mixin slot-machine-display-field-ui(
+	$ui: null,
+	$label-color: null,
+	$value-color: null,
+	$font-size: null,
+	$font-family: null) {
+
+	.#{$prefix}field-#{$ui} {
+		@include extjs-label-ui($ui: 'default', $ui-font-color: $label-color, $ui-font-size: $font-size, $ui-font-family: $font-family);
+		@include extjs-display-field-ui($ui: 'default', $ui-color: $value-color, $ui-font-size: $font-size, $ui-font-family: $font-family);
+	}
+}
+
+@include slot-machine-display-field-ui($ui: 'field-ui-sm-cupra',
+$label-color: $sm-cupra-base-color,
+$value-color: #333333,
+$font-size: 14px,
+$font-family: $sm-font-family);
+
+@include slot-machine-display-field-ui($ui: 'field-ui-sm-seat',
+$label-color: $sm-seat-base-color,
+$value-color: #333333,
+$font-size: 14px,
+$font-family: $sm-font-family);
+
+
+@mixin top-line-ui(
+	$ui: null,
+	$color: null,
+	$font-size: null,
+	$font-family: null) {
+
+	.#{$prefix}component-#{$ui} {
+		font-size: $font-size;
+		font-family: $font-family;
+		color: $color;
+	}
+}
+
+@include top-line-ui(
+	$ui: top-line-ui-sm-cupra,
+	$color: $sm-cupra-base-color,
+	$font-size: 14px,
+	$font-family: $sm-font-family);
+
+@include top-line-ui(
+	$ui: top-line-ui-sm-seat,
+	$color: $sm-seat-base-color,
+	$font-size: 14px,
+	$font-family: $sm-font-family);
+
+.slot-machine-title {
+	font-size: 52px;
+	font-family: $sm-font-bold-family;
+	color: #333333;
+}
+
+.slot-machine-description {
+	font-size: 18px;
+	font-family: $sm-font-family;
+	color: #999999;
+}

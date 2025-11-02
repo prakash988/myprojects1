@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.sdsc</groupId>
+		<artifactId>prj.SeatDeCommunity.environments.webclient.parentpom</artifactId>
+		<version>2.1.1-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.SeatDeCommunity.webclient-sdsc-seatprod</artifactId>
+	<packaging>war</packaging>
+	<name>prj.SeatDeCommunity.webclient-sdsc-seatprod</name>
+
+	<description>!!!TODO, add project description of prj.SeatDeCommunity.webclient-sdsc-seatprod!!!</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.SeatDeCommunity.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.SeatDeCommunity.git</url>
+		<tag>HEAD</tag>
+  </scm>
+
+	<build>
+		<finalName>seatdec</finalName>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-war-plugin</artifactId>
+				<configuration>
+					<dependentWarExcludes>WEB-INF/lib/jdbc-*.jar,WEB-INF/lib/*dev4compileonly*.jar</dependentWarExcludes>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+	<dependencies>
+		<dependency>
+			<groupId>de.seat</groupId>
+			<artifactId>seatclasses10-prod</artifactId>
+			<version>1.2.1</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+	</dependencies>
+
+</project>

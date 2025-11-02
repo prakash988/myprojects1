@@ -1,0 +1,12 @@
+/*
+  Alter objects
+
+  (c) 2022 Baader Computer, Simon Kohout
+*/
+
+
+update DSC_SALE_EVALUATION_GROUP set SALE_BRAND='C' where SALE_EVALUATION_GROUP_ID=57001;
+update DSC_SALE_EVALUATION_GROUP set SALE_BRAND='C' where SALE_EVALUATION_GROUP_ID=57002;
+
+update DSY_SYSTEM_CONFIGURATION set MAX_AGE_OF_OFFER_SALES_IN_DAYS=null,OFFER_SALES_SINCE=to_date('2021-01-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss');
+

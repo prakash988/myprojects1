@@ -1,0 +1,497 @@
+$imgResourcePath: get_resource_path('images');
+
+
+.competition-overview-position {
+	.x-label-el {
+		font-size: 1.3em;
+		font-weight: bold;
+	}
+
+	.x-input-el {
+		font-size: 1.3em;
+	}
+}
+
+.link-cursor {
+	cursor: pointer;
+}
+
+.no-padding-margin {
+	margin-top: 0px !important;
+	padding-bottom: 0px !important;
+}
+
+.C2019-layout-1 {
+	width: 570px;
+	height: 381px;
+}
+
+.C2019-layout-2 {
+	width: 375px;
+	height: 340px;
+}
+
+.C2019-layout-3 {
+	width: 320px;
+	height: 340px;
+}
+
+.C2019-layout-4 {
+	width: 285px;
+	height: 350px;
+}
+
+.no-top-border {
+	.x-panel-body-wrap-el {
+		border-top: none;
+	}
+}
+
+//-----------------------------------------
+
+.SNI2017-layout-1 {
+	width: 570px;
+	height: 381px;
+}
+
+.SNI2017-layout-2 {
+	width: 375px;
+	height: 251px;
+}
+
+.SNI2017-layout-3 {
+	width: 320px;
+	height: 214px;
+}
+
+.SNI2017-layout-4 {
+	width: 285px;
+	height: 192px;
+}
+
+.SNI2017-layout-1 {
+	width: 570px;
+	height: 381px;
+}
+
+//-----------------------------------------
+
+.SCA2019-layout-1 {
+	width: 576px;
+	height: 387px;
+}
+
+.SCA2019-layout-2 {
+	width: 375px;
+	height: 251px;
+}
+
+.SCA2019-layout-3 {
+	width: 320px;
+	height: 214px;
+}
+
+.SCA2019-layout-4 {
+	width: 285px;
+	height: 192px;
+}
+
+
+//-----------------------------------------
+
+.SSE2019-layout-1 {
+	width: 576px;
+	height: 387px;
+}
+
+.SSE2019-layout-2 {
+	width: 375px;
+	height: 251px;
+}
+
+.SSE2019-layout-3 {
+	width: 320px;
+	height: 214px;
+}
+
+.SSE2019-layout-4 {
+	width: 285px;
+	height: 192px;
+}
+
+//-----------------------------------------
+
+.C2020-layout-1 {
+	width: 570px;
+	height: 838px;
+}
+
+.C2020-layout-2 {
+	width: 375px;
+	height: 551px;
+}
+
+.C2020-layout-3 {
+	width: 320px;
+	height: 470px;
+}
+
+.C2020-layout-4 {
+	width: 285px;
+	height: 419px;
+}
+
+//-----------------------------------------
+
+.C2021-layout-1 {
+	width: 540px;
+	height: 630px;
+}
+
+.C2021-layout-2 {
+	width: 350px;
+	height: 470px;
+}
+
+.C2021-layout-3 {
+	width: 310px;
+	height: 410px;
+}
+
+.C2021-layout-4 {
+	width: 275px;
+	height: 400px;
+}
+
+//-----------------------------------------
+
+.C2022-layout-1 {
+	width: 540px;
+	height: 630px;
+}
+
+.C2022-layout-2 {
+	width: 350px;
+	height: 470px;
+}
+
+.C2022-layout-3 {
+	width: 310px;
+	height: 410px;
+}
+
+.C2022-layout-4 {
+	width: 275px;
+	height: 400px;
+}
+
+//-----------------------------------------
+
+.SCS2022-layout-1 {
+	width: 540px;
+	height: 360px;
+}
+
+.SCS2022-layout-2 {
+	width: 355px;
+	height: 240px;
+}
+
+.SCS2022-layout-3 {
+	width: 310px;
+	height: 210px;
+}
+
+.SCS2022-layout-4 {
+	width: 275px;
+	height: 185px;
+}
+
+//-----------------------------------------
+
+.SCR2022-layout-1 {
+	width: 540px;
+	height: 360px;
+}
+
+.SCR2022-layout-2 {
+	width: 355px;
+	height: 240px;
+}
+
+.SCR2022-layout-3 {
+	width: 310px;
+	height: 210px;
+}
+
+.SCR2022-layout-4 {
+	width: 275px;
+	height: 185px;
+}
+
+//-----------------------------------------
+
+.CC2023-layout-1 {
+	width: 540px;
+	height: 630px;
+}
+
+.CC2023-layout-2 {
+	width: 350px;
+	height: 470px;
+}
+
+.CC2023-layout-3 {
+	width: 310px;
+	height: 410px;
+}
+
+.CC2023-layout-4 {
+	width: 275px;
+	height: 400px;
+}
+
+//-----------------------------------------
+
+.CS2023-layout-1 {
+	width: 540px;
+	height: 630px;
+}
+
+.CS2023-layout-2 {
+	width: 350px;
+	height: 470px;
+}
+
+.CS2023-layout-3 {
+	width: 310px;
+	height: 410px;
+}
+
+.CS2023-layout-4 {
+	width: 275px;
+	height: 400px;
+}
+
+//-----------------------------------------
+
+.CC2024-layout-1 {
+	width: 540px;
+	height: 630px;
+}
+
+.CC2024-layout-2 {
+	width: 350px;
+	height: 470px;
+}
+
+.CC2024-layout-3 {
+	width: 310px;
+	height: 410px;
+}
+
+.CC2024-layout-4 {
+	width: 275px;
+	height: 400px;
+}
+
+//-----------------------------------------
+
+.CS2024-layout-1 {
+	width: 540px;
+	height: 630px;
+}
+
+.CS2024-layout-2 {
+	width: 350px;
+	height: 470px;
+}
+
+.CS2024-layout-3 {
+	width: 310px;
+	height: 410px;
+}
+
+.CS2024-layout-4 {
+	width: 275px;
+	height: 400px;
+}
+
+
+//-----------------------------------------
+
+.SCR2023-layout-1 {
+	width: 540px;
+	height: 360px;
+}
+
+.SCR2023-layout-2 {
+	width: 352px;
+	height: 238px;
+}
+
+.SCR2023-layout-3 {
+	width: 310px;
+	height: 210px;
+}
+
+.SCR2023-layout-4 {
+	width: 278px;
+	height: 188px;
+}
+
+//-----------------------------------------
+
+.SCA2024-layout-1 {
+	width: 540px;
+	height: 360px;
+}
+
+.SCA2024-layout-2 {
+	width: 352px;
+	height: 238px;
+}
+
+.SCA2024-layout-3 {
+	width: 310px;
+	height: 210px;
+}
+
+.SCA2024-layout-4 {
+	width: 278px;
+	height: 188px;
+}
+
+//-----------------------------------------
+
+.SSE2019-competition-overview-header {
+	background: url($imgResourcePath + '/component/competition/sse2019/sse2019-overview.jpg') no-repeat center center;
+	background-size: contain !important;
+	top: -1px;
+}
+
+.SNI2017-competition-overview-header {
+	background: url($imgResourcePath + '/component/competition/sca2019/SCA2019.jpg') no-repeat center center;
+	background-size: contain !important;
+	top: -1px;
+}
+
+.SCA2019-competition-overview-header {
+	background: url($imgResourcePath + '/component/competition/sca2019/SCA2019.jpg') no-repeat center center;
+	background-size: contain !important;
+	top: -1px;
+}
+
+.C2019-competition-overview-header {
+	background: url($imgResourcePath + '/component/competition/c2019/C2019.jpg') no-repeat center center;
+	background-size: contain !important;
+	top: -1px;
+}
+
+.C2020-competition-overview-header {
+	background: url($imgResourcePath + '/component/competition/c2020/C2020.png') no-repeat center center;
+	background-size: contain !important;
+	top: -1px;
+}
+
+.C2021-competition-overview-header {
+	background: url($imgResourcePath + '/component/competition/c2021/C2021.png') no-repeat center center;
+	background-size: contain !important;
+	top: -1px;
+}
+
+.C2022-competition-overview-header {
+	background: url($imgResourcePath + '/component/competition/c2022/C2022.png') no-repeat center center;
+	background-size: contain !important;
+	top: -1px;
+}
+
+.SCS2022-competition-overview-header {
+	background: url($imgResourcePath + '/component/competition/scs2022/scs2022-overview.jpg') no-repeat center center;
+	background-size: contain !important;
+	top: -1px;
+}
+
+.SCR2022-competition-overview-header {
+	background: url($imgResourcePath + '/component/competition/scr2022/scr2022-overview.jpg') no-repeat center center;
+	background-size: contain !important;
+	top: -1px;
+}
+
+.CC2023-competition-overview-header {
+	background: url($imgResourcePath + '/component/competition/c2023/competitionC2023award.png') no-repeat center center;
+	background-size: contain !important;
+	top: -1px;
+}
+
+.CS2023-competition-overview-header {
+	background: url($imgResourcePath + '/component/competition/c2023/competitionC2023award.png') no-repeat center center;
+	background-size: contain !important;
+	top: -1px;
+}
+
+.SCR2023-competition-overview-header {
+	background: url($imgResourcePath + '/component/competition/scr2023/scr2023-overview.jpg') no-repeat center center;
+	background-size: contain !important;
+	top: -1px;
+}
+
+.CC2024-competition-overview-header {
+	background: url($imgResourcePath + '/component/competition/c2024/competitionC2024award_cupra.png') no-repeat center center;
+	background-size: contain !important;
+	top: -1px;
+}
+
+.CS2024-competition-overview-header {
+	background: url($imgResourcePath + '/component/competition/c2024/competitionC2024award_seat.png') no-repeat center center;
+	background-size: contain !important;
+	top: -1px;
+}
+
+.SCA2024-competition-overview-header {
+	background: url($imgResourcePath + '/component/competition/sca2024/sca2024-overview.png') no-repeat center center;
+	background-size: contain !important;
+	top: -1px;
+}
+
+.SSE2019-winner-icon {
+	background: url($imgResourcePath + '/component/competition/shortcut_winning-common.png') no-repeat left center;
+	width: 20px;
+	height: 20px;
+}
+
+.SCA2019-winner-icon {
+	background: url($imgResourcePath + '/component/competition/shortcut_winning-common.png') no-repeat left center;
+	width: 20px;
+	height: 20px;
+}
+
+.C2019-winner-icon {
+	background: url($imgResourcePath + '/component/competition/c2019/C2019-winner-icon.png') no-repeat left center;
+	width: 20px;
+	height: 20px;
+}
+
+.SNI2017-winner-icon {
+	background: url($imgResourcePath + '/component/competition/shortcut_winning-common.png') no-repeat left center;
+	width: 20px;
+	height: 20px;
+}
+
+.C2020-winner-icon {
+	background: url($imgResourcePath + '/component/competition/c2020/C2020-winner-icon.png') no-repeat left center;
+	width: 20px;
+	height: 20px;
+}
+
+.C2021-winner-icon {
+	background: url($imgResourcePath + '/component/competition/c2020/C2020-winner-icon.png') no-repeat left center;
+	width: 20px;
+	height: 20px;
+}
+
+.C2022-winner-icon {
+	background: url($imgResourcePath + '/component/competition/c2022/C2022-winner-icon.png') no-repeat left center;
+	width: 20px;
+	height: 20px;
+}

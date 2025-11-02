@@ -1,0 +1,26 @@
+.x-title-text.x-title-item {
+	overflow: visible;
+}
+
+/** (SEASC-729) this style is copied from from Ext's triton scheme. There is changed only font-weight: 400    (was 300) */
+.x-panel-body-default {
+	background: #fff;
+	border-color: #d0d0d0;
+	color: #404040;
+	font-size: 12px;
+	font-weight: 400;
+	font-family: arial, tahoma, helvetica, sans-serif;
+	border-width: 1px;
+	border-style: solid;
+}
+
+.widget-panel {
+	.x-title-text {
+		white-space: normal !important;
+		line-height: 18px;
+	}
+}
+
+.x-item-disabled.x-masked-relative.x-masked .x-mask{
+	background-color: transparent !important;
+}

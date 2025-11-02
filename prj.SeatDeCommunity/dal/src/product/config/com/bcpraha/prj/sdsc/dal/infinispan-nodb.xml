@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<infinispan xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+			xmlns="urn:infinispan:config:9.4" xmlns:jdbc="urn:infinispan:config:store:jdbc:9.4"
+			xsi:schemaLocation="urn:infinispan:config:9.4 http://www.infinispan.org/schemas/infinispan-config-9.4.xsd
+                    urn:infinispan:config:store:jdbc:9.4  https://infinispan.org/schemas/infinispan-cachestore-jdbc-config-9.4.xsd">
+
+	<!-- *************************** -->
+	<!-- System-wide global settings -->
+	<!-- *************************** -->
+
+	<cache-container name="HibernateSearch" statistics="false" shutdown-hook="DONT_REGISTER" default-cache="local">
+		<!-- Duplicate domains are allowed so that multiple deployments with default configuration
+			of Hibernate Search applications work - if possible it would be better to use JNDI to share
+			the CacheManager across applications -->
+		<jmx duplicate-domains="true"/>
+
+		<local-cache name="local"/>
+
+		<local-cache name="LUCANE_INDEXES_METADATA">
+			<transaction mode="NONE"/>
+			<indexing index="NONE"/>
+		</local-cache>
+
+		<local-cache name="LUCANE_INDEXES_DATA">
+			<transaction mode="NONE"/>
+			<indexing index="NONE"/>
+		</local-cache>
+
+		<local-cache name="LUCANE_INDEXES_LOCKING">
+			<transaction mode="NONE"/>
+			<indexing index="NONE"/>
+		</local-cache>
+	</cache-container>
+
+</infinispan>

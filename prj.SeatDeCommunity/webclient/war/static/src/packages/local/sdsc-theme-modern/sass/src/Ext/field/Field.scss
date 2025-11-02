@@ -1,0 +1,19 @@
+.x-textfield.x-disabled {
+	input.x-input-el {
+		padding-left: 0px !important;
+	}
+
+	div.x-expandtrigger.x-trigger {
+		display: none;
+	}
+}
+
+@include field-ui(
+	$disabled-label-color: $color
+	//$label-padding: 5px 0 !important
+);
+
+@include textfield-ui (
+	$disabled-input-color: $color,
+	$disabled-input-border-color: transparent !important
+)

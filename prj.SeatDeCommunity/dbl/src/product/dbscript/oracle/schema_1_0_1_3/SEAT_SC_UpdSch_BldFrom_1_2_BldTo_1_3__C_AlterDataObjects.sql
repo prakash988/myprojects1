@@ -1,0 +1,26 @@
+/*
+This script generates new database objects
+
+(c) 2009 Baader Computer, Roman Kunovsky
+*/
+
+ALTER TABLE "DSC_USER" DROP CONSTRAINT "XAK2_DCS_USER";
+/
+DROP INDEX "XIA_DCS_USER";
+/
+
+
+ALTER TABLE DSC_USER add ID_PORTAL_USER number(38,0);
+
+update DSC_USER 
+set ID_PORTAL_USER = (select pu.ID_PORTAL_USER from V_SC_PORTAL_USER pu where pu.LOGIN_NAME = DSC_USER.LOGIN_NAME);
+
+ALTER TABLE DSC_USER modify ID_PORTAL_USER number(38,0) NOT NULL;
+/
+CREATE UNIQUE INDEX "XIA_DSC_USER" ON "DSC_USER" ("ID_PORTAL_USER");
+/
+ALTER TABLE "DSC_USER" ADD CONSTRAINT "XAK2_DSC_USER" UNIQUE ("ID_PORTAL_USER");
+/
+
+commit;
+

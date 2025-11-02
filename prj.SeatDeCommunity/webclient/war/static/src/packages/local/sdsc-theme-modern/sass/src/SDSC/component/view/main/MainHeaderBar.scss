@@ -1,0 +1,18 @@
+$imgResourcePath: get_resource_path('images');
+
+
+.app-logo-background-new_cars {
+	background: url($imgResourcePath + '/component/view/main/top_header_logo_new_cars.jpg') no-repeat center center;
+	background-size: cover;
+	width: 100%
+}
+
+.app-logo-background-after_sales {
+	background: url($imgResourcePath + '/component/view/main/top_header_logo_after_sales.png') no-repeat center center;
+	background-size: cover;
+	width: 100%
+}
+
+.text-logo-container {
+	width: 0%;
+}

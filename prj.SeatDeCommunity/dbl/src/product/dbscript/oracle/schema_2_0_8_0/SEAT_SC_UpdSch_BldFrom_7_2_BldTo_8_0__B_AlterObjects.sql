@@ -1,0 +1,39 @@
+/*
+  This script generates new database objects
+
+  (c) 2011 Baader Computer, Roman Kunovsky
+*/
+
+ALTER TABLE "DSY_SALESMAN" add (
+  "TEMP_SALESMAN_TYPE" Char(1 ) CHECK (TEMP_SALESMAN_TYPE in ('R', 'W', 'U')))
+/
+
+update DSY_SALESMAN
+set TEMP_SALESMAN_TYPE = SALESMAN_TYPE;
+
+commit;
+
+ALTER TABLE "DSY_SALESMAN" drop column SALESMAN_TYPE;
+/
+
+ALTER TABLE "DSY_SALESMAN" rename column TEMP_SALESMAN_TYPE to SALESMAN_TYPE;
+/
+
+
+ALTER TABLE "DSC_SALESMAN_GROUP_DEF" add (
+  "TEMP_SALESMAN_TYPE" Char(1 )
+        CHECK (TEMP_SALESMAN_TYPE in ('R', 'W', 'U')))
+/
+
+update DSC_SALESMAN_GROUP_DEF
+set TEMP_SALESMAN_TYPE = SALESMAN_TYPE;
+
+commit;
+
+ALTER TABLE "DSC_SALESMAN_GROUP_DEF" drop column SALESMAN_TYPE;
+/
+
+ALTER TABLE "DSC_SALESMAN_GROUP_DEF" rename column TEMP_SALESMAN_TYPE to SALESMAN_TYPE;
+/
+
+

@@ -1,0 +1,15 @@
+$imgResourcePath: get_resource_path('images');
+
+.top-verkaufer-2024-text {
+	line-height: 1.7em;
+	font-size: 14px;
+}
+
+.top-verkaufer-seat-2024-image {
+	background: url($imgResourcePath + '/component/competition/c2024/competitionC2024award_seat.png') no-repeat left center;
+	background-size: contain;
+}
+
+.text-dark-grey {
+	color: $seat-competition-color
+}

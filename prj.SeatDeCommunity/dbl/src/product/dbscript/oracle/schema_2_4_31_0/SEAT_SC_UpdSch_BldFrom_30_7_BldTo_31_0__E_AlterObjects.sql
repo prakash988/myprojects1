@@ -1,0 +1,11 @@
+/*
+  Alter objects
+
+  (c) 2016 Baader Computer, Roman Kunovsky
+*/
+
+ALTER TABLE LCA_CAR_MODEL ADD CAR_GEARBOX_NAME NVarchar2(100)
+/
+
+ALTER TABLE DSC_PRESALE_REGISTRATION ADD CAR_GEARBOX_NAME NVarchar2(100)
+/

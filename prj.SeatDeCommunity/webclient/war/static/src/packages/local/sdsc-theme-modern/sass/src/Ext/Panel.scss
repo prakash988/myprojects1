@@ -1,0 +1,47 @@
+.sdsc-main-ie {
+	.widget-panel {
+		.x-paneltitle {
+			.x-text-el {
+				font-weight: 900;
+			}
+		}
+	}
+}
+
+.widget-panel {
+	background-color: $seat-panel-body-bg-color;
+
+	.x-paneltool, .x-tool-gridcell {
+		border: 1px solid $seat-panel-body-border-color;
+	}
+
+	.x-paneltool.x-hovered, .x-tool-gridcell.x-hovered {
+		border: 1px solid darken($seat-panel-body-border-color, 20%);
+	}
+
+	.x-panel-body-el {
+		background-color: $seat-panel-body-bg-color;
+	}
+
+	.x-panelheader {
+		background-color: $seat-panel-body-bg-color;
+		border-bottom: 1px solid $seat-panel-body-border-bottom-color !important;
+
+		.x-text-el {
+			color: $base-color;
+		}
+	}
+
+	border-bottom: 2*$widget-padding solid $seat-panel-body-border-color !important;
+
+	// for dataView
+	.x-dataview.x-container.x-component {
+		//height: max-content;
+	}
+}
+
+.bread-scrums-panel {
+	.x-panel-body-wrap-el {
+		border-top: 0 !important;
+	}
+}

@@ -1,0 +1,188 @@
+/*
+  Updates slot machine  (for testing)
+
+  (c) 2024 Baader Computer, Simon Kohout
+*/
+
+insert into DSC_LOTTERY_PERIOD (
+  LOTTERY_PERIOD_ID,
+  LOTTERY_ID,
+  VALID_SINCE,
+  VALID_UNTIL,
+  NO_PRIZE_COUNT,
+  LOTTERY_PERIOD_NAME
+)
+values (
+  2201,
+  22,
+  to_date('2024-07-19 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2024-12-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  500,
+  'TOP VERKÄUFER 2024 CUPRA - WHEEL'
+);
+
+insert into DSC_SPINNING_WHEEL_PERIOD (
+    LOTTERY_PERIOD_ID,
+    SPINNING_WHEEL_PERIOD_STATE,
+    SPINNING_WHEEL_THEME,
+    MINIMAL_COINS_FOR_WIN,
+    MINIMAL_NO_WINNING_DRAWS,
+    COINS_PER_ATTEMPT,
+    EXTRA_COINS_PER_EXTRA_ATTEMPT,
+    MAXIMAL_WON_PRIZES,
+    TOP_LINE,
+    TITLE,
+    SUBTITLE,
+    DESCRIPTION
+)
+values (
+    2201,
+    'I',
+    'C',
+    0,
+    0,
+    1,
+    1,
+    1,
+    'SPIELZEITRAUM',
+    'YOUR TURN. TO WIN.',
+    'SPIELUM <strong>BEATS</strong> BLUETOOTH',
+    'TEST ABCDEFG'
+);
+
+/* Category 1 */
+insert into DSC_LOTTERY_PRIZE_CATEGORY (
+  LOTTERY_PRIZE_CATEGORY_ID,
+  LOTTERY_PERIOD_ID,
+  PRIZE_CATEGORY_NAME,
+  PRIZE_CATEGORY_CODE,
+  PRIZE_CATEGORY_IMAGE_ID,
+  WON_PRIZE_CATEGORY_IMAGE_ID,
+  PRIZE_WINNER_TITLE,
+  PRIZE_WINNER_DESCRIPTION,
+  PRIZE_TOTAL_COUNT,
+  SALESMAN_POSSIBLE_WINS,
+  VISIBLE,
+  PRIZE_CATEGORY_NUMBER,
+  SORT_ORDER,
+  IS_EXTRA_DRAW_PRIZE,
+  IS_FIRST_WIN,
+  MINIMAL_COINS_FOR_WIN,
+  MINIMAL_NO_WINNING_DRAWS,
+  BUSINESS_SALESMAN_PRIZE_COUNT)
+values (
+  22011,
+  2201,
+  'Welcome to Ibiza',
+  'CC2024_SWL_1',
+  null,
+  null,
+  'Welcome to Ibiza',
+  'Herzlichen Glückwunsch, packen Sie schon mal Ihren Koffer, Sie haben soeben Ihr Ticket nach Ibiza gewonnen.',
+  10,
+  1,
+  1,
+  1,
+  1,
+  0,
+  0,
+  0,
+  0,
+  5);
+  
+insert into DSC_LOTTERY_PRIZE (
+  LOTTERY_PRIZE_ID,
+  LOTTERY_PRIZE_CATEGORY_ID,
+  PRIZE_NAME,
+  PRIZE_CODE,
+  PRIZE_DESCRIPTION,
+  PRIZE_IMAGE_ID,
+  WON_PRIZE_IMAGE_ID,
+  PRIZE_COUNT,
+  SALESMAN_POSSIBLE_WINS,
+  VISIBLE,
+  SORT_ORDER
+)
+values (
+  220111,
+  22011,
+  'Welcome to Ibiza',
+  'CC2024_SWL_1_1',
+  null,
+  null,
+  null,
+  10,
+  1,
+  1,
+  1
+);  
+
+/* Freispiel */
+insert into DSC_LOTTERY_PRIZE_CATEGORY (
+  LOTTERY_PRIZE_CATEGORY_ID,
+  LOTTERY_PERIOD_ID,
+  PRIZE_CATEGORY_NAME,
+  PRIZE_CATEGORY_CODE,
+  PRIZE_CATEGORY_IMAGE_ID,
+  WON_PRIZE_CATEGORY_IMAGE_ID,
+  PRIZE_WINNER_TITLE,
+  PRIZE_WINNER_DESCRIPTION,
+  PRIZE_TOTAL_COUNT,
+  SALESMAN_POSSIBLE_WINS,
+  VISIBLE,
+  PRIZE_CATEGORY_NUMBER,
+  SORT_ORDER,
+  IS_EXTRA_DRAW_PRIZE,
+  IS_FIRST_WIN,
+  MINIMAL_COINS_FOR_WIN,
+  MINIMAL_NO_WINNING_DRAWS,
+  BUSINESS_SALESMAN_PRIZE_COUNT)
+values (
+  22012,
+  2201,
+  'Freispiel',
+  'CC2024_SWL_2',
+  null,
+  null,
+  'Freispiel',
+  'Freispiel',
+  500,
+  10,
+  1,
+  2,
+  2,
+  1,
+  0,
+  0,
+  0,
+  5);
+  
+insert into DSC_LOTTERY_PRIZE (
+  LOTTERY_PRIZE_ID,
+  LOTTERY_PRIZE_CATEGORY_ID,
+  PRIZE_NAME,
+  PRIZE_CODE,
+  PRIZE_DESCRIPTION,
+  PRIZE_IMAGE_ID,
+  WON_PRIZE_IMAGE_ID,
+  PRIZE_COUNT,
+  SALESMAN_POSSIBLE_WINS,
+  VISIBLE,
+  SORT_ORDER
+)
+values (
+  220121,
+  22012,
+  'Freispiel',
+  'CC2024_SWL_2_1',
+  null,
+  null,
+  null,
+  500,
+  1,
+  1,
+  1
+);  
+
+
+commit;

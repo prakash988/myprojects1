@@ -1,0 +1,22 @@
+$imgResourcePath: get_resource_path('images');
+
+.header-text {
+	background: url($imgResourcePath + '/component/main/header_text.png') no-repeat right top;
+}
+
+.header-banner {
+	background: url($imgResourcePath + '/component/main/header_banner.jpg') no-repeat left top;
+}
+
+.header-flex {
+	//background: #c52831 none repeat-x center center;
+	background: linear-gradient(90deg, black, #c52831);
+}
+
+.header-logo {
+	background: url($imgResourcePath + '/component/main/header_logo.png') no-repeat left center;
+}
+
+.logo-flex {
+	background: #585f67 none repeat-x center center;
+}

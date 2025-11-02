@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean parent="propertyFileLocations">
+		<property name="locations">
+			<list merge="true">
+				<value>WEB-INF/config/application.properties</value>
+				<value>WEB-INF/config/seatSso.properties</value>
+				<value>WEB-INF/config/version.properties</value>
+				<value>WEB-INF/config/job.properties</value>
+				<value>WEB-INF/config/email.properties</value>
+				<value>WEB-INF/config/applicationLink.properties</value>
+			</list>
+		</property>
+	</bean>
+
+	<import resource="classpath:/com/bcpraha/prj/sdsc/bl/facade/application-facade-config.xml"/>
+	<import resource="application-job-config.xml"/>
+	<import resource="classpath:/com/bcpraha/prj/sdsc/bl/core/application-email-config.xml"/>
+
+
+	<!-- i18n -->
+	<bean name="resourceBundleProvider" parent="abstractResourceBundleProvider">
+		<property name="resourceBundles">
+			<list value-type="java.lang.Class" merge="true">
+				<value>com.bcpraha.prj.sdsc.bl.common.i18n.BCrgSDSCBundle</value>
+				<value>com.bcpraha.lib.quartz.bl.common.i18n.BCrgQUARTZBundle</value>
+			</list>
+		</property>
+	</bean>
+
+	<!-- application configuration -->
+	<bean id="dateFormatHelper" class="com.bcpraha.prj.sdsc.pl.format.BCcDateFormatHelper">
+		<constructor-arg>
+			<bean class="java.text.SimpleDateFormat">
+				<constructor-arg value="yyyyMMdd-HHmm(Z)"/>
+			</bean>
+		</constructor-arg>
+	</bean>
+
+	<bean
+		class="com.bcpraha.prj.sdsc.pl.common.BCcApplicationConfigurationProvider">
+		<property name="developMode" value="${application.developMode}"/>
+		<property name="debugSource" value="${application.debugSource}"/>
+		<property name="mergeSource" value="${application.mergeSource}"/>
+		<property name="buildProfile" value="${application.buildProfile}"/>
+		<property name="defaultUserName" value="${application.defaultUserName}"/>
+		<property name="defaultUserPswd" value="${application.defaultUserPswd}"/>
+		<property name="minimalLayoutType" value="${application.minimalLayoutType}"/>
+		<property name="versionInfo">
+			<bean class="com.bcpraha.prj.sdsc.pl.to.system.BCcgdSystemInfoOTO">
+				<property name="applicationVersion" value="${version.applicationVersion}"/>
+				<property name="buildVersion" value="${version.buildVersion}"/>
+				<property name="vcsInfo" value="${version.vcsInfo}"/>
+				<property name="buildDate">
+					<bean factory-bean="dateFormatHelper" factory-method="parse">
+						<constructor-arg value="${version.buildDate}"/>
+					</bean>
+				</property>
+				<property name="environment" value="${application.environment}"/>
+			</bean>
+		</property>
+	</bean>
+
+</beans>

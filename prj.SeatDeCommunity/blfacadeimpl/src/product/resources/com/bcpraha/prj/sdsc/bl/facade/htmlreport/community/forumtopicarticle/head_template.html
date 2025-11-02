@@ -1,0 +1,65 @@
+<head>
+    <meta http-equiv='Content-Type' content='text/html; charset=UTF-8'/>
+
+    <style>
+        div.header {
+            display: block;
+            text-align: center;
+            position: running(header);
+        }
+
+        div.footer {
+            display: block;
+            text-align: center;
+            position: running(footer);
+        }
+
+        @page {
+            @top-center {
+                content: element(header)
+            }
+        }
+
+        @page {
+            margin: 100px 50px 50px
+        }
+
+        @page {
+            @bottom-center {
+                content: element(footer)
+            }
+        }
+
+        @page {
+            @bottom-right {
+                content: counter(page) "/" counter(pages);
+                font-family: Helvetica, serif;
+                font-size: 11px;
+            }
+        }
+
+        body {
+            font-family: Helvetica, serif;
+            font-size: 11px;
+        }
+
+        h1.reportHeader {
+            font-size: 16px;
+        }
+
+        h3.groupInfo {
+            font-size: 14px;
+        }
+
+        span.articleInfo {
+            font-weight: bold;
+            font-size: 11px;
+        }
+
+        a {
+            color: blue;
+            text-decoration: underline;
+        }
+
+    </style>
+</head>

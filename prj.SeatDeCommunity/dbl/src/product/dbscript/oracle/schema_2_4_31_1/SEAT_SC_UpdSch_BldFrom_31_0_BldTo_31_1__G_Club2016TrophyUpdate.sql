@@ -1,0 +1,21 @@
+/*
+  The trophy definition update
+
+  (c) 2016 Baader Computer, Roman Kunovsky
+*/
+
+update DSC_TROPHY_SE_GROUP
+set TROPHY_GROUP_NUMBER = 3, SORT_ORDER = 1
+where TROPHY_SE_GROUP_ID in (3900101, 3900201);
+
+update DSC_TROPHY_SE_GROUP
+set TROPHY_GROUP_NUMBER = 2, SORT_ORDER = 1
+where TROPHY_SE_GROUP_ID in (3900102, 3900202);
+
+update DSC_TROPHY_SE_GROUP
+set TROPHY_GROUP_NUMBER = 1, SORT_ORDER = 1
+where TROPHY_SE_GROUP_ID in (3900103, 3900203);
+
+
+commit;
+

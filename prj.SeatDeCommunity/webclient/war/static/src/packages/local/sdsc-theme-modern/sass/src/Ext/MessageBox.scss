@@ -1,0 +1,15 @@
+.x-messagebox {
+	.x-toolbar-body-el {
+		justify-content: center;
+	}
+}
+
+.x-dialogtool.x-icon-el {
+	color: $seat-dialog-color !important;
+}
+
+.x-messagebox.x-dialog {
+	.x-icon-el {
+		color: $seat-dialog-color;
+	}
+}

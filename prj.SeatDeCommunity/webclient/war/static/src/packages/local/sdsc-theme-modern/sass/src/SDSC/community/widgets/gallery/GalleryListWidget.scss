@@ -1,0 +1,34 @@
+.cursor-pointer :hover {
+	cursor: pointer;
+}
+
+.gallery-list-widget-bread-scrums {
+	min-height: 54px
+}
+
+.gallery-component-dataview {
+	.x-selected {
+		border: 2px solid $seat-link-color;
+	}
+}
+
+.gallery-detail-image {
+	.image-icon-link {
+		color: $seat-gallery-image-color;
+		text-shadow: 0 0 3px $seat-gallery-image-shadow-color;
+	}
+}
+
+.gallery-detail-image .image-link {
+	visibility: hidden;
+}
+
+.gallery-detail-image:hover .image-link {
+	visibility: visible;
+}
+
+.circle-icon-arrow-highlight {
+	.x-inner-el {
+		text-shadow: 0 0 1px $seat-gallery-image-shadow-color;
+	}
+}

@@ -1,0 +1,43 @@
+/*
+  This script updates the dealer groups
+
+  (c) 2015 Baader Computer, Roman Kunovsky
+*/
+
+update DSC_DEALER_GROUP_DEF  
+set DEALER_GROUP_NAME = 'Gruppe 4: 0-89 AK', DEALER_GROUP_SHORT_NAME = 'Gruppe 4x'
+where DEALER_GROUP_DEF_ID = 2401;
+
+update DSC_DEALER_GROUP_DEF  
+set DEALER_GROUP_NAME = 'Gruppe 3: 90-149 AK', DEALER_GROUP_SHORT_NAME = 'Gruppe 3x'
+where DEALER_GROUP_DEF_ID = 2402;
+
+update DSC_DEALER_GROUP_DEF  
+set DEALER_GROUP_NAME = 'Gruppe 2: 150-249 AK', DEALER_GROUP_SHORT_NAME = 'Gruppe 2x'
+where DEALER_GROUP_DEF_ID = 2403;
+
+update DSC_DEALER_GROUP_DEF  
+set DEALER_GROUP_NAME = 'Gruppe 1: ab 250 AK', DEALER_GROUP_SHORT_NAME = 'Gruppe 1x'
+where DEALER_GROUP_DEF_ID = 2404;
+
+
+
+update DSC_DEALER_GROUP_DEF  
+set DEALER_GROUP_SHORT_NAME = 'Gruppe 4'
+where DEALER_GROUP_DEF_ID = 2401;
+
+update DSC_DEALER_GROUP_DEF  
+set DEALER_GROUP_SHORT_NAME = 'Gruppe 3'
+where DEALER_GROUP_DEF_ID = 2402;
+
+update DSC_DEALER_GROUP_DEF  
+set DEALER_GROUP_SHORT_NAME = 'Gruppe 2'
+where DEALER_GROUP_DEF_ID = 2403;
+
+update DSC_DEALER_GROUP_DEF  
+set DEALER_GROUP_SHORT_NAME = 'Gruppe 1'
+where DEALER_GROUP_DEF_ID = 2404;
+
+
+
+commit;

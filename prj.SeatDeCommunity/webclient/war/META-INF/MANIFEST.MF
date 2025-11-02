@@ -1,0 +1,110 @@
+Manifest-Version: 1.0
+Class-Path: prj.SeatDeCommunity.blcommon-2.0.5-SNAPSHOT.jar prj.SeatDeCo
+ mmunity.dal-2.0.5-SNAPSHOT.jar prj.SeatDeCommunity.blcommonto-2.0.5-SNA
+ PSHOT.jar prj.SeatDeCommunity.blcoreintf-2.0.5-SNAPSHOT.jar prj.SeatDeC
+ ommunity.blcoreimpl-2.0.5-SNAPSHOT.jar prj.SeatDeCommunity.blfacadeto-2
+ .0.5-SNAPSHOT.jar prj.SeatDeCommunity.blfacadeintf-2.0.5-SNAPSHOT.jar p
+ rj.SeatDeCommunity.blfacadeimpl-2.0.5-SNAPSHOT.jar prj.SeatDeCommunity.
+ webclientto-2.0.5-SNAPSHOT.jar lib.Java.spring.orm-4.5.0.jar lib.Java.s
+ pring.common-4.5.0.jar spring-context-support-5.2.0.RELEASE.jar quartz-
+ 2.3.1.jar HikariCP-java7-2.4.13.jar slf4j-api-1.7.7.jar jasypt-1.9.3.ja
+ r lib.Java.hibernate.core-4.5.0.jar hibernate-core-5.4.6.Final.jar java
+ x.persistence-api-2.2.jar byte-buddy-1.9.11.jar antlr-2.7.7.jar jboss-t
+ ransaction-api_1.2_spec-1.1.1.Final.jar jandex-2.0.5.Final.jar classmat
+ e-1.3.4.jar dom4j-2.1.1.jar hibernate-commons-annotations-5.1.0.Final.j
+ ar jaxb-runtime-2.3.1.jar txw2-2.3.1.jar istack-commons-runtime-3.0.7.j
+ ar stax-ex-1.8.jar FastInfoset-1.2.15.jar hibernate-validator-6.0.17.Fi
+ nal.jar validation-api-2.0.1.Final.jar hibernate-validator-cdi-6.0.17.F
+ inal.jar spring-orm-5.2.0.RELEASE.jar spring-jdbc-5.2.0.RELEASE.jar jav
+ ax.annotation-api-1.3.2.jar jsr305-3.0.2.jar c3p0-0.9.5.4.jar mchange-c
+ ommons-java-0.2.15.jar lib.Java.spring.web-4.5.0.jar jackson-core-2.10.
+ 0.jar jackson-databind-2.10.0.jar jackson-annotations-2.10.0.jar jackso
+ n-dataformat-xml-2.10.0.jar jackson-module-jaxb-annotations-2.10.0.jar 
+ jakarta.xml.bind-api-2.3.2.jar jakarta.activation-api-1.2.1.jar stax2-a
+ pi-4.2.jar woodstox-core-6.0.1.jar commons-fileupload-1.4.jar commons-i
+ o-2.2.jar gson-2.8.0.jar spring-security-web-5.2.0.RELEASE.jar spring-s
+ ecurity-core-5.2.0.RELEASE.jar spring-aop-5.2.0.RELEASE.jar spring-bean
+ s-5.2.0.RELEASE.jar spring-context-5.2.0.RELEASE.jar spring-core-5.2.0.
+ RELEASE.jar spring-jcl-5.2.0.RELEASE.jar spring-expression-5.2.0.RELEAS
+ E.jar spring-web-5.2.0.RELEASE.jar spring-webmvc-5.2.0.RELEASE.jar jstl
+ -1.2.jar jaxb-api-2.3.1.jar javax.activation-api-1.2.0.jar cglib-3.0.ja
+ r asm-4.0.jar javassist-3.18.1-GA.jar standard-1.1.2.jar jdbc-18.3.0.0.
+ 0.jar log4jdbc-1.2beta2.jar lib.Java.common.resmng-4.5.0.jar lib.Java.c
+ ommon.common-4.5.0.jar logback-classic-1.1.2.jar logback-core-1.1.2.jar
+  jcl-over-slf4j-1.7.7.jar commons-lang3-3.9.jar lib.Java.common.util-4.
+ 5.0.jar commons-beanutils-1.9.4.jar javax.mail-api-1.6.2.jar commons-co
+ dec-1.13.jar lib.Java.common.commonto-4.5.0.jar lib.Customers.seatdesso
+ -4.5.0.jar seatclasses8-dev4compileonly-1.2.1.jar hibernate-search-back
+ end-jgroups-5.11.2.Final.jar hibernate-search-engine-5.11.2.Final.jar l
+ ucene-core-5.5.5.jar lucene-misc-5.5.5.jar lucene-analyzers-common-5.5.
+ 5.jar lucene-facet-5.5.5.jar lucene-queryparser-5.5.5.jar jgroups-4.0.1
+ 1.Final.jar jboss-logging-3.3.2.Final.jar jboss-logging-processor-2.1.0
+ .Final.jar jboss-logging-annotations-2.1.0.Final.jar jdeparser-2.0.2.Fi
+ nal.jar hibernate-search-serialization-avro-5.11.2.Final.jar avro-1.7.6
+ .jar jackson-core-asl-1.9.13.jar jackson-mapper-asl-1.9.13.jar paraname
+ r-2.3.jar commons-compress-1.4.1.jar infinispan-directory-provider-9.4.
+ 16.Final.jar infinispan-lucene-directory-9.4.16.Final.jar infinispan-co
+ re-9.4.16.Final.jar infinispan-commons-9.4.16.Final.jar caffeine-2.6.2.
+ jar jboss-marshalling-osgi-2.0.6.Final.jar rxjava-2.2.4.jar reactive-st
+ reams-1.0.2.jar infinispan-cachestore-jdbc-9.4.16.Final.jar HikariCP-2.
+ 4.6.jar lib.Java.hibernate.search-4.5.0.jar hibernate-search-orm-5.11.2
+ .Final.jar lucene-highlighter-5.5.5.jar lucene-join-5.5.5.jar lucene-me
+ mory-5.5.5.jar lucene-queries-5.5.5.jar lib.Customers.quartz.blcommon-4
+ .5.0.jar spring-tx-5.2.0.RELEASE.jar spring-oxm-5.2.0.RELEASE.jar javax
+ .mail-1.6.2.jar activation-1.1.jar jsoup-1.10.1.jar poi-ooxml-3.9.jar p
+ oi-3.9.jar poi-ooxml-schemas-3.9.jar xmlbeans-2.3.0.jar stax-api-1.0.1.
+ jar dom4j-1.6.1.jar xml-apis-1.0.b2.jar lib.Customers.quartz.blfacadeto
+ -4.5.0.jar aspectjweaver-1.9.1.jar groovy-3.0.0.jar thumbnailator-0.4.8
+ .jar lib.Java.spring.security-4.5.0.jar spring-security-config-5.2.0.RE
+ LEASE.jar lib.Fonts.jasperextensionseatfont-3.6.0.jar lib.Customers.qua
+ rtz.blfacadeimpl-4.5.0.jar flying-saucer-pdf-9.1.9.jar itext-2.1.7.jar 
+ bcmail-jdk14-1.38.jar bctsp-jdk14-1.38.jar bcprov-jdk14-1.38.jar flying
+ -saucer-core-9.1.9.jar jasperreports-6.3.0.jar commons-collections-3.2.
+ 2.jar commons-digester-2.1.jar commons-logging-1.2.jar jcommon-1.0.23.j
+ ar jfreechart-1.0.19.jar ecj-4.3.1.jar castor-xml-1.3.3.jar castor-core
+ -1.3.3.jar commons-lang-2.6.jar javax.inject-1.jar stax-1.2.0.jar stax-
+ api-1.0-2.jar olap4j-0.9.7.309-JS-3.jar core-2.3.0.jar icu4j-57.1.jar l
+ ib.Java.spring.orm-11.0.1.jar lib.Java.spring.common-11.0.1.jar spring-
+ context-support-5.2.22.RELEASE.jar quartz-2.3.2.jar slf4j-api-1.7.36.ja
+ r javax.el-api-3.0.0.jar javax.el-3.0.0.jar lib.Java.hibernate.core-11.
+ 0.1.jar hibernate-core-5.4.33.Final.jar byte-buddy-1.11.12.jar jandex-2
+ .2.3.Final.jar classmate-1.5.1.jar dom4j-2.1.3.jar hibernate-commons-an
+ notations-5.1.2.Final.jar jaxb-runtime-2.3.5.jar txw2-2.3.5.jar istack-
+ commons-runtime-3.0.12.jar jakarta.activation-1.2.2.jar hibernate-valid
+ ator-6.0.23.Final.jar hibernate-validator-cdi-6.0.23.Final.jar spring-o
+ rm-5.2.22.RELEASE.jar spring-jdbc-5.2.22.RELEASE.jar c3p0-0.9.5.5.jar m
+ change-commons-java-0.2.19.jar lib.Java.spring.web-11.0.1.jar jackson-c
+ ore-2.13.4.jar jackson-databind-2.13.4.jar jackson-annotations-2.13.4.j
+ ar jackson-dataformat-xml-2.13.4.jar stax2-api-4.2.1.jar woodstox-core-
+ 6.2.8.jar commons-io-2.11.0.jar spring-security-web-5.3.13.RELEASE.jar 
+ spring-security-core-5.3.13.RELEASE.jar spring-aop-5.2.22.RELEASE.jar s
+ pring-beans-5.2.22.RELEASE.jar spring-context-5.2.22.RELEASE.jar spring
+ -core-5.2.22.RELEASE.jar spring-jcl-5.2.22.RELEASE.jar spring-expressio
+ n-5.2.22.RELEASE.jar spring-security-config-5.3.13.RELEASE.jar spring-w
+ eb-5.2.22.RELEASE.jar spring-webmvc-5.2.22.RELEASE.jar jakarta.xml.bind
+ -api-2.3.3.jar jakarta.activation-api-1.2.2.jar javassist-3.28.0-GA.jar
+  taglibs-standard-impl-1.2.5.jar jstl-impl-1.2.jar jsp-api-2.1.jar jstl
+ -api-1.2.jar jdbc-12.1.0.2.0.jar lib.Java.common.resmng-11.0.1.jar lib.
+ Java.common.common-11.0.1.jar logback-classic-1.2.11.jar logback-core-1
+ .2.11.jar jcl-over-slf4j-1.7.36.jar commons-lang3-3.12.0.jar lib.Java.c
+ ommon.util-11.0.1.jar commons-text-1.10.0.jar activation-1.1.1.jar comm
+ ons-codec-1.15.jar reflections-0.10.2.jar lib.Java.common.commonto-11.0
+ .1.jar lib.Customers.vwg.sso.seatde-11.5.1.jar lib.Java.hibernate.searc
+ h-11.0.1.jar lib.Customers.common.quartz.blcommon-11.3.2.jar spring-tx-
+ 5.2.22.RELEASE.jar spring-oxm-5.2.22.RELEASE.jar jsoup-1.15.2.jar poi-o
+ oxml-4.1.2.jar poi-4.1.2.jar commons-collections4-4.4.jar commons-math3
+ -3.6.1.jar SparseBitSet-1.2.jar poi-ooxml-schemas-4.1.2.jar xmlbeans-3.
+ 1.0.jar commons-compress-1.21.jar curvesapi-1.06.jar lib.Customers.comm
+ on.quartz.blfacadeto-11.3.2.jar aspectjweaver-1.9.9.1.jar lib.Java.spri
+ ng.security-11.0.1.jar lib.Customers.common.quartz.blfacadeimpl-11.3.2.
+ jar flying-saucer-core-9.1.22.jar jasperreports-6.19.1.jar itext-2.1.7.
+ js9.jar ecj-3.21.0.jar gson-2.9.0.jar hibernate-search-backend-jgroups-
+ 5.11.10.Final.jar hibernate-search-engine-5.11.10.Final.jar hibernate-s
+ earch-serialization-avro-5.11.10.Final.jar avro-1.10.2.jar infinispan-d
+ irectory-provider-9.4.24.Final.jar infinispan-lucene-directory-9.4.24.F
+ inal.jar infinispan-core-9.4.24.Final.jar infinispan-commons-9.4.24.Fin
+ al.jar jboss-marshalling-osgi-2.0.12.Final.jar infinispan-cachestore-jd
+ bc-9.4.24.Final.jar hibernate-search-orm-5.11.10.Final.jar thumbnailato
+ r-0.4.17.jar flying-saucer-pdf-9.1.22.jar bcmail-jdk14-1.64.jar bcpkix-
+ jdk14-1.64.jar bcprov-jdk14-1.64.jar
+

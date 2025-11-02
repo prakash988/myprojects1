@@ -1,0 +1,182 @@
+/*
+  This script creates new salesman competition lottery "NEW SEAT LEON"
+
+  (c) 2012 Baader Computer, Roman Kunovsky
+*/
+
+
+insert into DSC_LOTTERY (
+  LOTTERY_ID,
+  LOTTERY_NAME,
+  LOTTERY_CODE,
+  LOTTERY_TYPE,
+  NO_PRIZE_COUNT
+)
+values (
+  1,
+  'NEW SEAT LEON',
+  'SNSL2012_SML',
+  'S',
+  1000
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  1001,
+  1,
+  9001
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  1002,
+  1,
+  9002
+);
+
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  LOTTERY_TICKETS
+)
+values (
+  100101,
+  1001,
+  'R',
+  1
+);
+
+insert into DSC_EXTRA_RANKING_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  TOP_SALESMEN_COUNT
+)
+values (
+ 100101,
+ 1
+);
+
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  LOTTERY_TICKETS
+)
+values (
+  100102,
+  1001,
+  'R',
+  1
+);
+
+insert into DSC_EXTRA_RANKING_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  TOP_SALESMEN_COUNT
+)
+values (
+ 100102,
+ 10
+);
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  LOTTERY_TICKETS
+)
+values (
+  100103,
+  1001,
+  'C',
+  1
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 100103,
+ 'SNSL2012_SML_FREE_R'
+);
+
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  LOTTERY_TICKETS
+)
+values (
+  100201,
+  1002,
+  'R',
+  1
+);
+
+insert into DSC_EXTRA_RANKING_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  TOP_SALESMEN_COUNT
+)
+values (
+ 100201,
+ 1
+);
+
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  LOTTERY_TICKETS
+)
+values (
+  100202,
+  1002,
+  'R',
+  1
+);
+
+insert into DSC_EXTRA_RANKING_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  TOP_SALESMEN_COUNT
+)
+values (
+ 100202,
+ 10
+);
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  LOTTERY_TICKETS
+)
+values (
+  100203,
+  1002,
+  'C',
+  1
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 100203,
+ 'SNSL2012_SML_FREE_W'
+);
+
+
+commit;

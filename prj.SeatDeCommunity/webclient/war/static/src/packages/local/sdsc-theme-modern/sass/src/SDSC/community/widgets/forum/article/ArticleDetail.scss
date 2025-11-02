@@ -1,0 +1,35 @@
+.article-detail-odd {
+	background-color: lightgrey;
+}
+
+.article-detail-button-small {
+	.x-inner-el {
+		padding: 0;
+		height: 20px;
+	}
+
+	.x-body-el {
+		margin: 0;
+	}
+}
+
+.article-detail-display-field {
+	.x-input-el {
+		padding-top: 0;
+	}
+
+	.x-body-wrap-el {
+		display: block;
+	}
+}
+
+.article-detail-menu {
+	.x-container-body-el {
+		background-color: $seat-article-bg-color;
+		padding: 0
+	}
+
+	.x-button {
+		margin: 0;
+	}
+}

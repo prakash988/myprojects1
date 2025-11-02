@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- For assistance related to logback-translator or configuration -->
+<!-- files in general, please contact the logback user mailing list -->
+<!-- at http://www.qos.ch/mailman/listinfo/logback-user -->
+<!-- -->
+<!-- For professional support please see -->
+<!-- http://www.qos.ch/shop/products/professionalSupport -->
+<!-- -->
+<configuration>
+	<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>%d{HH:mm:ss.SSS,CET} %-5p [%c{1}] %m%n</pattern>
+		</encoder>
+	</appender>
+
+	<appender name="LOGFILE"
+		class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<!--See http://logback.qos.ch/manual/appenders.html#RollingFileAppender -->
+		<!--and http://logback.qos.ch/manual/appenders.html#TimeBasedRollingPolicy -->
+		<!--for further documentation -->
+		<File>/tomee/logs/seatdecdevelop/seatdecdevelop.log</File>
+		<Encoding>UTF-8</Encoding>
+		<encoder>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS, CET} %-5p [%c{1}] %m%n</pattern>
+		</encoder>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- daily rollover -->
+			<fileNamePattern>/tomee/logs/seatdecdevelop/seatdecdevelop_%d{yyyy-MM-dd}.log</fileNamePattern>
+		</rollingPolicy>
+	</appender>
+
+	<logger name="com.bcpraha.prj.sdsc" level="ALL" />
+	
+	<logger name="jdbc.sqltiming" level="ALL" />
+	<logger name="jdbc.audit" level="OFF" />
+	<logger name="jdbc.connection" level="OFF" />
+	<logger name="jdbc.sqlonly" level="OFF" />
+	<logger name="jdbc.resultset" level="OFF" />
+
+	<root level="INFO">
+		<appender-ref ref="LOGFILE" />
+	</root>
+
+</configuration>

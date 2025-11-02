@@ -1,0 +1,29 @@
+/*
+  This script generates new database objects
+
+  (c) 2013 Baader Computer, Roman Kunovsky
+*/
+
+
+
+ALTER TABLE DSC_DEALER_EVALUATION_PERIOD ADD (
+  EVALUABLE Number(1,0) NULL
+)
+/
+
+update DSC_DEALER_EVALUATION_PERIOD
+set EVALUABLE = 1;
+
+commit;
+
+ALTER TABLE DSC_DEALER_EVALUATION_PERIOD MODIFY (
+  EVALUABLE Number(1,0) NOT NULL
+)
+/
+
+
+ALTER TABLE DSC_DEALER_EVALUATION ADD (
+  EXTRA_POINTS Number(10,4)
+)
+/
+

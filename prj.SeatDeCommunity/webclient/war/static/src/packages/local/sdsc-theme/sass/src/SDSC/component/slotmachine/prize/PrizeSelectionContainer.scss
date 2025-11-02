@@ -1,0 +1,28 @@
+@mixin prize-selection-container-ui(
+	$ui: null,
+	$color: null) {
+
+	.#{$prefix}container-#{$ui} {
+		.#{$prefix}form-cb-checked {
+			border: 5px solid;
+			border-color: $color;
+		}
+
+		.#{$prefix}form-radio {
+			display: none;
+		}
+	}
+
+}
+
+@include prize-selection-container-ui(
+	$ui: 'prize_selection_radio_sm_cupra',
+	$color: $sm-cupra-base-color);
+
+@include prize-selection-container-ui(
+	$ui: 'prize_selection_radio_sm_seat',
+	$color: $sm-seat-base-color);
+
+.prizeSelectionRadioBoxLabel {
+	padding: 0px;
+}

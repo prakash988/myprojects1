@@ -1,0 +1,15 @@
+.display-field-bold {
+	.x-input-el {
+		font-weight: bold;
+	}
+}
+
+.no-padding {
+	padding-bottom: 0 !important;
+}
+
+.ie-11-bold-fix {
+	.x-label-text-el {
+		color: $seat-grey-dark
+	}
+}

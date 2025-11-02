@@ -1,0 +1,29 @@
+/*
+  This script generates new database objects
+
+  (c) 2010 Baader Computer, Roman Kunovsky
+*/
+
+
+ALTER TABLE "DSC_SALE_EVALUATION_GROUP" add (
+  "SELLING_START_DATE" Date,
+  "SELLING_END_DATE" Date
+)
+/
+
+ALTER TABLE "DSC_SALES_COMPETITION" add (
+  "SELLING_START_DATE" Date NULL,
+  "SELLING_END_DATE" Date  NULL,
+  "SALE_EVALUATION_ACTIVE" Number(1,0) NULL
+)
+/
+ALTER TABLE "DSC_SALE_REGISTRATION" add (
+  "WHOLESALE_CONTRACT_NUMBER" Varchar2(10),
+  "CAR_TYPE" Char(1 )
+)
+/
+
+ALTER TABLE "DSC_SALE_REGISTRATION" MODIFY ("CAR_TYPE" CHECK (CAR_TYPE in ('N', 'U')))
+/
+
+

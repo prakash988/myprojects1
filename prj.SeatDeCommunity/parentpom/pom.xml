@@ -1,0 +1,296 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.tool.maven.pom</groupId>
+		<artifactId>tool.Maven.bcpomjava</artifactId>
+		<version>4.0.4</version>
+		<relativePath />
+	</parent>
+
+	<groupId>com.bcpraha.prj.sdsc</groupId>
+	<artifactId>prj.SeatDeCommunity.parentpom</artifactId>
+	<packaging>pom</packaging>
+	<name>prj.SeatDeCommunity.parentpom</name>
+	<url>${sdscSiteProjectParentUrl}</url>
+	<version>2.1.1-SNAPSHOT</version>
+
+	<description>!!!TODO missing description prj.SeatDeCommunity.parentpom!!!</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.SeatDeCommunity.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.SeatDeCommunity.git</url>
+		<tag>HEAD</tag>
+	</scm>
+
+	<properties>
+		<!-- Important property for site plugin -->
+		<groupIdAsUrlPart>com/bcpraha/prj/sdsc</groupIdAsUrlPart>
+		<sdscSiteProjectParentUrl>${bcpomjavaSiteProjectUrl}/prj.SeatDeCommunity.parentpom</sdscSiteProjectParentUrl>
+		<sdscSiteProjectUrl>${sdscSiteProjectParentUrl}/${project.artifactId}</sdscSiteProjectUrl>
+
+		<bc-lib-customers-vwg-version>11.110.0-SNAPSHOT</bc-lib-customers-vwg-version>
+		<!-- WARNING: This version has to always correspond to the version of lib.Java
+		 libraries used in lib.Customers.vwg from the above line: -->
+		<bclib-qdsl-version>11.112.0</bclib-qdsl-version>
+		<qdsl-version>5.0.0</qdsl-version>
+
+		<bctool-transferobject-packaging-plugin-version>3.0.6</bctool-transferobject-packaging-plugin-version>
+		<bctool-entity-metadata-plugin-version>3.0.6</bctool-entity-metadata-plugin-version>
+		<bctool-to-metadata-plugin-version>3.0.7</bctool-to-metadata-plugin-version>
+		<bctool-enum-metadata-plugin-version>3.0.2</bctool-enum-metadata-plugin-version>
+		<bctool-localization-plugin-version>4.0.9-SNAPSHOT</bctool-localization-plugin-version>
+
+		<exec-maven-plugin-version>1.4.0</exec-maven-plugin-version>
+
+		<!-- Default values for src/develop/config/jdbc.properties used by tests -->
+		<prj.SeatDeCommunity.testdb.hibernateDialect>org.hibernate.dialect.Oracle10gDialect
+		</prj.SeatDeCommunity.testdb.hibernateDialect>
+		<prj.SeatDeCommunity.testdb.driverClass>oracle.jdbc.OracleDriver
+		</prj.SeatDeCommunity.testdb.driverClass>
+		<prj.SeatDeCommunity.testdb.logDriverClass>net.sf.log4jdbc.DriverSpy
+		</prj.SeatDeCommunity.testdb.logDriverClass>
+		<prj.SeatDeCommunity.testdb.jdbcUrl>jdbc:oracle:thin:@bcph-oracle-lp1.secure.sharp.bcpraha.com:1521:ORACLE01
+		</prj.SeatDeCommunity.testdb.jdbcUrl>
+		<prj.SeatDeCommunity.testdb.logJdbcUrl>jdbc:log4jdbc:oracle:thin:@bcph-oracle-lp1.secure.sharp.bcpraha.com:1521:ORACLE01
+		</prj.SeatDeCommunity.testdb.logJdbcUrl>
+		<prj.SeatDeCommunity.testdb.user>SEAT_SC_TEST_SCHEMA</prj.SeatDeCommunity.testdb.user>
+		<prj.SeatDeCommunity.testdb.password>SEAT_SC_TEST_SCHEMA</prj.SeatDeCommunity.testdb.password>
+
+		<!-- Default values for /WEB-INF/config/jdbc.properties used for local 
+			development -->
+		<prj.SeatDeCommunity.devdb.hibernateDialect>org.hibernate.dialect.Oracle10gDialect
+		</prj.SeatDeCommunity.devdb.hibernateDialect>
+		<prj.SeatDeCommunity.devdb.driverClass>oracle.jdbc.OracleDriver
+		</prj.SeatDeCommunity.devdb.driverClass>
+		<prj.SeatDeCommunity.devdb.logDriverClass>net.sf.log4jdbc.DriverSpy
+		</prj.SeatDeCommunity.devdb.logDriverClass>
+		<prj.SeatDeCommunity.devdb.jdbcUrl>jdbc:oracle:thin:@bcph-oracle-lp1.secure.sharp.bcpraha.com:1521:ORACLE01
+		</prj.SeatDeCommunity.devdb.jdbcUrl>
+		<prj.SeatDeCommunity.devdb.logJdbcUrl>jdbc:log4jdbc:oracle:thin:@bcph-oracle-lp1.secure.sharp.bcpraha.com:1521:ORACLE01
+		</prj.SeatDeCommunity.devdb.logJdbcUrl>
+		<prj.SeatDeCommunity.devdb.user>SEAT_SC_SCHEMA</prj.SeatDeCommunity.devdb.user>
+		<prj.SeatDeCommunity.devdb.password>SEAT_SC_SCHEMA</prj.SeatDeCommunity.devdb.password>
+
+		<!-- Default values for /WEB-INF/config/quartz.properties used for local
+	development -->
+		<prj.SeatDeCommunity.devdb.quartz.driverClass>com.bcpraha.common.spring.common.scheduling.jobstore.BCcQuartzOracleDelegate
+		</prj.SeatDeCommunity.devdb.quartz.driverClass>
+
+		<java_version>11</java_version>
+		<java_compiler_path>${java_11_compiler_path}</java_compiler_path>
+
+		<!-- Javadoc validation  -->
+		<additionalJOption>-Xdoclint:none</additionalJOption>
+	</properties>
+
+	<build>
+		<resources>
+			<resource>
+				<directory>src/product/config</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+		</resources>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<source>${java_version}</source>
+					<target>${java_version}</target>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-source-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-checkstyle-plugin</artifactId>
+			</plugin>
+		</plugins>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>com.bcpraha.tool.maven.plugin</groupId>
+					<artifactId>tool.Maven.transferobject-plugin</artifactId>
+					<executions>
+						<execution>
+							<id>default-generate</id>
+							<phase>process-sources</phase>
+							<goals>
+								<goal>generate</goal>
+							</goals>
+						</execution>
+					</executions>
+					<configuration>
+						<useJavaStandardFieldNameConvention>true</useJavaStandardFieldNameConvention>
+						<jreVersion>${java_version}</jreVersion>
+					</configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+
+	<dependencyManagement>
+		<dependencies>
+
+			<!-- Common BC libraries: compile scope -->
+			<dependency>
+				<groupId>com.bcpraha.lib.customer.vwg</groupId>
+				<artifactId>lib.Customers.vwg.parentbom</artifactId>
+				<version>${bc-lib-customers-vwg-version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<dependency>
+				<groupId>com.bcpraha.lib.customer.vwg</groupId>
+				<artifactId>lib.Customers.vwg.sso.seatde</artifactId>
+				<version>11.107.0</version>
+				<exclusions>
+					<exclusion>
+						<groupId>com.bcpraha.lib.java.common</groupId>
+						<artifactId>lib.Java.common.util</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+
+			<dependency>
+				<groupId>com.bcpraha.lib.fonts</groupId>
+				<artifactId>lib.Fonts.jasperextensionseatfont</artifactId>
+				<version>3.6.0</version>
+				<scope>compile</scope>
+			</dependency>
+
+			<!-- Common libraries: compile scope -->
+			<dependency>
+				<groupId>com.querydsl</groupId>
+				<artifactId>querydsl-codegen</artifactId>
+				<version>${qdsl-version}</version>
+			</dependency>
+
+			<dependency>
+				<groupId>net.coobird</groupId>
+				<artifactId>thumbnailator</artifactId>
+				<version>0.4.20</version>
+			</dependency>
+
+			<dependency>
+				<groupId>net.sf.jasperreports</groupId>
+				<artifactId>jasperreports</artifactId>
+				<version>6.21.3</version>
+				<exclusions>
+					<exclusion>
+						<groupId>log4j</groupId>
+						<artifactId>log4j</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>commons-beanutils</groupId>
+						<artifactId>commons-beanutils</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>org.apache.commons</groupId>
+						<artifactId>commons-collections4</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>com.fasterxml.jackson.core</groupId>
+						<artifactId>jackson-annotations</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>com.fasterxml.jackson.core</groupId>
+						<artifactId>jackson-core</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>com.fasterxml.jackson.core</groupId>
+						<artifactId>jackson-databind</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>org.bouncycastle</groupId>
+						<artifactId>bcmail-jdk15on</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>org.bouncycastle</groupId>
+						<artifactId>bcprov-jdk15on</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>org.bouncycastle</groupId>
+						<artifactId>bcpkix-jdk15on</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>xml-apis</groupId>
+						<artifactId>xml-apis</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<!-- This library has to be removed, it is because of the jasper reports,
+	 but contains vulnerabilities: -->
+			<dependency>
+				<groupId>commons-beanutils</groupId>
+				<artifactId>commons-beanutils</artifactId>
+				<version>1.9.4</version>
+			</dependency>
+			<dependency>
+				<groupId>org.xhtmlrenderer</groupId>
+				<artifactId>flying-saucer-pdf</artifactId>
+				<version>9.3.2</version>
+				<exclusions>
+					<exclusion>
+						<groupId>com.lowagie</groupId>
+						<artifactId>itext</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>org.bouncycastle</groupId>
+						<artifactId>bctsp-jdk14</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+
+			<!-- Hibernate search-->
+			<dependency>
+				<groupId>org.hibernate</groupId>
+				<artifactId>hibernate-search-backend-jgroups</artifactId>
+				<version>5.11.12.Final</version>
+			</dependency>
+			<dependency>
+				<groupId>org.hibernate</groupId>
+				<artifactId>hibernate-search-serialization-avro</artifactId>
+				<version>5.11.12.Final</version>
+			</dependency>
+			<dependency>
+				<groupId>org.infinispan</groupId>
+				<artifactId>infinispan-directory-provider</artifactId>
+				<version>9.4.24.Final</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.hibernate</groupId>
+						<artifactId>hibernate-search-engine</artifactId>
+					</exclusion>
+					<exclusion>
+						<artifactId>jgroups</artifactId>
+						<groupId>org.jgroups</groupId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>org.infinispan</groupId>
+				<artifactId>infinispan-cachestore-jdbc</artifactId>
+				<version>9.4.24.Final</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.jboss.slf4j</groupId>
+						<artifactId>slf4j-jboss-logging</artifactId>
+					</exclusion>
+					<exclusion>
+						<artifactId>jgroups</artifactId>
+						<groupId>org.jgroups</groupId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+
+		</dependencies>
+	</dependencyManagement>
+
+</project>
+

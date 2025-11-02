@@ -1,0 +1,156 @@
+$font-family: seatBcn-Medium, Arial, serif;
+
+$font-icon-font-family: dynamic('Font Awesome 5 Pro Regular');
+$font-icon-font-family-solid: dynamic('Font Awesome 5 Pro Solid');
+$font-icon-font-family-light: dynamic('Font Awesome 5 Pro Light');
+
+//$base-color: #a3a2a2;
+$base-color: rgba(15, 15, 15, 0.6);
+//$base-color: #F6471E;
+
+$color: $base-color;
+$checkboxfield-box-label-color: $base-color;
+$field-label-color: $base-color;
+$emptytext-color: $base-color;
+
+$seat-font-weight: 500;
+$panel-header-font-weight: $seat-font-weight;
+$button-font-weight: $seat-font-weight;
+$gridcell-color: $base-color;
+
+//*********MAIN**************
+$seat-link-color: #9f948e;
+$seat-menu-color: black;
+$seat-main-bg-color: #eff2f0;
+$seat-main-navigation-bg-color: white;
+$seat-logo-container-bg-color: #9f948e;
+//**********Menu*************
+$seat-button-main-menu-color: #333333;
+$seat-button-main-menu-bg-color: transparent;
+$seat-button-main-menu-bg-color-focused: #FFFFFF;
+
+$seat-button-main-menu-border-color: #D8D8D8;
+$seat-button-vertical-menu-color: #B2B2B2;
+$seat-button-vertical-expanded-menu-color: #808080;
+
+$seat-button-horizontal-menu-color: $seat-main-bg-color;
+
+$seat-button-secondary-color: #D8D8D8;
+$seat-button-secondary-bg-color: white;
+$seat-button-x-color: #999;
+$seat-button-x-border-color: white;
+
+$seat-button-circle-color: #B2B2B2;
+$seat-button-circle-color-active: #808080;
+$seat-button-circle-bg-color: white;
+
+$seat-button-popup-color: #333;
+$seat-button-popup-bg-color: white;
+//**********Header***********
+$seat-header-color: white;
+$seat-header-bg-color: #9f948e;
+//**********Panel************
+$seat-panel-body-bg-color: #FFFFFF;
+$seat-panel-body-border-color: $seat-main-bg-color;
+$seat-panel-body-border-bottom-color: #D8D8D8;
+//*********Items*************
+$seat-checkboxfield-color: #9f948e;
+$seat-item-color: #808080;
+$seat-item-selected-color: #000000;
+$seat-item-bg-color: #FFFFFF;
+$seat-item-selected-bg-color: #eee;
+$seat-input-border-color: #DEDAD4;
+//*********Grid****************
+$seat-grid-column-title: #666666;
+$seat-grid-light-color: #D8D8D8;
+$seat-grid-border-light-color: #D8D8D8;
+$seat-grid-border-medium-color: #B2B2B2;
+$seat-grid-border-dark-color: #808080;
+//*********Buttons*************
+$seat-button-hovered-color: #a3a2a2;
+$seat-button-icon-color: #bcbcbc;
+
+$seat-button-color: lighten($base-color, 10%);
+$seat-button-bg-color: transparent;
+$seat-button-border-color: $seat-main-bg-color;
+$seat-button-border-color-over-active: #D8D8D8;
+
+$seat-button-action-color: white;
+$seat-button-action-bg-color: #9f948e;
+
+$seat-button-small-color: white;
+$seat-button-small-bg-color: #B2B2B2;
+$seat-button-small-bg-color-over: #808080;
+
+$seat-button-circle-color: #8a8888;
+$seat-button-circle-border-color: #d8d8d8;
+//*********Messagebox**************
+$seat-messagebox-color: white;
+$seat-messagebox-bg-color: #9f948e;
+//*********Dialog*****************
+$seat-dialog-bg-color: white;
+$seat-dialog-border-color: #9f948e;
+//********List paging***********
+$seat-listpaging-color: #D8D8D8;
+$seat-listpaging-border-color: #eff2f0;
+//*******ActivityList*************
+$seat-circle-icon-color: #bcbcbc;
+$seat-circle-icon-border-color: #D8D8D8;
+$seat-circle-icon-highlight-border-color: #eff2f0;
+//*******Competition**************
+$seat-competition-color: #808080;
+$seat-rank-bg-color: #9f948e;
+$seat-ranklist-winner-bg-color: #f0f0f0;
+$seat-ranklist-contender-bg-color: #fafafa;
+$seat-competition-grid-color: white;
+$seat-competition-grid-bg-color: #808080;
+//*********Gallery********************
+$seat-gallery-dialog-border-color: #DEDAD4;
+$seat-gallery-image-color: white;
+$seat-gallery-image-shadow-color: #9f948e;
+//********Other****************
+$seat-toolbar-color: #black;
+$seat-dialog-color: white;
+$seat-article-bg-color: white;
+$seat-article-border-bottom-color: $seat-main-bg-color;
+$seat-comming-soon-logo-color: #df011c;
+$seat-section-separator-bg-color: #D8D8D8;
+//***********Icons*************
+$seat-icon-color: #9f948e;
+$seat-icon-bg-color: #D8D8D8;
+//********Trophy**************
+$seat-trophy-tooltip-color: white;
+$seat-trophy-tooltip-bg-color: #9f948e;
+$seat-trophy-tooltip-border-color: #9f948e;
+//*******Toc****************
+$seat-toc-border-color: #C6C6C6;
+//*******MemberActivityWidget********
+$seat-member-tool-color: #bcbcbc;
+$seat-member-tool-border-color: #D8D8D8;
+$seat-member-tool-border-color-over: #eff2f0;
+
+
+//********SEAT colors***************
+$seat-orange: #9f948e;
+$seat-warm-grey: #DEDAD4;
+$seat-white: #FFFFFF;
+$seat-black: #000000;
+$seat-highlight-black: #333333;
+$seat-grey-dark: #808080;
+$seat-grey-medium: #B2B2B2;
+$seat-grey-light: #D8D8D8;
+$seat-grey-lighter: #dedcdc;
+$background-color: $seat-main-bg-color;
+$alt-background-color: #ffffff;
+$highlight-color: $seat-highlight-black;
+$widget-padding: 7.5px;
+$highlighted-input-background-color: #FFFFA5;
+$seat-grid-column-title: #666666;
+
+$default-box-margin: 1.5em;
+$content-padding: dynamic(18px);
+
+//*****************************************
+a {
+	color: $seat-link-color;
+}

@@ -1,0 +1,51 @@
+$imgResourcePath: get_resource_path('images/competition/trophies');
+
+.shelf1 {
+	background: url($imgResourcePath + '/shelf_1.png') no-repeat 0 80px;
+	background-size: 100% 100%;
+}
+
+.shelf2 {
+	background: url($imgResourcePath + '/shelf_2.png') no-repeat 0 68px;
+	background-size: 100% 100%;
+}
+
+.trophy-shelf.shelf1 > .x-container-body-el:first-child {
+	padding-left: 80px;
+}
+
+.shelf1 {
+	.trophy-image-box {
+		//bottom: 12px;
+	}
+}
+
+.shelf2 {
+	.trophy-image-box {
+		bottom: -10px;
+	}
+}
+
+
+.trophy-shelf.shelf1 > .x-container-body-el:last-child {
+	padding-right: 80px;
+}
+
+.trophy-shelf.shelf2 > .x-container-body-el:first-child {
+	padding-left: 80px;
+}
+
+.trophy-shelf.shelf2 > .x-container-body-el:last-child {
+	padding-right: 80px;
+}
+
+.sdsc-tooltip {
+	.x-tooltip-body-el {
+		background-color: $seat-trophy-tooltip-bg-color;
+		border-color: $seat-trophy-tooltip-border-color !important;
+	}
+
+	.x-innerhtml {
+		color: $seat-trophy-tooltip-color
+	}
+}

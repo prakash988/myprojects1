@@ -1,0 +1,28 @@
+/*
+  Alter objects
+
+  (c) 2017 Baader Computer, Roman Kunovsky
+*/
+
+
+DROP VIEW V_ESR_GS_LAST_CAR_IMPORT
+/
+
+
+ALTER TABLE DSY_DEALER_PARTNERSHIP ADD (
+  YEAR Number(4,0) 
+        CONSTRAINT YEAR_CHECK CHECK (YEAR >= 2000 and YEAR < 2100)
+)
+/
+
+update DSY_DEALER_PARTNERSHIP
+set YEAR = 2017;
+
+commit;
+
+ALTER TABLE DSY_DEALER_PARTNERSHIP MODIFY YEAR NOT NULL
+/
+
+
+
+

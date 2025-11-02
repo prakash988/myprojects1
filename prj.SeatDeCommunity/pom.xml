@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.tool.maven.pom</groupId>
+		<artifactId>tool.Maven.bcpombasic</artifactId>
+		<version>4.0.2</version>
+		<relativePath />
+	</parent>
+
+	<groupId>com.bcpraha.prj.sdsc</groupId>
+	<artifactId>prj.SeatDeCommunity.aggregator</artifactId>
+	<version>2.1.1-SNAPSHOT</version>
+	<packaging>pom</packaging>
+	<name>prj.SeatDeCommunity.aggregator</name>
+	<description>SEAT Community: aggregator</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.SeatDeCommunity.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.SeatDeCommunity.git</url>
+		<tag>HEAD</tag>
+  </scm>
+
+	<modules>
+		<module>parentpom</module>
+		<module>blcommon</module>
+		<module>blcommonto</module>
+		<module>dal</module>
+		<module>blcoreintf</module>
+		<module>blcoreimpl</module>
+		<module>blfacadeto</module>
+		<module>blfacadeintf</module>
+		<module>blfacadeimpl</module>
+		<module>webclientto</module>
+		<module>webclient</module>
+	</modules>
+
+	<build>
+		<plugins>
+			<plugin>
+				<!-- 2.5 version resolves common root for SVN tag, older versions fail -->
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-release-plugin</artifactId>
+			</plugin>
+			<!-- no need to deploy, its dummy aggregator only -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-deploy-plugin</artifactId>
+				<configuration>
+					<skip>true</skip>
+				</configuration>
+			</plugin>
+			<plugin>
+				<artifactId>maven-site-plugin</artifactId>
+				<configuration>
+					<skipDeploy>true</skipDeploy>
+					<skip>true</skip>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+	<profiles>
+		<profile>
+			<id>build-all</id>
+			<modules>
+				<module>environments/webclient/parentpom</module>
+				<module>environments/webclient/webclient-sdsc-bcdevelop</module>
+				<module>environments/webclient/webclient-sdsc-bctest</module>
+				<module>environments/webclient/webclient-sdsc-seatdevel</module>
+				<module>environments/webclient/webclient-sdsc-seatprod</module>
+				<module>environments/webclient/webclient-sdsc-seattest</module>
+			</modules>
+		</profile>
+
+		<profile>
+			<id>build-sonar</id>
+			<modules>
+				<module>sonar</module>
+			</modules>
+		</profile>
+		<profile>
+			<id>build-bcdevelop</id>
+			<modules>
+				<module>environments/webclient/parentpom</module>
+				<module>environments/webclient/webclient-sdsc-bcdevelop</module>
+			</modules>
+		</profile>
+		<profile>
+			<id>build-bctest</id>
+			<modules>
+				<module>environments/webclient/parentpom</module>
+				<module>environments/webclient/webclient-sdsc-bctest</module>
+			</modules>
+		</profile>
+	</profiles>
+
+</project>

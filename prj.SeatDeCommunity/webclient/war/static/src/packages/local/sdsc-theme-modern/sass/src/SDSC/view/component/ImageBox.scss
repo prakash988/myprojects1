@@ -1,0 +1,9 @@
+.image-box-online-indicator {
+	width: 15px;
+	height: 15px;
+	&::before {
+		font-family: $font-icon-font-family-solid;
+		width: 15px;
+		height: 15px;
+	}
+}

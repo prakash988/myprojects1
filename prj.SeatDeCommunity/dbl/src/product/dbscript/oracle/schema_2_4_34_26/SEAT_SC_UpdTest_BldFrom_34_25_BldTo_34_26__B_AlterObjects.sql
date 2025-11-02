@@ -1,0 +1,12 @@
+/*
+  Alter objects
+
+  (c) 2019 Baader Computer, Roman Kunovsky
+*/
+
+ALTER TABLE TSY_CAR DROP CONSTRAINT CAR_FUEL_TYPE_CHECK_2;
+
+ALTER TABLE TSY_CAR ADD CONSTRAINT CAR_FUEL_TYPE_CHECK_2 CHECK (CAR_FUEL_TYPE in ('B', 'D', 'G', 'E'));
+
+
+

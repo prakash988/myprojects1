@@ -1,0 +1,13 @@
+@include extjs-button-small-ui(
+	$ui: 'dialog_button_sm_cupra',
+	$background-color: $sm-cupra-base-color,
+	$border-color: $sm-cupra-base-color,
+	$inner-border-color: $sm-cupra-base-color
+);
+
+@include extjs-button-small-ui(
+	$ui: 'dialog_button_sm_seat',
+	$background-color: $sm-seat-base-color,
+	$border-color: $sm-seat-base-color,
+	$inner-border-color: $sm-seat-base-color
+);

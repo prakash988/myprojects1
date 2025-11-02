@@ -1,0 +1,27 @@
+/*
+  This script generates new database objects
+
+  (c) 2011 Baader Computer, Roman Kunovsky
+*/
+
+
+ALTER TABLE "DSC_TROPHY_SE_GROUP" rename column VALIDITY_START_DATE to TROPHY_EVALUATION_START_DATE;
+/
+ALTER TABLE "DSC_TROPHY_SE_GROUP" rename column VALIDITY_END_DATE to TROPHY_EVALUATION_END_DATE;
+/
+
+
+ALTER TABLE "DSC_TROPHY_STEP" add (
+  "PRESENT" NVarchar2(50),
+  "TROPHY_LIMIT" Number(10,0)
+)
+/
+
+ALTER TABLE "DSC_TROPHY" rename column IMAGE_CODE to TROPHY_IMAGE_CODE;
+/
+
+ALTER TABLE "DSC_TROPHY_STEP" add (
+  "TROPHY_TYPE_IMAGE_CODE" Varchar2(30 )
+)
+/
+

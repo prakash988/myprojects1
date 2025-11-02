@@ -1,0 +1,52 @@
+//--------------------------------
+// ExtJs - Tool icons
+$tool-toggle-icon: dynamic(quote($fa-var-toggle-on) $font-icon-font-family);
+$tool-gear-icon: dynamic(quote($fa-var-cog) $font-icon-font-family);
+$tool-prev-icon: dynamic(quote($fa-var-arrow-left) $font-icon-font-family);
+$tool-next-icon: dynamic(quote($fa-var-arrow-right) $font-icon-font-family);
+$tool-left-icon: dynamic(quote($fa-var-chevron-left) $font-icon-font-family);
+$tool-right-icon: dynamic(quote($fa-var-chevron-right) $font-icon-font-family);
+$tool-down-icon: dynamic(quote($fa-var-chevron-down) $font-icon-font-family);
+$tool-up-icon: dynamic(quote($fa-var-chevron-up) $font-icon-font-family);
+$tool-refresh-icon: dynamic(quote($fa-var-sync-alt) $font-icon-font-family);
+$tool-disclosure-icon: dynamic(quote($fa-var-arrow-alt-right) $font-icon-font-family);
+$tool-plus-icon: dynamic(quote($fa-var-plus) $font-icon-font-family);
+$tool-minus-icon: dynamic(quote($fa-var-minus) $font-icon-font-family);
+$tool-search-icon: dynamic(quote($fa-var-search) $font-icon-font-family);
+$tool-edit-icon: dynamic(quote($fa-var-pencil) $font-icon-font-family);
+$tool-save-icon: dynamic(quote($fa-var-save) $font-icon-font-family);
+$tool-print-icon: dynamic(quote($fa-var-print) $font-icon-font-family);
+$tool-expand-icon:   dynamic(quote($fa-var-plus-square) $font-icon-font-family);
+$tool-collapse-icon: dynamic(quote($fa-var-minus-square) $font-icon-font-family);
+$tool-help-icon: dynamic(quote($fa-var-question) $font-icon-font-family);
+$tool-pin-icon: dynamic(quote($fa-var-thumbtack) $font-icon-font-family);
+$tool-unpin-icon: dynamic(quote($fa-var-thumbtack) $font-icon-font-family);
+$tool-minimize-icon: dynamic(quote($fa-var-window-minimize) $font-icon-font-family);
+$tool-maximize-icon: dynamic(quote($fa-var-window-maximize) $font-icon-font-family);
+$tool-restore-icon: dynamic(quote($fa-var-window-restore) $font-icon-font-family);
+$tool-close-icon: dynamic(quote($fa-var-window-close) $font-icon-font-family);
+
+
+//--------------------------------
+// SEAT Community - Tool icons - style
+$tool-height: 34px;
+$tool-width: 34px;
+$tool-border-radius: 30px;
+//$tool-color: green;
+
+
+//--------------------------------
+// SEAT Community - Tool icons
+
+$tool-ellipsis-comment-plus-icon: dynamic(quote($fa-var-comment-plus) $font-icon-font-family);
+
+$tool-ellipsis-h-icon: dynamic(quote($fa-var-ellipsis-h) $font-icon-font-family);
+$tool-ellipsis-v-icon: dynamic(quote($fa-var-ellipsis-v) $font-icon-font-family);
+
+$tool-link-icon: dynamic(quote($fa-var-arrow-right) $font-icon-font-family);
+$tool-file-icon: dynamic(quote($fa-var-file) $font-icon-font-family);
+
+$tool-toggle-down-icon: dynamic(quote($fa-var-chevron-down) $font-icon-font-family);
+$tool-toggle-up-icon: dynamic(quote($fa-var-chevron-up) $font-icon-font-family);
+
+$tool-delete-icon: dynamic(quote($fa-var-trash) $font-icon-font-family);

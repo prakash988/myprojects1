@@ -1,0 +1,18 @@
+$fontsResourcePath: get_resource_path('fonts');
+
+@font-face {
+	font-family: 'SeatMetaNormal';
+	src: url($fontsResourcePath + '/SEATBCN-Light.eot');
+	src: url($fontsResourcePath + '/SEATBCN-Light.eot?#iefix') format('embedded-opentype'),
+	url($fontsResourcePath + '/SEATBCN-Light.woff') format('woff'),
+	url($fontsResourcePath + '/SEATBCN-Light.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'SeatMetaMedium';
+	src: url($fontsResourcePath + '/SEATBCN-CondensedMedium.eot');
+	src: url($fontsResourcePath + '/SEATBCN-CondensedMedium.eot?#iefix') format('embedded-opentype'),
+	url($fontsResourcePath + '/SEATBCN-CondensedMedium.woff') format('woff'),
+	url($fontsResourcePath + '/SEATBCN-CondensedMedium.woff2') format('woff2');
+}
+

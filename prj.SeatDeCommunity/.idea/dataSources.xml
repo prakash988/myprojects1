@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
+    <data-source source="LOCAL" name="SDC TEST" uuid="cd2f8886-1cfb-4b68-9cff-2cad76278699">
+      <driver-ref>oracle</driver-ref>
+      <synchronize>true</synchronize>
+      <auto-commit>false</auto-commit>
+      <jdbc-driver>oracle.jdbc.OracleDriver</jdbc-driver>
+      <jdbc-url>jdbc:oracle:thin:@bcph-oracle-lp1.secure.sharp.bcpraha.com:1521:ORACLE01</jdbc-url>
+    </data-source>
+    <data-source source="LOCAL" name="SDC DEVELOP" uuid="9f375f88-0b45-41a5-b265-d05bb25f3b93">
+      <driver-ref>oracle</driver-ref>
+      <synchronize>true</synchronize>
+      <auto-commit>false</auto-commit>
+      <jdbc-driver>oracle.jdbc.OracleDriver</jdbc-driver>
+      <jdbc-url>jdbc:oracle:thin:@bcph-oracle-lp1.secure.sharp.bcpraha.com:1521:ORACLE01</jdbc-url>
+    </data-source>
+  </component>
+</project>

@@ -1,0 +1,32 @@
+/*
+  This script generates new database objects
+
+  (c) 2011 Baader Computer, Roman Kunovsky
+*/
+
+
+ALTER TABLE "DSC_MULTIPLIER_TROPHY" add (
+  "VALID_CUSTOMER_CATEGORY_CODES" Varchar2(30 )
+)
+/
+
+ALTER TABLE "DSC_CAR_TROPHY" add (
+  "VALID_CUSTOMER_CATEGORY_CODES" Varchar2(30 )
+)
+/
+
+ALTER TABLE "DSC_TROPHY" add (
+  "TROPHY_NAME" NVarchar2(50)
+)
+/
+
+ALTER TABLE "DSC_DEALER_GROUP" ADD CONSTRAINT "AK_DSC_DEALER_GROUP_1" UNIQUE ("DEALER_ID","DEALER_GROUP_DEF_ID")
+/
+
+alter table DSC_TROPHY_EVALUATION modify POINTS NULL;
+/
+
+alter TABLE "DSC_TROPHY_EVALUATION" add (
+  CONSTRAINT "TROPHY_EVALUATION_CHECK" CHECK (POINTS is not null or BONUS is not null or PRESENT_AWARDED is not null)
+)
+/

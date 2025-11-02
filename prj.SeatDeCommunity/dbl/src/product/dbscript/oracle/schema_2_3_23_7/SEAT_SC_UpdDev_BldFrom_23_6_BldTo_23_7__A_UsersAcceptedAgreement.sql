@@ -1,0 +1,60 @@
+/*
+  This script generates new database objects
+
+  (c) 2011 Baader Computer, Jiri Pergl
+*/
+
+insert into DSC_SALESMAN_AGREEMENT (
+  SALESMAN_AGREEMENT_ID,
+  AGREEMENT_ID, 
+  SALESMAN_ID, 
+  CREATE_USER_ID, 
+  AGREEMENT_DATE)
+values (
+  14,
+  7,
+  205,
+  205,
+  TO_DATE('01.10.12', 'DD.MM.RR'));
+
+insert into DSC_SALESMAN_AGREEMENT (
+  SALESMAN_AGREEMENT_ID,
+  AGREEMENT_ID, 
+  SALESMAN_ID, 
+  CREATE_USER_ID, 
+  AGREEMENT_DATE)
+values (
+  15,
+  7,
+  1000103,
+  1000103,
+  TO_DATE('01.10.12', 'DD.MM.RR'));
+
+insert into DSC_SALESMAN_AGREEMENT (
+  SALESMAN_AGREEMENT_ID,
+  AGREEMENT_ID, 
+  SALESMAN_ID, 
+  CREATE_USER_ID, 
+  AGREEMENT_DATE)
+values (
+  16,
+  7,
+  1000121,
+  1000121,
+  TO_DATE('01.10.12', 'DD.MM.RR'));
+
+insert into DSC_SALESMAN_AGREEMENT (
+  SALESMAN_AGREEMENT_ID,
+  AGREEMENT_ID, 
+  SALESMAN_ID, 
+  CREATE_USER_ID, 
+  AGREEMENT_DATE)
+values (
+  17,
+  7,
+  216,
+  216,
+  TO_DATE('01.10.12', 'DD.MM.RR'));
+
+commit;
+

@@ -1,0 +1,366 @@
+/*
+  This script creates new CUPRA DTM RACING EXPERIENCE 2022 competition
+
+  (c) 2022 Baader Computer, Simon Kohout
+*/
+
+/* Change the sort order of previous competitions */
+
+update DSC_COMPETITION
+set SORT_ORDER = SORT_ORDER + 1
+where SORT_ORDER between 3 and 100;
+
+
+/* Insert new competition CUPRA RACING EXPERIENCE 2023 */
+
+insert into DSC_COMPETITION (
+  COMPETITION_ID,
+  COMPETITION_NAME,
+  COMPETITION_SHORT_NAME,
+  COMPETITION_CODE,
+  COMPETITION_TYPE,
+  DISPLAY_START_DATE,
+  DISPLAY_END_DATE,
+  EVALUATION_START_DATE,
+  EVALUATION_END_DATE,
+  SORT_ORDER,
+  DEPARTMENT_ID
+)
+values (
+  63,
+  'CUPRA RACING EXPERIENCE 2023',
+  'CUPRA RACING 2023',
+  'SCR2023',
+  'S',
+  to_date('2023-03-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2023-07-10 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2023-03-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2023-06-04 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  3,
+  1
+);
+
+insert into DSC_SALES_COMPETITION (
+  COMPETITION_ID,
+  SALE_REGISTRATION_START_DATE,
+  SALE_REGISTRATION_END_DATE,
+  SELLING_START_DATE,
+  SELLING_END_DATE,
+  SALESMAN_REG_START_DATE,
+  SALESMAN_REG_END_DATE,
+  SALE_REPORTING_START_DATE,
+  SALE_REPORTING_END_DATE,
+  IS_PRIZE_GENERATION_EXECUTED
+)
+values (
+  63,
+  to_date('2023-03-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2023-06-03 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2023-03-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2023-05-31 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2023-03-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2023-06-03 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null,
+  0
+);
+
+
+insert into DSC_SALE_EVALUATION_GROUP (
+  SALE_EVALUATION_GROUP_ID,
+  COMPETITION_ID,
+  SALE_EVALUATION_CODE,
+  SALE_EVALUATION_TYPE,
+  SALE_BRAND
+)
+values (
+  63001,
+  63,
+  'SCR2023_R',
+  'R',
+  'C'
+);
+
+insert into DSC_SALE_EVALUATION_GROUP (
+  SALE_EVALUATION_GROUP_ID,
+  COMPETITION_ID,
+  SALE_EVALUATION_CODE,
+  SALE_EVALUATION_TYPE,
+  SALE_BRAND
+)
+values (
+  63002,
+  63,
+  'SCR2023_W',
+  'W',
+  'C'
+);
+
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  630011,
+  63001,
+  'VK Einzelkunden – Gruppe S',
+  'EK1',
+  'R',
+  0,
+  64,
+  4,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  630012,
+  63001,
+  'VK Einzelkunden – Gruppe M1',
+  'EK2',
+  'R',
+  65,
+  129,
+  9,
+  1,
+  1
+);
+
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  630013,
+  63001,
+  'VK Einzelkunden – Gruppe M2',
+  'EK3',
+  'R',
+  130,
+  258,
+  5,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  630014,
+  63001,
+  'VK Einzelkunden – Gruppe L',
+  'EK4',
+  'R',
+  259,
+  10999,
+  3,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  630021,
+  63002,
+  'VK Großkunden – Gruppe S',
+  'GK1',
+  'W',
+  20,
+  50,
+  1,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  630022,
+  63002,
+  'VK Großkunden – Gruppe M',
+  'GK2',
+  'W',
+  51,
+  150,
+  2,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  630023,
+  63002,
+  'VK Großkunden – Gruppe L',
+  'GK3',
+  'W',
+  151,
+  10999,
+  2,
+  1,
+  1
+);
+
+
+insert into DSC_SALE_EVALUATION_PERIOD (
+  SALE_EVALUATION_PERIOD_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALE_REGISTRATION_START_DATE,
+  SALE_REGISTRATION_END_DATE,
+  SELLING_START_DATE,
+  SELLING_END_DATE,
+  SALE_REPORTING_START_DATE,
+  SALE_REPORTING_END_DATE
+)
+values (
+  6300101,
+  63001,
+  to_date('2023-03-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2023-06-03 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2023-03-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2023-05-31 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null
+);
+
+
+insert into DSC_COMPETITION_SHORTCUT (
+  COMPETITION_SHORTCUT_ID,
+  COMPETITION_ID,
+  COMPETITION_VIEW_TYPE,
+  COMPETITION_SHORTCUT_NAME
+)
+values (
+  32,
+  63,
+  'I',
+  'CUPRA RACING 2023'
+);
+
+/* Lottery definition */
+insert into DSC_LOTTERY (
+  LOTTERY_ID,
+  LOTTERY_NAME,
+  LOTTERY_CODE,
+  LOTTERY_TYPE
+)
+values (
+  18,
+  'CUPRA RACING EXPERIENCE 2023',
+  'SCR2023_SML',
+  'S'
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  18001,
+  18,
+  63001
+);
+
+/*
+  Inserts the extra lottery definition / actions 
+
+*/
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  COINS,
+  LOTTERY_TICKETS
+)
+values (
+  1800101,
+  18001,
+  'C',
+  1,
+  0
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 1800101,
+ 'SCR2023_SML_EXTRA_DRAW_R'
+);
+
+commit;

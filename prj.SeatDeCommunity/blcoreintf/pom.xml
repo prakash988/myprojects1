@@ -1,0 +1,87 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.sdsc</groupId>
+		<artifactId>prj.SeatDeCommunity.parentpom</artifactId>
+		<version>2.1.1-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.SeatDeCommunity.blcoreintf</artifactId>
+	<packaging>jar</packaging>
+	<name>prj.SeatDeCommunity.blcoreintf</name>
+	<url>${sdscSiteProjectUrl}</url>
+
+	<description>!!!TODO missing description prj.SeatDeCommunity.blcoreintf!!!</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.SeatDeCommunity.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.SeatDeCommunity.git</url>
+		<tag>HEAD</tag>
+  </scm>
+
+	<properties>
+		<bctool-securitaction-metadata-plugin-version>2.0.3</bctool-securitaction-metadata-plugin-version>
+	</properties>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.securityactionmetadata-plugin</artifactId>
+				<version>${bctool-securitaction-metadata-plugin-version}</version>
+				<executions>
+					<execution>
+						<phase>compile</phase>
+						<goals>
+							<goal>generate</goal>
+						</goals>
+					</execution>
+				</executions>
+				<configuration>
+					<markClassInterfaceClassName>com.bcpraha.common.spring.common.security.BCiSecurityAction</markClassInterfaceClassName>
+					<packageToScan>com.bcpraha.prj.sdsc.bl.core</packageToScan>
+					<destinationPackage>com.bcpraha.prj.sdsc.bl.core.metadata</destinationPackage>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<executions>
+					<execution>
+						<phase>compile</phase>
+						<goals>
+							<goal>compile</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+	<dependencies>
+		<!-- Common BC libraries: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.lib.java.spring</groupId>
+			<artifactId>lib.Java.spring.orm</artifactId>
+		</dependency>
+
+		<!-- Quartz BC libraries: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.lib.customer.common</groupId>
+			<artifactId>lib.Customers.common.quartz.blcommon</artifactId>
+		</dependency>
+
+		<!-- Project modules: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.prj.sdsc</groupId>
+			<artifactId>prj.SeatDeCommunity.blcommonto</artifactId>
+			<version>2.1.1-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+	</dependencies>
+
+</project>
+

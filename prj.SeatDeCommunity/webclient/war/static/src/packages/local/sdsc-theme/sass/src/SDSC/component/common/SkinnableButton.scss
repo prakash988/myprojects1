@@ -1,0 +1,12 @@
+@include extjs-button-small-ui(
+	$ui: 'skinnable-button-ui',
+	$font-weight: bold,
+	$border-color: black,
+	$border-width: 0px,
+	$background-color: transparent
+)
+
+.skinnable-button-disabled {
+	opacity: 1 !important;
+	cursor: default;
+}

@@ -1,0 +1,6 @@
+$panel-background-color: dynamic($seat-panel-body-bg-color);
+$panel-body-background-color: dynamic($seat-panel-body-bg-color);
+
+$panel-tool-font-size: dynamic(18px);
+
+$panel-tool-color: lighten($base-color, 10%);

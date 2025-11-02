@@ -1,0 +1,84 @@
+/*
+  This script updates the competition "CLUB 2018"
+
+  (c) 2017 Baader Computer, Roman Kunovsky
+*/
+
+update DSC_COMPETITION
+set COMPETITION_NAME = 'TOP VERKÄUFER 2018',
+    COMPETITION_SHORT_NAME = 'TOP VERKÄUFER 2018',
+    EVALUATION_END_DATE = to_date('2019-01-07 23:59:59', 'yyyy-mm-dd hh24:mi:ss')
+where COMPETITION_ID = 51;
+
+update DSC_SALES_COMPETITION
+set SALE_REGISTRATION_END_DATE = to_date('2019-01-05 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+    SALESMAN_REG_END_DATE = to_date('2019-01-05 23:59:59', 'yyyy-mm-dd hh24:mi:ss')
+where COMPETITION_ID = 51;
+
+update DSC_SALESMAN_GROUP_DEF
+set SALESMAN_GROUP_NAME = 'Verkäufer Einzelkunden',
+    TOP_SALESMEN_COUNT = 100,
+    TOP_SALESMEN_MIN_POINTS = 1800,
+    TOP_SALESMEN_HIGHLIGHT_POINTS = 1
+where SALESMAN_GROUP_DEF_ID = 510011;
+
+update DSC_SALESMAN_GROUP_DEF
+set SALESMAN_GROUP_NAME = 'Verkäufer Großkunden',
+    TOP_SALESMEN_COUNT = 10,
+    TOP_SALESMEN_MIN_POINTS = 5000,
+    TOP_SALESMEN_HIGHLIGHT_POINTS = 1
+where SALESMAN_GROUP_DEF_ID = 510021;
+
+update DSC_SALE_EVALUATION_PERIOD
+set SALE_REGISTRATION_END_DATE = to_date('2019-01-05 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+    MAX_SALE_REGISTRATION_DELAY = 40
+where SALE_EVALUATION_PERIOD_ID in (5100101, 5100201);
+
+update DSC_COMPETITION_SHORTCUT
+set COMPETITION_SHORTCUT_NAME = 'TOP VERKÄUFER 2018'
+where COMPETITION_SHORTCUT_ID = 19;
+
+/* Update lottery definition */
+
+delete from DSC_LOTTERY_SE_GROUP
+where LOTTERY_ID = 51;
+
+delete from DSC_LOTTERY
+where LOTTERY_ID = 51;
+
+insert into DSC_LOTTERY (
+  LOTTERY_ID,
+  LOTTERY_NAME,
+  LOTTERY_CODE,
+  LOTTERY_TYPE
+)
+values (
+  6,
+  'TOP VERKÄUFER 2018',
+  'C2018_SML',
+  'S'
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  6001,
+  6,
+  51001
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  6002,
+  6,
+  51002
+);
+
+commit;

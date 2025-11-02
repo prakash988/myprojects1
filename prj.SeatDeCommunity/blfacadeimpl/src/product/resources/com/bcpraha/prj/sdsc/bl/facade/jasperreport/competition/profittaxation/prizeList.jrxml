@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.3.0.final using JasperReports Library version 6.3.0  -->
+<!-- 2019-07-10T14:36:52 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="prizeList" pageWidth="515" pageHeight="762" whenNoDataType="AllSectionsNoDetail" columnWidth="495" leftMargin="20" rightMargin="0" topMargin="0" bottomMargin="0" uuid="b592808d-2b36-4ab2-b894-c3ea942f90a2">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<parameter name="PRICE_FORMATTER" class="java.text.DecimalFormat"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="prizeName" class="java.lang.String"/>
+	<field name="price" class="java.math.BigDecimal"/>
+	<field name="count" class="java.lang.Integer"/>
+	<field name="totalPrize" class="java.math.BigDecimal"/>
+	<field name="prizeAvailableAt" class="java.util.Date"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<columnHeader>
+		<band height="30" splitType="Stretch">
+			<staticText>
+				<reportElement x="-20" y="0" width="105" height="30" uuid="fe96aa9d-a101-4bae-861c-3a28672df68e">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box topPadding="2" leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement>
+					<font fontName="SeatBcn-Bold" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Datum Gewinnzuweisung]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="85" y="0" width="210" height="30" uuid="fe96aa9d-a101-4bae-861c-3a28672df68e">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box topPadding="2" leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement>
+					<font fontName="SeatBcn-Bold" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Gewinn]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="295" y="0" width="72" height="30" uuid="bc4d7bed-5856-47a9-925a-1f77ecf79ed2">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box topPadding="2" leftPadding="5" bottomPadding="0" rightPadding="0">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement>
+					<font fontName="SeatBcn-Bold" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Wert (brutto)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="367" y="0" width="45" height="30" uuid="3db5cb6e-c7d4-49ba-bfb1-23e675a569cf">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box topPadding="2" leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement>
+					<font fontName="SeatBcn-Bold" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Anzahl]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="412" y="0" width="82" height="30" uuid="091e543e-7062-4a3f-b24d-fc931cdb08bd">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box topPadding="2" leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement>
+					<font fontName="SeatBcn-Bold" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Wert-Gesamt (brutto)]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="15" splitType="Stretch">
+			<textField isStretchWithOverflow="true">
+				<reportElement stretchType="RelativeToTallestObject" x="-20" y="0" width="105" height="15" uuid="8f0ea17e-4b0f-4a38-a590-f3969369d941">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement>
+					<font fontName="SeatBcn-Regular"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{prizeAvailableAt}==null ? "" : new SimpleDateFormat("dd.MM.yyyy").format($F{prizeAvailableAt})]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement stretchType="RelativeToTallestObject" x="85" y="0" width="210" height="15" uuid="8f0ea17e-4b0f-4a38-a590-f3969369d941">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement>
+					<font fontName="SeatBcn-Regular"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{prizeName}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement stretchType="RelativeToTallestObject" x="295" y="0" width="72" height="15" uuid="8f19932c-9b1a-4dad-bb3d-fa079389a96a">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box leftPadding="0" rightPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="SeatBcn-Regular"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{PRICE_FORMATTER}.format($F{price})+" €"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement stretchType="RelativeToTallestObject" x="367" y="0" width="45" height="15" uuid="0a5f61f2-57da-4b2c-94e9-c9f6df5a4405">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="SeatBcn-Regular"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{count}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement stretchType="RelativeToTallestObject" x="412" y="0" width="82" height="15" uuid="08353eed-351f-4da5-9ceb-c4b53faf929f">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box leftPadding="0" rightPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font fontName="SeatBcn-Regular"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{PRICE_FORMATTER}.format($F{totalPrize})+" €"]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

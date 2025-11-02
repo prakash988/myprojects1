@@ -1,0 +1,81 @@
+.sdsc-activity-list-widget {
+	.x-panelheader-body-el {
+		.x-text-el {
+			width: 200px;
+			min-width: 200px;
+		}
+
+		.x-component.x-paneltool {
+			left: 12px;
+			width: 36px;
+			height: 36px;
+		}
+	}
+}
+
+.circle-icon-tool-button.x-hovered {
+	border-color: $seat-member-tool-border-color !important;
+
+	.x-icon-el {
+		&::before {
+			color: $seat-member-tool-color !important;
+			content: "\f067" !important;
+			font-family: $font-icon-font-family-solid !important;
+			font-size: 16px;
+		}
+	}
+}
+
+.circle-icon-tool-button {
+	border: 1px solid $seat-member-tool-border-color-over !important;
+	border-radius: 30px;
+
+	.x-icon-el {
+		&::before {
+			color: $seat-member-tool-color !important;
+			content: "\f067" !important;
+			font-family: $font-icon-font-family-solid !important;
+			font-size: 16px;
+		}
+	}
+}
+
+.circle-icon-tool-button-highlight {
+	border: 1px solid $seat-member-tool-border-color-over !important;
+	border-radius: 30px;
+	left: -7px;
+	top: 10px;
+	width: 36px;
+	height: 36px;
+
+	.x-icon-el {
+		&::before {
+			color: $seat-member-tool-color !important;
+			content: "\f061" !important;
+			font-family: $font-icon-font-family-solid !important;
+			font-size: 16px;
+		}
+	}
+}
+
+.circle-icon-tool-button-highlight.x-hovered {
+	border: 1px solid $seat-member-tool-border-color-over !important;
+	border-radius: 30px;
+	left: -7px;
+	top: 10px;
+	width: 36px;
+	height: 36px;
+
+	.x-inner-el {
+		background-color: transparent;
+	}
+
+	.x-icon-el {
+		&::before {
+			color: $seat-member-tool-color !important;
+			content: "\f061" !important;
+			font-family: $font-icon-font-family-solid !important;
+			font-size: 16px;
+		}
+	}
+}

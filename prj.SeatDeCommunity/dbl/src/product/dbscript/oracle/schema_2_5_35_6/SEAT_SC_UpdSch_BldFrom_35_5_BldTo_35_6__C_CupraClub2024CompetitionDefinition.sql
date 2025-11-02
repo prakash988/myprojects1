@@ -1,0 +1,361 @@
+/*
+  This script creates new summer competition "CUPRA CLUB 2024"
+
+  (c) 2024 Baader Computer, Marketa Jarkovska
+*/
+
+/* Change the sort order of previous competitions */
+
+update DSC_COMPETITION
+set SORT_ORDER = SORT_ORDER + 1
+where SORT_ORDER < 100;
+
+
+/* Insert new competition CUPRA CLUB 2024 */
+
+insert into DSC_COMPETITION (
+  COMPETITION_ID,
+  COMPETITION_NAME,
+  COMPETITION_SHORT_NAME,
+  COMPETITION_CODE,
+  COMPETITION_TYPE,
+  DISPLAY_START_DATE,
+  DISPLAY_END_DATE,
+  EVALUATION_START_DATE,
+  EVALUATION_END_DATE,
+  SORT_ORDER,
+  DEPARTMENT_ID
+)
+values (
+  64,
+  'TOP VERKÄUFER 2024 CUPRA',
+  'TOP VK 2024 CUPRA',
+  'CC2024',
+  'C',
+  to_date('2024-01-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2024-01-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2024-01-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2025-01-11 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  1,
+  1
+);
+
+insert into DSC_SALES_COMPETITION (
+  COMPETITION_ID,
+  SALE_REGISTRATION_START_DATE,
+  SALE_REGISTRATION_END_DATE,
+  SELLING_START_DATE,
+  SELLING_END_DATE,
+  SALESMAN_REG_START_DATE,
+  SALESMAN_REG_END_DATE,
+  IS_PRIZE_GENERATION_EXECUTED
+)
+values (
+  64,
+  to_date('2024-01-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2025-01-12 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2024-01-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2024-12-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2024-01-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2025-01-12 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  0
+);
+
+insert into DSC_SALE_EVALUATION_GROUP (
+  SALE_EVALUATION_GROUP_ID,
+  COMPETITION_ID,
+  SALE_EVALUATION_CODE,
+  SALE_EVALUATION_TYPE,
+  SALE_BRAND
+)
+values (
+  64001,
+  64,
+  'CC2024_R',
+  'R',
+  'C'
+);
+
+insert into DSC_SALE_EVALUATION_GROUP (
+  SALE_EVALUATION_GROUP_ID,
+  COMPETITION_ID,
+  SALE_EVALUATION_CODE,
+  SALE_EVALUATION_TYPE,
+  SALE_BRAND
+)
+values (
+  64002,
+  64,
+  'CC2024_W',
+  'W',
+  'C'
+);
+
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  640011,
+  64001,
+  'Gruppe 1 (S)',
+  'EK1',
+  'R',
+  0,
+  58,
+  8,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  640012,
+  64001,
+  'Gruppe 2 (M1)',
+  'EK2',
+  'R',
+  59,
+  117,
+  19,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  640013,
+  64001,
+  'Gruppe 3 (M2)',
+  'EK3',
+  'R',
+  118,
+  235,
+  15,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  640014,
+  64001,
+  'Gruppe 4 (L)',
+  'EK4',
+  'R',
+  236,
+  10000,
+  8,
+  1,
+  1
+);
+
+
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  640021,
+  64002,
+  'Verkäufer Großkunden',
+  'GK',
+  'W',
+  null,
+  null,
+  10,
+  1,
+  1
+);
+
+insert into DSC_SALE_EVALUATION_PERIOD (
+  SALE_EVALUATION_PERIOD_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALE_REGISTRATION_START_DATE,
+  SALE_REGISTRATION_END_DATE,
+  SELLING_START_DATE,
+  SELLING_END_DATE
+)
+values (
+ 6400101,
+ 64001,
+ to_date('2024-01-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+ to_date('2025-01-12 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+ to_date('2024-01-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+ to_date('2024-12-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss')
+ );
+
+
+insert into DSC_SALE_EVALUATION_PERIOD (
+  SALE_EVALUATION_PERIOD_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALE_REGISTRATION_START_DATE,
+  SALE_REGISTRATION_END_DATE,
+  SELLING_START_DATE,
+  SELLING_END_DATE
+)
+values (
+ 6400201,
+ 64002,
+ to_date('2024-01-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+ to_date('2025-01-12 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+ to_date('2024-01-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+ to_date('2024-12-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss')
+);
+
+
+insert into DSC_COMPETITION_SHORTCUT (
+  COMPETITION_SHORTCUT_ID,
+  COMPETITION_ID,
+  COMPETITION_VIEW_TYPE,
+  COMPETITION_SHORTCUT_NAME
+)
+values (
+  33,
+  64,
+  'I',
+  'TOP VK 2024 CUPRA'
+);
+
+
+/* Lottery definition */
+insert into DSC_LOTTERY (
+  LOTTERY_ID,
+  LOTTERY_NAME,
+  LOTTERY_CODE,
+  LOTTERY_TYPE
+)
+values (
+  19,
+  'TOP VERKÄUFER 2024 CUPRA',
+  'CC2024_SML',
+  'S'
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  19001,
+  19,
+  64001
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  19002,
+  19,
+  64002
+);
+
+/*
+  Inserts the extra lottery definition / actions
+*/
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  COINS,
+  LOTTERY_TICKETS
+)
+values (
+  1900101,
+  19001,
+  'C',
+  1,
+  0
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 1900101,
+ 'CC2024_SML_EXTRA_DRAW_R'
+);
+
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  COINS,
+  LOTTERY_TICKETS
+)
+values (
+  1900201,
+  19002,
+  'C',
+  1,
+  0
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 1900201,
+ 'CC2024_SML_EXTRA_DRAW_W'
+);
+
+commit;

@@ -1,0 +1,16 @@
+
+.scr-2023-logo {
+	background: url($imgResourcePath + '/component/competition/scr2023/scr2023header.png') no-repeat left center;
+	background-size: contain !important;
+	height: 0;
+	padding-bottom: 25%;
+}
+
+.scr-2023-text {
+	line-height: 1.7em;
+	font-size: 14px;
+}
+
+.text-dark-grey {
+	color: $seat-competition-color
+}

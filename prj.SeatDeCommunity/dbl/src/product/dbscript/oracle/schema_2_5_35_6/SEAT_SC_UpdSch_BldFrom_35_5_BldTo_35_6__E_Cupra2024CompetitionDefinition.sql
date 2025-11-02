@@ -1,0 +1,314 @@
+/*
+  This script creates new CUPRA WETTBEWERB APRIL 2024 competition
+
+  (c) 2024 Baader Computer, Dagmar Kalabova
+*/
+
+/* Change the sort order of previous competitions */
+
+update DSC_COMPETITION
+set SORT_ORDER = SORT_ORDER + 1
+where SORT_ORDER between 3 and 100;
+
+
+/* Insert new competition CUPRA WETTBEWERB APRIL 2024 */
+
+insert into DSC_COMPETITION (
+  COMPETITION_ID,
+  COMPETITION_NAME,
+  COMPETITION_SHORT_NAME,
+  COMPETITION_CODE,
+  COMPETITION_TYPE,
+  DISPLAY_START_DATE,
+  DISPLAY_END_DATE,
+  EVALUATION_START_DATE,
+  EVALUATION_END_DATE,
+  SORT_ORDER,
+  DEPARTMENT_ID
+)
+values (
+  66,
+  'CUPRA WETTBEWERB APRIL 2024',
+  'WETTBEWERB APRIL',
+  'SCA2024',
+  'S',
+  to_date('2024-04-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2024-10-15 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2024-04-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2024-07-03 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  3,
+  1
+);
+
+insert into DSC_SALES_COMPETITION (
+  COMPETITION_ID,
+  SALE_REGISTRATION_START_DATE,
+  SALE_REGISTRATION_END_DATE,
+  SELLING_START_DATE,
+  SELLING_END_DATE,
+  SALESMAN_REG_START_DATE,
+  SALESMAN_REG_END_DATE,
+  SALE_REPORTING_START_DATE,
+  SALE_REPORTING_END_DATE,
+  IS_PRIZE_GENERATION_EXECUTED
+)
+values (
+  66,
+  to_date('2024-04-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2024-07-03 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2024-04-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2024-06-30 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2024-04-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2024-07-03 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null,
+  0
+);
+
+
+insert into DSC_SALE_EVALUATION_GROUP (
+  SALE_EVALUATION_GROUP_ID,
+  COMPETITION_ID,
+  SALE_EVALUATION_CODE,
+  SALE_EVALUATION_TYPE,
+  SALE_BRAND
+)
+values (
+  66001,
+  66,
+  'SCA2024_R',
+  'R',
+  'C'
+);
+
+insert into DSC_SALE_EVALUATION_GROUP (
+  SALE_EVALUATION_GROUP_ID,
+  COMPETITION_ID,
+  SALE_EVALUATION_CODE,
+  SALE_EVALUATION_TYPE,
+  SALE_BRAND
+)
+values (
+  66002,
+  66,
+  'SCA2024_W',
+  'W',
+  'C'
+);
+
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  660011,
+  66001,
+  'Gruppe 1 (S)',
+  'EK1',
+  'R',
+  0,
+  41,
+  1, /* temp value */
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  660012,
+  66001,
+  'Gruppe 2 (M1)',
+  'EK2',
+  'R',
+  42,
+  82,
+  1, /* temp value */
+  1,
+  1
+);
+
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  660013,
+  66001,
+  'Gruppe 3 (M2)',
+  'EK3',
+  'R',
+  83,
+  164,
+  1, /* temp */
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  660014,
+  66001,
+  'Gruppe 4 (L)',
+  'EK4',
+  'R',
+  165,
+  10999,
+  1, /* temp */
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  660021,
+  66002,
+  'Verk‰ufer Groﬂkunden',
+  'GK',
+  'W',
+  null,
+  null,
+  1, /* temp */
+  1,
+  1
+);
+
+insert into DSC_SALE_EVALUATION_PERIOD (
+  SALE_EVALUATION_PERIOD_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALE_REGISTRATION_START_DATE,
+  SALE_REGISTRATION_END_DATE,
+  SELLING_START_DATE,
+  SELLING_END_DATE,
+  SALE_REPORTING_START_DATE,
+  SALE_REPORTING_END_DATE
+)
+values (
+  6600101,
+  66001,
+  to_date('2024-04-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2024-07-03 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2024-04-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2024-06-30 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null
+);
+
+
+insert into DSC_COMPETITION_SHORTCUT (
+  COMPETITION_SHORTCUT_ID,
+  COMPETITION_ID,
+  COMPETITION_VIEW_TYPE,
+  COMPETITION_SHORTCUT_NAME
+)
+values (
+  35,
+  66,
+  'I',
+  'WETTBEWERB APRIL'
+);
+
+/* Lottery definition */
+insert into DSC_LOTTERY (
+  LOTTERY_ID,
+  LOTTERY_NAME,
+  LOTTERY_CODE,
+  LOTTERY_TYPE
+)
+values (
+  21,
+  'CUPRA 2024', /* overit */
+  'SCA2024_SML',
+  'S'
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  21001,
+  21,
+  66001
+);
+
+/*
+  Inserts the extra lottery definition / actions 
+*/
+/* Ze zadani se zda, ze nejsou zadne extra benefity, overit */
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  COINS,
+  LOTTERY_TICKETS
+)
+values (
+  2100101,
+  21001,
+  'C',/* overit */
+  1,
+  0
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 2100101,
+ 'SCA2024_SML_EXTRA_DRAW_R'
+);
+
+commit;

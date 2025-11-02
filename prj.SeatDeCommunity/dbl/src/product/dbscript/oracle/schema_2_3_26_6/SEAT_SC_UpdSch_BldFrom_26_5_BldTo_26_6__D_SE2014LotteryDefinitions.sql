@@ -1,0 +1,225 @@
+/*
+  This script creates new salesman competition lottery "XXX"
+
+  (c) 2014 Baader Computer, Jiri Pergl
+*/
+
+
+insert into DSC_LOTTERY (
+  LOTTERY_ID,
+  LOTTERY_NAME,
+  LOTTERY_CODE,
+  LOTTERY_TYPE,
+  NO_PRIZE_COUNT
+)
+values (
+  2,
+  'ENJOY THE COMPETITION 2014',
+  'SE2014_SML',
+  'S',
+  5000
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  2001,
+  2,
+  20001
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  2002,
+  2,
+  20002
+);
+
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  LOTTERY_TICKETS
+)
+values (
+  200101,
+  2001,
+  'R',
+  1
+);
+
+insert into DSC_EXTRA_RANKING_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  TOP_SALESMEN_COUNT
+)
+values (
+ 200101,
+ 1
+);
+
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  LOTTERY_TICKETS
+)
+values (
+  200102,
+  2001,
+  'R',
+  1
+);
+
+insert into DSC_EXTRA_RANKING_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  TOP_SALESMEN_COUNT
+)
+values (
+ 200102,
+ 10
+);
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  LOTTERY_TICKETS
+)
+values (
+  200103,
+  2001,
+  'C',
+  1
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 200103,
+ 'SE2014_SML_FREE_R'
+);
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  LOTTERY_TICKETS
+)
+values (
+  200104,
+  2001,
+  'C',
+  1
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 200104,
+ 'SE2014_SML_PRIZE_R'
+);
+
+
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  LOTTERY_TICKETS
+)
+values (
+  200201,
+  2002,
+  'R',
+  1
+);
+
+insert into DSC_EXTRA_RANKING_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  TOP_SALESMEN_COUNT
+)
+values (
+ 200201,
+ 1
+);
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  LOTTERY_TICKETS
+)
+values (
+  200202,
+  2002,
+  'R',
+  1
+);
+
+insert into DSC_EXTRA_RANKING_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  TOP_SALESMEN_COUNT
+)
+values (
+ 200202,
+ 10
+);
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  LOTTERY_TICKETS
+)
+values (
+  200203,
+  2002,
+  'C',
+  1
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 200203,
+ 'SE2014_SML_FREE_W'
+);
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  LOTTERY_TICKETS
+)
+values (
+  200204,
+  2002,
+  'C',
+  1
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 200204,
+ 'SE2014_SML_PRIZE_W'
+);
+
+commit;

@@ -1,0 +1,36 @@
+/*
+  This script creates new CUPRA ATACE 2019 competition
+
+  (c) 2018 Baader Computer, Simon Kohout
+*/
+
+
+update DSC_COMPETITION set
+COMPETITION_NAME='#CUPRASNOW2020',
+COMPETITION_SHORT_NAME='#CUPRASNOW2020',
+EVALUATION_START_DATE=to_date('2019-10-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss') 
+where competition_id=55;
+
+update DSC_SALES_COMPETITION set
+SALE_REGISTRATION_START_DATE=to_date('2019-10-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+SELLING_START_DATE=to_date('2019-10-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+SALESMAN_REG_START_DATE=to_date('2019-10-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss')
+where COMPETITION_ID=55;
+
+update DSC_SALE_EVALUATION_PERIOD set 
+SALE_REGISTRATION_START_DATE=to_date('2019-10-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+SELLING_START_DATE=to_date('2019-10-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss')
+where SALE_EVALUATION_PERIOD_ID=5500101;
+
+update DSC_SALE_EVALUATION_PERIOD set 
+SALE_REGISTRATION_START_DATE=to_date('2019-10-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+SELLING_START_DATE=to_date('2019-10-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss')
+where SALE_EVALUATION_PERIOD_ID=5500201;
+
+update DSC_COMPETITION_SHORTCUT set COMPETITION_SHORTCUT_NAME='#CUPRASNOW2020' where COMPETITION_SHORTCUT_ID=24;
+
+update DSC_LOTTERY set LOTTERY_NAME='#CUPRASNOW2020' where lottery_id=10;
+
+update DSC_SALESMAN_GROUP_DEF set TOP_SALESMEN_COUNT=3 where SALESMAN_GROUP_DEF_ID in (550011,550012,550013,550014,550021);
+
+commit;

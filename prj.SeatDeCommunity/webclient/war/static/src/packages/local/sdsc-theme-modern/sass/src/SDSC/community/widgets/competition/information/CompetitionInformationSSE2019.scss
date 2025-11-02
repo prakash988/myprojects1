@@ -1,0 +1,16 @@
+
+.sse-2019-logo {
+	background: url($imgResourcePath + '/component/competition/sse2019/sse2019header.jpg') no-repeat left center;
+	background-size: contain !important;
+	height: 0;
+	padding-bottom: 25%;
+}
+
+.sse-2019-text {
+	line-height: 1.7em;
+	font-size: 14px;
+}
+
+.text-dark-grey {
+	color: $seat-competition-color
+}

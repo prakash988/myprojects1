@@ -1,0 +1,16 @@
+.x-textareafield.text-area-rounded-border {
+	.x-body-el {
+		border: 1px solid $seat-gallery-dialog-border-color;
+		border-radius: 15px;
+		padding: 5px;
+	}
+
+	.x-underline-el {
+		display: none;
+	}
+}
+
+.batch-image-upload-border.x-container {
+	border: 1px solid $seat-gallery-dialog-border-color;
+	border-radius: 15px;
+}

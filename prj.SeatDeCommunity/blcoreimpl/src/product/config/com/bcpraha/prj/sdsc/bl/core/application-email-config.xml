@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<!-- INITIALIZE MAIL SERVICE -->
+
+	<bean class="com.bcpraha.common.util.mail.BCcMailService" />
+
+	<!-- INITIALIZE SPECIFIC MAIL SERVICE CONFIGURATIONS -->
+
+	<bean id="primaryMailServerConfiguration"
+		class="com.bcpraha.common.common.mail.BCcgdEmailServerConfigurationITO">
+		<property name="enabled" value="${email.primaryServer.enabled}"/>
+		<property name="smtp" value="${email.primaryServer.smtp}"/>
+		<property name="port" value="${email.primaryServer.port}"/>
+		<property name="auth" value="${email.primaryServer.auth}"/>
+		<property name="username" value="${email.primaryServer.username}"/>
+		<property name="password" value="${email.primaryServer.password}"/>
+	</bean>
+
+	<bean id="secondaryMailServerConfiguration"
+		class="com.bcpraha.common.common.mail.BCcgdEmailServerConfigurationITO">
+		<property name="enabled" value="${email.secondaryServer.enabled}"/>
+		<property name="smtp" value="${email.secondaryServer.smtp}"/>
+		<property name="port" value="${email.secondaryServer.port}"/>
+		<property name="auth" value="${email.secondaryServer.auth}"/>
+		<property name="username" value="${email.secondaryServer.username}"/>
+		<property name="password" value="${email.secondaryServer.password}"/>
+	</bean>
+
+	<bean id="abstractEmailConfigurationTemplate"
+		class="com.bcpraha.common.common.mail.BCiEmailConfigurationTemplateITO"
+		abstract="true">
+		<property name="emailServerConfigurationList">
+			<list value-type="com.bcpraha.common.common.mail.BCiEmailServerConfigurationITO">
+				<ref bean="primaryMailServerConfiguration" />
+				<ref bean="secondaryMailServerConfiguration" />
+			</list>
+		</property>
+	</bean>
+
+	<bean id="failedJobNotificationMaiEmailConfigurationTemplate"
+		  class="com.bcpraha.prj.sdsc.bl.common.to.system.BCcgdFailedJobNotificationEmailConfigurationTemplateITO"
+		  parent="abstractEmailConfigurationTemplate">
+		<property name="enabled" value="${email.failedJobNotification.enabled}"/>
+		<property name="toField" value="${email.failedJobNotification.to}"/>
+		<property name="fromField" value="${email.failedJobNotification.from}"/>
+		<property name="subject" value="${email.failedJobNotification.subject}"/>
+		<property name="subjectPostfix" value="${email.failedJobNotification.subjectPostfix}"/>
+		<property name="body" value="${email.failedJobNotification.body}"/>
+	</bean>
+
+	<bean id="forumArticleComplaintEmailConfigurationTemplate"
+		class="com.bcpraha.prj.sdsc.bl.common.to.community.forum.BCcgdForumArticleComplaintEmailConfigurationTemplateITO"
+		parent="abstractEmailConfigurationTemplate">
+		<property name="enabled" value="${email.forumArticleComplaint.enabled}"/>
+		<property name="toField" value="${email.forumArticleComplaint.to}"/>
+		<property name="subject" value="${email.forumArticleComplaint.subject}"/>
+		<property name="subjectPostfix" value="${email.forumArticleComplaint.subjectPostfix}"/>
+		<property name="body" value="${email.forumArticleComplaint.body}"/>
+	</bean>
+
+	<bean id="galleryMediaComplaintEmailConfigurationTemplate"
+		  class="com.bcpraha.prj.sdsc.bl.common.to.community.gallery.BCcgdGalleryMediaComplaintEmailConfigurationTemplateITO"
+		  parent="abstractEmailConfigurationTemplate">
+		<property name="enabled" value="${email.galleryMediaComplaint.enabled}"/>
+		<property name="toField" value="${email.galleryMediaComplaint.to}"/>
+		<property name="subject" value="${email.galleryMediaComplaint.subject}"/>
+		<property name="subjectPostfix" value="${email.galleryMediaComplaint.subjectPostfix}"/>
+		<property name="body" value="${email.galleryMediaComplaint.body}"/>
+	</bean>
+
+	<bean id="communityEmailConfigurationTemplate"
+		class="com.bcpraha.prj.sdsc.bl.common.to.community.common.BCcgdCommunityNotificationEmailConfigurationTemplateITO"
+		parent="abstractEmailConfigurationTemplate">
+		<property name="enabled" value="${email.communityNotification.enabled}"/>
+		<property name="noArticleHtmlTemplatePath" value="${email.communityNotification.noArticleHtmlTemplatePath}"/>
+		<property name="htmlTemplatePath" value="${email.communityNotification.htmlTemplatePath}"/>
+		<property name="topicHtmlTemplatePath" value="${email.communityNotification.topicHtmlTemplatePath}"/>
+		<property name="toField" value="${email.communityNotification.to}"/>
+		<property name="bccField" value="${email.communityNotification.bcc}"/>
+		<property name="fromField" value="${email.communityNotification.from}"/>
+		<property name="subject" value="${email.communityNotification.subject}"/>
+		<property name="subjectPostfix" value="${email.communityNotification.subjectPostfix}"/>
+		<property name="body" value="${email.communityNotification.body}"/>
+		<property name="contentType" value="${email.communityNotification.contentType}"/>
+	</bean>
+
+	<bean id="communityStatisticsNotificationEmailConfigurationTemplate"
+		class="com.bcpraha.prj.sdsc.bl.common.to.community.statistics.BCcgdCommunityStatisticsNotificationEmailConfigurationTemplateITO"
+		parent="abstractEmailConfigurationTemplate">
+		<property name="enabled" value="${email.communityWeeklyNotification.enabled}"/>
+		<property name="htmlTemplatePath" value="${email.communityWeeklyNotification.htmlTemplatePath}"/>
+		<property name="toField" value="${email.communityWeeklyNotification.to}"/>
+		<property name="bccField" value="${email.communityWeeklyNotification.bcc}"/>
+		<property name="fromField" value="${email.communityWeeklyNotification.from}"/>
+		<property name="subject" value="${email.communityWeeklyNotification.subject}"/>
+		<property name="subjectPostfix" value="${email.communityWeeklyNotification.subjectPostfix}"/>
+		<property name="body" value="${email.communityWeeklyNotification.body}"/>
+		<property name="contentType" value="${email.communityWeeklyNotification.contentType}"/>
+	</bean>
+
+	<bean id="abstractMemberNotificationEmailConfigurationTemplate"
+		class="com.bcpraha.prj.sdsc.bl.common.to.community.member.BCcgdMemberNotificationEmailConfigurationTemplateITO"
+		parent="abstractEmailConfigurationTemplate" abstract="true">
+		<property name="contentType" value="${email.memberNotification.contentType}"/>
+		<property name="toField" value="${email.memberNotification.to}"/>
+		<property name="fromField" value="${email.memberNotification.from}"/>
+		<property name="activityHeader" value="${email.memberNotification.activityHeader}"/>
+		<property name="activityTemplate" value="${email.memberNotification.activityTemplate}"/>
+		<property name="contactHeader" value="${email.memberNotification.contactHeader}"/>
+		<property name="incomingRequestTemplate" value="${email.memberNotification.incomingRequestTemplate}"/>
+		<property name="outgoingRequestTemplate" value="${email.memberNotification.outgoingRequestTemplate}"/>
+		<property name="acceptedIncomingRequestTemplate" value="${email.memberNotification.acceptedIncomingRequestTemplate}"/>
+		<property name="acceptedOutgoingRequestTemplate" value="${email.memberNotification.acceptedOutgoingRequestTemplate}"/>
+		<property name="declinedIncomingRequestTemplate" value="${email.memberNotification.declinedIncomingRequestTemplate}"/>
+		<property name="declinedOutgoingRequestTemplate" value="${email.memberNotification.declinedOutgoingRequestTemplate}"/>
+	</bean>
+
+	<bean id="memberDailyNotificationEmailConfigurationTemplate"
+		class="com.bcpraha.prj.sdsc.bl.common.to.community.member.BCcgdMemberDailyNotificationEmailConfigurationTemplateITO"
+		parent="abstractMemberNotificationEmailConfigurationTemplate">
+		<property name="enabled" value="${email.memberDailyNotification.enabled}"/>
+		<property name="htmlTemplatePath" value="${email.memberDailyNotification.htmlTemplatePath}"/>
+		<property name="subject" value="${email.memberDailyNotification.subject}"/>
+		<property name="subjectPostfix" value="${email.memberDailyNotification.subjectPostfix}"/>
+		<property name="body" value="${email.memberDailyNotification.body}"/>
+	</bean>
+
+	<bean id="memberWeeklyNotificationEmailConfigurationTemplate"
+		class="com.bcpraha.prj.sdsc.bl.common.to.community.member.BCcgdMemberWeeklyNotificationEmailConfigurationTemplateITO"
+		parent="abstractMemberNotificationEmailConfigurationTemplate">
+		<property name="enabled" value="${email.memberWeeklyNotification.enabled}"/>
+		<property name="htmlTemplatePath" value="${email.memberWeeklyNotification.htmlTemplatePath}"/>
+		<property name="subject" value="${email.memberWeeklyNotification.subject}"/>
+		<property name="subjectPostfix" value="${email.memberWeeklyNotification.subjectPostfix}"/>
+		<property name="body" value="${email.memberWeeklyNotification.body}"/>
+	</bean>
+
+	<bean id="memberMonthlyNotificationEmailConfigurationTemplate"
+		class="com.bcpraha.prj.sdsc.bl.common.to.community.member.BCcgdMemberMonthlyNotificationEmailConfigurationTemplateITO"
+		parent="abstractMemberNotificationEmailConfigurationTemplate">
+		<property name="enabled" value="${email.memberMonthlyNotification.enabled}"/>
+		<property name="htmlTemplatePath" value="${email.memberMonthlyNotification.htmlTemplatePath}"/>
+		<property name="subject" value="${email.memberMonthlyNotification.subject}"/>
+		<property name="subjectPostfix" value="${email.memberMonthlyNotification.subjectPostfix}"/>
+		<property name="body" value="${email.memberMonthlyNotification.body}"/>
+	</bean>
+
+	<bean id="wonPrizeNotificationEmailConfigurationTemplate"
+		  class="com.bcpraha.prj.sdsc.bl.common.to.prize.BCcgdWonPrizeNotificationEmailConfigurationTemplateITO"
+		  parent="abstractEmailConfigurationTemplate">
+		<property name="enabled" value="${email.wonPrizeNotification.enabled}"/>
+		<property name="contentType" value="${email.wonPrizeNotification.contentType}"/>
+		<property name="toField" value="${email.wonPrizeNotification.to}"/>
+		<property name="fromField" value="${email.wonPrizeNotification.from}"/>
+		<property name="htmlTemplatePath" value="${email.wonPrizeNotification.htmlTemplatePath}"/>
+		<property name="subject" value="${email.wonPrizeNotification.subject}"/>
+		<property name="subjectPostfix" value="${email.wonPrizeNotification.subjectPostfix}"/>
+		<property name="body" value="${email.wonPrizeNotification.body}"/>
+	</bean>
+
+	<bean id="prizeRefusalDeadlineNotificationEmailConfigurationTemplate"
+		  class="com.bcpraha.prj.sdsc.bl.common.to.prize.BCcgdPrizeRefusalDeadlineNotificationEmailConfigurationTemplateITO"
+		  parent="abstractEmailConfigurationTemplate">
+		<property name="enabled" value="${email.prizeRefusalDeadlineNotification.enabled}"/>
+		<property name="contentType" value="${email.prizeRefusalDeadlineNotification.contentType}"/>
+		<property name="toField" value="${email.prizeRefusalDeadlineNotification.to}"/>
+		<property name="fromField" value="${email.prizeRefusalDeadlineNotification.from}"/>
+		<property name="htmlTemplatePath" value="${email.prizeRefusalDeadlineNotification.htmlTemplatePath}"/>
+		<property name="subject" value="${email.prizeRefusalDeadlineNotification.subject}"/>
+		<property name="subjectPostfix" value="${email.prizeRefusalDeadlineNotification.subjectPostfix}"/>
+		<property name="body" value="${email.prizeRefusalDeadlineNotification.body}"/>
+	</bean>
+
+</beans>

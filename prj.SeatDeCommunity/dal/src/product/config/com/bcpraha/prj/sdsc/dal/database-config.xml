@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	   xmlns:util="http://www.springframework.org/schema/util"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util.xsd">
+
+	<!-- DEFAULT CONFIGS -->
+	<import
+		resource="classpath:/com/bcpraha/common/spring/orm/default-database-config.xml"/>
+
+	<!-- Copy Spring placeholder value to System props (necessary for infinispan.xml) -->
+	<bean id="systemProps"
+		  class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetObject" value="#{@systemProperties}"/>
+		<property name="targetMethod" value="putAll"/>
+		<property name="arguments">
+			<util:properties>
+				<prop key="infinispan.db.jdbcUrl">${db.jdbcUrl}</prop>
+				<prop key="infinispan.db.user">${db.user}</prop>
+				<prop key="infinispan.db.password">${db.password}</prop>
+				<prop key="infinispan.db.driverClass">${db.driverClass}</prop>
+				<prop key="infinispan.db.clusterName">${db.jGroupClusterName}</prop>
+			</util:properties>
+		</property>
+	</bean>
+
+	<context:component-scan base-package="com.bcpraha.prj.sdsc.dal"/>
+
+	<bean name="sdscDataSource" parent="abstractDataSource">
+		<property name="statementCacheNumDeferredCloseThreads" value="1"/>
+	</bean>
+
+	<bean id="sdscCommonInterceptorId" class="com.bcpraha.prj.sdsc.dal.eo.common.BCcCommonInterceptor"/>
+
+	<bean name="sessionFactoryBeanId"
+		  class="org.springframework.orm.hibernate5.LocalSessionFactoryBean"
+		  parent="defaultSessionFactoryBeanId">
+		<property name="dataSource" ref="sdscDataSource"/>
+		<property name="packagesToScan">
+			<list merge="true">
+				<value>com.bcpraha.prj.sdsc.dal.eo</value>
+			</list>
+		</property>
+		<property name="mappingResources">
+			<list merge="true">
+			</list>
+		</property>
+		<property name="hibernateProperties">
+			<props merge="true">
+				<prop key="hibernate.show_sql">false</prop>
+				<prop key="hibernate.format_sql">true</prop>
+				<prop key="hibernate.hql.bulk_id_strategy">org.hibernate.hql.spi.id.inline.InlineIdsInClauseBulkIdStrategy</prop>
+
+				<!-- Hibernate search -->
+				<!--<prop key="hibernate.search.default.directory_provider">filesystem</prop> -->
+				<!--<prop key="hibernate.search.default.indexBase">var/lucene/indexes</prop> -->
+				<prop key="hibernate.search.default.directory_provider">infinispan</prop>
+				<prop key="hibernate.search.infinispan.configuration_resourcename">
+					com/bcpraha/prj/sdsc/dal/${db.infinispanConfigurationName}
+				</prop>
+				<prop key="hibernate.search.default.locking_cachename">LUCANE_INDEXES_LOCKING</prop>
+				<prop key="hibernate.search.default.data_cachename">LUCANE_INDEXES_DATA</prop>
+				<prop key="hibernate.search.default.metadata_cachename">LUCANE_INDEXES_METADATA</prop>
+				<prop key="hibernate.search.default.chunk_size">100000</prop>
+
+				<prop key="hibernate.search.default.worker.backend">${db.hibernateSearchBackend}</prop>
+				<prop key="hibernate.search.services.jgroups.clusterName">${db.jGroupClusterName}</prop>
+				<!-- Avoid LockObtainFailedException when a new master is elected: https://forum.hibernate.org/viewtopic.php?f=9&t=1035437#p2484259 -->
+				<prop key="hibernate.search.default.exclusive_index_use">false</prop>
+
+			</props>
+		</property>
+		<property name="entityInterceptor" ref="sdscCommonInterceptorId"/>
+	</bean>
+
+	<!-- Map for BCcCommonEntityObjectBeanValidator with types that should be checked -->
+	<util:map id="typeMap">
+		<entry key="java.util.Date" value="com.bcpraha.common.hibernate.type.BCcDateTimeUserType"/>
+		<entry key="com.bcpraha.common.common.datamng.BCcDataId" value="com.bcpraha.prj.sdsc.dal.common.BCcCommonDataIdUserType"/>
+	</util:map>
+
+	<bean class="com.bcpraha.common.spring.orm.hibernate.BCcEntityObjectFieldValidator">
+		<property name="typeMap" ref="typeMap"/>
+	</bean>
+
+</beans>

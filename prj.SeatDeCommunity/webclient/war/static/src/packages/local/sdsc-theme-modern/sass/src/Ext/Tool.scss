@@ -1,0 +1,26 @@
+//--------------------------------
+// SEAT Community - Tools
+
+.#{$prefix}tool-type-comment-plus {
+	@include icon($tool-ellipsis-comment-plus-icon);
+}
+
+.#{$prefix}tool-type-ellipsis-h {
+	@include icon($tool-ellipsis-h-icon);
+}
+
+.#{$prefix}tool-type-ellipsis-v {
+	@include icon($tool-ellipsis-v-icon);
+}
+
+.#{$prefix}tool-type-link {
+	@include icon($tool-link-icon);
+}
+
+.#{$prefix}tool-type-file {
+	@include icon($tool-file-icon);
+}
+
+.#{$prefix}tool-type-delete {
+	@include icon($tool-delete-icon);
+}

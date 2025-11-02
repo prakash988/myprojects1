@@ -1,0 +1,261 @@
+/*
+  This script creates new summer competition "New Ibiza"
+
+  (c) 2017 Baader Computer, Simon Kohout
+*/
+
+/* Change the sort order of previous competitions */
+
+update DSC_COMPETITION
+set SORT_ORDER = SORT_ORDER + 1
+where SORT_ORDER between 2 and 100;
+
+
+/* Insert new competition ARONA & IBIZA CHALLANGE 2017 */
+
+insert into DSC_COMPETITION (
+  COMPETITION_ID,
+  COMPETITION_NAME,
+  COMPETITION_SHORT_NAME,
+  COMPETITION_CODE,
+  COMPETITION_TYPE,
+  DISPLAY_START_DATE,
+  DISPLAY_END_DATE,
+  EVALUATION_START_DATE,
+  EVALUATION_END_DATE,
+  SORT_ORDER
+)
+values (
+  50,
+  'ARONA ' || chr(38) || ' IBIZA CHALLENGE',
+  'ARONA ' || chr(38) || ' IBIZA CHALLENGE',
+  'SIA2017',
+  'S',
+  to_date('2017-09-12 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2017-12-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2017-09-12 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2017-12-11 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  2
+);
+
+insert into DSC_SALES_COMPETITION (
+  COMPETITION_ID,
+  SALE_REGISTRATION_START_DATE,
+  SALE_REGISTRATION_END_DATE,
+  SELLING_START_DATE,
+  SELLING_END_DATE,
+  SALESMAN_REG_START_DATE,
+  SALESMAN_REG_END_DATE,
+  SALE_REPORTING_START_DATE,
+  SALE_REPORTING_END_DATE
+)
+values (
+  50,
+  to_date('2017-09-12 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2017-12-09 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2017-09-12 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2017-12-09 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2017-09-12 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2017-12-09 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null
+);
+
+
+insert into DSC_SALE_EVALUATION_GROUP (
+  SALE_EVALUATION_GROUP_ID,
+  COMPETITION_ID,
+  SALE_EVALUATION_CODE,
+  SALE_EVALUATION_TYPE
+)
+values (
+  50001,
+  50,
+  'SIA2017_R',
+  'R'
+);
+
+insert into DSC_SALE_EVALUATION_GROUP (
+  SALE_EVALUATION_GROUP_ID,
+  COMPETITION_ID,
+  SALE_EVALUATION_CODE,
+  SALE_EVALUATION_TYPE
+)
+values (
+  50002,
+  50,
+  'SIA2017_W',
+  'W'
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  500011,
+  50001,
+  'VK Einzelkunden – Gruppe 1',
+  'EK1',
+  'R',
+  0,
+  99,
+  3,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  500012,
+  50001,
+  'VK Einzelkunden – Gruppe 2',
+  'EK2',
+  'R',
+  100,
+  499,
+  3,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  500013,
+  50001,
+  'VK Einzelkunden – Gruppe 3',
+  'EK3',
+  'R',
+  500,
+  999,
+  3,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  500014,
+  50001,
+  'VK Einzelkunden – Gruppe 4',
+  'EK4',
+  'R',
+  1000,
+  99999,
+  3,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  500021,
+  50002,
+  'VK Einzelkunden – Gruppe 5',
+  'GK',
+  'W',
+  null,
+  null,
+  3,
+  1,
+  1
+);
+
+
+
+insert into DSC_SALE_EVALUATION_PERIOD (
+  SALE_EVALUATION_PERIOD_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALE_REGISTRATION_START_DATE,
+  SALE_REGISTRATION_END_DATE,
+  SELLING_START_DATE,
+  SELLING_END_DATE,
+  SALE_REPORTING_START_DATE,
+  SALE_REPORTING_END_DATE
+)
+values (
+  5000101,
+  50001,
+  to_date('2017-09-12 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2017-12-09 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2017-09-12 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2017-12-09 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null
+);
+
+insert into DSC_SALE_EVALUATION_PERIOD (
+  SALE_EVALUATION_PERIOD_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALE_REGISTRATION_START_DATE,
+  SALE_REGISTRATION_END_DATE,
+  SELLING_START_DATE,
+  SELLING_END_DATE,
+  SALE_REPORTING_START_DATE,
+  SALE_REPORTING_END_DATE
+)
+values (
+  5000201,
+  50002,
+  to_date('2017-09-12 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2017-12-09 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2017-09-12 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2017-12-09 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null
+);
+
+
+commit;

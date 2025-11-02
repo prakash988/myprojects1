@@ -1,0 +1,1 @@
+alter table DSC_TROPHY_EVALUATION modify LOTTERY_TICKETS Number(4,0);

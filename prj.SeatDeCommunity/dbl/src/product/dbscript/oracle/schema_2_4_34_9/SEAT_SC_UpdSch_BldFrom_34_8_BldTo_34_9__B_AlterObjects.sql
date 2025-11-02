@@ -1,0 +1,238 @@
+/*
+  Alter objects
+
+  (c) 2019 Baader Computer, Roman Kunovsky
+*/
+
+
+CREATE FUNCTION resolveDisplayName(aFirstName VarChar2, 
+aLastName VarChar2)
+RETURN VarChar2
+IS 
+  locName VarChar2(100);
+begin
+
+  if ((aFirstName is null) and (aLastName is null)) then
+    return null;
+  end if;
+  
+  locName := trim(aFirstName);
+  
+  if (locName is not null) then
+    locName := locName || ' ';
+  end if;
+  locName := locName || trim(aLastName);
+  locName := trim(locName);
+  
+  return locName;
+end;
+/
+
+CREATE VIEW V_USER_FOR_GRID
+  (USER_ID,
+MEMBER_ID,
+USER_STATE,
+DISPLAY_NAME,
+SALESMAN_NUMBER,
+DEALER_NUMBER,
+DISTRICT_NAME,
+REGION_NAME,
+REGISTATION_DATE,
+LAST_LOGIN_DATE)
+
+ AS
+  select 
+  u.USER_ID as USER_ID,
+  m.MEMBER_ID as MEMBER_ID,
+  u.STATE as USER_STATE,
+  resolveDisplayName(u.FIRST_NAME, u.LAST_NAME) as DISPLAY_NAME,
+  du.SALESMAN_NUMBER as SALESMAN_NUMBER,
+  d.DEALER_NUMBER as DEALER_NUMBER,
+  di.DISTRICT_NAME,
+  r.REGION_NAME,
+  coalesce(m.CREATE_DATE, s.CREATE_DATE) as REGISTATION_DATE,
+  (select max(us.LOGIN_DATE) from DSY_USER_SESSION us where us.USER_ID = u.USER_ID) as LAST_LOGIN_DATE
+
+from DSY_USER u 
+     left outer join DCM_MEMBER m on (m.USER_ID = u.USER_ID)
+     left outer join V_ESR_DWH_USER du on (du.PORTAL_USER_ID = u.PORTAL_USER_ID)
+     left outer join DSY_SALESMAN s on (s.SALESMAN_ID = u.USER_ID)
+     left outer join LSC_AGREEMENT a on (a.COMPETITION_GROUP_TYPE = 'S' and a.ACTIVE = 1)
+     left outer join DSC_USER_AGREEMENT ug on (ug.USER_ID = u.USER_ID and ug.AGREEMENT_ID = a.AGREEMENT_ID)
+     left outer join DSY_DEALER d on (d.DEALER_ID = s.DEALER_ID)
+     left outer join DSY_DISTRICT di on (di.DISTRICT_ID = d.DISTRICT_ID) 
+     left outer join DSY_REGION r on (r.REGION_ID = di.REGION_ID);
+
+/
+
+
+CREATE OR REPLACE VIEW V_SALESMAN_RANKING_FOR_GRID
+  (POSITION,
+COMPETITION_ID,
+COMPETITION_NAME,
+SALE_EVALUATION_GROUP_ID,
+SALESMAN_GROUP_DEF_ID,
+SALESMAN_GROUP_NAME,
+SALESMAN_ID,
+MEMBER_ID,
+PORTAL_USER_ID,
+FIRST_NAME,
+LAST_NAME,
+USER_STATE,
+SALESMAN_STATUS,
+IS_AGREEMENT_ACCEPTED,
+DEALER_NUMBER,
+DEALER_NAME,
+DEALER_STREET,
+DEALER_CITY,
+DEALER_ZIP,
+IS_A_DEALER,
+DISTRICT_ID,
+DISTRICT_NAME,
+REGION_ID,
+REGION_NAME,
+SALES_COUNT,
+SALES_POINTS,
+SALES_COINS,
+TOTAL_UPE,
+TROPHY_POINTS,
+TROPHY_COINS,
+TOTAL_POINTS,
+TOTAL_COINS)
+ AS
+  select 
+  rl.POSITION,
+  rl.COMPETITION_ID,
+  rl.COMPETITION_NAME,
+  rl.SALE_EVALUATION_GROUP_ID,
+  rl.SALESMAN_GROUP_DEF_ID,
+  rl.SALESMAN_GROUP_NAME,
+  rl.SALESMAN_ID,
+  rl.MEMBER_ID,
+  rl.PORTAL_USER_ID,
+  rl.FIRST_NAME,
+  rl.LAST_NAME,
+  rl.USER_STATE,
+  rl.SALESMAN_STATUS,
+  rl.IS_AGREEMENT_ACCEPTED,
+  rl.DEALER_NUMBER,
+  rl.DEALER_NAME,
+  rl.DEALER_STREET,
+  rl.DEALER_CITY,
+  rl.DEALER_ZIP,
+  rl.IS_A_DEALER,
+  rl.DISTRICT_ID,
+  rl.DISTRICT_NAME,
+  rl.REGION_ID,
+  rl.REGION_NAME,
+  rl.SALES_COUNT,
+  rl.SALES_POINTS,
+  rl.SALES_COINS,
+  rl.TOTAL_UPE,
+  rl.TROPHY_POINTS,
+  rl.TROPHY_COINS,
+  rl.TOTAL_POINTS,
+  rl.TOTAL_COINS
+  
+from (select 
+  RANK() OVER (PARTITION BY sgd.SALESMAN_GROUP_DEF_ID ORDER BY coalesce(sed.POINTS, 0) + coalesce(ted.POINTS, 0) desc, coalesce(sed.SALES_COUNT, 0) desc, coalesce(sed.COINS, 0) + coalesce(ted.COINS, 0) desc, coalesce(sed.UPE, 0) desc) as POSITION, 
+  c.COMPETITION_ID,
+  c.COMPETITION_NAME,
+  seg.SALE_EVALUATION_GROUP_ID,
+  sgd.SALESMAN_GROUP_DEF_ID,
+  sgd.SALESMAN_GROUP_NAME,
+  s.SALESMAN_ID,
+  m.MEMBER_ID,
+  u.PORTAL_USER_ID,
+  u.FIRST_NAME,
+  u.LAST_NAME,
+  u.STATE as USER_STATE,
+  s.SALESMAN_STATUS,
+  case when ug.USER_AGREEMENT_ID is not null then 1 else 0 end as IS_AGREEMENT_ACCEPTED,
+  d.DEALER_NUMBER,
+  d.DEALER_NAME,
+  d.STREET as DEALER_STREET,
+  d.CITY as DEALER_CITY,
+  d.ZIP as DEALER_ZIP,
+  d.IS_A_DEALER as IS_A_DEALER,
+  di.DISTRICT_ID,
+  di.DISTRICT_NAME,
+  r.REGION_ID,
+  r.REGION_NAME,
+  coalesce(sed.SALES_COUNT, 0) as SALES_COUNT,
+  coalesce(sed.POINTS, 0) as SALES_POINTS,
+  coalesce(sed.COINS, 0) as SALES_COINS,
+  coalesce(sed.UPE, 0) as TOTAL_UPE,
+  coalesce(ted.POINTS, 0) as TROPHY_POINTS,
+  coalesce(ted.COINS, 0) as TROPHY_COINS,
+  coalesce(sed.POINTS, 0) + coalesce(ted.POINTS, 0) as TOTAL_POINTS,
+  coalesce(sed.COINS, 0) + coalesce(ted.COINS, 0) as TOTAL_COINS
+  
+from DSC_COMPETITION c
+     join DSC_SALE_EVALUATION_GROUP seg on (seg.COMPETITION_ID = c.COMPETITION_ID)
+     join DSC_SALESMAN_GROUP_DEF sgd on (sgd.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID)
+     join DSC_SALESMAN_GROUP sg on (sg.SALESMAN_GROUP_DEF_ID = sgd.SALESMAN_GROUP_DEF_ID)
+     join DSY_SALESMAN s on (s.SALESMAN_ID = sg.SALESMAN_ID)
+     join DSY_USER u on (u.USER_ID = s.SALESMAN_ID)
+     left outer join LSC_AGREEMENT a on (a.COMPETITION_GROUP_TYPE = 'S' and a.ACTIVE = 1)
+     left outer join DSC_USER_AGREEMENT ug on (ug.USER_ID = u.USER_ID and ug.AGREEMENT_ID = a.AGREEMENT_ID)
+     left outer join DCM_MEMBER m on (m.USER_ID = u.USER_ID)
+     join DSY_DEALER d on (d.DEALER_ID = s.DEALER_ID)
+     join DSY_DISTRICT di on (di.DISTRICT_ID = d.DISTRICT_ID) 
+     join DSY_REGION r on (r.REGION_ID = di.REGION_ID)
+     left outer join (
+       select se.SALE_EVALUATION_GROUP_ID, sr.SALESMAN_ID, count(*) as SALES_COUNT, sum(se.POINTS) as POINTS, sum(se.COINS) as COINS, sum(coalesce(sr.INVOICE_UPE, sr.CATALOG_UPE)) as UPE
+       from DSC_SALE_EVALUATION se
+            join DSC_SALE_REGISTRATION sr on (sr.SALE_REGISTRATION_ID = se.SALE_REGISTRATION_ID) 
+       group by se.SALE_EVALUATION_GROUP_ID, sr.SALESMAN_ID    
+     ) sed on (sed.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID and sed.SALESMAN_ID = s.SALESMAN_ID)
+     left outer join (
+       select tseg.SALE_EVALUATION_GROUP_ID, te.SALESMAN_ID, sum(te.POINTS) as POINTS, sum(te.COINS) as COINS
+       from DSC_TROPHY_EVALUATION te
+            join DSC_TROPHY_SE_GROUP tseg on (tseg.TROPHY_SE_GROUP_ID = te.TROPHY_SE_GROUP_ID) 
+       group by tseg.SALE_EVALUATION_GROUP_ID, te.SALESMAN_ID    
+     ) ted on (ted.SALE_EVALUATION_GROUP_ID = seg.SALE_EVALUATION_GROUP_ID and ted.SALESMAN_ID = s.SALESMAN_ID)) rl
+     
+/
+
+
+
+CREATE OR REPLACE VIEW V_SALE_REGISTRATION_FOR_GRID
+  (SALE_REGISTRATION_ID,
+SALESMAN_ID, 
+CAR_TYPE,
+YEAR,
+COMMISSION_NUMBER,
+COMMISSION_YEAR,
+VIN,
+REGISTRATION_DATE,
+CUSTOMER_NAME,
+CUSTOMER_CATEGORY,
+CAR_MODEL_CODE,
+CAR_MODEL_NAME,
+CAR_LINE_NAME,
+SELLING_DATE,
+SALE_REPORTING_DATE,
+UPE)
+ AS
+  select
+  sr.SALE_REGISTRATION_ID as SALE_REGISTRATION_ID,
+  sr.SALESMAN_ID as SALESMAN_ID, 
+  sr.CAR_TYPE as CAR_TYPE,   
+  extract(YEAR from coalesce(sr.SELLING_DATE, sr.REGISTRATION_DATE)) as YEAR,
+  sr.COMMISSION_NUMBER as COMMISSION_NUMBER,
+  sr.COMMISSION_YEAR as COMMISSION_YEAR,
+  sr.VIN as VIN,
+  sr.REGISTRATION_DATE as REGISTRATION_DATE,
+  sr.CUSTOMER_NAME1 as CUSTOMER_NAME,
+  sr.CUSTOMER_CATEGORY as CUSTOMER_CATEGORY,
+  sr.CAR_MODEL_CODE as CAR_MODEL_CODE,
+  sr.CAR_MODEL_NAME as CAR_MODEL_NAME,
+  sr.CAR_LINE_NAME as CAR_LINE_NAME,
+  sr.SELLING_DATE as SELLING_DATE,
+  sr.SALE_REPORTING_DATE as SALE_REPORTING_DATE,
+  coalesce(sr.INVOICE_UPE, sr.CATALOG_UPE) as UPE
+
+from DSC_SALE_REGISTRATION sr
+/
+

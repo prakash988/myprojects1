@@ -1,0 +1,37 @@
+.VALID_WITHOUT_ASSIGNED_POINTS {
+	@extend .x-fas;
+	@extend .fa-exclamation-triangle;
+	color: #c2a90f;
+	font-size: 17px;
+}
+
+.INVALID {
+	@extend .x-fas;
+	@extend .fa-exclamation-circle;
+	color: red;
+	font-size: 17px;
+}
+
+.VALID_WITH_ASSIGNED_POINTS {
+	@extend .x-fas;
+	@extend .fa-check-circle;
+	color: green;
+	font-size: 17px;
+}
+
+.NOT_RELEVANT {
+	@extend .x-fas;
+	@extend .fa-check-circle;
+	color: grey;
+	font-size: 17px;
+}
+
+.dialog-scrollable {
+	.x-panel-body-el {
+		background-color: white;
+	}
+
+	.x-dialog-body-el {
+		overflow-y: auto !important;
+	}
+}

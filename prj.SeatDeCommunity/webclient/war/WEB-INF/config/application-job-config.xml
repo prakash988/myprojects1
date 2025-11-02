@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<import
+		resource="classpath:/com/bcpraha/common/spring/web/default-application-persistable-job-config.xml"/>
+
+	<!-- JOB DEFINITIONS -->
+
+
+	<!-- DB clean -->
+	<bean id="cleanDatabaseJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"
+		  parent="abstractJobDetail">
+
+		<property name="name" value="cleanDatabaseJob"/>
+		<property name="description" value="${job.cleanDatabaseJob.jobDescription}"/>
+
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.cleanDatabaseJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnUserRole).${job.cleanDatabaseJob.jobUserRole}}"/>
+				<entry key="jobMandant" value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnMandant).${job.cleanDatabaseJob.jobMandant}}"/>
+				<entry key="temporaryDataMaxAge" value="${job.cleanDatabaseJob.tempDataMaxAge}"/>
+				<entry key="innerJobClassName" value="com.bcpraha.prj.sdsc.bl.facade.system.job.BCcCleanDatabaseJob"/>
+
+			</map>
+		</property>
+
+	</bean>
+
+	<bean id="cleanDatabaseJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="cleanDatabaseJobTrigger"/>
+		<property name="jobDetail" ref="cleanDatabaseJobDetail"/>
+		<property name="cronExpression" value="${job.cleanDatabaseJob.cronExpression}"/>
+	</bean>
+
+	<!-- Daily community notifications -->
+
+	<bean id="communityDailyNotificationJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"
+		  parent="abstractJobDetail">
+
+		<property name="name" value="communityDailyNotificationJob"/>
+		<property name="description" value="${job.communityDailyNotificationJob.jobDescription}"/>
+
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.communityDailyNotificationJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnUserRole).${job.communityDailyNotificationJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnMandant).${job.communityDailyNotificationJob.jobMandant}}"/>
+				<entry key="innerJobClassName" value="com.bcpraha.prj.sdsc.bl.facade.community.job.BCcCommunityDailyNotificationJob"/>
+
+			</map>
+		</property>
+	</bean>
+
+	<bean id="communityDailyNotificationJobTrigger"
+		  class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="communityDailyNotificationJobTrigger"/>
+		<property name="jobDetail" ref="communityDailyNotificationJobDetail"/>
+		<property name="cronExpression" value="${job.communityDailyNotificationJob.cronExpression}"/>
+	</bean>
+
+	<!-- Weekday community notifications -->
+
+	<bean id="communityWeekdayNotificationJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"
+		  parent="abstractJobDetail">
+
+		<property name="name" value="communityWeekdayNotificationJob"/>
+		<property name="description" value="${job.communityWeekdayNotificationJob.jobDescription}"/>
+
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.communityWeekdayNotificationJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnUserRole).${job.communityWeekdayNotificationJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnMandant).${job.communityWeekdayNotificationJob.jobMandant}}"/>
+				<entry key="innerJobClassName" value="com.bcpraha.prj.sdsc.bl.facade.community.job.BCcCommunityWeekdayNotificationJob"/>
+
+			</map>
+		</property>
+	</bean>
+
+	<bean id="communityWeekdayNotificationJobTrigger"
+		  class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="communityWeekdayNotificationJobTrigger"/>
+		<property name="jobDetail" ref="communityWeekdayNotificationJobDetail"/>
+		<property name="cronExpression" value="${job.communityWeekdayNotificationJob.cronExpression}"/>
+	</bean>
+
+	<!-- Weekly community notifications -->
+
+	<bean id="communityWeeklyNotificationJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"
+		  parent="abstractJobDetail">
+
+		<property name="name" value="communityWeeklyNotificationJob"/>
+		<property name="description" value="${job.communityWeeklyNotificationJob.jobDescription}"/>
+
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.communityWeeklyNotificationJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnUserRole).${job.communityWeeklyNotificationJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnMandant).${job.communityWeeklyNotificationJob.jobMandant}}"/>
+				<entry key="innerJobClassName" value="com.bcpraha.prj.sdsc.bl.facade.community.job.BCcCommunityWeeklyNotificationJob"/>
+
+			</map>
+		</property>
+	</bean>
+
+	<bean id="communityWeeklyNotificationJobTrigger"
+		  class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="communityWeeklyNotificationJobTrigger"/>
+		<property name="jobDetail" ref="communityWeeklyNotificationJobDetail"/>
+		<property name="cronExpression" value="${job.communityWeeklyNotificationJob.cronExpression}"/>
+	</bean>
+
+	<!-- Monthly community notifications -->
+
+	<bean id="communityMonthlyNotificationJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"
+		  parent="abstractJobDetail">
+
+		<property name="name" value="communityMonthlyNotificationJob"/>
+		<property name="description" value="${job.communityMonthlyNotificationJob.jobDescription}"/>
+
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.communityMonthlyNotificationJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnUserRole).${job.communityMonthlyNotificationJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnMandant).${job.communityMonthlyNotificationJob.jobMandant}}"/>
+				<entry key="innerJobClassName" value="com.bcpraha.prj.sdsc.bl.facade.community.job.BCcCommunityMonthlyNotificationJob"/>
+
+			</map>
+		</property>
+	</bean>
+
+	<bean id="communityMonthlyNotificationJobTrigger"
+		  class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="communityMonthlyNotificationJobTrigger"/>
+		<property name="jobDetail" ref="communityMonthlyNotificationJobDetail"/>
+		<property name="cronExpression" value="${job.communityMonthlyNotificationJob.cronExpression}"/>
+	</bean>
+
+	<!-- Sales competition weekly synchronization job detail -->
+
+	<bean id="salesCompetitionWeeklySynchronizationJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"
+		  parent="abstractJobDetail">
+
+		<property name="name" value="salesCompetitionWeeklySynchronizationJob"/>
+		<property name="description" value="${job.salesCompetitionWeeklySynchronizationJob.jobDescription}"/>
+
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.salesCompetitionWeeklySynchronizationJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnUserRole).${job.salesCompetitionWeeklySynchronizationJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnMandant).${job.salesCompetitionWeeklySynchronizationJob.jobMandant}}"/>
+				<entry key="innerJobClassName"
+					   value="com.bcpraha.prj.sdsc.bl.facade.competition.job.BCcSalesCompetitionWeeklySynchronizationJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="salesCompetitionWeeklySynchronizationJobTrigger"
+		  class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="salesCompetitionWeeklySynchronizationJobTrigger"/>
+		<property name="jobDetail" ref="salesCompetitionWeeklySynchronizationJobDetail"/>
+		<property name="cronExpression" value="${job.salesCompetitionWeeklySynchronizationJob.cronExpression}"/>
+	</bean>
+
+	<!-- Sales competition daily synchronization job detail -->
+
+	<bean id="salesCompetitionDailySynchronizationJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"
+		  parent="abstractJobDetail">
+
+		<property name="name" value="salesCompetitionDailySynchronizationJob"/>
+		<property name="description" value="${job.salesCompetitionDailySynchronizationJob.jobDescription}"/>
+
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.salesCompetitionDailySynchronizationJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnUserRole).${job.salesCompetitionDailySynchronizationJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnMandant).${job.salesCompetitionDailySynchronizationJob.jobMandant}}"/>
+				<entry key="innerJobClassName"
+					   value="com.bcpraha.prj.sdsc.bl.facade.competition.job.BCcSalesCompetitionDailySynchronizationJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="salesCompetitionDailySynchronizationJobTrigger"
+		  class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="salesCompetitionDailySynchronizationJobTrigger"/>
+		<property name="jobDetail" ref="salesCompetitionDailySynchronizationJobDetail"/>
+		<property name="cronExpression" value="${job.salesCompetitionDailySynchronizationJob.cronExpression}"/>
+	</bean>
+
+	<!-- Sales competition hourly synchronization job detail -->
+
+	<bean id="salesCompetitionHourlySynchronizationJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"
+		  parent="abstractJobDetail">
+
+		<property name="name" value="salesCompetitionHourlySynchronizationJob"/>
+		<property name="description" value="${job.salesCompetitionHourlySynchronizationJob.jobDescription}"/>
+
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.salesCompetitionHourlySynchronizationJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnUserRole).${job.salesCompetitionHourlySynchronizationJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnMandant).${job.salesCompetitionHourlySynchronizationJob.jobMandant}}"/>
+				<entry key="innerJobClassName"
+					   value="com.bcpraha.prj.sdsc.bl.facade.competition.job.BCcSalesCompetitionHourlySynchronizationJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="salesCompetitionHourlySynchronizationJobTrigger"
+		  class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="salesCompetitionHourlySynchronizationJobTrigger"/>
+		<property name="jobDetail" ref="salesCompetitionHourlySynchronizationJobDetail"/>
+		<property name="cronExpression" value="${job.salesCompetitionHourlySynchronizationJob.cronExpression}"/>
+	</bean>
+
+	<!-- User state update job -->
+
+	<bean id="userStateUpdateJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"
+		  parent="abstractJobDetail">
+
+		<property name="name" value="userStateUpdateJob"/>
+		<property name="description" value="${job.userStateUpdateJob.jobDescription}"/>
+
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.userStateUpdateJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnUserRole).${job.userStateUpdateJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnMandant).${job.userStateUpdateJob.jobMandant}}"/>
+				<entry key="innerJobClassName"
+					   value="com.bcpraha.prj.sdsc.bl.facade.system.job.BCcUserStateUpdateJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="userStateUpdateJobTrigger"
+		  class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="userStateUpdateJobTrigger"/>
+		<property name="jobDetail" ref="userStateUpdateJobDetail"/>
+		<property name="cronExpression" value="${job.userStateUpdateJob.cronExpression}"/>
+	</bean>
+
+	<!-- System service job -->
+
+	<bean id="systemServiceJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"
+		  parent="abstractJobDetail">
+
+		<property name="name" value="systemServiceJob"/>
+		<property name="description" value="${job.systemServiceJob.jobDescription}"/>
+
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.systemServiceJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnUserRole).${job.systemServiceJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnMandant).${job.systemServiceJob.jobMandant}}"/>
+				<entry key="innerJobClassName"
+					   value="com.bcpraha.prj.sdsc.bl.facade.system.job.BCcSystemServiceJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="systemServiceJobTrigger"
+		  class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="systemServiceJobTrigger"/>
+		<property name="jobDetail" ref="systemServiceJobDetail"/>
+		<property name="cronExpression" value="${job.systemServiceJob.cronExpression}"/>
+	</bean>
+
+	<!-- Prize Update Job -->
+
+	<bean id="prizeUpdateJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"
+		  parent="abstractJobDetail">
+
+		<property name="name" value="prizeUpdateJob"/>
+		<property name="description" value="${job.prizeUpdateJob.jobDescription}"/>
+
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.prizeUpdateJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnUserRole).${job.prizeUpdateJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.sdsc.bl.common.system.BCnMandant).${job.prizeUpdateJob.jobMandant}}"/>
+				<entry key="innerJobClassName"
+					   value="com.bcpraha.prj.sdsc.bl.facade.prize.BCcPrizeUpdateJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="prizeUpdateJobTrigger"
+		  class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="prizeUpdateJobTrigger"/>
+		<property name="jobDetail" ref="prizeUpdateJobDetail"/>
+		<property name="cronExpression" value="${job.prizeUpdateJob.cronExpression}"/>
+	</bean>
+
+	<!-- JOB FACTORY BEAN -->
+
+	<bean id="schedulerFactoryBean" parent="abstractSchedulerFactoryBean"
+		  class="org.springframework.scheduling.quartz.SchedulerFactoryBean">
+
+		<property name="dataSource" ref="dataSource"/>
+		<property name="transactionManager" ref="transactionManager"/>
+		<property name="schedulerName" value="communityScheduler"/>
+
+		<!-- REGISTER ALL JOB DETAILS TO BE SCHEDULED ACCORDING TO JOB.PROPERTIES
+			CONFIGURATION -->
+		<property name="jobDetails">
+			<list merge="true">
+				<ref bean="cleanDatabaseJobDetail"/>
+				<ref bean="communityDailyNotificationJobDetail"/>
+				<ref bean="communityWeekdayNotificationJobDetail"/>
+				<ref bean="communityWeeklyNotificationJobDetail"/>
+				<ref bean="communityMonthlyNotificationJobDetail"/>
+				<ref bean="salesCompetitionWeeklySynchronizationJobDetail"/>
+				<ref bean="salesCompetitionDailySynchronizationJobDetail"/>
+				<ref bean="salesCompetitionHourlySynchronizationJobDetail"/>
+				<ref bean="userStateUpdateJobDetail"/>
+				<ref bean="systemServiceJobDetail"/>
+				<ref bean="prizeUpdateJobDetail"/>
+			</list>
+		</property>
+
+		<!-- REGISTER ALL TRIGGERS TO BE SCHEDULED ACCORDING TO JOB.PROPERTIES
+			CONFIGURATION -->
+		<property name="triggers">
+			<list merge="true">
+				<ref bean="cleanDatabaseJobTrigger"/>
+				<ref bean="communityDailyNotificationJobTrigger"/>
+				<ref bean="communityWeekdayNotificationJobTrigger"/>
+				<ref bean="communityWeeklyNotificationJobTrigger"/>
+				<ref bean="communityMonthlyNotificationJobTrigger"/>
+				<ref bean="salesCompetitionWeeklySynchronizationJobTrigger"/>
+				<ref bean="salesCompetitionDailySynchronizationJobTrigger"/>
+				<ref bean="salesCompetitionHourlySynchronizationJobTrigger"/>
+				<ref bean="userStateUpdateJobTrigger"/>
+				<ref bean="systemServiceJobTrigger"/>
+				<ref bean="prizeUpdateJobTrigger"/>
+			</list>
+		</property>
+	</bean>
+
+</beans>

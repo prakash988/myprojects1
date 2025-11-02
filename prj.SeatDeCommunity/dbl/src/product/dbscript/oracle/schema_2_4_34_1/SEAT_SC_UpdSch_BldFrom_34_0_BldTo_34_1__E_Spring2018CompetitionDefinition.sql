@@ -1,0 +1,363 @@
+/*
+  This script creates new spring competition 2018
+
+  (c) 2018 Baader Computer, Simon Kohout
+*/
+
+/* Change the sort order of previous competitions */
+
+update DSC_COMPETITION
+set SORT_ORDER = SORT_ORDER + 1
+where SORT_ORDER between 2 and 100;
+
+
+/* Insert new competition SPRING 2018 */
+
+insert into DSC_COMPETITION (
+  COMPETITION_ID,
+  COMPETITION_NAME,
+  COMPETITION_SHORT_NAME,
+  COMPETITION_CODE,
+  COMPETITION_TYPE,
+  DISPLAY_START_DATE,
+  DISPLAY_END_DATE,
+  EVALUATION_START_DATE,
+  EVALUATION_END_DATE,
+  SORT_ORDER
+)
+values (
+  52,
+  'SPRING 2018',
+  'SPRING',
+  'SS2018',
+  'S',
+  to_date('2018-03-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2018-08-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2018-03-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2018-07-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  2
+);
+
+insert into DSC_SALES_COMPETITION (
+  COMPETITION_ID,
+  SALE_REGISTRATION_START_DATE,
+  SALE_REGISTRATION_END_DATE,
+  SELLING_START_DATE,
+  SELLING_END_DATE,
+  SALESMAN_REG_START_DATE,
+  SALESMAN_REG_END_DATE,
+  SALE_REPORTING_START_DATE,
+  SALE_REPORTING_END_DATE
+)
+values (
+  52,
+  to_date('2018-03-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2018-07-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2018-03-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2018-07-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2018-03-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2018-07-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null
+);
+
+
+insert into DSC_SALE_EVALUATION_GROUP (
+  SALE_EVALUATION_GROUP_ID,
+  COMPETITION_ID,
+  SALE_EVALUATION_CODE,
+  SALE_EVALUATION_TYPE
+)
+values (
+  52001,
+  52,
+  'SS2018_R',
+  'R'
+);
+
+insert into DSC_SALE_EVALUATION_GROUP (
+  SALE_EVALUATION_GROUP_ID,
+  COMPETITION_ID,
+  SALE_EVALUATION_CODE,
+  SALE_EVALUATION_TYPE
+)
+values (
+  52002,
+  52,
+  'SS2018_W',
+  'W'
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  520011,
+  52001,
+  'VK Einzelkunden ñ Gruppe 1',
+  'EK1',
+  'R',
+  0,
+  99,
+  5,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  520012,
+  52001,
+  'VK Einzelkunden ñ Gruppe 2',
+  'EK2',
+  'R',
+  100,
+  499,
+  5,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  520013,
+  52001,
+  'VK Einzelkunden ñ Gruppe 3',
+  'EK3',
+  'R',
+  500,
+  999,
+  5,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  520014,
+  52001,
+  'VK Einzelkunden ñ Gruppe 4',
+  'EK4',
+  'R',
+  1000,
+  99999,
+  5,
+  1,
+  1
+);
+
+insert into DSC_SALESMAN_GROUP_DEF (
+  SALESMAN_GROUP_DEF_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALESMAN_GROUP_NAME,
+  SALESMAN_GROUP_SHORT_NAME,
+  SALESMAN_TYPE,
+  MIN_SALES_TARGET,
+  MAX_SALES_TARGET,
+  TOP_SALESMEN_COUNT,
+  TOP_SALESMEN_MIN_POINTS,
+  TOP_SALESMEN_HIGHLIGHT_POINTS
+)
+values (
+  520021,
+  52002,
+  'VK Groﬂkunden ñ Gruppe 5',
+  'GK',
+  'W',
+  null,
+  null,
+  5,
+  1,
+  1
+);
+
+
+insert into DSC_SALE_EVALUATION_PERIOD (
+  SALE_EVALUATION_PERIOD_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALE_REGISTRATION_START_DATE,
+  SALE_REGISTRATION_END_DATE,
+  SELLING_START_DATE,
+  SELLING_END_DATE,
+  SALE_REPORTING_START_DATE,
+  SALE_REPORTING_END_DATE
+)
+values (
+  5200101,
+  52001,
+  to_date('2018-03-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2018-07-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2018-03-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2018-07-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null
+);
+
+insert into DSC_SALE_EVALUATION_PERIOD (
+  SALE_EVALUATION_PERIOD_ID,
+  SALE_EVALUATION_GROUP_ID,
+  SALE_REGISTRATION_START_DATE,
+  SALE_REGISTRATION_END_DATE,
+  SELLING_START_DATE,
+  SELLING_END_DATE,
+  SALE_REPORTING_START_DATE,
+  SALE_REPORTING_END_DATE
+)
+values (
+  5200201,
+  52002,
+  to_date('2018-03-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2018-07-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2018-03-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2018-07-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null
+);
+
+insert into DSC_COMPETITION_SHORTCUT (
+  COMPETITION_SHORTCUT_ID,
+  COMPETITION_ID,
+  COMPETITION_VIEW_TYPE,
+  COMPETITION_SHORTCUT_NAME
+)
+values (
+  20,
+  52,
+  'N',
+  'SPRING 2018'
+);
+
+/* Lottery definition */
+insert into DSC_LOTTERY (
+  LOTTERY_ID,
+  LOTTERY_NAME,
+  LOTTERY_CODE,
+  LOTTERY_TYPE
+)
+values (
+  7,
+  'SPRING 2018',
+  'SS2018_SML',
+  'S'
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  7001,
+  7,
+  52001
+);
+
+insert into DSC_LOTTERY_SE_GROUP (
+  LOTTERY_SE_GROUP_ID,
+  LOTTERY_ID,
+  SALE_EVALUATION_GROUP_ID
+)
+values (
+  7002,
+  7,
+  52002
+);
+
+/*
+  Inserts the extra lottery definition / actions 
+
+*/
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  COINS,
+  LOTTERY_TICKETS
+)
+values (
+  700101,
+  7001,
+  'C',
+  1,
+  0
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 700101,
+ 'SS2018_SML_EXTRA_DRAW_R'
+);
+
+
+insert into DSC_EXTRA_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  LOTTERY_SE_GROUP_ID,
+  EXTRA_LOTTERY_TICKET_TYPE,
+  COINS,
+  LOTTERY_TICKETS
+)
+values (
+  700201,
+  7002,
+  'C',
+  1,
+  0
+);
+
+insert into DSC_EXTRA_CUSTOM_LT_DEF (
+  EXTRA_LT_DEF_ID,
+  CUSTOM_EXTRA_LT_CODE
+)
+values (
+ 700201,
+ 'SS2018_SML_EXTRA_DRAW_W'
+);
+
+
+commit;
