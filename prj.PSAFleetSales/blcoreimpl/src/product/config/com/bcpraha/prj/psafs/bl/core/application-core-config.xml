@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	   xmlns:aop="http://www.springframework.org/schema/aop"
+	   xmlns:task="http://www.springframework.org/schema/task"
+	   xsi:schemaLocation="http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd
+	http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+	http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+	http://www.springframework.org/schema/task http://www.springframework.org/schema/task/spring-task.xsd">
+
+	<!-- DEFAULT CONFIGS -->
+
+	<import
+		resource="classpath:/com/bcpraha/common/spring/common/default-global-config.xml"/>
+	<import
+		resource="classpath:/com/bcpraha/common/spring/common/default-application-config.xml"/>
+	<import resource="classpath:/com/bcpraha/prj/psafs/dal/database-config.xml"/>
+
+	<context:component-scan base-package="com.bcpraha.prj.psafs.bl.common"/>
+	<context:component-scan base-package="com.bcpraha.prj.psafs.bl.core"/>
+
+	<!-- Session object -->
+
+	<bean name="fleetSalesSession" class="com.bcpraha.prj.psafs.bl.core.session.BCcSession"
+		  scope="session">
+		<aop:scoped-proxy proxy-target-class="false"/>
+	</bean>
+
+	<bean name="fleetSalesProxySession" primary="true"
+		  class="com.bcpraha.prj.psafs.bl.core.session.BCcProxySession"/>
+
+	<bean id="passwordEncoder" class="org.springframework.security.crypto.argon2.Argon2PasswordEncoder"/>
+	<!-- ARCAD configuration -->
+
+	<bean id="arcadExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.arcad.BCcExternalArcadConfiguration">
+		<property name="peugeotSourcePath">
+			<value>${arcad.peugeot.directory}</value>
+		</property>
+		<property name="citroenSourcePath">
+			<value>${arcad.citroen.directory}</value>
+		</property>
+		<property name="dsSourcePath">
+			<value>${arcad.ds.directory}</value>
+		</property>
+		<property name="peugeotFilePattern">
+			<value>${arcad.peugeot.filePattern}</value>
+		</property>
+		<property name="citroenFilePattern">
+			<value>${arcad.citroen.filePattern}</value>
+		</property>
+		<property name="dsFilePattern">
+			<value>${arcad.ds.filePattern}</value>
+		</property>
+		<property name="archivePath">
+			<value>${arcad.archivePath}</value>
+		</property>
+		<property name="encoding">
+			<value>${arcad.encoding}</value>
+		</property>
+		<property name="ccEmailAddresses">
+			<value>${arcad.ccEmailAddresses}</value>
+		</property>
+	</bean>
+
+	<!-- PSA SSO configuration -->
+
+	<bean id="psaSsoExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.sso.BCcExternalPsaSsoConfiguration">
+		<property name="peugeotSourcePath">
+			<value>${psaSso.peugeot.directory}</value>
+		</property>
+		<property name="citroenSourcePath">
+			<value>${psaSso.citroen.directory}</value>
+		</property>
+		<property name="dsSourcePath">
+			<value>${psaSso.ds.directory}</value>
+		</property>
+		<property name="peugeotFilePattern">
+			<value>${psaSso.peugeot.filePattern}</value>
+		</property>
+		<property name="citroenFilePattern">
+			<value>${psaSso.citroen.filePattern}</value>
+		</property>
+		<property name="dsFilePattern">
+			<value>${psaSso.ds.filePattern}</value>
+		</property>
+		<property name="archivePath">
+			<value>${psaSso.archivePath}</value>
+		</property>
+		<property name="encoding">
+			<value>${psaSso.encoding}</value>
+		</property>
+		<property name="sheetIndex">
+			<value>${psaSso.sheetIndex}</value>
+		</property>
+		<property name="ccEmailAddresses">
+			<value>${psaSso.ccEmailAddresses}</value>
+		</property>
+		<property name="permanentUsers">
+			<value>${psaSso.permanentUsers}</value>
+		</property>
+	</bean>
+
+	<!-- BKO configuration -->
+
+	<bean id="bkoExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.bko.BCcExternalBkoConfiguration">
+		<property name="templateName">
+			<value>${bko.templatename}</value>
+		</property>
+		<property name="fileFormatString">
+			<value>${bko.fileformat}</value>
+		</property>
+		<property name="dataChunkSize">
+			<value>${bko.dataChunkSize}</value>
+		</property>
+	</bean>
+
+	<!-- DIALOG configuration -->
+
+	<bean id="dialogExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.dialog.BCcExternalDialogConfiguration">
+		<property name="peugeotSourcePath">
+			<value>${dialog.peugeot.directory}</value>
+		</property>
+		<property name="citroenSourcePath">
+			<value>${dialog.citroen.directory}</value>
+		</property>
+		<property name="dsSourcePath">
+			<value>${dialog.ds.directory}</value>
+		</property>
+		<property name="peugeotFilePattern">
+			<value>${dialog.peugeot.filePattern}</value>
+		</property>
+		<property name="citroenFilePattern">
+			<value>${dialog.citroen.filePattern}</value>
+		</property>
+		<property name="dsFilePattern">
+			<value>${dialog.ds.filePattern}</value>
+		</property>
+		<property name="peugeotArchivePath">
+			<value>${dialog.peugeot.archivePath}</value>
+		</property>
+		<property name="citroenArchivePath">
+			<value>${dialog.citroen.archivePath}</value>
+		</property>
+		<property name="dsArchivePath">
+			<value>${dialog.ds.archivePath}</value>
+		</property>
+		<property name="citroenDuplicateSimilarLcdv">
+			<value>${dialog.citroen.duplicateSimilarLcdv}</value>
+		</property>
+		<property name="peugeotDuplicateSimilarLcdv">
+			<value>${dialog.peugeot.duplicateSimilarLcdv}</value>
+		</property>
+		<property name="dsDuplicateSimilarLcdv">
+			<value>${dialog.ds.duplicateSimilarLcdv}</value>
+		</property>
+		<property name="encoding">
+			<value>${dialog.encoding}</value>
+		</property>
+	</bean>
+
+	<!-- ESSOR configuration -->
+
+	<bean id="essorExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.essor.BCcExternalEssorConfiguration">
+		<property name="peugeotSourcePath">
+			<value>${essor.peugeot.directory}</value>
+		</property>
+		<property name="citroenSourcePath">
+			<value>${essor.citroen.directory}</value>
+		</property>
+		<property name="dsSourcePath">
+			<value>${essor.ds.directory}</value>
+		</property>
+		<property name="peugeotFilePattern">
+			<value>${essor.peugeot.filePattern}</value>
+		</property>
+		<property name="citroenFilePattern">
+			<value>${essor.citroen.filePattern}</value>
+		</property>
+		<property name="dsFilePattern">
+			<value>${essor.ds.filePattern}</value>
+		</property>
+		<property name="archivePath">
+			<value>${essor.archivePath}</value>
+		</property>
+		<property name="encoding">
+			<value>${essor.encoding}</value>
+		</property>
+		<property name="leadBytes">
+			<value>${essor.leadBytes}</value>
+		</property>
+		<property name="delimiter">
+			<value>${essor.delimiter}</value>
+		</property>
+		<property name="lineBreak">
+			<value>${essor.lineBreak}</value>
+		</property>
+		<property name="ccEmailAddresses">
+			<value>${essor.ccEmailAddresses}</value>
+		</property>
+	</bean>
+
+	<!-- OPV configuration -->
+
+	<bean id="opvExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.opv.BCcExternalOpvConfiguration">
+		<property name="peugeotDealersForRedirection">
+			<value>${opv.peugeot.redirect.dealerNumbers}</value>
+		</property>
+		<property name="peugeotRedirectUrl">
+			<value>${opv.peugeot.redirect.url}</value>
+		</property>
+		<property name="peugeotRedirectedDealers">
+			<value>${opv.peugeot.redirected.dealerNumbers}</value>
+		</property>
+		<property name="citroenDealersForRedirection">
+			<value>${opv.citroen.redirect.dealerNumbers}</value>
+		</property>
+		<property name="citroenRedirectUrl">
+			<value>${opv.citroen.redirect.url}</value>
+		</property>
+		<property name="citroenRedirectedDealers">
+			<value>${opv.citroen.redirected.dealerNumbers}</value>
+		</property>
+		<property name="dsDealersForRedirection">
+			<value>${opv.ds.redirect.dealerNumbers}</value>
+		</property>
+		<property name="dsRedirectUrl">
+			<value>${opv.ds.redirect.url}</value>
+		</property>
+		<property name="dsRedirectedDealers">
+			<value>${opv.ds.redirected.dealerNumbers}</value>
+		</property>
+	</bean>
+
+	<!-- PROFLEETS configuration -->
+
+	<bean id="profleetsExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.profleets.BCcExternalProfleetsConfiguration">
+		<property name="peugeotOutputPath">
+			<value>${profleets.peugeot.outputpath}</value>
+		</property>
+		<property name="citroenOutputPath">
+			<value>${profleets.citroen.outputpath}</value>
+		</property>
+		<property name="dsOutputPath">
+			<value>${profleets.ds.outputpath}</value>
+		</property>
+		<property name="tempDirectoryPath">
+			<value>${profleets.temp_directory}</value>
+		</property>
+		<property name="archiveDirectoryPath">
+			<value>${profleets.archive_directory}</value>
+		</property>
+		<property name="localeCode">
+			<value>${profleets.localeCode}</value>
+		</property>
+		<property name="decimalSeparator">
+			<value>${profleets.decimalSeparator}</value>
+		</property>
+		<property name="encoding">
+			<value>${profleets.encoding}</value>
+		</property>
+		<property name="sftpHost">
+			<value>${profleets.sftpHost}</value>
+		</property>
+		<property name="sftpUserName">
+			<value>${profleets.sftpUserName}</value>
+		</property>
+		<property name="sftpPassword">
+			<value>${profleets.sftpPassword}</value>
+		</property>
+		<property name="sftpDir">
+			<value>${profleets.sftpDir}</value>
+		</property>
+	</bean>
+
+	<!-- AO configuration -->
+
+	<bean id="aoExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.ao.BCcExternalAOConfiguration">
+		<property name="peugeotInputPath">
+			<value>${ao.peugeot.inputPath}</value>
+		</property>
+		<property name="citroenInputPath">
+			<value>${ao.citroen.inputPath}</value>
+		</property>
+		<property name="dsInputPath">
+			<value>${ao.ds.inputPath}</value>
+		</property>
+		<property name="peugeotFilePrefix">
+			<value>${ao.peugeot.filePrefix}</value>
+		</property>
+		<property name="citroenFilePrefix">
+			<value>${ao.citroen.filePrefix}</value>
+		</property>
+		<property name="dsFilePrefix">
+			<value>${ao.ds.filePrefix}</value>
+		</property>
+		<property name="archiveDirectoryPath">
+			<value>${ao.archive_directory}</value>
+		</property>
+		<property name="encoding">
+			<value>${ao.encoding}</value>
+		</property>
+		<property name="peugeotCarLinePrefixFilterType"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.extsys.BCnExternalSystemFilterType).${ao.peugeot.carLinePrefixFilterType}}"/>
+		<property name="peugeotCarLinePrefixes">
+			<value>${ao.peugeot.carLinePrefixes}</value>
+		</property>
+		<property name="citroenCarLinePrefixFilterType"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.extsys.BCnExternalSystemFilterType).${ao.citroen.carLinePrefixFilterType}}"/>
+		<property name="citroenCarLinePrefixes">
+			<value>${ao.citroen.carLinePrefixes}</value>
+		</property>
+		<property name="dsCarLinePrefixFilterType"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.extsys.BCnExternalSystemFilterType).${ao.ds.carLinePrefixFilterType}}"/>
+		<property name="dsCarLinePrefixes">
+			<value>${ao.ds.carLinePrefixes}</value>
+		</property>
+		<property name="sftpHost">
+			<value>${ao.sftpHost}</value>
+		</property>
+		<property name="sftpUserName">
+			<value>${ao.sftpUserName}</value>
+		</property>
+		<property name="sftpPassword">
+			<value>${ao.sftpPassword}</value>
+		</property>
+		<property name="sftpPeugeotPath">
+			<value>${ao.peugeot.sftpPath}</value>
+		</property>
+		<property name="sftpCitroenPath">
+			<value>${ao.citroen.sftpPath}</value>
+		</property>
+		<property name="sftpDsPath">
+			<value>${ao.ds.sftpPath}</value>
+		</property>
+	</bean>
+
+	<!-- PSA BANK configuration -->
+
+	<bean id="psaBankExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.psabank.BCcExternalPsaBankConfiguration">
+		<property name="sourcePath">
+			<value>${psabank.directory}</value>
+		</property>
+		<property name="filePattern">
+			<value>${psabank.filePattern}</value>
+		</property>
+		<property name="archivePath">
+			<value>${psabank.archivePath}</value>
+		</property>
+		<property name="encoding">
+			<value>${psabank.encoding}</value>
+		</property>
+		<property name="sheetIndex">
+			<value>${psabank.sheetIndex}</value>
+		</property>
+		<property name="ccEmailAddresses">
+			<value>${psabank.ccEmailAddresses}</value>
+		</property>
+	</bean>
+
+	<!-- PV configuration -->
+
+	<bean id="pvExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.pv.BCcExternalPvConfiguration">
+		<property name="peugeotSourcePath">
+			<value>${pv.peugeot.directory}</value>
+		</property>
+		<property name="peugeotFilePattern">
+			<value>${pv.peugeot.filePattern}</value>
+		</property>
+		<property name="peugeotArchivePath">
+			<value>${pv.peugeot.archivePath}</value>
+		</property>
+		<property name="peugeotDuplicateSimilarLcdv">
+			<value>${pv.peugeot.duplicateSimilarLcdv}</value>
+		</property>
+		<property name="peugeotOutputPath">
+			<value>${pv.ds.duplicateSimilarLcdv}</value>
+		</property>
+		<property name="encoding">
+			<value>${pv.encoding}</value>
+		</property>
+	</bean>
+
+	<!-- cache -->
+
+	<bean id="globalStateCache" scope="singleton"
+		  class="com.bcpraha.common.util.cache.state.BCcGlobalStateCache"/>
+	<bean id="processCache" scope="singleton"
+		  class="com.bcpraha.common.util.cache.process.BCcProcessCache">
+		<property name="globalStateCache" ref="globalStateCache"/>
+	</bean>
+
+	<!-- support for scheduled/asynchronous processes -->
+
+	<task:scheduler id="myScheduler" pool-size="10"/>
+
+	<bean id="myExecutor" class="org.springframework.core.task.SimpleAsyncTaskExecutor">
+		<property name="concurrencyLimit" value="100"/>
+	</bean>
+
+	<task:annotation-driven executor="myExecutor"
+							scheduler="myScheduler"/>
+
+	<!-- support for export -->
+
+	<!--	<bean id="xslTransformator" scope="singleton"
+			  class="com.bcpraha.common.util.xslt.BCcXslTransformator"> -->
+	<!-- this reference is defined in Spring default XML configuration -->
+	<!--	<property name="resourceLoader" ref="resourceLoader"/>
+	</bean>
+
+	<bean id="xlsExportService" scope="singleton"
+		  class="com.bcpraha.prj.psafs.bl.core.common.export.BCcPsafsXlsDataExportService">
+		<property name="xslTransformator" ref="xslTransformator"/>
+	</bean> -->
+
+	<bean id="xlsExportService" scope="singleton"
+		  class="com.bcpraha.prj.psafs.bl.core.common.export.BCcPsafsSxssfDataExportService">
+	</bean>
+
+	<!-- Bean validation -->
+	<bean
+		class="org.springframework.validation.beanvalidation.MethodValidationPostProcessor"/>
+</beans>

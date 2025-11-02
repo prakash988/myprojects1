@@ -1,0 +1,318 @@
+// mainTabpanel scroll arrows
+
+// peugeot
+.x-box-scroller-tab-bar-navigation-peugeot.x-box-scroller-left:before {
+	content: "\f053";
+	color: black;
+}
+
+.x-box-scroller-tab-bar-navigation-peugeot.x-box-scroller-right:before {
+	content: "\f054";
+	color: black;
+}
+
+.x-box-scroller-tab-bar-navigation-peugeot {
+	margin-top: -11px !important;
+	opacity: 1 !important;
+	&::before {
+		opacity: 1 !important;
+		color: black !important;
+	}
+}
+
+.x-box-scroller-tab-bar-navigation-peugeot.x-box-scroller-disabled {
+	margin-top: -11px !important;
+	opacity: 0.5 !important;
+	&::before {
+		opacity: 0.5 !important;
+		color: black !important;
+	}
+}
+
+// citroen
+.x-box-scroller-tab-bar-navigation-citroen.x-box-scroller-left:before {
+	content: "\f053";
+	color: black;
+}
+
+.x-box-scroller-tab-bar-navigation-citroen.x-box-scroller-right:before {
+	content: "\f054";
+	color: black;
+}
+
+.x-box-scroller-tab-bar-navigation-citroen {
+	opacity: 1 !important;
+	margin-top: -11px !important;
+	&::before {
+		opacity: 1 !important;
+		color: $citroen-app-header !important;
+	}
+}
+
+.x-box-scroller-tab-bar-navigation-citroen.x-box-scroller-disabled {
+	opacity: 0.5 !important;
+	margin-top: -11px !important;
+	&::before {
+		opacity: 0.5 !important;
+		color: $citroen-app-header !important;
+	}
+}
+
+// ds
+.x-box-scroller-tab-bar-navigation-ds.x-box-scroller-left:before {
+	content: "\f053";
+	color: black;
+}
+
+.x-box-scroller-tab-bar-navigation-ds.x-box-scroller-right:before {
+	content: "\f054";
+	color: black;
+}
+
+.x-box-scroller-tab-bar-navigation-ds {
+	opacity: 1 !important;
+	margin-top: -11px !important;
+	&::before {
+		opacity: 1 !important;
+		color: $citroen-app-header !important;
+	}
+}
+
+.x-box-scroller-tab-bar-navigation-ds.x-box-scroller-disabled {
+	opacity: 0.5 !important;
+	margin-top: -11px !important;
+	&::before {
+		opacity: 0.5 !important;
+		color: $citroen-app-header !important;
+	}
+}
+
+// citroen
+@include extjs-tab-panel-ui(
+	$ui: 'navigation-citroen',
+	$ui-tab-font-family: citroenNormal,
+	$ui-tab-margin: 0,
+	$ui-tab-color: #777777,
+	$ui-tab-color-active: white,
+	$ui-tab-color-over: white,
+	$ui-bar-background-color: $citroen-header,
+	$ui-tab-background-color: $citroen-header,
+	$ui-tab-closable-icon-glyph-color: $citroen-header,
+	$ui-tab-closable-icon-glyph-color-active: white, // close icon color
+	$ui-tab-line-height: $psa-line-height,
+	$ui-tab-background-color-over: $tab-bg-color-citroen,
+	$ui-tab-background-color-active: $tab-bg-color-citroen
+);
+
+.x-tab-inner-navigation-citroen {
+	font-size: 15px;
+	color: $font-color-citroen;
+}
+
+/* make smaller space above main tab bar buttons */
+.x-tab-bar-body.x-tab-bar-body-navigation-citroen {
+	padding-top: 0px !important;
+	padding-left: 8px !important;
+}
+
+/* Generates a main tab panel bottom border */
+.x-tab-bar-top.x-tab-bar-navigation-citroen {
+	border-bottom: 2px solid $tab-bg-color-citroen !important;
+	height: 30px !important;
+}
+
+@include extjs-tab-panel-ui(
+	$ui: 'navigation-peugeot',
+	$ui-tab-font-family: peugeotNormal,
+	$ui-tab-margin: 0,
+	$ui-tab-color: black,
+	$ui-tab-color-active: white,
+	$ui-tab-color-over: white,
+	$ui-bar-background-color: white,
+	$ui-tab-closable-icon-glyph-color-active: white, // close icon color
+	$ui-tab-closable-icon-glyph-color-over: white, // close icon color
+	$ui-tab-line-height: $psa-line-height,
+	$ui-tab-background-color-over: $tab-bg-color-peugeot,
+	$ui-tab-background-color-active: $tab-bg-color-peugeot
+);
+
+.x-tab-inner-navigation-peugeot {
+	font-size: 14px;
+	color: $font-color-peugeot;
+}
+
+.x-tab-bar-body.x-tab-bar-body-navigation-peugeot {
+	padding-top: 0px !important;
+	padding-left: 8px !important;
+}
+
+/* Generates a main tab panel bottom border */
+.x-tab-bar-top.x-tab-bar-navigation-peugeot {
+	border-bottom: 2px solid $tab-bg-color-peugeot !important;
+	height: 30px !important;
+}
+
+.x-tab-inner-navigation-peugeot {
+	font-size: 14px;
+	color: $font-color-peugeot;
+}
+
+@include extjs-tab-panel-ui(
+	$ui: 'navigation-ds',
+	$ui-tab-font-family: ds_roboto,
+	$ui-tab-margin: 0,
+	$ui-tab-color: #777777,
+	$ui-tab-color-active: white,
+	$ui-tab-color-over: white,
+	$ui-bar-background-color: $ds-header,
+	$ui-tab-background-color: $ds-header,
+	$ui-tab-closable-icon-glyph-color: $ds-header,
+	$ui-tab-closable-icon-glyph-color-active: white, // close icon color
+	$ui-tab-line-height: $psa-line-height,
+	$ui-tab-background-color-over: $tab-bg-color-ds,
+	$ui-tab-background-color-active: $tab-bg-color-ds
+);
+
+.x-tab-bar-body.x-tab-bar-body-navigation-ds {
+	padding-top: 0 !important;
+	padding-left: 8px !important;
+}
+
+/*
+ * Generates a main tab panel bottom border
+ */
+.x-tab-bar-top.x-tab-bar-navigation-ds {
+	border-bottom: 2px solid $tab-bg-color-ds !important;
+	height: 30px !important;
+}
+
+@include extjs-tab-panel-ui(
+	$ui: 'navigation-citroen-for-peugeot',
+	$ui-tab-margin: 0,
+	$ui-tab-color: black,
+	$ui-tab-color-active: white,
+	$ui-tab-color-over: white,
+	$ui-bar-background-color: white,
+	$ui-tab-background-color-focus: white,
+	$ui-tab-plain-background-color-active: white,
+	$ui-tab-closable-icon-glyph-color-active: white, // close icon color
+	$ui-tab-closable-icon-glyph-color-over: white, // close icon color
+	$ui-tab-line-height: $psa-line-height,
+	$ui-tab-background-color-over: $tab-bg-color-citroen,
+	$ui-tab-background-color-active: $tab-bg-color-citroen
+);
+
+.x-tab-bar-top.x-tab-bar-navigation-citroen-for-peugeot {
+	border-bottom: 2px solid $tab-bg-color-citroen !important;
+	height: 30px !important;
+}
+
+@include extjs-tab-panel-ui(
+	$ui: 'navigation-peugeot-for-citroen',
+	$ui-tab-margin: 0,
+	$ui-tab-color: #777777,
+	$ui-tab-color-active: white,
+	$ui-tab-color-over: white,
+	$ui-bar-background-color: $peugeot-header,
+	$ui-tab-background-color: $peugeot-header,
+	$ui-tab-closable-icon-glyph-color-active: white, // close icon color
+	$ui-tab-closable-icon-glyph-color-over: white, // close icon color
+	$ui-tab-line-height: $psa-line-height,
+	$ui-tab-background-color-over: $tab-bg-color-peugeot,
+	$ui-tab-background-color-active: $tab-bg-color-peugeot
+);
+
+.x-tab-bar-top.x-tab-bar-navigation-peugeot-for-citroen {
+	border-bottom: 2px solid $tab-bg-color-peugeot !important;
+	height: 30px !important;
+}
+
+@include extjs-tab-panel-ui(
+	$ui: 'navigation-peugeot-for-ds',
+	$ui-tab-font-family: peugeotNormal,
+	$ui-tab-margin: 0,
+	$ui-tab-color: #777777,
+	$ui-tab-color-active: white,
+	$ui-tab-color-over: white,
+	$ui-tab-plain-background-color-active: white,
+	$ui-bar-background-color: $peugeot-header,
+	$ui-tab-background-color: $peugeot-header,
+	$ui-tab-closable-icon-glyph-color-active: white, // close icon color
+	$ui-tab-closable-icon-glyph-color-over: white, // close icon color
+	$ui-tab-line-height: $psa-line-height,
+	$ui-tab-background-color-over: $tab-bg-color-peugeot,
+	$ui-tab-background-color-active: $tab-bg-color-peugeot
+);
+
+.x-tab-navigation-peugeot-for-ds-top{
+	.x-tab-close-btn{
+		color: #f6f6f6;
+	}
+}
+
+.x-tab-bar-top.x-tab-bar-navigation-peugeot-for-ds {
+	border-bottom: 2px solid $tab-bg-color-peugeot !important;
+	height: 30px !important;
+}
+
+@include extjs-tab-panel-ui(
+	$ui: 'navigation-citroen-for-ds',
+	$ui-tab-font-family: ubuntu,
+	$ui-tab-margin: 0,
+	$ui-tab-color: #777777,
+	$ui-tab-color-active: white,
+	$ui-tab-color-over: white,
+	$ui-bar-background-color: $citroen-header,
+	$ui-tab-background-color-focus: $citroen-header,
+	$ui-tab-plain-background-color-active: white,
+	$ui-tab-closable-icon-glyph-color-active: white, // close icon color
+	$ui-tab-closable-icon-glyph-color-over: white, // close icon color
+	$ui-tab-line-height: $psa-line-height,
+	$ui-tab-background-color-over: $tab-bg-color-citroen,
+	$ui-tab-background-color-active: $tab-bg-color-citroen
+);
+
+.x-tab-navigation-citroen-for-ds-top{
+	background-color: #f6f6f6;
+
+	.x-tab-close-btn{
+		color: #f6f6f6;
+	}
+}
+
+.x-tab-bar-top.x-tab-bar-navigation-citroen-for-ds {
+	border-bottom: 2px solid $tab-bg-color-citroen !important;
+	height: 30px !important;
+}
+
+@include extjs-tab-panel-ui(
+	$ui: 'navigation-ds-for-peugeot',
+	$ui-tab-font-family: ds_roboto,
+	$ui-tab-margin: 0,
+	$ui-tab-color: #777777,
+	$ui-tab-color-active: white,
+	$ui-tab-color-over: white,
+	$ui-tab-plain-background-color-active: white,
+	$ui-bar-background-color: $citroen-header,
+	$ui-tab-background-color-focus: $citroen-header,
+	$ui-tab-plain-background-color-active: white,
+	$ui-tab-closable-icon-glyph-color-active: white, // close icon color
+	$ui-tab-closable-icon-glyph-color-over: white, // close icon color
+	$ui-tab-line-height: $psa-line-height,
+	$ui-tab-background-color-over: $tab-bg-color-ds,
+	$ui-tab-background-color-active: $tab-bg-color-ds
+);
+
+.x-tab-navigation-ds-for-peugeot-top{
+	background-color: white;
+
+	.x-tab-close-btn{
+		color: #f6f6f6;
+	}
+}
+
+.x-tab-bar-top.x-tab-bar-navigation-ds-for-peugeot {
+	background-color: white;
+	border-bottom: 2px solid $tab-bg-color-ds !important;
+	height: 30px !important;
+}

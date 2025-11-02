@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<!-- INITIALIZE MAIL SERVICE -->
+
+	<bean class="com.bcpraha.common.util.mail.BCcMailService" />
+
+	<!-- INITIALIZE SPECIFIC MAIL SERVICE CONFIGURATIONS -->
+
+	<bean id="primaryMailServerConfiguration"
+		  class="com.bcpraha.common.common.mail.BCcgdEmailServerConfigurationITO">
+		<property name="enabled">
+			<value>${email.primaryServer.enabled}</value>
+		</property>
+		<property name="smtp">
+			<value>${email.primaryServer.smtp}</value>
+		</property>
+		<property name="port">
+			<value>${email.primaryServer.port}</value>
+		</property>
+		<property name="auth">
+			<value>${email.primaryServer.auth}</value>
+		</property>
+		<property name="username">
+			<value>${email.primaryServer.username}</value>
+		</property>
+		<property name="password">
+			<value>${email.primaryServer.password}</value>
+		</property>
+	</bean>
+
+	<bean id="abstractEmailConfigurationTemplate"
+		  class="com.bcpraha.common.common.mail.BCiEmailConfigurationTemplateITO"
+		  abstract="true">
+		<property name="emailServerConfigurationList">
+			<list value-type="com.bcpraha.common.common.mail.BCiEmailServerConfigurationITO">
+				<ref bean="primaryMailServerConfiguration"/>
+			</list>
+		</property>
+	</bean>
+
+
+	<bean id="emailSupportEmailConfigurationTemplate"
+		  class="com.bcpraha.prj.psafs.bl.common.to.common.BCcgdEmailSupportEmailConfigurationTemplateITO"
+		  abstract="true" parent="abstractEmailConfigurationTemplate">
+		<property name="linkUrlPrefix">
+			<value>${email.support.linkUrlPrefix}</value>
+		</property>
+		<property name="staticUrlPrefix">
+			<value>${email.support.staticUrlPrefix}</value>
+		</property>
+		<property name="contentType">
+			<value>${email.support.contentType}</value>
+		</property>
+		<property name="peugeotHtmlTemplatePath">
+			<value>${email.support.peugeotHtmlTemplatePath}</value>
+		</property>
+		<property name="citroenHtmlTemplatePath">
+			<value>${email.support.citroenHtmlTemplatePath}</value>
+		</property>
+		<property name="dsHtmlTemplatePath">
+			<value>${email.support.dsHtmlTemplatePath}</value>
+		</property>
+		<property name="defaultBody">
+			<value>${email.support.defaultBody}</value>
+		</property>
+	</bean>
+
+	<!-- email: customer -->
+	<bean id="customerEmailConfigurationTemplate"
+		  class="com.bcpraha.prj.psafs.bl.common.to.customer.BCcgdCustomerEmailSupportEmailConfigurationTemplateITO"
+		  parent="emailSupportEmailConfigurationTemplate">
+		<property name="enabled">
+			<value>${email.customerSupport.enabled}</value>
+		</property>
+		<property name="fromField">
+			<value>${email.customerSupport.from}</value>
+		</property>
+		<property name="toField">
+			<value>${email.customerSupport.to}</value>
+		</property>
+		<property name="ccField">
+			<value>${email.customerSupport.cc}</value>
+		</property>
+		<property name="bccField">
+			<value>${email.customerSupport.bcc}</value>
+		</property>
+		<property name="subject">
+			<value>${email.customerSupport.subject}</value>
+		</property>
+		<property name="subjectPostfix">
+			<value>${email.customerSupport.subjectPostfix}</value>
+		</property>
+		<property name="body">
+			<value>${email.customerSupport.body}</value>
+		</property>
+	</bean>
+
+	<!-- email: customer person -->
+	<bean id="customerPersonEmailConfigurationTemplate"
+		  class="com.bcpraha.prj.psafs.bl.common.to.customer.BCcgdCustomerPersonEmailSupportEmailConfigurationTemplateITO"
+		  parent="emailSupportEmailConfigurationTemplate">
+		<property name="enabled">
+			<value>${email.customerPersonSupport.enabled}</value>
+		</property>
+		<property name="fromField">
+			<value>${email.customerPersonSupport.from}</value>
+		</property>
+		<property name="toField">
+			<value>${email.customerPersonSupport.to}</value>
+		</property>
+		<property name="ccField">
+			<value>${email.customerPersonSupport.cc}</value>
+		</property>
+		<property name="bccField">
+			<value>${email.customerPersonSupport.bcc}</value>
+		</property>
+		<property name="subject">
+			<value>${email.customerPersonSupport.subject}</value>
+		</property>
+		<property name="subjectPostfix">
+			<value>${email.customerPersonSupport.subjectPostfix}</value>
+		</property>
+		<property name="body">
+			<value>${email.customerPersonSupport.body}</value>
+		</property>
+	</bean>
+
+	<bean id="customerUserInvitationEmailConfigurationTemplate"
+		  class="com.bcpraha.prj.psafs.bl.common.to.customer.BCcgdCustomerUserInvitationEmailConfigurationTemplateITO"
+		  parent="abstractEmailConfigurationTemplate">
+		<property name="enabled">
+			<value>${email.customerUserInvitation.enabled}</value>
+		</property>
+		<property name="contentType">
+			<value>${email.customerUserInvitation.contentType}</value>
+		</property>
+		<property name="fromField">
+			<value>${email.customerUserInvitation.from}</value>
+		</property>
+		<property name="toField">
+			<value>${email.customerUserInvitation.to}</value>
+		</property>
+		<property name="ccField">
+			<value>${email.customerUserInvitation.cc}</value>
+		</property>
+		<property name="bccField">
+			<value>${email.customerUserInvitation.bcc}</value>
+		</property>
+		<property name="subject">
+			<value>${email.customerUserInvitation.subject}</value>
+		</property>
+		<property name="subjectPostfix">
+			<value>${email.customerUserInvitation.subjectPostfix}</value>
+		</property>
+		<property name="body">
+			<value>${email.customerUserInvitation.body}</value>
+		</property>
+		<property name="linkUrl">
+			<value>${email.customerUserInvitation.linkUrl}</value>
+		</property>
+		<property name="peugeotHtmlTemplatePath">
+			<value>${email.customerUserInvitation.peugeotHtmlTemplatePath}</value>
+		</property>
+		<property name="citroenHtmlTemplatePath">
+			<value>${email.customerUserInvitation.citroenHtmlTemplatePath}</value>
+		</property>
+		<property name="dsHtmlTemplatePath">
+			<value>${email.customerUserInvitation.dsHtmlTemplatePath}</value>
+		</property>
+	</bean>
+
+	<bean id="customerUserInitialInvitationEmailConfigurationTemplate"
+		  class="com.bcpraha.prj.psafs.bl.common.to.customer.BCcgdCustomerUserInitialInvitationEmailConfigurationTemplateITO"
+		  parent="abstractEmailConfigurationTemplate">
+		<property name="enabled">
+			<value>${email.customerUserInitialInvitation.enabled}</value>
+		</property>
+		<property name="contentType">
+			<value>${email.customerUserInitialInvitation.contentType}</value>
+		</property>
+		<property name="fromField">
+			<value>${email.customerUserInitialInvitation.from}</value>
+		</property>
+		<property name="toField">
+			<value>${email.customerUserInitialInvitation.to}</value>
+		</property>
+		<property name="ccField">
+			<value>${email.customerUserInitialInvitation.cc}</value>
+		</property>
+		<property name="bccField">
+			<value>${email.customerUserInitialInvitation.bcc}</value>
+		</property>
+		<property name="subject">
+			<value>${email.customerUserInitialInvitation.subject}</value>
+		</property>
+		<property name="subjectPostfix">
+			<value>${email.customerUserInitialInvitation.subjectPostfix}</value>
+		</property>
+		<property name="body">
+			<value>${email.customerUserInitialInvitation.body}</value>
+		</property>
+		<property name="linkUrl">
+			<value>${email.customerUserInitialInvitation.linkUrl}</value>
+		</property>
+		<property name="peugeotHtmlTemplatePath">
+			<value>${email.customerUserInitialInvitation.peugeotHtmlTemplatePath}</value>
+		</property>
+		<property name="citroenHtmlTemplatePath">
+			<value>${email.customerUserInitialInvitation.citroenHtmlTemplatePath}</value>
+		</property>
+		<property name="dsHtmlTemplatePath">
+			<value>${email.customerUserInitialInvitation.dsHtmlTemplatePath}</value>
+		</property>
+	</bean>
+
+	<bean id="customerUserPasswordEmailConfigurationTemplate"
+		  class="com.bcpraha.prj.psafs.bl.common.to.customer.BCcgdCustomerUserPasswordEmailConfigurationTemplateITO"
+		  parent="abstractEmailConfigurationTemplate">
+		<property name="enabled">
+			<value>${email.customerUserPassword.enabled}</value>
+		</property>
+		<property name="contentType">
+			<value>${email.customerUserPassword.contentType}</value>
+		</property>
+		<property name="fromField">
+			<value>${email.customerUserPassword.from}</value>
+		</property>
+		<property name="toField">
+			<value>${email.customerUserPassword.to}</value>
+		</property>
+		<property name="ccField">
+			<value>${email.customerUserPassword.cc}</value>
+		</property>
+		<property name="bccField">
+			<value>${email.customerUserPassword.bcc}</value>
+		</property>
+		<property name="subject">
+			<value>${email.customerUserPassword.subject}</value>
+		</property>
+		<property name="subjectPostfix">
+			<value>${email.customerUserPassword.subjectPostfix}</value>
+		</property>
+		<property name="body">
+			<value>${email.customerUserPassword.body}</value>
+		</property>
+		<property name="linkUrl">
+			<value>${email.customerUserPassword.linkUrl}</value>
+		</property>
+		<property name="peugeotHtmlTemplatePath">
+			<value>${email.customerUserPassword.peugeotHtmlTemplatePath}</value>
+		</property>
+		<property name="citroenHtmlTemplatePath">
+			<value>${email.customerUserPassword.citroenHtmlTemplatePath}</value>
+		</property>
+		<property name="dsHtmlTemplatePath">
+			<value>${email.customerUserPassword.dsHtmlTemplatePath}</value>
+		</property>
+	</bean>
+
+	<bean id="extsysNotificationEmailConfigurationTemplate"
+		  class="com.bcpraha.prj.psafs.bl.common.to.extsys.BCcgdExternalSystemNotificationEmailConfigurationTemplateITO"
+		  parent="abstractEmailConfigurationTemplate">
+		<property name="enabled">
+			<value>${email.extsysNotification.enabled}</value>
+		</property>
+		<property name="contentType">
+			<value>${email.extsysNotification.contentType}</value>
+		</property>
+		<property name="fromField">
+			<value>${email.extsysNotification.from}</value>
+		</property>
+		<property name="toField">
+			<value>${email.extsysNotification.to}</value>
+		</property>
+		<property name="ccField">
+			<value>${email.extsysNotification.cc}</value>
+		</property>
+		<property name="bccField">
+			<value>${email.extsysNotification.bcc}</value>
+		</property>
+		<property name="subject">
+			<value>${email.extsysNotification.subject}</value>
+		</property>
+		<property name="subjectPostfix">
+			<value>${email.extsysNotification.subjectPostfix}</value>
+		</property>
+		<property name="body">
+			<value>${email.extsysNotification.body}</value>
+		</property>
+	</bean>
+
+	<bean id="extsysImportDataReceptionNotificationEmailConfigurationTemplate"
+		  class="com.bcpraha.prj.psafs.bl.common.to.extsys.BCcgdExternalSystemImportDataReceptionNotificationEmailConfigurationTemplateITO"
+		  parent="abstractEmailConfigurationTemplate">
+		<property name="enabled">
+			<value>${email.extsysImportDataReceptionNotification.enabled}</value>
+		</property>
+		<property name="contentType">
+			<value>${email.extsysImportDataReceptionNotification.contentType}</value>
+		</property>
+		<property name="fromField">
+			<value>${email.extsysImportDataReceptionNotification.from}</value>
+		</property>
+		<property name="toField">
+			<value>${email.extsysImportDataReceptionNotification.to}</value>
+		</property>
+		<property name="ccField">
+			<value>${email.extsysImportDataReceptionNotification.cc}</value>
+		</property>
+		<property name="bccField">
+			<value>${email.extsysImportDataReceptionNotification.bcc}</value>
+		</property>
+		<property name="subject">
+			<value>${email.extsysImportDataReceptionNotification.subject}</value>
+		</property>
+		<property name="subjectPostfix">
+			<value>${email.extsysImportDataReceptionNotification.subjectPostfix}</value>
+		</property>
+		<property name="body">
+			<value>${email.extsysImportDataReceptionNotification.body}</value>
+		</property>
+	</bean>
+
+</beans>

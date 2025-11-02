@@ -1,0 +1,17 @@
+.x-mask {
+	background-image: none;
+	background-color: rgba(208, 208, 208, 0.5);
+	cursor: default;
+	border-style: solid;
+	border-width: 1px;
+	border-color: transparent;
+}
+
+body > .x-mask {
+	background-image: none;
+	background-color: rgba(208, 208, 208, 0.5);
+	cursor: default;
+	border-style: solid;
+	border-width: 1px;
+	border-color: transparent;
+}

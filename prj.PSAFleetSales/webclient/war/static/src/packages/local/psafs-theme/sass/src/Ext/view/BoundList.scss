@@ -1,0 +1,49 @@
+.combobox-peugeot {
+	.x-form-trigger {
+		&::before {
+			color: $trigger-color-peugeot;
+		}
+	}
+}
+
+.combobox-citroen {
+	.x-form-trigger {
+		&::before {
+			color: $trigger-color-citroen;
+		}
+	}
+}
+
+.combobox-ds {
+	.x-form-trigger {
+		&::before {
+			color: $trigger-color-ds;
+		}
+	}
+}
+
+.combobox-citroen.x-item-disabled,
+.combobox-peugeot.x-item-disabled,
+.combobox-ds.x-item-disabled {
+	.x-form-trigger {
+		&::before {
+			visibility: hidden;
+		}
+	}
+}
+
+.combobox-picker-ds,
+.combobox-picker-peugeot,
+.combobox-picker-citroen {
+	.x-boundlist-selected {
+		color: black !important;
+		background-color: #ffefbb !important;
+		border-color: #eeeeec !important;
+	}
+
+	.x-boundlist-item-over {
+		color: black !important;
+		background-color: #ffefbb !important;
+		border-color: #eeeeec !important;
+	}
+}

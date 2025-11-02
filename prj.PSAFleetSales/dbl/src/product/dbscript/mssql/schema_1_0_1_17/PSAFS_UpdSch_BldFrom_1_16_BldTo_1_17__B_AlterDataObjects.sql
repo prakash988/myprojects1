@@ -1,0 +1,150 @@
+/*
+  Alter database objects
+
+  (c) 2014 Baader Computer, Roman Kunovsky
+
+*/
+
+
+ALTER FUNCTION resolveContactTrafficLight (@aContactState char(1), 
+@aContactStartDate datetime2(3))
+RETURNS char(1)
+begin
+  declare
+    @locCurrentTimestamp datetime2(3),
+    @locContactStartDate datetime2(3),
+    @locDayCount int,
+    @locDayOfWeek int;
+
+  if (@aContactState = 'C') begin
+    return 'N';
+  end;
+
+  SET @locCurrentTimestamp = current_timestamp;
+  SET @locCurrentTimestamp = dateadd(dd, datediff(dd,0, @locCurrentTimestamp), 0);
+  
+  SET @locContactStartDate = dateadd(dd, datediff(dd,0, @aContactStartDate), 0);
+
+  if (@locContactStartDate < @locCurrentTimestamp) begin
+    return 'R';
+  end;
+
+  SET @locDayCount = 0;
+  while ((@locCurrentTimestamp < @locContactStartDate) and (@locDayCount <= 5)) begin
+    SET @locDayOfWeek = datepart(weekday, @locCurrentTimestamp);
+    SET @locDayOfWeek = @locDayOfWeek + (@@datefirst - 1);
+    if (@locDayOfWeek > 7) begin
+      SET @locDayOfWeek = @locDayOfWeek - 7; 
+    end;
+    
+    if (@locDayOfWeek < 6) begin
+      SET @locDayCount = @locDayCount + 1;
+    end;
+
+    SET @locCurrentTimestamp = DATEADD(DD, 1, @locCurrentTimestamp);
+  end;
+
+  if (@locDayCount <= 4) begin
+    return 'Y';
+  end;
+
+  return 'G';
+end;
+go
+
+ALTER VIEW v_contact_for_grid
+ AS
+  select
+  c.contact_id as contact_id,   
+  coalesce(d.mandant_id, cud.mandant_id) as mandant_id, 
+  d.dealer_id as dealer_id,                                                       
+  cu.customer_id as customer_id,  
+  case when d.dealer_id is not null then 'D' when cu.customer_id is not null then 'C' else null end as contact_target_type,                                                    
+  coalesce(d.dealer_name, cu.customer_name) as contact_target_name,
+  coalesce(d.dealer_number, coalesce(cu.business_customer_number, substring(cu.customer_name, 1, 3))) as contact_target_title,
+  coalesce(d.zip, cu.zip) as contact_target_zip,
+  coalesce(d.city, cu.city) as contact_target_city,
+  cuc.customer_classification_name as customer_classification_name,   
+  dbo.resolveContactTrafficLight(c.contact_state, c.contact_start_date) as traffic_light,
+  c.contact_type as contact_type,
+  c.contact_state as contact_state,
+  cc.contact_category_name as contact_category_name,
+  c.contact_start_date as contact_start_date,
+  c.contact_end_date as contact_end_date,
+  c.responsible_user_id as responsible_user_id,     
+  dbo.resolveDisplayName(cru.first_name, cru.last_name) as responsible_user_name,
+  dbo.resolveDisplayName(ccu.first_name, ccu.last_name) as contact_created_by_user_name,
+  c.contact_created_at as contact_created_at,
+  dbo.resolveContactParticipants(c.contact_id) as contact_participants,
+  cu.customer_buy_phase_state as customer_buy_phase_state, 
+  c.is_confidential as is_confidential
+   
+from dco_contact c
+     left outer join dsy_dealer d on (d.dealer_id = c.dealer_id)
+     left outer join dcu_customer cu on (cu.customer_id = c.customer_id)
+     left outer join dsy_dealer cud on (cud.dealer_id = cu.dealer_id)
+     left outer join lcu_customer_classification cuc on (cuc.customer_classification_id = cu.customer_classification_id)     
+     join dsy_user ccu on (ccu.user_id = c.contact_created_by)    
+     join dsy_user cru on (cru.user_id = c.responsible_user_id)
+     join dco_contact_category cc on (cc.contact_category_id = c.contact_category_id) 
+go
+
+ALTER VIEW v_dealer_person_for_grid
+ AS
+  select
+  dp.dealer_person_id as dealer_person_id,
+  dp.dealer_id as dealer_id,
+  ssou.user_ident as sso_user_ident,
+  j.job_name as job_name,
+  s.salutation_name as salutation,
+  dp.first_name as first_name,
+  dp.last_name as last_name,
+  dp.email as email,
+  dp.phone as phone,
+  dp.mobile as mobile,
+  dp.active as active
+   
+from dsy_dealer_person dp
+     left outer join lsy_job j on (j.job_id = dp.job_id)
+     left outer join lsy_salutation s on (s.salutation_id = dp.salutation_id)
+     left outer join esy_sso_user ssou on (ssou.sso_user_id = dp.sso_user_id)
+go
+
+ALTER VIEW v_customer_for_grid
+ AS
+  select 
+  c.customer_id as customer_id, 
+  d.dealer_id as dealer_id,   
+  d.mandant_id as mandant_id,
+  c.business_customer_number as business_customer_number,
+  c.customer_name as customer_name,
+  c.city as city,
+  c.zip as zip,
+  d.dealer_number as dealer_number,
+  d.dealer_name as dealer_name,
+  case when d.is_mandant_dealer = 1 then 0 else 1 end as is_local_dealer,
+  case when d.is_mandant_dealer = 1 then dbo.resolveDisplayName(u.first_name, u.last_name) else dbo.resolveDisplayName(dp.first_name, dp.last_name) end as responsible_dealer_person_name,
+  dbo.resolveDisplayName(u.first_name, u.last_name) as responsible_sales_area_user_name,
+  sa.sales_area_name as sales_area_name, 
+  c.customer_type as customer_type,
+  cc.customer_classification_name as customer_classification_name, 
+  c.customer_buy_phase_state as customer_buy_phase_state,
+  case when c.customer_care_type = 'K' then 1 else 0 end as is_direct_customer_care,
+  dbo.resolveCustomerRelationType(c.customer_id) as customer_relation_type, 
+  ct.contract_type_name as contract_type_name,
+  ch.contract_state as contract_state,
+  co.valid_until as contract_valid_until
+  
+from dcu_customer c 
+     join dsy_dealer d on (d.dealer_id = c.dealer_id)
+     left outer join dsy_dealer_person dp on (dp.dealer_person_id = c.responsible_dealer_person_id)
+     left outer join lsy_sales_area sa on (sa.sales_area_id = coalesce(c.preferred_sales_area_id, d.sales_area_id))
+     left outer join dsy_user_sales_area usa on (usa.mandant_id = d.mandant_id and usa.sales_area_id = sa.sales_area_id and usa.responsible = 1)
+     left outer join dsy_user u on (u.user_id = usa.user_id)   
+     left outer join lcu_customer_classification cc on (cc.customer_classification_id = c.customer_classification_id)
+     left outer join dcu_contract co on (co.contract_id = c.last_contract_id)
+     left outer join dcu_contract_history ch on (ch.contract_history_id = co.last_contract_history_id)
+     left outer join lcu_contract_type ct on (ct.contract_type_id = ch.contract_type_id)
+
+go
+

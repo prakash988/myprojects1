@@ -1,0 +1,1030 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="appendix1" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenResourceMissingType="Empty" uuid="a42fbd0f-8f51-4927-b304-9a745a5debf3">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="249"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSales\\trunk\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\contract\\appendix1\\"]]></defaultValueExpression>
+	</parameter>
+	<field name="businessCustomerNumber" class="java.lang.String"/>
+	<field name="customerName" class="java.lang.String"/>
+	<field name="customerStreet" class="java.lang.String"/>
+	<field name="customerStreetNumber" class="java.lang.String"/>
+	<field name="customerCity" class="java.lang.String"/>
+	<field name="customerZip" class="java.lang.String"/>
+	<field name="mainCustomerPersonName" class="java.lang.String"/>
+	<field name="mainCustomerPersonJobName" class="java.lang.String"/>
+	<field name="mainCustomerPersonPhone" class="java.lang.String"/>
+	<field name="dealerNumber" class="java.lang.String"/>
+	<field name="dealerName" class="java.lang.String"/>
+	<field name="salesAreaName" class="java.lang.String"/>
+	<field name="dealerStreet" class="java.lang.String"/>
+	<field name="dealerStreetNumber" class="java.lang.String"/>
+	<field name="dealerCity" class="java.lang.String"/>
+	<field name="dealerZip" class="java.lang.String"/>
+	<field name="mainDealerPersonName" class="java.lang.String"/>
+	<field name="mainDealerPersonJobName" class="java.lang.String"/>
+	<field name="mainDealerPersonPhone" class="java.lang.String"/>
+	<field name="customerBranchName" class="java.lang.String"/>
+	<field name="employeeCount" class="java.lang.Integer"/>
+	<field name="privateVehicleLifetime" class="java.lang.Integer"/>
+	<field name="annualPrivateVehicleMileage" class="java.lang.Integer"/>
+	<field name="commercialVehicleLifetime" class="java.lang.Integer"/>
+	<field name="annualCommercialVehicleMileage" class="java.lang.Integer"/>
+	<field name="financingTypeName" class="java.lang.String"/>
+	<field name="financingProviderName" class="java.lang.String"/>
+	<field name="vehicleSegmentList" class="java.util.List"/>
+	<field name="totalVehicleCount" class="java.lang.Integer"/>
+	<field name="validSince" class="java.util.Date"/>
+	<field name="validUntil" class="java.util.Date"/>
+	<field name="carModelBonusList" class="java.util.List"/>
+	<field name="mandantVehicleCount" class="java.lang.Integer"/>
+	<field name="carModelCommentList" class="java.util.List"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="61" splitType="Stretch">
+			<staticText>
+				<reportElement x="344" y="14" width="100" height="20" uuid="a91ac97c-a987-4c12-89d2-04605962ed46"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ANLAGE 1]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="34" width="276" height="20" uuid="82fe8a4c-cf81-4348-a49c-b6a3cdbeffb2"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Vereinbarung von "
++ (new SimpleDateFormat("dd.MM.yyyy").format($F{validSince}))
++ " - "
++ (new SimpleDateFormat("dd.MM.yyyy").format($F{validUntil}))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="344" y="34" width="69" height="20" uuid="03b36aa0-d8e7-4920-9768-7e050b86ee5b"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Seite "+$V{PAGE_NUMBER}+" von"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="413" y="34" width="29" height="20" uuid="468df234-f0f2-4fdb-be1a-cecf829faf8b"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="495" y="0" width="60" height="60" uuid="811d8811-07d5-47ad-b79b-3312251ea3f2"/>
+				<imageExpression><![CDATA[$P{SUBREPORT_DIR} + "peugeot_logo.jpg"]]></imageExpression>
+			</image>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="300" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="0" y="0" width="276" height="25" backcolor="#D9D9D9" uuid="84b52ae8-1603-4884-a3d2-1101a89ebeee"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.5"/>
+					<leftPen lineWidth="1.5"/>
+					<bottomPen lineWidth="1.5" lineStyle="Solid"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["BK-Nr.: " + $F{businessCustomerNumber}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="25" width="120" height="20" uuid="f4f11ba2-62f5-40f5-aedb-f73016fb2e07"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.5"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Name/Firma:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="45" width="120" height="20" uuid="67515760-340a-4130-bd35-1d8f2e321a52"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.5"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Strasse:
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="65" width="120" height="20" uuid="4517f59e-3558-491d-9a46-e5828d09248a"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.5"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[PLZ/Ort:
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="85" width="120" height="20" uuid="d8d4fce9-2da0-4c7e-bfb1-7e7d6ecb7147"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.5"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Hauptansprechpartner:
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="105" width="120" height="20" uuid="e616b413-05b8-41cd-9002-62267e945949"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.5"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Position/Funktion:
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="125" width="120" height="20" uuid="6f11206c-e53d-49a8-b54e-a2964a13c072"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.5"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Tel.Nr. gesch.:
+]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="25" width="156" height="20" uuid="f664c272-08f2-4c59-a95e-b5e994ff7702"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{customerName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="45" width="156" height="20" uuid="fb20355a-2faf-4315-9c27-ed5b2e75e262"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{customerStreet} + " " + $F{customerStreetNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="85" width="156" height="20" uuid="d4039e32-f325-46c5-8ace-781793c9546e"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mainCustomerPersonName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="65" width="156" height="20" uuid="1ffc9c47-b968-428a-8517-53cf32ceea36"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{customerZip} + " " + $F{customerCity}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="105" width="156" height="20" uuid="117565d4-7068-4b7f-871d-4fd6a409a0d9"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mainCustomerPersonJobName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="125" width="156" height="20" uuid="c27f9353-af3a-45c6-8e0e-baa540dde799"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mainCustomerPersonPhone}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="276" y="65" width="93" height="20" uuid="36d41e2a-32a6-41c9-87d9-6f985e2fd74b"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[PLZ/Ort:
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="276" y="105" width="93" height="20" uuid="12eaba7a-bc36-4b98-a960-226bb1e6831d"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Position/Funktion:
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="276" y="125" width="93" height="20" uuid="5fcfd6a4-90a8-4428-baff-7b57195d6d09"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Telefon-Nr.
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="276" y="25" width="93" height="20" uuid="541a6b58-4b90-4e4c-ac37-7a049eba35cf"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Händlername:
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="276" y="85" width="93" height="20" uuid="9d30d641-3268-4d3d-aad4-f56090ac6ade"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Ansprechpartner:
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="276" y="45" width="93" height="20" uuid="e28d4ef2-37f5-41d5-a6b3-a295045f5a20"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Händler Nr.:
+]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="369" y="25" width="186" height="20" uuid="53aeddc0-f0db-47b1-8f3d-34df08028412"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dealerName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="369" y="65" width="186" height="20" uuid="26be9570-b138-44a3-b190-177d78264b5b"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dealerZip} + " " + $F{dealerCity}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="444" y="45" width="41" height="20" uuid="53d2ceb7-2bc4-4795-a756-328875743cc4"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Distrikt:
+]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="369" y="45" width="75" height="20" uuid="344d5c45-ae8d-4b8d-b5c8-f1eda43e63d6"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dealerNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="485" y="45" width="70" height="20" uuid="eb9a5e63-c9e8-425a-ac14-05e5dc38f3da"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{salesAreaName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="369" y="85" width="186" height="20" uuid="8c08f7c7-d9bc-4571-9572-f0fd033b7e24"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mainDealerPersonName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="369" y="105" width="186" height="20" uuid="2ad017fe-568f-436f-bce8-fc8c503b57d2"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mainDealerPersonJobName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="369" y="125" width="186" height="20" uuid="0ef4098b-41a5-4c56-a8aa-7b6ba7248462"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mainDealerPersonPhone}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="276" y="0" width="279" height="25" backcolor="#D9D9D9" uuid="636801eb-358a-4ef0-97c2-b52594afa890"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.5"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.5"/>
+					<rightPen lineWidth="1.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PEUGEOT Vertragshändler]]></text>
+			</staticText>
+			<subreport>
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="250" width="555" height="50" uuid="ea9b393e-44a1-44d1-810a-b5f66f448595"/>
+				<subreportParameter name="totalVehicleCount">
+					<subreportParameterExpression><![CDATA[$F{totalVehicleCount}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="mandantVehicleCount">
+					<subreportParameterExpression><![CDATA[$F{mandantVehicleCount}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{vehicleSegmentList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "appendix1_vehicleSegment.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="145" width="555" height="25" backcolor="#D9D9D9" uuid="7a6700a4-6a3c-45ec-9253-8453722abbd2"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.5"/>
+					<leftPen lineWidth="1.5"/>
+					<bottomPen lineWidth="1.5"/>
+					<rightPen lineWidth="1.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Fuhrpark-Profil]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="170" width="150" height="20" uuid="d77323fe-01d7-44c3-8f0c-8fed67cea7e7"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.5"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Branche:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="190" width="150" height="20" uuid="59b95c2f-6833-41c3-bd18-2e7a6e8616f3"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.5"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Anzahl Mitarbeiter:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="210" width="150" height="20" uuid="5db5ab4d-1a14-44dc-98eb-fb4fa9d28f73"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.5"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Finanzierungs-/Leasinggeber:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="230" width="150" height="20" uuid="dd80e2e1-1f84-47a2-975d-48bfb7b85515"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.5"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Finanzierungsart:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="150" y="170" width="145" height="20" uuid="9a7e78fe-7855-4a37-bd09-c54e883bf011"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{customerBranchName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="150" y="190" width="145" height="20" uuid="067b1d70-2133-4710-90bd-b7c5c76df3e7"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{employeeCount}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="150" y="210" width="145" height="20" uuid="ee706c7c-7f82-4dbd-aeeb-2d6b15378f8e"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{financingProviderName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="150" y="230" width="145" height="20" uuid="1c868abc-9fcd-49f9-94d5-2978d3dbb69b"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{financingTypeName}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="295" y="170" width="168" height="20" uuid="4edbec5c-ef53-4cf8-958e-41561bd80e67"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Nutzungsdauer PKW/Jahre:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="295" y="190" width="168" height="20" uuid="53cdca34-978f-4575-9e81-31af41879982"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Kilometer-Laufleistung p.a. PKW:
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="295" y="210" width="168" height="20" uuid="4535bb24-e9a9-42f4-b9db-f60b4a589c3f"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Nutzungsdauer NFZ/Jahre:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="295" y="230" width="168" height="20" uuid="fb93ee7b-1398-467f-96ae-7b50a064cd9c"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Kilometer-Laufleistung p.a. NFZ:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="463" y="170" width="92" height="20" uuid="d8fca7be-ccd8-4872-bd7c-8503b0096cd0"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{privateVehicleLifetime}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="463" y="190" width="92" height="20" uuid="649c3216-47e5-4c5d-9b22-81826568b4ee"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{annualPrivateVehicleMileage}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="463" y="210" width="92" height="20" uuid="a1c3baf7-52b4-451a-8d33-daacd1c112da"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{commercialVehicleLifetime}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="463" y="230" width="92" height="20" uuid="53068151-d936-4069-85e7-aeee2a53fff8"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{annualCommercialVehicleMileage}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="226">
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="555" height="135" uuid="85767c74-dffd-42a0-abad-c26b0b39d403"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.5"/>
+					<leftPen lineWidth="1.5"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="1.5"/>
+				</box>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5" rightIndent="5" spacingBefore="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Der Kunde bestätigt eine Fuhrparkgröße von " + $F{totalVehicleCount} + " Fahrzeugen. Für alle während der o.g. Laufzeit vom Kunden bezogenen Fahrzeuge gilt eine Mindesthaltedauer von 6 Monaten ab erster Zulassung zum Straßenverkehr innerhalb der EU: d.h. die Fahrzeuge müssen 6 Monate auf den Kunden zugelassen bleiben. Für diese Fahrzeuge gilt ein 6-monatiges Weiterveräußerungsverbot. Der Kunde erklärt sich bereit, auf Anforderung von PEUGEOT DEUTSCHLAND GmbH oder des Peugeot-Vertragspartners die entsprechenden Nachweise über das Vorliegen der genannten Voraussetzungen zu führen.  PEUGEOT DEUTSCHLAND GmbH behält sich vor diese Vereinbarung - eventuell von einem externen Revisor - durch Einsichtnahme der Zulassungsdokumente prüfen zu lassen.\n\nHiermit erkläre ich mich einverstanden, dass meine Daten nur zum Zweck der Übersendung des Software-Updates für die Business-Line Modelle weitergegben werden."]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="135" width="555" height="90" uuid="fb01695a-85a2-435a-8f31-ebd957457694"/>
+				<box>
+					<pen lineWidth="1.5"/>
+					<topPen lineWidth="1.5"/>
+					<leftPen lineWidth="1.5"/>
+					<bottomPen lineWidth="1.5"/>
+					<rightPen lineWidth="1.5"/>
+				</box>
+				<textElement>
+					<font fontName="Arial" size="11" isBold="true"/>
+					<paragraph leftIndent="5" spacingBefore="5"/>
+				</textElement>
+				<text><![CDATA[Datum, Stempel und Unterschrift Kunde:]]></text>
+			</staticText>
+			<break>
+				<reportElement x="0" y="225" width="100" height="1" uuid="89a5e468-68f0-4d83-9c0a-049aee15b44c"/>
+			</break>
+		</band>
+		<band height="140">
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="0" y="0" width="276" height="25" backcolor="#D9D9D9" uuid="339b3ea6-63c6-4c9a-be83-7bf80b84bbbc"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.5"/>
+					<leftPen lineWidth="1.5"/>
+					<bottomPen lineWidth="1.5" lineStyle="Solid"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["BK-Nr.: " + $F{businessCustomerNumber}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="276" y="0" width="279" height="25" backcolor="#D9D9D9" uuid="6859677f-7c80-4880-aab0-ea61a0e8631c"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.5"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.5"/>
+					<rightPen lineWidth="1.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PEUGEOT Vertragshändler]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="369" y="25" width="186" height="20" uuid="559ca7eb-7a51-4179-932f-1c5fdac5a3cb"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dealerName}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="276" y="25" width="93" height="20" uuid="1ffc7794-8e93-42eb-9e02-ffecaeedb2dd"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Händlername:
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="25" width="120" height="20" uuid="8a21e4a2-4c88-4032-bcf9-b269444ab608"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.5"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Name/Firma:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="25" width="156" height="20" uuid="c65efb4a-792b-4c14-891d-fe9de89ab7c0"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{customerName}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="45" width="120" height="20" uuid="79df2cd5-239c-4896-b15a-7f491b06c1b0"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.5"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Hauptansprechpartner:
+]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="45" width="156" height="20" uuid="e50b6d93-2f11-434d-839d-8976ce8c9821"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mainCustomerPersonName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="369" y="45" width="75" height="20" uuid="6e96fe64-21ec-4ea5-b66a-5bb85f104a8e"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dealerNumber}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="276" y="45" width="93" height="20" uuid="459de55c-9730-4203-8c1a-04a5f3eb9783"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Händler Nr.:
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="444" y="45" width="41" height="20" uuid="c1aa10a8-e4a7-4891-b8b8-2c8f7231c7e7"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Distrikt:
+]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="485" y="45" width="70" height="20" uuid="9a34f113-7080-43c8-a525-e29428f4c442"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{salesAreaName}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="65" width="555" height="25" backcolor="#D9D9D9" uuid="b0729cc1-af0e-4390-a1ff-49cf32cdddbd"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.5"/>
+					<leftPen lineWidth="1.5"/>
+					<bottomPen lineWidth="1.5"/>
+					<rightPen lineWidth="1.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Konditionsrahmen]]></text>
+			</staticText>
+			<subreport>
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="90" width="555" height="50" uuid="d51f2010-47b5-47e2-b07b-4f042e25faa7"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{carModelBonusList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "appendix1_carModelBonus.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="80">
+			<subreport>
+				<reportElement x="0" y="0" width="555" height="80" uuid="e9253d6b-2e52-44e7-8cc4-f3f1d24c9e8e"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{carModelCommentList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "appendix1_carModelComment.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

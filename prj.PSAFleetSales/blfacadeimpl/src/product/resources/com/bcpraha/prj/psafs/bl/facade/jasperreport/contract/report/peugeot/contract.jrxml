@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.3.0.final using JasperReports Library version 6.3.0  -->
+<!-- 2021-03-03T13:04:12 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="contract" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="455" leftMargin="50" rightMargin="90" topMargin="80" bottomMargin="52" whenResourceMissingType="Empty" uuid="6fa9dd1c-f5fc-414d-93ed-2f6b30954c7d">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="615"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSales\\trunk\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\contract\\report\\peugeot\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="COMMON_SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSales\\trunk\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\contract\\common\\peugeot\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="text1_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "contract_text1.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="attachment_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{COMMON_SUBREPORT_DIR} + "common_carModelBonus.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="text2_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "contract_text2.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="text3_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "contract_text3.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="subscription_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "contract_subscription.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="text4_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "contract_text4.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="text5_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "contract_text5.jasper"]]></defaultValueExpression>
+	</parameter>
+	<field name="businessCustomerNumber" class="java.lang.String"/>
+	<field name="customerName" class="java.lang.String"/>
+	<field name="customerStreet" class="java.lang.String"/>
+	<field name="customerStreetNumber" class="java.lang.String"/>
+	<field name="customerCity" class="java.lang.String"/>
+	<field name="customerZip" class="java.lang.String"/>
+	<field name="isMandantDealer" class="java.lang.Boolean"/>
+	<field name="dealerName" class="java.lang.String"/>
+	<field name="dealerStreet" class="java.lang.String"/>
+	<field name="dealerStreetNumber" class="java.lang.String"/>
+	<field name="dealerCity" class="java.lang.String"/>
+	<field name="dealerZip" class="java.lang.String"/>
+	<field name="validSince" class="java.util.Date"/>
+	<field name="validUntil" class="java.util.Date"/>
+	<field name="isCertificateEmployee" class="java.lang.Boolean"/>
+	<field name="carModelBonusList" class="java.util.List"/>
+	<field name="currentDate" class="java.util.Date"/>
+	<field name="customerContractTypeCode" class="java.lang.String"/>
+	<field name="carModelCommentList" class="java.util.List"/>
+	<field name="customerContractTypeAlias" class="java.lang.String"/>
+	<detail>
+		<band height="680" splitType="Prevent">
+			<textField>
+				<reportElement x="69" y="58" width="357" height="34" uuid="0b7458f0-f926-4e26-b45e-1d76744e5030"/>
+				<textElement textAlignment="Center" markup="styled">
+					<font fontName="Arial" size="20" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{customerContractTypeAlias}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="154" y="335" width="186" height="22" uuid="c274fb2a-4088-40ef-9d93-85e6759bcc0f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[und]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="69" y="118" width="357" height="34" uuid="f7d43eda-a9b2-40a7-ad5f-e7e42479de18"/>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="20" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{businessCustomerNumber}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="69" y="276" width="357" height="28" uuid="0381ecb7-f3b1-488c-8978-463dfd15ec6a"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[(nachstehend Businesspartner)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="154" y="180" width="186" height="22" uuid="5f1c05b0-ae02-4d71-a591-9a7f92fb7958"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[zwischen]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="69" y="231" width="357" height="45" uuid="c1c28f79-73d7-4cb6-a41b-ccce2980cb50"/>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="13" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{customerName} == null ? "" : $F{customerName})
++ "\n"
++ ($F{customerStreet} == null ? "" : $F{customerStreet})
++ " "
++ ($F{customerStreetNumber} == null ? "" : $F{customerStreetNumber})
++ "\n"
++ ($F{customerZip} == null ? "" : $F{customerZip})
++ " "
++ ($F{customerCity} == null ? "" : $F{customerCity})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="69" y="388" width="357" height="45" uuid="803c9137-dd7f-4077-9964-e0fced984797"/>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="13" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["BKML".equals($F{customerContractTypeCode}) || "41".equals($F{customerContractTypeCode}) || "5".equals($F{customerContractTypeCode})
+    ? (
+        ($F{dealerName} == null ? "" : $F{dealerName})
+        + "\n"
+        + ($F{dealerStreet} == null ? "" : $F{dealerStreet})
+        + " "
+        + ($F{dealerStreetNumber} == null ? "" : $F{dealerStreetNumber})
+        + "\n"
+        + ($F{dealerZip} == null ? "" : $F{dealerZip})
+        + " "
+        + ($F{dealerCity} == null ? "" : $F{dealerCity}))
+    : "PEUGEOT Deutschland GmbH\nBahnhofsplatz\n65423 Rüsselsheim"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="69" y="433" width="357" height="60" uuid="38a7bac2-3d70-4ec8-8eae-b54611c6c871"/>
+				<textElement textAlignment="Center" verticalAlignment="Top" markup="styled">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["BKML".equals($F{customerContractTypeCode})  || "41".equals($F{customerContractTypeCode}) || "5".equals($F{customerContractTypeCode})
+    ? "\n(nachstehend <style isBold='true'>PEUGEOT-Vertragspartner</style>)"
+    : "(nachstehend <style isBold='true'>PEUGEOT</style>)"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="69" y="549" width="357" height="67" uuid="ec70c64c-cab2-4897-8633-32c2fecb6ff2"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="styled">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["wird folgendes <style isBold='true'>"+$F{customerContractTypeAlias}.toUpperCase() + "</style> zum Bezug von PEUGEOT Neufahrzeugen geschlossen:"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="50" splitType="Stretch">
+			<printWhenExpression><![CDATA["BKML".equals($F{customerContractTypeCode})  || "41".equals($F{customerContractTypeCode}) || "5".equals($F{customerContractTypeCode})]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="455" height="50" uuid="196e0a74-b6d0-4fed-985c-260f1221a153"/>
+				<subreportParameter name="customerName">
+					<subreportParameterExpression><![CDATA[$F{customerName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="startDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{validSince})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="contractTypeCode">
+					<subreportParameterExpression><![CDATA[$F{customerContractTypeCode}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dealerCity">
+					<subreportParameterExpression><![CDATA[$F{dealerCity}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="currentDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{currentDate})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="customerCity">
+					<subreportParameterExpression><![CDATA[$F{customerCity}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dealerName">
+					<subreportParameterExpression><![CDATA[$F{dealerName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="endDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{validUntil})]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{text1_subreportExpression}]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="50" splitType="Stretch">
+			<printWhenExpression><![CDATA["8".equals($F{customerContractTypeCode}) || "14".equals($F{customerContractTypeCode}) || "19".equals($F{customerContractTypeCode}) || "20".equals($F{customerContractTypeCode})  || "24".equals($F{customerContractTypeCode})]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="455" height="50" uuid="24e621e6-028e-460c-a7ea-f0d96c8b00d7"/>
+				<subreportParameter name="customerName">
+					<subreportParameterExpression><![CDATA[$F{customerName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="isCertificateEmployee">
+					<subreportParameterExpression><![CDATA[$F{isCertificateEmployee}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="startDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{validSince})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="contractTypeCode">
+					<subreportParameterExpression><![CDATA[$F{customerContractTypeCode}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="currentDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{currentDate})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dealerCity">
+					<subreportParameterExpression><![CDATA[$F{dealerCity}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="customerCity">
+					<subreportParameterExpression><![CDATA[$F{customerCity}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dealerName">
+					<subreportParameterExpression><![CDATA[$F{dealerName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="endDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{validUntil})]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{text2_subreportExpression}]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="50" splitType="Stretch">
+			<printWhenExpression><![CDATA["6".equals($F{customerContractTypeCode}) || "16".equals($F{customerContractTypeCode}) || "BEHIN".equals($F{customerContractTypeCode}) || "21".equals($F{customerContractTypeCode}) || "22".equals($F{customerContractTypeCode})  || "31".equals($F{customerContractTypeCode}) || "32".equals($F{customerContractTypeCode})  || "33".equals($F{customerContractTypeCode}) || "34".equals($F{customerContractTypeCode}) || "35".equals($F{customerContractTypeCode}) || "54".equals($F{customerContractTypeCode}) || "55".equals($F{customerContractTypeCode})]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="455" height="50" uuid="27307a83-473e-42d9-9950-7fd91a14e055"/>
+				<subreportParameter name="customerName">
+					<subreportParameterExpression><![CDATA[$F{customerName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="isCertificateEmployee">
+					<subreportParameterExpression><![CDATA[$F{isCertificateEmployee}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="startDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{validSince})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="contractTypeCode">
+					<subreportParameterExpression><![CDATA[$F{customerContractTypeCode}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dealerCity">
+					<subreportParameterExpression><![CDATA[$F{dealerCity}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="currentDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{currentDate})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="endDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{validUntil})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="customerCity">
+					<subreportParameterExpression><![CDATA[$F{customerCity}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dealerName">
+					<subreportParameterExpression><![CDATA[$F{dealerName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{text3_subreportExpression}]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="50">
+			<printWhenExpression><![CDATA["ABH".equals($F{customerContractTypeCode})|| "ABH2".equals($F{customerContractTypeCode})]]></printWhenExpression>
+			<subreport>
+				<reportElement stretchType="ContainerHeight" x="0" y="0" width="455" height="50" uuid="b48f4088-b9af-4650-8434-7b27e6838f84"/>
+				<subreportParameter name="customerName">
+					<subreportParameterExpression><![CDATA[$F{customerName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="startDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{validSince})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="isCertificateEmployee">
+					<subreportParameterExpression><![CDATA[$F{isCertificateEmployee}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="contractTypeCode">
+					<subreportParameterExpression><![CDATA[$F{customerContractTypeCode}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="currentDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{currentDate})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dealerCity">
+					<subreportParameterExpression><![CDATA[$F{dealerCity}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="endDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{validUntil})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="customerCity">
+					<subreportParameterExpression><![CDATA[$F{customerCity}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dealerName">
+					<subreportParameterExpression><![CDATA[$F{dealerName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{text4_subreportExpression}]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="50">
+			<printWhenExpression><![CDATA["26".equals($F{customerContractTypeCode})  || "27".equals($F{customerContractTypeCode})  || "28".equals($F{customerContractTypeCode})  || "29".equals($F{customerContractTypeCode})  || "30".equals($F{customerContractTypeCode}) || "42".equals($F{customerContractTypeCode})]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="455" height="50" uuid="4512c6fd-6f04-4860-889d-11a0252aebc9"/>
+				<subreportParameter name="customerName">
+					<subreportParameterExpression><![CDATA[$F{customerName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="startDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{validSince})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="isCertificateEmployee">
+					<subreportParameterExpression><![CDATA[$F{isCertificateEmployee}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="contractTypeCode">
+					<subreportParameterExpression><![CDATA[$F{customerContractTypeCode}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="currentDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{currentDate})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dealerCity">
+					<subreportParameterExpression><![CDATA[$F{dealerCity}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="endDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{validUntil})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="customerCity">
+					<subreportParameterExpression><![CDATA[$F{customerCity}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dealerName">
+					<subreportParameterExpression><![CDATA[$F{dealerName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{text5_subreportExpression}]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="50">
+			<subreport>
+				<reportElement x="0" y="0" width="455" height="50" uuid="709001d9-a276-42e3-a79e-999a6e5fb8f2"/>
+				<subreportParameter name="customerName">
+					<subreportParameterExpression><![CDATA[$F{customerName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="contractTypeCode">
+					<subreportParameterExpression><![CDATA[$F{customerContractTypeCode}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dealerCity">
+					<subreportParameterExpression><![CDATA[$F{dealerCity}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="currentDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{currentDate})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dealerName">
+					<subreportParameterExpression><![CDATA[$F{dealerName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="customerCity">
+					<subreportParameterExpression><![CDATA[$F{customerCity}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{subscription_subreportExpression}]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="50">
+			<break>
+				<reportElement x="0" y="-1" width="100" height="1" uuid="8d00e1e1-f661-461b-994c-7b27bf775431"/>
+			</break>
+			<subreport>
+				<reportElement x="0" y="0" width="455" height="50" uuid="91bd14ba-b2c7-4873-9ed0-df989bac3cb2"/>
+				<subreportParameter name="customerName">
+					<subreportParameterExpression><![CDATA[$F{customerName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="startDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{validSince})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="isCertificateEmployee">
+					<subreportParameterExpression><![CDATA[$F{isCertificateEmployee}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="contractTypeCode">
+					<subreportParameterExpression><![CDATA[$F{customerContractTypeCode}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="businessCustomerNumber">
+					<subreportParameterExpression><![CDATA[$F{businessCustomerNumber}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="currentDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{currentDate})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dealerCity">
+					<subreportParameterExpression><![CDATA[$F{dealerCity}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="isMandantDealer">
+					<subreportParameterExpression><![CDATA[$F{isMandantDealer}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="endDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{validUntil})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dealerName">
+					<subreportParameterExpression><![CDATA[$F{dealerName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="customerCity">
+					<subreportParameterExpression><![CDATA[$F{customerCity}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="customerContractTypeAlias">
+					<subreportParameterExpression><![CDATA[$F{customerContractTypeAlias}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{carModelBonusList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{attachment_subreportExpression}]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="50">
+			<subreport>
+				<reportElement x="0" y="0" width="455" height="50" uuid="e9253d6b-2e52-44e7-8cc4-f3f1d24c9e8e"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{carModelCommentList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{COMMON_SUBREPORT_DIR} + "common_carModelComment.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

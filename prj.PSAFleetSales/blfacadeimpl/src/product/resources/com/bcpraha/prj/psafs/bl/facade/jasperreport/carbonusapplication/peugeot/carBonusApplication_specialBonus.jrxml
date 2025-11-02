@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="carBonusApplication_specialBonus" pageWidth="555" pageHeight="802" columnWidth="505" leftMargin="0" rightMargin="50" topMargin="0" bottomMargin="0" whenResourceMissingType="Empty" uuid="9bbdb112-9d39-443b-a633-b858fc307b29">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<field name="_THIS" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="33" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="273" height="33" uuid="0d3a3ec6-5b2a-45e5-b314-1f942590fb07"/>
+				<textElement>
+					<font fontName="Arial" size="20" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Antrag auf weitere Prämie]]></text>
+			</staticText>
+		</band>
+	</title>
+	<detail>
+		<band height="15" splitType="Stretch">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="0" y="0" width="505" height="14" uuid="25af0ef2-5387-4ff8-92bf-52e0aab0395f"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph lineSpacing="Single" leftIndent="70"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{_THIS}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="41" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="10" width="505" height="30" uuid="baf35e0a-90c9-48fa-a2c6-53939fc1d83c"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[Auszahlung erfolgt nicht automatisch. Erst nach Prüfung und Erfüllung aller Kriterien, wird die Zusatz-Prämie ausgezahlt.]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
+</jasperReport>

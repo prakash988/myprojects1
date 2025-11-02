@@ -1,0 +1,25 @@
+.time-field-citroen {
+	:before {
+		color: $trigger-color-citroen
+	}
+}
+
+.time-field-peugeot {
+	:before {
+		color: $trigger-color-peugeot
+	}
+}
+
+.time-field-ds {
+	:before {
+		color: $trigger-color-ds
+	}
+}
+
+.time-field-citroen.x-item-disabled,
+.time-field-peugeot.x-item-disabled,
+.time-field-ds.x-item-disabled {
+	:before {
+		visibility: hidden;
+	}
+}

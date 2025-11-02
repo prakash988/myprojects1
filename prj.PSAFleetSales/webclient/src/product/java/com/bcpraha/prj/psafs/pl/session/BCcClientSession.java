@@ -1,0 +1,65 @@
+package com.bcpraha.prj.psafs.pl.session;
+
+import java.io.Serializable;
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * <p>
+ * Title: {@link BCcClientSession}
+ * </p>
+ * <p>
+ * Description: The session scope for client
+ * </p>
+ * <p>
+ * Copyright: Copyright (c) 2014 Baader Computer
+ * </p>
+ * <p>
+ * Company: Baader Computer
+ * </p>
+ *
+ * @author jiri.pergl
+ * @version $Rev$
+ * @date 17. 3. 2014 10:26:01
+ */
+public class BCcClientSession implements BCiClientSession, Serializable {
+
+	private Map<String, Object> flashMapAttributes;
+
+	/**
+	 * Constructs {@link BCcClientSession}
+	 */
+	public BCcClientSession() {
+		super();
+		this.flashMapAttributes = null;
+
+	}
+
+	@Override
+	public Map<String, Object> getFlashMapAttributes() {
+		return this.flashMapAttributes;
+	}
+
+	@Override
+	public void setFlashMapAttributes(Map<String, Object> aFlashMapAttributes) {
+		this.flashMapAttributes = aFlashMapAttributes;
+	}
+
+	@Override
+	public void addFlashAttribute(String aParamName, Object aValue) {
+		if (this.flashMapAttributes == null) {
+			this.flashMapAttributes = new HashMap<>();
+		}
+
+		this.flashMapAttributes.put(aParamName, aValue);
+	}
+
+	@Override
+	public void removeAttributeFromFlashMap(String aAttributeName) {
+		if (this.flashMapAttributes != null) {
+			flashMapAttributes.remove(aAttributeName);
+		}
+	}
+
+	private static final long serialVersionUID = 1L;
+}

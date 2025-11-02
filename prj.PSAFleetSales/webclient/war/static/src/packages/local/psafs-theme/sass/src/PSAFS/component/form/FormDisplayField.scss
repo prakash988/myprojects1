@@ -1,0 +1,20 @@
+.x-panel-body-bcFormPanel {
+	.psafs-form-display-field {
+		height: 24px;
+		line-height: 17px;
+	}
+}
+
+.x-panel-body-bcFormPanel {
+	.x-form-display-field-body {
+		padding-left: 5px;
+		vertical-align: middle;
+		border-width: 1px;
+	}
+}
+
+.x-panel-body-bcFormPanel {
+	.field-with-no-label .x-form-display-field-body {
+		padding-left: 0 !important;
+	}
+}

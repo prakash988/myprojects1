@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.3.0.final using JasperReports Library version 6.3.0  -->
+<!-- 2018-10-11T15:09:57 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="contact" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenResourceMissingType="Empty" uuid="8db725b7-7584-4bd4-a8d9-673041657430">
+	<property name="ireport.zoom" value="1.1000000000000005"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSales\\trunk\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\contact\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="customer_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "contact_customer.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="dateTime_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "contact_dateTime.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="person_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "contact_person.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="type_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "contact_type.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="category_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "contact_category.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="protocol_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "contact_protocol.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="peugeouLogo_src" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["peugeot_logo.jpg"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="citroenLogo_src" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["citroen_logo.jpg"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="dsLogo_src" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["ds_logo.jpg"]]></defaultValueExpression>
+	</parameter>
+	<field name="userName" class="java.lang.String"/>
+	<field name="customerNameAndNumber" class="java.lang.String"/>
+	<field name="customerName" class="java.lang.String"/>
+	<field name="streetAndNumber" class="java.lang.String"/>
+	<field name="zipAndCity" class="java.lang.String"/>
+	<field name="phone" class="java.lang.String"/>
+	<field name="contactStartDate" class="java.util.Date"/>
+	<field name="contactEndDate" class="java.util.Date"/>
+	<field name="contactTypeList" class="java.util.List"/>
+	<field name="contactCategoryList" class="java.util.List"/>
+	<field name="contactParticipantList" class="java.util.List"/>
+	<field name="contactProtocolList" class="java.util.List"/>
+	<field name="mandantCode" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="130">
+			<staticText>
+				<reportElement x="100" y="1" width="338" height="47" forecolor="#0000CC" uuid="3ce9843b-d99b-4aa5-b6f3-b8a2288de496"/>
+				<textElement>
+					<font size="28"/>
+				</textElement>
+				<text><![CDATA[Kontaktbericht]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="70" y="65" width="270" height="20" forecolor="#000099" uuid="cbcb1168-a231-4cd7-b4db-a6b1f9f0578b">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{customerNameAndNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="70" y="85" width="270" height="20" forecolor="#000099" uuid="b1b03a1b-2727-4607-8a00-0ca0078603c9">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{userName}
+]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="65" width="70" height="20" forecolor="#000099" uuid="c140c833-b5e2-46e7-9c36-d114298abb55"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<paragraph rightIndent="10"/>
+				</textElement>
+				<text><![CDATA[Kunde:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="85" width="70" height="20" forecolor="#000099" uuid="0ff6b02c-f8ab-413f-9fef-55754d0db0a3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<paragraph rightIndent="10"/>
+				</textElement>
+				<text><![CDATA[Bericht für:]]></text>
+			</staticText>
+			<subreport>
+				<reportElement isPrintRepeatedValues="false" x="572" y="48" width="230" height="77" uuid="e23f6ebd-992a-451e-8f44-836866ea56d6"/>
+				<subreportParameter name="customerName">
+					<subreportParameterExpression><![CDATA[$F{customerName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="phone">
+					<subreportParameterExpression><![CDATA[$F{phone}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="streetAndNumber">
+					<subreportParameterExpression><![CDATA[$F{streetAndNumber}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="zipAndCity">
+					<subreportParameterExpression><![CDATA[$F{zipAndCity}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportExpression><![CDATA[$P{customer_subreportExpression}]]></subreportExpression>
+			</subreport>
+			<subreport>
+				<reportElement isPrintRepeatedValues="false" x="350" y="65" width="175" height="60" uuid="c6a172b4-915d-4356-91b9-629ba47b9fc0">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+				</reportElement>
+				<subreportParameter name="startTime">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("HH:mm").format($F{contactStartDate})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="endTime">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("HH:mm").format($F{contactEndDate})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="date">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{contactStartDate})]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{dateTime_subreportExpression}]]></subreportExpression>
+			</subreport>
+			<image evaluationTime="Report">
+				<reportElement x="14" y="1" width="63" height="53" uuid="c3fab50c-67c1-4f9c-a101-46c3a43b5409"/>
+				<imageExpression><![CDATA["P".equals($F{mandantCode}) ? $P{SUBREPORT_DIR} +  $P{peugeouLogo_src} 
+: "C".equals($F{mandantCode}) ?  $P{SUBREPORT_DIR} +  $P{citroenLogo_src} 
+: "D".equals($F{mandantCode}) ?   $P{SUBREPORT_DIR} +  $P{dsLogo_src} :  ""]]></imageExpression>
+			</image>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="80" splitType="Stretch">
+			<subreport>
+				<reportElement x="0" y="30" width="802" height="40" uuid="04720a7b-388b-421f-a28e-ed5f544704d8"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{contactParticipantList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{person_subreportExpression}]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="802" height="30" forecolor="#000066" backcolor="#A6CEF5" uuid="b0101b76-7f13-4be6-94ff-92eaa144b911"/>
+				<textElement verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[1. Kontaktdaten]]></text>
+			</staticText>
+		</band>
+		<band height="50" splitType="Stretch">
+			<subreport>
+				<reportElement x="0" y="0" width="802" height="40" uuid="1bc6be01-7513-41ec-ba22-16fb952f826a"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{contactTypeList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{type_subreportExpression}]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="50">
+			<subreport>
+				<reportElement x="0" y="0" width="802" height="40" uuid="8ca16baf-02a9-4081-8494-89f55f53fe08"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{contactCategoryList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{category_subreportExpression}]]></subreportExpression>
+			</subreport>
+			<break>
+				<reportElement x="0" y="49" width="100" height="1" uuid="f5ea5afa-3529-45a9-b074-f92039a2db3f"/>
+			</break>
+		</band>
+		<band height="80">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="802" height="30" forecolor="#000066" backcolor="#A6CEF5" uuid="dea32f12-f01a-49e5-96a3-0ecdae089ebb"/>
+				<textElement verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[2.Vereinbart/Besprochen]]></text>
+			</staticText>
+			<subreport>
+				<reportElement x="0" y="30" width="802" height="40" uuid="019052e2-2b4a-4fe6-a1ae-896c2abe316c"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{contactProtocolList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{protocol_subreportExpression}]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="20" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="100" height="20" forecolor="#666666" uuid="338aab6a-7d6f-4cdf-8371-eafceff7c5c8"/>
+				<textElement>
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Confidentiel]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="694" y="0" width="68" height="20" forecolor="#666666" uuid="1d431380-e389-46f3-a2bb-776a366d7f24"/>
+				<textElement textAlignment="Right">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Seite "+$V{PAGE_NUMBER}+" /"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="762" y="0" width="40" height="20" forecolor="#666666" uuid="c54fd6ce-ad9d-41fa-b365-91a4e781eaa7"/>
+				<textElement>
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

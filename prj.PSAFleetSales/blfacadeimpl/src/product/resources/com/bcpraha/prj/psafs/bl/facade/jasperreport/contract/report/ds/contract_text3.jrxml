@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.3.0.final using JasperReports Library version 6.3.0  -->
+<!-- 2019-04-30T18:04:06 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="contract_text2" pageWidth="455" pageHeight="2720" whenNoDataType="AllSectionsNoDetail" columnWidth="455" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" whenResourceMissingType="Empty" uuid="f970001b-58ab-4292-8a9f-54f006a4c336">
+	<property name="ireport.zoom" value="1.4641000000000008"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="766"/>
+	<parameter name="startDate" class="java.lang.String"/>
+	<parameter name="dealerName" class="java.lang.String"/>
+	<parameter name="endDate" class="java.lang.String"/>
+	<parameter name="customerName" class="java.lang.String"/>
+	<parameter name="currentDate" class="java.lang.String"/>
+	<parameter name="dealerCity" class="java.lang.String"/>
+	<parameter name="customerCity" class="java.lang.String"/>
+	<parameter name="contractTypeCode" class="java.lang.String"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSales\\trunk\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\contract\\report\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="subscription_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "contract_subscription.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="isCertificateEmployee" class="java.lang.Boolean" isForPrompting="false"/>
+	<title>
+		<band height="1575" splitType="Immediate">
+			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+			<staticText>
+				<reportElement positionType="Float" x="0" y="25" width="311" height="34" uuid="998c0c76-1b8f-4c0d-9bd8-3cd15d298707">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+				</reportElement>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[§ 1 Vertragsdauer und Mengennachlass]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="12" y="59" width="40" height="20" uuid="995bcb79-4fc7-483d-b39c-4929d839af61">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[1.1]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="52" y="59" width="403" height="125" uuid="b049eee0-07d4-4408-b620-443a34561f4a">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Der Businesspartner beabsichtigt im Zeitraum vom " + $P{startDate} + " bis zum " + $P{endDate} + " fabrikneue Fahrzeuge der in Anlage 1 genannten CITROËN Modelle bei dem CITROËN -Vertragspartner zu bestellen und abzunehmen bzw. die Angebote an einen Bezugsberechtigten im Sinne von § 2 dieses Lieferabkommens aktiv zu kommunizieren. Das Lieferabkommen ist für den oben genannten Zeitraum fest abgeschlossen und verlängert sich nicht stillschweigend. Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt hiervon unberührt. "]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="12" y="184" width="40" height="20" uuid="fdccbebc-dd98-42b8-8fe3-fec3b68bc16a">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[1.2]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="52" y="184" width="403" height="97" uuid="dff14545-0ff8-4601-9ca9-032ac08ebf5e">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Der DS -Vertragspartner gewährt für jedes Fahrzeug mindestens einen Nachlass gemäß Anlage 1. Der Nachlass bezieht sich auf die unverbindliche Preisempfehlung der CITROËN DEUTSCHLAND GmbH für DS Serienfahrzeuge, die sich aktuell am Markt befinden, einschließlich aller ab Werk bestellten Ausstattungen. Sonderaufbauten sind ausgenommen. Die in der Anlage 1 dargestellten Konditionen gelten bis auf Widerruf. ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="0" y="281" width="311" height="34" uuid="61469478-fa96-475a-9185-d71366ef2170">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[§ 2 Bezugsberechtigung]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="12" y="315" width="40" height="20" uuid="a58d856e-8e9c-441b-9da0-a62eae19cfcd">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[2.1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="52" y="315" width="403" height="28" uuid="06e0ac50-383e-4c98-b6ce-0e84f93dcc55">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Bezugsberechtigt sind: ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="12" y="343" width="40" height="20" uuid="9dc5ee74-5a2a-4593-89f2-5bb83247bd07">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[2.2]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="52" y="343" width="403" height="28" uuid="1d847405-b64c-4e9c-9826-735d78271974">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top" markup="styled">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[der Businesspartner ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="52" y="371" width="403" height="42" uuid="59d2ac2f-1bb5-49cf-886f-783a519392f6">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top" markup="styled">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Unternehmen, die mit dem  Businesspartner gemäß §§ 15 ff.  AktG verbunden sind. Die Nachweispflicht obliegt dem Businesspartner. ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="0" y="413" width="455" height="48" uuid="6a5a983f-95a1-4d8b-8b7f-ec0cae26ffad">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[§ 3 Haltedauer der Fahrzeuge und Bestätigung des gewerblichen Eigengebrauchs]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="12" y="461" width="40" height="20" uuid="357f4678-4d10-4674-8c6f-cdaf24b774a5">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[3.1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="52" y="461" width="403" height="83" uuid="ad7d37ed-79cd-4645-ad75-5dbd60d766bb">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Der Käufer verpflichtet sich sicherzustellen, dass die Fahrzeuge ausschließlich zum gewerblichen Eigengebrauch genutzt und nicht zu Vertriebszwecken weiterverkauft werden. Es wird ausdrücklich vereinbart, dass jeder Weiterverkauf innerhalb von 6 Monaten ab dem Datum der Erstzulassung, als ein Weiterverkauf zu Vertriebszwecken anzusehen ist. ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="12" y="544" width="40" height="20" uuid="b910f32a-d7c1-423f-ad9b-e063bd70f67b">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[3.2]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="52" y="544" width="403" height="69" isRemoveLineWhenBlank="true" uuid="dd74cc61-dd8b-4baa-bc50-9a105c8b9584">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Die Haltefrist gilt nicht, wenn eines der Fahrzeuge durch Totalschaden oder Diebstahl vorzeitig ausfällt bzw. abhandenkommt oder nach erheblichem Unfallschaden, nach Vereinbarung der Parteien, durch ein anderes Fahrzeug ersetzt werden soll. ]]></text>
+			</staticText>
+			<break>
+				<reportElement x="0" y="618" width="100" height="1" uuid="fb6b6378-cf78-44cd-9a42-0675e19a0c8b">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+			</break>
+			<staticText>
+				<reportElement positionType="Float" x="12" y="623" width="40" height="20" uuid="0930a8c6-bf0f-44f4-aeaa-fa1eab7063e3">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[3.3]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="52" y="623" width="403" height="97" isRemoveLineWhenBlank="true" uuid="192d858b-750b-4436-ab1c-cb5f2ab1843a">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Der Käufer verpflichtet sich, während eines Zeitraumes von 15 Monaten ab dem Datum der Erstzulassung, auf einfache Anforderung von CITROËN Deutschland GmbH innerhalb von 15 Tagen nach Erhalt der Aufforderung den Nachweis zu führen, dass die Fahrzeuge tatsächlich zum gewerblichen Eigengebrauch genutzt werden bzw. nicht zu Vertriebszwecken weiterverkauft wurden. ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="0" y="720" width="311" height="34" uuid="3a25ba63-063e-479f-8b1e-32f508bc0b28">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[§ 4 Bekanntmachung und Werbung]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="12" y="754" width="40" height="20" uuid="97354f03-3a8c-4761-940d-4d153c61a925">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[4.1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="52" y="754" width="403" height="69" uuid="2f4869b4-64e5-4897-845c-65c8f93d0d6c">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Der Businesspartner erklärt sich bereit, das Lieferabkommen inklusive der aktuellen Konditionen durch geeignete Mittel wie z.B. Newsletter, Intra- /Extranets oder Veröffentlichungen in Betriebsinformationen den Bezugsberechtigten kostenfrei zur Verfügung zu stellen. ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="52" y="823" width="403" height="69" uuid="201c7cf4-3e47-47cc-ae4e-68dbc754398b">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Der Businesspartner gestattet DS-Vertragspartner nach Absprache, zu Werbezwecken in geeigneter Weise auf die Tatsache, dass der Businesspartner Fahrzeuge von dem DS-Vertragspartner bezieht, hinzuweisen. ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="0" y="892" width="311" height="34" uuid="ef8a54e0-a497-4936-9090-1d593d810aa5">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[§ 5 Erzeugnisänderungen / Rückrufaktionen]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="12" y="926" width="40" height="20" uuid="e85dc646-f2bf-4745-8c1b-05a8689abf3d">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[5.1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="52" y="926" width="403" height="111" uuid="c1cb37ff-7732-4e07-bc0c-c15d0ff455cb">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Der Bezugsberechtigte erhält möglicherweise durch den DS - Vertragspartner Informationen mit der Angabe der Fahrgestell-Nummern über Rückrufaktionen, Erzeugnisänderungen und/oder Modernisierungsaktionen und verpflichtet sich, die pannen- oder sicherheitsrelevanten Rückrufaktionen/Erzeugnisänderungen unverzüglich und die Modernisierungsaktionen zeitnah bei einer autorisierten DS -Vertragswerkstatt ausführen zu lassen. ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="0" y="1037" width="311" height="34" uuid="00a451ec-8af9-41f2-8a4a-3400478d7e39">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[§ 6 Verschiedenes]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="12" y="1071" width="40" height="20" uuid="0e4f396e-024c-4856-8f38-cc16b713c76c">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[6.1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="52" y="1071" width="403" height="83" uuid="149405de-760a-4c5c-8955-b5d0a10d2cbe">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Änderungen des vorliegenden Abkommens können nur durch schriftliche und von den ordnungsgemäß bevollmächtigten Vertretern beider Vertragsparteien durch unterzeichnete nachträgliche Abreden vorgenommen werden. Gleiches gilt für die Änderung dieser Vertragsbestimmung. ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="12" y="1154" width="40" height="20" uuid="76a2d766-7dac-4615-a1bb-1a7c0bb33f0c">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[6.2]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="52" y="1154" width="403" height="83" uuid="7a6ec7b6-5890-4b8d-9f94-bf4275b66934">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Sollte eine der vorstehenden Bedingungen unwirksam sein oder werden, berührt diese unwirksame Bedingung die Vereinbarung im Übrigen nicht. Die Parteien vereinbaren, dass die unwirksame Bestimmung durch eine wirksame Bestimmung ersetzt wird, die in rechtlich zulässiger Weise dem wirtschaftlich Gewollten der Parteien am nächsten kommt. ]]></text>
+			</staticText>
+			<break>
+				<reportElement x="0" y="1242" width="95" height="1" uuid="aeff3543-55bb-4dee-b695-5cc408284cf8">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+			</break>
+			<staticText>
+				<reportElement positionType="Float" x="12" y="1247" width="40" height="20" uuid="3262052d-fccb-4e50-b1ce-9e8b61cbb7a4">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[6.3]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="52" y="1247" width="403" height="69" uuid="9dfc3723-6dca-44fd-a02c-b0107f127f45">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Bei Streitigkeiten im Zusammenhang mit dem Abschluss, der Auslegung, der Erfüllung, der Beendigung oder der Kündigung dieses Vertrages vereinbaren die Parteien den Ort des Vertragspartners als ausschließlichen Gerichtsstand. ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="12" y="1316" width="40" height="20" uuid="3bd34d65-e0d4-4294-9571-18f5bd451e53">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[6.4]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="52" y="1316" width="403" height="97" uuid="1ec0fbc1-bd7a-41a4-9cb1-4cde9a61b72b">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Hinweis zur Datenverarbeitung
+Zur Erfüllung dieses Vertrages werden unternehmens- und personenbezogene Daten in den Datenverarbeitungssystemen der CITROËN Deutschland GmbH, konzernverbundener Unternehmen, beauftragter Dienstleistungsunternehmen und des DS - Vertragspartners gespeichert und verarbeitet. ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="12" y="1443" width="443" height="56" uuid="9f6c3d5e-c353-499c-b065-7ead16c8159f">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Ausgefertigt in zwei Originalexemplaren, von denen jede Partei das für sie Bestimmte erhalten hat. ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="12" y="1499" width="443" height="56" uuid="5796093c-24bd-4b7f-8491-ee56c60e4033">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isBold="true" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Mit den gesamten Businesspartner-Bedingungen sowie der zugehörigen Anlagen einverstanden, ]]></text>
+			</staticText>
+		</band>
+	</title>
+</jasperReport>

@@ -1,0 +1,98 @@
+//.form-dialog-default-padding {
+//	.x-panel-body-bcFormPanel {
+//		padding: 14px !important;
+//	}
+//}
+
+/* --------------------------------------------------------------- */
+@include extjs-window-ui(
+	$ui: 'dialog-window-ui-citroen',
+	$ui-header-font-size: 13px,
+	$ui-header-line-height: 12px,
+	$ui-header-background-color: $dialog-color-citroen,
+	$ui-body-border-color: $dialog-color-citroen,
+	$ui-border-color: $dialog-color-citroen,
+	$ui-inner-border-color: $dialog-color-citroen,
+	$ui-wrap-border-color: $dialog-color-citroen
+);
+
+.x-window-dialog-window-ui-citroen.x-message-box {
+	.x-container.x-box-item.x-container-default.x-box-layout-ct {
+		.x-box-inner {
+			//height: 70px !important;
+			.x-component.x-window-text.x-box-item.x-component-default {
+				//top: 12px !important;
+			}
+		}
+	}
+}
+
+/* --------------------------------------------------------------- */
+@include extjs-window-ui(
+	$ui: 'dialog-window-ui-peugeot',
+	$ui-header-font-size: 13px,
+	$ui-header-line-height: 12px,
+	$ui-header-background-color: $dialog-color-peugeot,
+	$ui-body-border-color: $dialog-color-peugeot,
+	$ui-border-color: $dialog-color-peugeot,
+	$ui-inner-border-color: $dialog-color-peugeot,
+	$ui-wrap-border-color: $dialog-color-peugeot
+);
+
+.x-window-dialog-window-ui-peugeot.x-message-box {
+	.x-container.x-box-item.x-container-default.x-box-layout-ct {
+		.x-box-inner {
+			//height: 70px !important;
+			.x-component.x-window-text.x-box-item.x-component-default {
+				//top: 12px !important;
+			}
+		}
+	}
+}
+
+/* --------------------------------------------------------------- */
+@include extjs-window-ui(
+	$ui: 'dialog-window-ui-ds',
+	$ui-header-font-size: 13px,
+	$ui-header-line-height: 12px,
+	$ui-header-background-color: $dialog-color-ds,
+	$ui-body-border-color: $dialog-color-ds,
+	$ui-border-color: $dialog-color-ds,
+	$ui-inner-border-color: $dialog-color-ds,
+	$ui-wrap-border-color: $dialog-color-ds
+);
+
+.x-window-dialog-window-ui-ds.x-message-box {
+	.x-container.x-box-item.x-container-default.x-box-layout-ct {
+		.x-box-inner {
+			//height: 70px !important;
+			.x-component.x-window-text.x-box-item.x-component-default {
+				//top: 12px !important;
+			}
+		}
+	}
+}
+
+/* --------------------------------------------------------------- */
+@include extjs-window-ui(
+	$ui: 'dialog-window-ui-neutral',
+	$ui-header-font-size: 13px,
+	$ui-header-line-height: 17px,
+	$ui-header-color: white,
+	$ui-header-background-color: $dialog-color-psa,
+	$ui-body-border-color: $dialog-color-psa,
+	$ui-border-color: $dialog-color-psa,
+	$ui-inner-border-color: $dialog-color-psa,
+	$ui-wrap-border-color: $dialog-color-psa
+);
+
+.x-window-dialog-window-ui-neutral.x-message-box {
+	.x-container.x-box-item.x-container-default.x-box-layout-ct {
+		.x-box-inner {
+			//height: 70px !important;
+			.x-component.x-window-text.x-box-item.x-component-default {
+				//top: 12px !important;
+			}
+		}
+	}
+}

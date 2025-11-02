@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.3.0.final using JasperReports Library version 6.3.0  -->
+<!-- 2017-01-10T14:51:32 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="appendixb" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="455" leftMargin="50" rightMargin="90" topMargin="127" bottomMargin="20" uuid="4d0c6980-e5c7-47ad-8953-461dea1bce50">
+	<property name="ireport.zoom" value="1.610510000000001"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="cm"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSales\\trunk\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\contract\\appendixb\\citroen\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="advertisingSubsidy_subreportExpression" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "appendixb_advertisingSubsidy.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="text1_subreportExpression" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "appendixb_text1.jasper"]]></defaultValueExpression>
+	</parameter>
+	<field name="validSince" class="java.util.Date"/>
+	<field name="validUntil" class="java.util.Date"/>
+	<field name="currentDate" class="java.util.Date"/>
+	<field name="businessCustomerNumber" class="java.lang.String"/>
+	<field name="advertisingSubsidyList" class="java.util.List"/>
+	<field name="customerName" class="java.lang.String"/>
+	<field name="customerCity" class="java.lang.String"/>
+	<field name="advertisingSubsidySteps" class="java.lang.String"/>
+	<field name="advertisingSubsidyTypeCode" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="90" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="36" width="455" height="18" uuid="87fe0214-7610-4226-bf2e-5a6cce45a8ee"/>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="13" isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[WERBEKOSTENZUSCHUSS]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="0" width="455" height="36" uuid="25cd6faf-8aa0-41f9-8808-f6b8eb13d512"/>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="13" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Anlage 2 zum Rahmenabkommen " + " " + $F{businessCustomerNumber} + " vom " + (new SimpleDateFormat("dd.MM.yyyy").format($F{validSince}))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="54" width="455" height="33" uuid="d2f91efc-2064-407d-a787-1531da4a62d6"/>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["(gültig bis zum  " + new SimpleDateFormat("dd.MM.yyyy").format($F{validUntil}) + ")"]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<detail>
+		<band height="50" splitType="Stretch">
+			<subreport>
+				<reportElement x="0" y="0" width="455" height="50" uuid="5850de35-34fe-4688-b428-07614b077c2e"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="advertisingSubsidyListSize">
+					<subreportParameterExpression><![CDATA[$F{advertisingSubsidyList}.size()]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="advertisingSubsidyTypeCode">
+					<subreportParameterExpression><![CDATA[$F{advertisingSubsidyTypeCode}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{advertisingSubsidyList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{advertisingSubsidy_subreportExpression}]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="50" splitType="Stretch">
+			<subreport>
+				<reportElement x="0" y="0" width="455" height="50" uuid="82837aa2-729a-45e8-bee9-b4c60802f975"/>
+				<subreportParameter name="customerName">
+					<subreportParameterExpression><![CDATA[$F{customerName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="startDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{validSince})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="advertisingSubsidyListSize">
+					<subreportParameterExpression><![CDATA[$F{advertisingSubsidyList}.size()]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="currentDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{currentDate})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="advertisingSubsidySteps">
+					<subreportParameterExpression><![CDATA[$F{advertisingSubsidySteps}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="endDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{validUntil})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="customerCity">
+					<subreportParameterExpression><![CDATA[$F{customerCity}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{text1_subreportExpression}]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

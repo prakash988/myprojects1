@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.tool.maven.pom</groupId>
+		<artifactId>tool.Maven.bcpombasic</artifactId>
+		<version>4.0.1</version>
+	</parent>
+
+	<groupId>com.bcpraha.prj.psafs</groupId>
+	<artifactId>prj.PSAFleetSales.aggregator</artifactId>
+	<name>prj.PSAFleetSales.aggregator</name>
+	<version>1.3.10-SNAPSHOT</version>
+	<packaging>pom</packaging>
+
+	<description>PSA Fleet Sales : aggregator</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.PSAFleetSales.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.PSAFleetSales.git</url>
+		<tag>HEAD</tag>
+	</scm>
+
+	<modules>
+		<module>parentpom</module>
+		<module>blcommon</module>
+		<module>blcommonimpl</module>
+		<module>blfacadeto</module>
+		<module>webclient</module>
+		<module>dal</module>
+		<module>blcoreintf</module>
+		<module>blfacadeintf</module>
+		<module>blfacadeimpl</module>
+		<module>blcoreimpl</module>
+		<module>webclientto</module>
+		<module>blcommonto</module>
+	</modules>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-release-plugin</artifactId>
+			</plugin>
+			<!-- no need to deploy, its dummy aggregator only -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-deploy-plugin</artifactId>
+				<configuration>
+					<skip>true</skip>
+				</configuration>
+			</plugin>
+			<plugin>
+				<artifactId>maven-site-plugin</artifactId>
+				<configuration>
+					<skipDeploy>true</skipDeploy>
+					<skip>true</skip>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+	<profiles>
+		<profile>
+			<id>build-all</id>
+			<modules>
+				<module>environments/webclient/parentpom</module>
+				<module>environments/webclient/webclient-psafs-bcdemo</module>
+				<module>environments/webclient/webclient-psafs-bcdevelop</module>
+				<module>environments/webclient/webclient-psafs-bctest</module>
+				<module>environments/webclient/webclient-psafs-kwdemo</module>
+				<module>environments/webclient/webclient-psafs-kwprod</module>
+				<module>environments/webclient/webclient-psafs-kwtest</module>
+			</modules>
+		</profile>
+
+		<profile>
+			<id>build-bcdevelop</id>
+			<modules>
+				<module>environments/webclient/parentpom</module>
+				<module>environments/webclient/webclient-psafs-bcdevelop</module>
+			</modules>
+		</profile>
+		<profile>
+			<id>build-bcdemo</id>
+			<modules>
+				<module>environments/webclient/parentpom</module>
+				<module>environments/webclient/webclient-psafs-bcdemo</module>
+			</modules>
+		</profile>
+		<profile>
+			<id>build-bctest</id>
+			<modules>
+				<module>environments/webclient/parentpom</module>
+				<module>environments/webclient/webclient-psafs-bctest</module>
+			</modules>
+		</profile>
+
+	</profiles>
+
+
+</project>

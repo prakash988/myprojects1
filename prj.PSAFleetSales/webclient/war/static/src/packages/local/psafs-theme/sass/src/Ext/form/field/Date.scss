@@ -1,0 +1,43 @@
+@include extjs-text-field-ui(
+	$ui: 'datefield-citroen',
+	$ui-trigger-glyph-color: $button-bg-color-citroen
+);
+
+.datefield-citroen {
+	:before {
+		color: $trigger-color-citroen;
+	}
+}
+
+@include extjs-text-field-ui(
+	$ui: 'datefield-peugeot',
+	$ui-trigger-glyph-color: $button-bg-color-peugeot
+);
+
+.datefield-peugeot {
+	:before {
+		color: $trigger-color-peugeot;
+	}
+}
+
+@include extjs-text-field-ui(
+	$ui: 'datefield-ds',
+	$ui-trigger-glyph-color: $button-bg-color-ds
+);
+
+.datefield-ds {
+	:before {
+		color: $trigger-color-ds;
+	}
+}
+
+.datefield-citroen.x-item-disabled,
+.datefield-peugeot.x-item-disabled,
+.datefield-ds.x-item-disabled {
+	:before {
+		visibility: hidden;
+	}
+	.x-form-time-trigger {
+		visibility: hidden;
+	}
+}

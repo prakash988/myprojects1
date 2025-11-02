@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<import
+		resource="classpath:/com/bcpraha/common/spring/web/default-application-job-config.xml"/>
+
+	<!-- JOB DEFINITIONS -->
+
+	<!-- Overriding parent configuration in order to avoid default locale setting -->
+	<bean id="abstractJob"
+		  class="com.bcpraha.common.spring.common.scheduling.job.BCcAbstractScheduledJob"
+		  abstract="true">
+	</bean>
+
+	<!-- DB clean -->
+	<bean id="cleanDatabaseJob"
+		  class="com.bcpraha.prj.psafs.bl.facade.system.job.BCcCleanDatabaseJob"
+		  parent="abstractJob">
+
+		<property name="jobLoginName" value="${job.cleanDatabaseJob.jobLoginName}"/>
+		<property name="jobUserRole"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.cleanDatabaseJob.jobUserRole}}"/>
+		<property name="jobMandant"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.cleanDatabaseJob.jobMandant}}"/>
+
+		<property name="temporaryDataMaxAge" value="${job.cleanDatabaseJob.tempDataMaxAge}"/>
+	</bean>
+
+	<bean id="cleanDatabaseJobDetail"
+		  class="com.bcpraha.common.spring.web.context.scheduling.BCcMethodInvokingContextJobDetailFactoryBean">
+		<property name="targetObject" ref="cleanDatabaseJob"/>
+		<property name="targetMethod" value="execute"/>
+		<property name="concurrent" value="false"/>
+		<property name="name" value="cleanDatabaseJob"/>
+	</bean>
+
+	<!-- Arcad import -->
+	<bean id="arcadImportJob"
+		  class="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalArcadImportJob"
+		  parent="abstractJob">
+
+		<property name="jobLoginName" value="${job.arcadImportJob.jobLoginName}"/>
+		<property name="jobUserRole"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.arcadImportJob.jobUserRole}}"/>
+		<property name="jobMandant"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.arcadImportJob.jobMandant}}"/>
+	</bean>
+
+	<bean id="arcadImportJobDetail"
+		  class="com.bcpraha.common.spring.web.context.scheduling.BCcMethodInvokingContextJobDetailFactoryBean">
+		<property name="targetObject" ref="arcadImportJob"/>
+		<property name="targetMethod" value="execute"/>
+		<property name="concurrent" value="false"/>
+		<property name="name" value="arcadImportJob"/>
+	</bean>
+
+	<!-- PSA SSO import -->
+	<bean id="psaSsoImportJob"
+		  class="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalPsaSsoImportJob"
+		  parent="abstractJob">
+
+		<property name="jobLoginName" value="${job.psaSsoImportJob.jobLoginName}"/>
+		<property name="jobUserRole"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.psaSsoImportJob.jobUserRole}}"/>
+		<property name="jobMandant"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.psaSsoImportJob.jobMandant}}"/>
+	</bean>
+
+	<bean id="psaSsoImportJobDetail"
+		  class="com.bcpraha.common.spring.web.context.scheduling.BCcMethodInvokingContextJobDetailFactoryBean">
+		<property name="targetObject" ref="psaSsoImportJob"/>
+		<property name="targetMethod" value="execute"/>
+		<property name="concurrent" value="false"/>
+		<property name="name" value="psaSsoImportJob"/>
+	</bean>
+
+	<!-- DIALOG import -->
+
+	<bean id="dialogImportJob"
+		  class="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalDialogImportJob"
+		  parent="abstractJob">
+
+		<property name="jobLoginName" value="${job.dialogImportJob.jobLoginName}"/>
+		<property name="jobUserRole"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.dialogImportJob.jobUserRole}}"/>
+		<property name="jobMandant"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.dialogImportJob.jobMandant}}"/>
+	</bean>
+
+	<bean id="dialogImportJobDetail"
+		  class="com.bcpraha.common.spring.web.context.scheduling.BCcMethodInvokingContextJobDetailFactoryBean">
+		<property name="targetObject" ref="dialogImportJob"/>
+		<property name="targetMethod" value="execute"/>
+		<property name="concurrent" value="false"/>
+		<property name="name" value="dialogImportJob"/>
+	</bean>
+
+	<!-- ESSOR import -->
+	<bean id="essorImportJob"
+		  class="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalEssorImportJob"
+		  parent="abstractJob">
+
+		<property name="jobLoginName" value="${job.essorImportJob.jobLoginName}"/>
+		<property name="jobUserRole"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.essorImportJob.jobUserRole}}"/>
+		<property name="jobMandant"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.essorImportJob.jobMandant}}"/>
+	</bean>
+
+	<bean id="essorImportJobDetail"
+		  class="com.bcpraha.common.spring.web.context.scheduling.BCcMethodInvokingContextJobDetailFactoryBean">
+		<property name="targetObject" ref="essorImportJob"/>
+		<property name="targetMethod" value="execute"/>
+		<property name="concurrent" value="false"/>
+		<property name="name" value="essorImportJob"/>
+	</bean>
+
+	<!-- PSA bank import -->
+	<bean id="psaBankImportJob"
+		  class="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalPsaBankImportJob"
+		  parent="abstractJob">
+
+		<property name="jobLoginName" value="${job.psaBankImportJob.jobLoginName}"/>
+		<property name="jobUserRole"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.psaBankImportJob.jobUserRole}}"/>
+		<property name="jobMandant"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.psaBankImportJob.jobMandant}}"/>
+	</bean>
+
+	<bean id="psaBankImportJobDetail"
+		  class="com.bcpraha.common.spring.web.context.scheduling.BCcMethodInvokingContextJobDetailFactoryBean">
+		<property name="targetObject" ref="psaBankImportJob"/>
+		<property name="targetMethod" value="execute"/>
+		<property name="concurrent" value="false"/>
+		<property name="name" value="psaBankImportJob"/>
+	</bean>
+
+	<!-- PROFLEETS export -->
+
+	<bean id="profleetsExportJob"
+		  class="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalProfleetsExportJob"
+		  parent="abstractJob">
+
+		<property name="jobLoginName" value="${job.profleetsExportJob.jobLoginName}"/>
+		<property name="jobUserRole"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.profleetsExportJob.jobUserRole}}"/>
+		<property name="jobMandant"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.profleetsExportJob.jobMandant}}"/>
+	</bean>
+
+	<bean id="profleetsExportJobDetail"
+		  class="com.bcpraha.common.spring.web.context.scheduling.BCcMethodInvokingContextJobDetailFactoryBean">
+		<property name="targetObject" ref="profleetsExportJob"/>
+		<property name="targetMethod" value="execute"/>
+		<property name="concurrent" value="false"/>
+		<property name="name" value="profleetsExportJob"/>
+	</bean>
+
+	<!-- AO import -->
+	<bean id="aoImportJob"
+		  class="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalAOImportJob"
+		  parent="abstractJob">
+
+		<property name="jobLoginName" value="${job.aoImportJob.jobLoginName}"/>
+		<property name="jobUserRole"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.aoImportJob.jobUserRole}}"/>
+		<property name="jobMandant"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.aoImportJob.jobMandant}}"/>
+	</bean>
+
+	<bean id="aoImportJobDetail"
+		  class="com.bcpraha.common.spring.web.context.scheduling.BCcMethodInvokingContextJobDetailFactoryBean">
+		<property name="targetObject" ref="aoImportJob"/>
+		<property name="targetMethod" value="execute"/>
+		<property name="concurrent" value="false"/>
+		<property name="name" value="aoImportJob"/>
+	</bean>
+
+	<!-- data reception check -->
+	<bean id="dataReceptionCheckJob"
+		  class="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalSystemImportDataReceptionCheckJob"
+		  parent="abstractJob">
+
+		<property name="jobLoginName" value="${job.dataReceptionCheckJob.jobLoginName}"/>
+		<property name="jobUserRole"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.dataReceptionCheckJob.jobUserRole}}"/>
+		<property name="jobMandant"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.dataReceptionCheckJob.jobMandant}}"/>
+	</bean>
+
+	<bean id="dataReceptionCheckJobDetail"
+		  class="com.bcpraha.common.spring.web.context.scheduling.BCcMethodInvokingContextJobDetailFactoryBean">
+		<property name="targetObject" ref="dataReceptionCheckJob"/>
+		<property name="targetMethod" value="execute"/>
+		<property name="concurrent" value="false"/>
+		<property name="name" value="dataReceptionCheckJob"/>
+	</bean>
+
+	<!-- Customer update -->
+	<bean id="customerUpdateJob"
+		  class="com.bcpraha.prj.psafs.bl.facade.customer.job.BCcCustomerUpdateJob"
+		  parent="abstractJob">
+
+		<property name="jobLoginName" value="${job.customerUpdateJob.jobLoginName}"/>
+		<property name="jobUserRole"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.customerUpdateJob.jobUserRole}}"/>
+		<property name="jobMandant"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.customerUpdateJob.jobMandant}}"/>
+	</bean>
+
+	<bean id="customerUpdateJobDetail"
+		  class="com.bcpraha.common.spring.web.context.scheduling.BCcMethodInvokingContextJobDetailFactoryBean">
+		<property name="targetObject" ref="customerUpdateJob"/>
+		<property name="targetMethod" value="execute"/>
+		<property name="concurrent" value="false"/>
+		<property name="name" value="customerUpdateJob"/>
+	</bean>
+
+	<!-- Customer user deactivation -->
+	<bean id="customerUserDeactivationJob"
+		  class="com.bcpraha.prj.psafs.bl.facade.customer.job.BCcCustomerUserDeactivationJob"
+		  parent="abstractJob">
+
+		<property name="jobLoginName" value="${job.customerUserDeactivationJob.jobLoginName}"/>
+		<property name="jobUserRole"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.customerUserDeactivationJob.jobUserRole}}"/>
+		<property name="jobMandant"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.customerUserDeactivationJob.jobMandant}}"/>
+		<property name="passwordMaxAge" value="${job.customerUserDeactivationJob.passwordMaxAge}"/>
+	</bean>
+
+	<bean id="customerUserDeactivationJobDetail"
+		  class="com.bcpraha.common.spring.web.context.scheduling.BCcMethodInvokingContextJobDetailFactoryBean">
+		<property name="targetObject" ref="customerUserDeactivationJob"/>
+		<property name="targetMethod" value="execute"/>
+		<property name="concurrent" value="false"/>
+		<property name="name" value="customerUserDeactivationJob"/>
+	</bean>
+
+	<!-- Car bonus application update -->
+	<bean id="carBonusApplicationUpdateJob"
+		  class="com.bcpraha.prj.psafs.bl.facade.car.job.BCcCarBonusApplicationUpdateJob"
+		  parent="abstractJob">
+
+		<property name="jobLoginName" value="${job.carBonusApplicationUpdateJob.jobLoginName}"/>
+		<property name="jobUserRole"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.carBonusApplicationUpdateJob.jobUserRole}}"/>
+		<property name="jobMandant"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.carBonusApplicationUpdateJob.jobMandant}}"/>
+	</bean>
+
+	<bean id="carBonusApplicationUpdateJobDetail"
+		  class="com.bcpraha.common.spring.web.context.scheduling.BCcMethodInvokingContextJobDetailFactoryBean">
+		<property name="targetObject" ref="carBonusApplicationUpdateJob"/>
+		<property name="targetMethod" value="execute"/>
+		<property name="concurrent" value="false"/>
+		<property name="name" value="carBonusApplicationUpdateJob"/>
+	</bean>
+
+	<!-- PV import -->
+
+	<bean id="pvImportJob"
+		  class="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalPvImportJob"
+		  parent="abstractJob">
+
+		<property name="jobLoginName" value="${job.pvImportJob.jobLoginName}"/>
+		<property name="jobUserRole"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.pvImportJob.jobUserRole}}"/>
+		<property name="jobMandant"
+				  value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.pvImportJob.jobMandant}}"/>
+	</bean>
+
+	<bean id="pvImportJobDetail"
+		  class="com.bcpraha.common.spring.web.context.scheduling.BCcMethodInvokingContextJobDetailFactoryBean">
+		<property name="targetObject" ref="pvImportJob"/>
+		<property name="targetMethod" value="execute"/>
+		<property name="concurrent" value="false"/>
+		<property name="name" value="pvImportJob"/>
+	</bean>
+
+
+	<!-- JOB FACTORY BEAN -->
+
+	<bean id="schedulerFactoryBean" parent="abstractSchedulerFactoryBean"
+		  class="com.bcpraha.prj.psafs.pl.common.scheduling.job.BCcSchedulerFactoryBean">
+
+		<property name="waitForJobsToCompleteOnShutdown" value="true"/>
+
+		<!-- REGISTER ALL JOB DETAILS TO BE SCHEDULED ACCORDING TO JOB.PROPERTIES 
+			CONFIGURATION -->
+		<property name="jobDetails">
+			<list merge="true">
+				<ref bean="cleanDatabaseJobDetail"/>
+				<ref bean="arcadImportJobDetail"/>
+				<ref bean="psaSsoImportJobDetail"/>
+				<ref bean="dialogImportJobDetail"/>
+				<ref bean="psaBankImportJobDetail"/>
+				<ref bean="essorImportJobDetail"/>
+				<ref bean="profleetsExportJobDetail"/>
+				<ref bean="aoImportJobDetail"/>
+				<ref bean="dataReceptionCheckJobDetail"/>
+				<ref bean="customerUpdateJobDetail"/>
+				<ref bean="customerUserDeactivationJobDetail"/>
+				<ref bean="carBonusApplicationUpdateJobDetail"/>
+				<ref bean="pvImportJobDetail"/>
+			</list>
+		</property>
+	</bean>
+
+</beans>

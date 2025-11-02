@@ -1,0 +1,130 @@
+/* -------------------------------------------------------------- */
+.x-grid.bc-mode-edit.bc-cell-editing .#{$prefix}grid-item .bc-editable-cell .#{$prefix}grid-cell-inner {
+	@extend .fa-pencil;
+	background-position: left center !important;
+	cursor: pointer;
+	padding-left: 20px;
+	width: 100%;
+	color: #333;
+
+	&::before {
+		padding-top: 3px;
+		position: absolute;
+		right: 5px;
+		color: $cell-edit-color-psa;
+		font-size: 14px;
+		width: 14px;
+		font: normal normal normal 11px/1 FontAwesome !important;
+	}
+}
+
+.x-grid.bc-mode-create.bc-cell-editing .#{$prefix}grid-item .bc-editable-cell .#{$prefix}grid-cell-inner {
+	@extend .fa-pencil;
+	background-position: left center !important;
+	cursor: pointer;
+	padding-left: 20px;
+	width: 100%;
+	color: #333;
+	top: 2px;
+
+	&::before {
+		position: absolute;
+		font: normal normal normal 11px/1 FontAwesome !important;
+		right: 5px;
+		color: $cell-edit-color-psa;
+		font-size: 14px;
+		width: 14px;
+		height: 14px;
+	}
+}
+
+.x-grid.x-masked-relative.x-masked .x-mask {
+	background: transparent;
+}
+
+/* -------------------------------------------------------------- */
+.cell-edit-citroen :not(x-btn) {
+	.x-grid-cell {
+		:before {
+			color: $trigger-color-citroen !important;
+		}
+	}
+}
+
+.grid-panel-citroen {
+	.x-grid-checkcolumn {
+		&::after {
+			color: $trigger-color-citroen !important;
+		}
+	}
+
+	.x-grid-header-ct {
+		background-color: $citroen-header !important;
+	}
+
+	.grid-header-citroen {
+		background-color: $citroen-header;
+	}
+
+	.x-column-header {
+		background-color: $citroen-header !important;
+	}
+}
+
+/* -------------------------------------------------------------- */
+.cell-edit-peugeot :not(x-btn) {
+	.x-grid-cell {
+		:before {
+			color: $trigger-color-peugeot !important;
+		}
+	}
+}
+
+.grid-panel-peugeot {
+	.x-grid-checkcolumn {
+		&::after {
+			color: $trigger-color-peugeot !important;
+		}
+	}
+
+	.grid-header-peugeot {
+		background-color: $peugeot-header;
+	}
+
+	.x-grid-header-ct {
+		background-color: $peugeot-header !important;
+	}
+
+	.x-column-header {
+		background-color: $peugeot-header !important;
+	}
+}
+
+/* -------------------------------------------------------------- */
+.cell-edit-ds :not(x-btn) {
+	.x-grid-cell {
+		:before {
+			color: $trigger-color-ds !important;
+		}
+	}
+}
+
+.grid-panel-ds {
+	.x-grid-checkcolumn {
+		&::after {
+			color: $trigger-color-ds !important;
+		}
+	}
+
+	.x-grid-header-ct {
+		background-color: $ds-header !important;
+	}
+
+	.grid-header-citroen {
+		background-color: $ds-header;
+	}
+
+	.x-column-header {
+		background-color: $ds-header !important;
+	}
+}

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="contact_dateTime" pageWidth="175" pageHeight="60" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="175" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" whenResourceMissingType="Empty" uuid="5982d361-abbf-47cd-b384-ebc5482d6bbf">
+	<property name="ireport.zoom" value="1.4641000000000008"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="date" class="java.lang.String"/>
+	<parameter name="startTime" class="java.lang.String"/>
+	<parameter name="endTime" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="60">
+			<staticText>
+				<reportElement uuid="07d3bf2e-ee3e-4def-849c-1d1500ca7686" x="0" y="0" width="99" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+					<paragraph rightIndent="7"/>
+				</textElement>
+				<text><![CDATA[Durchgeführt am :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="06491326-256f-4bfd-bf6e-080992aa6c9a" x="0" y="20" width="99" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+					<paragraph rightIndent="7"/>
+				</textElement>
+				<text><![CDATA[Uhrzeit von :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="c7fa5e23-6c68-4dd9-a2f4-4a56095ea711" x="0" y="40" width="99" height="20"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+					<paragraph rightIndent="7"/>
+				</textElement>
+				<text><![CDATA[Bis :]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="796d9cbd-cdf1-4a47-957c-a572524734f0" x="99" y="0" width="76" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{date}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="ba0a7511-c03c-49ad-9cdb-ba2124ce63b7" x="99" y="20" width="76" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{startTime}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="1fe3fce9-f734-4f97-b89a-b422cce10421" x="99" y="40" width="76" height="20"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{endTime}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+</jasperReport>

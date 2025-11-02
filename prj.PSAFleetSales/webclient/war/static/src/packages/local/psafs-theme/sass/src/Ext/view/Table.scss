@@ -1,0 +1,57 @@
+.x-grid-item {
+	color: #3c3947 !important;
+	padding-top: 2px;
+	padding-bottom: 2px;
+}
+
+.x-grid-item-selected {
+	border-top-style: solid;
+	border-top-color: #f2e3b2;
+
+	.x-grid-cell-row-numberer {
+		background-color: #ffefbb !important;
+	}
+
+	.x-grid-cell-inner-row-numberer {
+		background-color: #ffefbb !important;
+	}
+}
+
+.x-grid-item-alt {
+	border-top-style: solid;
+	border-top-color: #f2e3b2;
+
+	.x-grid-cell-row-numberer {
+		background-color: #f6f6f6;
+	}
+
+	.x-grid-cell-inner-row-numberer {
+		background-color: #f6f6f6;
+	}
+}
+
+.x-grid-item-alt .x-grid-item-over {
+	border-top-style: solid;
+	border-top-color: #f2e3b2;
+
+	.x-grid-cell-row-numberer {
+		background-color: #ffefbb;
+	}
+
+	.x-grid-cell-inner-row-numberer {
+		background-color: #ffefbb;
+	}
+}
+
+.x-grid-item-over {
+	border-top-style: solid;
+	border-top-color: #f2e3b2;
+
+	.x-grid-cell-row-numberer {
+		background-color: #f6f6f6;
+	}
+
+	.x-grid-cell-inner-row-numberer {
+		background-color: #f6f6f6;
+	}
+}

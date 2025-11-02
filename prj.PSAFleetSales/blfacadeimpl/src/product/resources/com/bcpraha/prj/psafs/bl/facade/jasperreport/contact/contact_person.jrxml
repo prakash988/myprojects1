@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="contact_persons" pageWidth="800" pageHeight="124" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="800" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" whenResourceMissingType="Empty" uuid="3f952d56-672b-4f15-b478-d16aabfaf920">
+	<property name="ireport.zoom" value="1.331000000000001"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<field name="name" class="java.lang.String"/>
+	<field name="salutationName" class="java.lang.String"/>
+	<field name="jobName" class="java.lang.String"/>
+	<field name="isMain" class="java.lang.Boolean"/>
+	<field name="phone" class="java.lang.String"/>
+	<field name="participating" class="java.lang.Boolean"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="20">
+			<staticText>
+				<reportElement uuid="71e98390-343c-4ad1-9e68-7e5a38a93fa5" x="0" y="0" width="100" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Gesprochen mit : ]]></text>
+			</staticText>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="17">
+			<staticText>
+				<reportElement uuid="2a0ec801-2ea8-4927-b36a-ba3defbb619a" stretchType="RelativeToBandHeight" x="31" y="1" width="90" height="16"/>
+				<textElement verticalAlignment="Middle" markup="html">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<text><![CDATA[Anrede]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="116f0a14-0914-460d-81af-df6b6c19ff54" stretchType="RelativeToBandHeight" x="121" y="1" width="163" height="16"/>
+				<textElement verticalAlignment="Middle" markup="html">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<text><![CDATA[Name]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="08de38d4-f5fb-4a3a-be46-2290482a15bf" stretchType="RelativeToBandHeight" x="533" y="1" width="87" height="16"/>
+				<textElement verticalAlignment="Middle" markup="html">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<text><![CDATA[Haupt]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="f2788449-260b-4d18-bc7a-df33dd3a6a76" stretchType="RelativeToBandHeight" x="284" y="0" width="249" height="16"/>
+				<textElement verticalAlignment="Middle" markup="html">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<text><![CDATA[Position]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="fe98b51e-3da8-4826-9c5d-225becf8608f" stretchType="RelativeToBandHeight" x="620" y="1" width="120" height="16"/>
+				<textElement verticalAlignment="Middle" markup="html">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<text><![CDATA[Telefon]]></text>
+			</staticText>
+			<line>
+				<reportElement uuid="893a21c8-b5a2-4c61-b3a3-52f078ecb619" x="31" y="16" width="698" height="1"/>
+				<graphicElement>
+					<pen lineWidth="0.25"/>
+				</graphicElement>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="16" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="16f43538-7b72-40e6-9ad3-383b3795235e" stretchType="RelativeToBandHeight" x="31" y="0" width="90" height="16" forecolor="#666666"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{salutationName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="b23eaec6-4956-4f12-8c43-63607fec01a1" stretchType="RelativeToBandHeight" x="121" y="0" width="163" height="16" forecolor="#666666"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="b7c03cd1-42df-4afa-a0a1-840aea870a8c" stretchType="RelativeToBandHeight" x="533" y="0" width="87" height="16" forecolor="#666666"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[Boolean.TRUE.equals($F{isMain}) ? "Ja" : "Nein"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="b99b580c-cc60-4bd9-aa9f-ade2ba08749b" stretchType="RelativeToBandHeight" x="620" y="0" width="120" height="16" forecolor="#666666"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{phone}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="f65c2560-c8ca-4d9f-9db5-4a2723421fd9" stretchType="RelativeToBandHeight" x="284" y="0" width="249" height="16" forecolor="#666666"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{jobName}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement uuid="8abb2e73-e013-4250-a574-9e9dd854ad5e" x="10" y="2" width="12" height="12" forecolor="#CCCCCC"/>
+				<graphicElement>
+					<pen lineWidth="0.25"/>
+				</graphicElement>
+			</rectangle>
+			<frame>
+				<reportElement uuid="bfd13a6f-1fe8-4d58-8de4-5f1bba112df4" x="10" y="2" width="12" height="12">
+					<printWhenExpression><![CDATA[Boolean.TRUE.equals($F{participating})]]></printWhenExpression>
+				</reportElement>
+				<line>
+					<reportElement uuid="9c2154d6-5c79-4192-9ce1-3fc1474569a0" x="0" y="0" width="12" height="12"/>
+					<graphicElement>
+						<pen lineWidth="0.25"/>
+					</graphicElement>
+				</line>
+				<line direction="BottomUp">
+					<reportElement uuid="eba118c1-3566-457f-a406-565504a85826" x="0" y="0" width="12" height="12"/>
+					<graphicElement>
+						<pen lineWidth="0.25"/>
+					</graphicElement>
+				</line>
+			</frame>
+		</band>
+	</detail>
+</jasperReport>

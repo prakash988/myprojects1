@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="contract_text1" pageWidth="455" pageHeight="2040" whenNoDataType="AllSectionsNoDetail" columnWidth="455" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" whenResourceMissingType="Empty" uuid="f63c3887-2d58-4cbe-ae2a-4630862eeb7a">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="369"/>
+	<subDataset name="dataset1" uuid="763ea7ec-3570-4a9d-85e5-71382d32f367"/>
+	<parameter name="startDate" class="java.lang.String"/>
+	<parameter name="endDate" class="java.lang.String"/>
+	<parameter name="currentDate" class="java.lang.String"/>
+	<parameter name="customerName" class="java.lang.String"/>
+	<parameter name="dealerName" class="java.lang.String"/>
+	<parameter name="customerCity" class="java.lang.String"/>
+	<parameter name="dealerCity" class="java.lang.String"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSales\\trunk\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\contract\\report\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="contractTypeCode" class="java.lang.String"/>
+	<parameter name="subscription_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "contract_subscription.jasper"]]></defaultValueExpression>
+	</parameter>
+	<title>
+		<band height="1651" splitType="Immediate">
+			<staticText>
+				<reportElement x="0" y="0" width="311" height="34" uuid="291534e2-a6d3-4da9-b7f3-4d86cacb15ec"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[§ 1 Vertragsdauer und Mengennachlass]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="34" width="40" height="20" uuid="4170b277-04e5-4b86-aae9-fa6a5156c827"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[1.1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="160" width="40" height="20" uuid="d55a5fae-95a8-4b73-a4b9-fe38c299c894"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[1.2]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="52" y="160" width="403" height="126" uuid="0b56dcc3-658b-47f1-b530-088d0a180c19"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Der PEUGEOT-Vertragspartner gewährt für jedes Fahrzeug mindestens einen Nachlass gemäß Anlage A. Der Nachlass bezieht sich auf die unverbindliche Preisempfehlung der PEUGEOT  DEUTSCHLAND GmbH für PEUGEOT Serienfahrzeuge, die sich aktuell am Markt befinden, einschließlich aller ab Werk bestellten Ausstattungen. Sonderaufbauten sind ausgenommen. Die in der Anlage A dargestellten Konditionen gelten bis auf Widerruf.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="286" width="311" height="34" uuid="de019f53-99b0-4af6-9944-1b5dcf8a8282"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[§ 2 Bezugsberechtigung]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="320" width="40" height="20" uuid="3c05ec87-c4f4-48a6-97ea-b6b698cd6690"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[2.1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="52" y="348" width="403" height="28" uuid="bb599922-58f8-43ae-a33d-fa20d2e9f4de"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top" markup="styled">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[der Businesspartner]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="52" y="376" width="403" height="56" uuid="182d84fe-8d81-4fd6-8baa-4535b7817b1e"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Unternehmen, die mit dem Businesspartner  gemäß §§ 15 ff. AktG verbunden sind.  Die Nachweispflicht obliegt dem Businesspartner.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="348" width="40" height="20" uuid="9a280bbe-2732-42d9-bec3-925dacab9502"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[2.2]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="432" width="455" height="51" uuid="56027f7c-dcea-4eb8-929d-5078b951d323"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[§ 3 Haltedauer der Fahrzeuge und Bestätigung des gewerblichen Eigengebrauchs]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="483" width="40" height="20" uuid="0b39bfb0-6af8-44d9-8e07-74152929cf4b"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[3.1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="52" y="483" width="403" height="84" uuid="0c3f6500-7551-43f5-9f19-4e64a3c123f9"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Der Käufer verpflichtet sich sicherzustellen, dass die Fahrzeuge ausschließlich zum gewerblichen Eigengebrauch genutzt und nicht zu Vertriebszwecken weiterverkauft werden. Es wird ausdrücklich vereinbart, dass jeder Weiterverkauf innerhalb von 6 Monaten ab dem Datum der Erstzulassung, als ein Weiterverkauf zu Vertriebszwecken anzusehen ist. ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="567" width="40" height="20" uuid="51158a1b-1c47-41b0-bd8b-8c0aecbad88f"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[3.2]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="52" y="567" width="403" height="70" uuid="5a24f54e-b36e-477a-b0b1-0c86e06cbd33"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Die Haltefrist gilt nicht, wenn eines der Fahrzeuge durch Totalschaden oder Diebstahl vorzeitig ausfällt bzw. abhandenkommt oder nach erheblichem Unfallschaden, nach Vereinbarung der Parteien, durch ein anderes Fahrzeug ersetzt werden soll.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="638" width="40" height="20" uuid="a3eb2dca-a62a-4894-9053-3e30b6c79813"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[3.3.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="52" y="638" width="403" height="111" uuid="c5eda2f5-a0db-429f-ab60-1132e5514156"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Der Käufer verpflichtet sich, während eines Zeitraumes von 15 Monaten ab dem Datum der Erstzulassung, auf einfache Anforderung von PEUGEOT Deutschland GmbH innerhalb von 15 Tagen nach Erhalt der Aufforderung den Nachweis zu führen, dass die Fahrzeuge tatsächlich zum gewerblichen Eigengebrauch genutzt werden bzw. nicht zu Vertriebszwecken weiterverkauft wurden.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="749" width="311" height="34" uuid="a4ee7bcd-e740-4c3a-8a7a-b100b0809991"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[§ 4 Bekanntmachung und Werbung]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="52" y="783" width="403" height="70" uuid="aea2fcb0-2728-4e82-98ce-18df7cdab569"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Der Businesspartner erklärt  sich bereit, das Lieferabkommen inklusive der aktuellen Konditionen durch geeignete Mittel wie z.B. Newsletter, Intra-/Extranets oder Veröffentlichungen in Betriebsinformationen den Bezugsberechtigten  kostenfrei zur Verfügung zu stellen. ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="783" width="40" height="20" uuid="6d665201-606d-4b0f-ab22-677a4a3478cb"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[4.1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="52" y="853" width="403" height="84" uuid="8bf5d518-111d-4dc0-8ba6-2db1b068914e"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Der Businesspartner gestattet PEUGEOT-Vertragspartner nach Absprache, zu Werbezwecken in geeigneter Weise auf die Tatsache, dass der Businesspartner Fahrzeuge von dem PEUGEOT-Vertragspartner bezieht, hinzuweisen. ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="937" width="311" height="34" uuid="939dcaaa-60cb-4090-a795-6bba6e1cf3aa"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[§ 5 Erzeugnisänderungen / Rückrufaktionen]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="971" width="40" height="20" uuid="e8f8ef10-f284-4c57-8ea8-d52c4859a094"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[5.1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="52" y="971" width="403" height="126" uuid="7aee0066-711e-414c-b69d-521049c1cb45"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Der Bezugsberechtigte  erhält möglicherweise durch den PEUGEOT-Vertragspartner Informationen mit der Angabe der Fahrgestell-Nummern über Rückrufaktionen, Erzeugnisänderungen und/oder Modernisierungsaktionen und verpflichtet sich, die pannen- oder sicherheitsrelevanten Rückrufaktionen/Erzeugnisänderungen unverzüglich und die Modernisierungsaktionen zeitnah bei einer autorisierten PEUGEOT-Vertragswerkstatt ausführen zu lassen.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="1097" width="311" height="34" uuid="235f86c1-52ed-4554-ba51-52681167ff12"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[§ 6 Verschiedenes]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="1131" width="40" height="20" uuid="8dfc2636-1675-47e0-a1e2-023831e26d22"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[6.1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="52" y="1131" width="403" height="84" uuid="a681928e-1776-4565-8fe4-358a7ec4ce76"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Änderungen des vorliegenden Abkommens können nur durch schriftliche und von den ordnungsgemäß bevollmächtigten Vertretern beider Vertragsparteien durch unterzeichnete nachträgliche Abreden vorgenommen werden. Gleiches gilt für die Änderung dieser Vertragsbestimmung.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="52" y="1215" width="403" height="84" uuid="1b3eab4c-9fae-490e-b5f4-4a90f3313d69"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Sollte eine der vorstehenden Bedingungen unwirksam sein oder werden, berührt diese unwirksame Bedingung die Vereinbarung im Übrigen nicht. Die Parteien vereinbaren, dass die unwirksame Bestimmung durch eine wirksame Bestimmung ersetzt wird, die in rechtlich zulässiger Weise dem wirtschaftlich Gewollten der Parteien am nächsten kommt.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="1215" width="40" height="20" uuid="dc73cfd7-e288-4c86-a87b-3dc49c7bb695"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[6.2]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="52" y="1306" width="403" height="70" uuid="aae5bbb6-02d9-473d-97ce-ea53d43ec00f"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Bei Streitigkeiten im Zusammenhang mit dem Abschluss, der Auslegung, der Erfüllung, der Beendigung oder der Kündigung dieses Vertrages vereinbaren die Parteien den Ort des Vertragspartners als ausschließlichen Gerichtsstand.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="1306" width="40" height="20" uuid="8da4a931-797c-4423-b746-5103e323c572"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[6.3]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="52" y="34" width="403" height="126" uuid="62d3a004-1721-4ccb-8115-dc0a4b0f5cf9"/>
+				<textElement textAlignment="Justified">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Der Businesspartner beabsichtigt im Zeitraum vom " + $P{startDate} + " bis zum " + $P{endDate} + " fabrikneue Fahrzeuge der in Anlage A genannten PEUGEOT Modelle bei dem PEUGEOT-Vertragspartner zu bestellen und abzunehmen bzw. die Angebote an einen Bezugsberechtigten im Sinne von § 2 dieses Lieferabkommens aktiv zu kommunizieren. Das Lieferabkommen ist für den oben genannten Zeitraum fest abgeschlossen und verlängert sich nicht stillschweigend. Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt hiervon unberührt."]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="52" y="320" width="403" height="28" uuid="de5817d0-c183-4b51-996f-1aa2f7756d1b"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Bezugsberechtigt sind:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="52" y="1376" width="403" height="112" uuid="1f28d0ea-0e22-4efb-b449-ad36b570abaa"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Hinweis zur Datenverarbeitung
+Zur Erfüllung dieses Vertrages werden unternehmens- und personenbezogene Daten in den Datenverarbeitungssystemen der PEUGEOT Deutschland GmbH, konzernverbundener Unternehmen, beauftragter Dienstleistungsunternehmen und  des PEUGEOT-Vertragspartners gespeichert und verarbeitet.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="1376" width="40" height="20" uuid="ae921751-c671-4641-9e06-81b668eb1216"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[6.4]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="1509" width="443" height="56" uuid="4b7e22bd-405b-47b5-8eee-7ea3a3934b25"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[Ausgefertigt in zwei Originalexemplaren, von denen jede Partei das für sie Bestimmte erhalten hat.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="1565" width="443" height="56" uuid="5cc8b337-a5b1-4c10-a46c-2e0095dd9b94"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="12" isBold="true" isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[Mit den gesamten Businesspartner-Bedingungen sowie der zugehörigen
+Anlagen einverstanden,
+]]></text>
+			</staticText>
+			<break>
+				<reportElement x="0" y="1305" width="100" height="1" uuid="44c27cf6-e94d-440a-8a9b-f3c15ad7919c"/>
+			</break>
+			<break>
+				<reportElement x="0" y="637" width="100" height="1" uuid="e5d58c56-a913-4c6f-9539-5d9b3f64574c"/>
+			</break>
+		</band>
+	</title>
+</jasperReport>

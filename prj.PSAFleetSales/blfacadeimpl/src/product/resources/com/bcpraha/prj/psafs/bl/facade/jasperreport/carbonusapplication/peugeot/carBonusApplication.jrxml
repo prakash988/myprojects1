@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.3.0.final using JasperReports Library version 6.3.0  -->
+<!-- 2019-12-11T15:21:28 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="carBonusApplication" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="495" leftMargin="50" rightMargin="50" topMargin="50" bottomMargin="30" whenResourceMissingType="Empty" uuid="409bd01b-1d68-433c-b434-68e1c481aef2">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="209"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSales\\trunk\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\carbonusapplication\\"]]></defaultValueExpression>
+	</parameter>
+	<field name="dealerNumber" class="java.lang.String"/>
+	<field name="dealerName" class="java.lang.String"/>
+	<field name="street" class="java.lang.String"/>
+	<field name="streetNumber" class="java.lang.String"/>
+	<field name="city" class="java.lang.String"/>
+	<field name="zip" class="java.lang.String"/>
+	<field name="salesAreaName" class="java.lang.String"/>
+	<field name="businessCustomerNumber" class="java.lang.String"/>
+	<field name="customerName" class="java.lang.String"/>
+	<field name="customerContractTypeName" class="java.lang.String"/>
+	<field name="validSince" class="java.util.Date"/>
+	<field name="validUntil" class="java.util.Date"/>
+	<field name="carBonusApplicationNumber" class="java.lang.String"/>
+	<field name="salesContractDate" class="java.util.Date"/>
+	<field name="carModelName" class="java.lang.String"/>
+	<field name="orderNumber" class="java.lang.String"/>
+	<field name="vin" class="java.lang.String"/>
+	<field name="externalOrderNumber" class="java.lang.String"/>
+	<field name="externalVin" class="java.lang.String"/>
+	<field name="discount" class="java.lang.String"/>
+	<field name="bonus" class="java.lang.String"/>
+	<field name="buyBackTypeName" class="java.lang.String"/>
+	<field name="customerContractSpecialBonusNameList" class="java.util.List"/>
+	<field name="originalBankProductNumber" class="java.lang.String"/>
+	<field name="bankProductNumber" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="157" splitType="Stretch">
+			<staticText>
+				<reportElement x="395" y="0" width="100" height="16" uuid="186b078a-c0af-4c5b-be2c-4352511368d2"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Anlage 4]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="223" y="16" width="272" height="16" uuid="37335f45-4b50-4c30-be11-426fbe4c1af2"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Händler-Nr.: " + $F{dealerNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="223" y="32" width="272" height="16" uuid="dd537e40-20a5-41c1-9c54-73e8657105f9"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Distrikt-Nr.: " + $F{salesAreaName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="223" y="48" width="272" height="16" uuid="8329229b-9e03-4eba-aa68-4787fa436f17"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dealerName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="223" y="64" width="272" height="16" uuid="06b0961f-e750-46bb-b996-cad0223311de"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{street} == null ? "" : $F{street})
++ " "
++ ($F{streetNumber} == null ? "" : $F{streetNumber})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="223" y="80" width="272" height="16" uuid="43233fb3-95bc-4c71-ac61-3c3022b00ea4"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{zip} == null ? "" : $F{zip})
++ " "
++ ($F{city} == null ? "" : $F{city})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="223" y="126" width="272" height="20" uuid="f53308d4-b0ac-42db-932b-ee13752adf43"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format(new Date())]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<detail>
+		<band height="350" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="495" height="45" uuid="f76900a7-f17b-4b6e-ab7c-54713ded1568"/>
+				<textElement>
+					<font fontName="Arial" size="20" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Antrag auf Matrix-Prämie Nr. " + $F{carBonusApplicationNumber}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="45" width="223" height="17" uuid="257aa331-7078-4ea6-b555-3739da6846d4"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph rightIndent="10"/>
+				</textElement>
+				<text><![CDATA[Vereinbarungstyp:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="62" width="223" height="17" uuid="f8133eb6-819c-4eb6-8ec3-2934278f937b"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph rightIndent="10"/>
+				</textElement>
+				<text><![CDATA[Vereinbarung gültig:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="130" width="223" height="17" uuid="fe7fb578-6c21-49b2-8a11-78f4d1abfd05"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph rightIndent="10"/>
+				</textElement>
+				<text><![CDATA[Modellreihe:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="147" width="223" height="17" uuid="85f526e0-727d-4326-85bf-400c3840bfdf"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph rightIndent="10"/>
+				</textElement>
+				<text><![CDATA[Businesskunde:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="164" width="223" height="17" uuid="781e35af-01ce-46b8-af63-e3495aef13a4"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph rightIndent="10"/>
+				</textElement>
+				<text><![CDATA[Höhe Nachlass:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="181" width="223" height="17" uuid="16cdccff-cb34-4910-8cc9-4e2a4f6957c0"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph rightIndent="10"/>
+				</textElement>
+				<text><![CDATA[Höhe Matrix-Prämie:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="198" width="223" height="17" uuid="7d4ad83e-539d-44a7-b29a-afff73d096dc"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph rightIndent="10"/>
+				</textElement>
+				<text><![CDATA[Kaufdatum:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="215" width="223" height="17" uuid="b4ee8230-0d85-425f-bc57-3c5c78767cec"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph rightIndent="10"/>
+				</textElement>
+				<text><![CDATA[BK-Nr.:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="232" width="223" height="17" uuid="88ecc429-a734-4840-9925-aeb790d3c904"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph rightIndent="10"/>
+				</textElement>
+				<text><![CDATA[Rückkauf bei Leasing:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="223" y="45" width="272" height="17" uuid="1620d112-da9c-4181-91e8-4d7b919f0b8e"/>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{customerContractTypeName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="223" y="62" width="272" height="17" uuid="0887b5a2-b47a-4248-b40f-429e22d88415"/>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{validSince})
++ " - "
++ new SimpleDateFormat("dd.MM.yyyy").format($F{validUntil})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="223" y="79" width="272" height="17" uuid="ed26be5d-793e-4862-9b38-28bc0c3c4c93"/>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{orderNumber} == null || "".equals($F{orderNumber})
+    ? $F{vin}
+    : $F{orderNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="223" y="130" width="272" height="17" uuid="2fa94281-5b7d-480c-9841-c9050bfc3ebd"/>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{carModelName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="223" y="147" width="272" height="17" uuid="2ef5b376-e145-4933-9ac4-1fba044083d3"/>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{customerName}]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement x="223" y="164" width="272" height="17" uuid="96269c38-e551-4ccb-95cb-f8cd18be338a"/>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{discount} + "%"]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement x="223" y="181" width="272" height="17" uuid="a46c5fdd-2960-4f7c-a103-e03ef9737b27"/>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{bonus} + "%"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="223" y="198" width="272" height="17" uuid="8f83f52c-e93a-426e-ba0c-3c650cf42c57"/>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{salesContractDate})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="223" y="215" width="272" height="17" uuid="336d6166-2aff-4384-9199-316c310c3682"/>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{businessCustomerNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="223" y="232" width="272" height="17" uuid="e1dd822f-0535-4f3b-b6db-437e5863430f"/>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{buyBackTypeName}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="113" width="223" height="17" uuid="9291486f-2959-4468-9bba-b5428ad40711"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph rightIndent="10"/>
+				</textElement>
+				<text><![CDATA[Fahrgestellnummer DIALOG:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="96" width="223" height="17" uuid="97bad3bd-68c7-49d9-a7de-33f8448536f9"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph rightIndent="10"/>
+				</textElement>
+				<text><![CDATA[Bestellnummer DIALOG:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="223" y="96" width="272" height="17" uuid="37b0f99b-c284-481c-9adb-7741475fb86e"/>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{externalOrderNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="223" y="113" width="272" height="17" uuid="71f82177-957a-484b-860b-0060f8df11af"/>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{externalVin}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="79" width="223" height="17" uuid="01a83a39-3f11-421c-89cb-bf76877283ab"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph rightIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{orderNumber} == null || "".equals($F{orderNumber})
+    ? "Fahrgestellnummer erfasst:"
+    : "Bestellnummer DIALOG erfasst:"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="249" width="223" height="17" uuid="6544745a-b909-4b39-8502-123509b47451"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph rightIndent="10"/>
+				</textElement>
+				<text><![CDATA[Anfrage-Nr. erfasst:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="223" y="249" width="272" height="17" uuid="6f0ac528-20aa-4920-aa49-fcee5a291b3a"/>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{originalBankProductNumber}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="266" width="223" height="17" uuid="c8cfade1-99da-4f17-9c32-4b6582559379"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph rightIndent="10"/>
+				</textElement>
+				<text><![CDATA[Anfrage-Nr.:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="223" y="266" width="272" height="17" uuid="727cc259-efcf-462f-b835-e931f3c49f37"/>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{bankProductNumber}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="0" y="306" width="495" height="41" uuid="d43eddb9-fb7d-47fd-8dae-7cc99f28a961"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{customerContractSpecialBonusNameList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "carBonusApplication_specialBonus.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

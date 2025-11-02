@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.psafs</groupId>
+		<artifactId>prj.PSAFleetSales.parentpom</artifactId>
+		<version>1.3.10-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+	<artifactId>prj.PSAFleetSales.webclient</artifactId>
+	<packaging>war</packaging>
+	<name>prj.PSAFleetSales.webclient</name>
+	<url>${psafsSiteProjectUrl}</url>
+
+	<description>!!!TODO, add project description of prj.PSAFleetSales.webclient!!!</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.PSAFleetSales.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.PSAFleetSales.git</url>
+	  <tag>HEAD</tag>
+  </scm>
+
+	<properties>
+		<bc.javascript-jslib-plugin-version>4.0.1</bc.javascript-jslib-plugin-version>
+		<bc.senchapkgArchiverVersion>3.0.1</bc.senchapkgArchiverVersion>
+		<bc.lib-sencha-common-version>6.5.9</bc.lib-sencha-common-version>
+		<bc.lib-sencha-theme-version>6.5.4</bc.lib-sencha-theme-version>
+		<bc.lib-sencha-theme-triton-version>6.5.1</bc.lib-sencha-theme-triton-version>
+		<sencha.command.path>${sencha_command_7.0.0_path}</sencha.command.path>
+
+		<!-- svnRevision>${svn.revision}</svnRevision -->
+		<warDirectory>${project.basedir}/war</warDirectory>
+		<static.local.dir>${warDirectory}/static</static.local.dir>
+
+		<!-- ExtJs 6 -->
+		<static.local.dir.src>${warDirectory}/static/src</static.local.dir.src>
+		<jsmetadata.dir>${static.local.dir.src}/app/metadata</jsmetadata.dir>
+		<jsptpl.dir>${warDirectory}/WEB-INF/jsp/include/jsptpl</jsptpl.dir>
+		<jspgen.dir>${warDirectory}/WEB-INF/jsp/include/jspgen</jspgen.dir>
+		<cfg.dir>${warDirectory}/WEB-INF/config</cfg.dir>
+		<cfgtpl.dir>${warDirectory}/WEB-INF/config/tpl</cfgtpl.dir>
+		<senchapkgReleaseOutputDirectory>${static.local.dir.src}/packages/release</senchapkgReleaseOutputDirectory>
+		<senchapkgSnapshotOutputDirectory>${static.local.dir.src}/packages/snapshot</senchapkgSnapshotOutputDirectory>
+
+
+		<!-- Localization plugin enabling & setup (see parent.pom for definition) -->
+		<localizationPluginSkipped>false</localizationPluginSkipped>
+		<localizationPropertyFilePath>${project.basedir}\src\develop\config\PSAFS_js_i18n.properties</localizationPropertyFilePath>
+
+	</properties>
+
+	<build>
+		<finalName>psafs</finalName>
+		<resources>
+			<resource>
+				<directory>src/product/config</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+			<resource>
+				<directory>src/develop/config</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+			<resource>
+				<directory>src/develop/resources</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+		</resources>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-clean-plugin</artifactId>
+				<configuration>
+					<filesets>
+						<fileset>
+							<directory>${static.local.dir}/run</directory>
+						</fileset>
+						<fileset>
+							<directory>${jspgen.dir}</directory>
+							<includes>
+								<include>**/*.jsp</include>
+							</includes>
+						</fileset>
+					</filesets>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-war-plugin</artifactId>
+				<configuration>
+					<warSourceExcludes>static/src/,static/run/development/,static/run/temp/,*.jsb2,index.html,WEB-INF/config/tpl/,WEB-INF/jsp/include/jsptpl/,static/.idea/</warSourceExcludes>
+					<packagingExcludes>WEB-INF/classes/*i18n.properties,WEB-INF/classes/i18n/</packagingExcludes>
+
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>filter-constants</id>
+						<goals>
+							<goal>copy-resources</goal>
+						</goals>
+						<phase>generate-sources</phase>
+						<configuration>
+							<!-- outputDirectory is overridden by targetPath in resource definition -->
+							<outputDirectory>${project.basedir}</outputDirectory>
+							<resources>
+								<resource>
+									<directory>${jsptpl.dir}</directory>
+									<targetPath>${jspgen.dir}</targetPath>
+									<includes>
+										<include>**/*.jsp</include>
+									</includes>
+									<filtering>true</filtering>
+								</resource>
+								<resource>
+									<directory>${cfgtpl.dir}</directory>
+									<targetPath>${cfg.dir}</targetPath>
+									<filtering>true</filtering>
+								</resource>
+							</resources>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>exec-maven-plugin</artifactId>
+				<version>${exec-maven-plugin-version}</version>
+				<executions>
+					<execution>
+						<id>sencha-compile-production</id>
+						<phase>compile</phase>
+						<goals>
+							<goal>exec</goal>
+						</goals>
+						<configuration>
+							<executable>${sencha.command.path}</executable>
+							<workingDirectory>${static.local.dir.src}</workingDirectory>
+							<arguments>
+								<!-- argument>-d</argument -->
+								<argument>app</argument>
+								<argument>build</argument>
+								<argument>-c</argument>
+							</arguments>
+						</configuration>
+					</execution>
+					<execution>
+						<id>sencha-compile-testing</id>
+						<phase>compile</phase>
+						<goals>
+							<goal>exec</goal>
+						</goals>
+						<configuration>
+							<executable>${sencha.command.path}</executable>
+							<workingDirectory>${static.local.dir.src}</workingDirectory>
+							<arguments>
+								<!-- argument>-d</argument -->
+								<argument>app</argument>
+								<argument>build</argument>
+								<argument>-c</argument>
+								<argument>testing</argument>
+							</arguments>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+			<plugin>
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.transferobjectmetadata-plugin</artifactId>
+				<version>${bctool-to-metadata-plugin-version}</version>
+				<executions>
+					<execution> <!-- For ExtJs 6 -->
+						<id>generate-psafs-tomodels</id>
+						<goals>
+							<goal>generate-ext-to-models</goal>
+						</goals>
+						<phase>generate-sources</phase>
+						<configuration>
+							<packageToScan>com.bcpraha.prj.psafs</packageToScan>
+							<outputFolder>${static.local.dir.src}/app/modelGen</outputFolder>
+							<extDefineNamespace>PSAFS.modelGen</extDefineNamespace>
+							<clearOutputFolder>true</clearOutputFolder>
+							<ignorePackagePrefixes>
+								<ignorePackagePrefix>com.bcpraha.prj.psafs.bl.common.to</ignorePackagePrefix>
+								<ignorePackagePrefix>com.bcpraha.prj.psafs.bl.facade.to</ignorePackagePrefix>
+								<ignorePackagePrefix>com.bcpraha.prj.psafs.pl.to</ignorePackagePrefix>
+							</ignorePackagePrefixes>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.enummetadata-plugin</artifactId>
+				<version>${bctool-enum-metadata-plugin-version}</version>
+				<executions>
+					<execution> <!-- For ExtJs 6 -->
+						<id>generate-psafs-enummetadata-6</id>
+						<goals>
+							<goal>generate</goal>
+						</goals>
+						<phase>generate-sources</phase>
+						<configuration>
+							<destinationFile>${jsmetadata.dir}/PSAFS-enumMetadata.js</destinationFile>
+							<jsNamespace>PSAFS.EnumMetadata</jsNamespace>
+							<extDefineNamespace>PSAFS.EnumMetadata</extDefineNamespace>
+							<packageToScan>com.bcpraha.prj.psafs</packageToScan>
+							<generatePackage>true</generatePackage>
+							<preserveSimpleName>false</preserveSimpleName>
+							<supportLocalizableValue>false</supportLocalizableValue>
+							<ignorePackagePrefixes>
+								<ignorePackagePrefixe>com.bcpraha.prj.psafs.bl.common</ignorePackagePrefixe>
+								<ignorePackagePrefixe>com.bcpraha.prj.psafs.bl.common.to</ignorePackagePrefixe>
+								<ignorePackagePrefixe>com.bcpraha.prj.psafs.bl.facade.to</ignorePackagePrefixe>
+								<ignorePackagePrefixe>com.bcpraha.prj.psafs.pl.to</ignorePackagePrefixe>
+								<ignorePackagePrefixe>com.bcpraha.prj.psafs.pl</ignorePackagePrefixe>
+							</ignorePackagePrefixes>
+						</configuration>
+					</execution>
+
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.javascript-jslib-plugin</artifactId>
+				<version>${bc.javascript-jslib-plugin-version}</version>
+				<executions>
+					<execution>
+						<id>resolve-senchapkg</id>
+						<goals>
+							<goal>resolve-senchapkg</goal>
+						</goals>
+						<phase>generate-sources</phase>
+						<configuration>
+							<releaseOutputDirectory>${senchapkgReleaseOutputDirectory}</releaseOutputDirectory>
+							<snapshotOutputDirectory>${senchapkgSnapshotOutputDirectory}</snapshotOutputDirectory>
+							<archiverDependencyVersion>${bc.senchapkgArchiverVersion}</archiverDependencyVersion>
+							<useExternalsForSnapshots>false</useExternalsForSnapshots>
+							<checkPomVcsStatus>false</checkPomVcsStatus>
+							<ignoreFolderList>
+								<ignoreFolder>.svn</ignoreFolder>
+								<ignoreFolder>.git</ignoreFolder>
+								<ignoreFolder>.keep</ignoreFolder>
+							</ignoreFolderList>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+
+	<dependencies>
+		<!-- Common libraries -->
+		<dependency>
+			<groupId>com.bcpraha.lib.java.spring</groupId>
+			<artifactId>lib.Java.spring.orm</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.java.spring</groupId>
+			<artifactId>lib.Java.spring.web</artifactId>
+		</dependency>
+
+		<!-- Other libraries -->
+		<dependency>
+			<groupId>javax.servlet</groupId>
+			<artifactId>javax.servlet-api</artifactId>
+			<version>3.0.1</version>
+			<type>jar</type>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-web</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-webmvc</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>javax.servlet</groupId>
+			<artifactId>jstl</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>javax.xml.bind</groupId>
+			<artifactId>jaxb-api</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>cglib</groupId>
+			<artifactId>cglib</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.javassist</groupId>
+			<artifactId>javassist</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>taglibs</groupId>
+			<artifactId>standard</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>commons-fileupload</groupId>
+			<artifactId>commons-fileupload</artifactId>
+		</dependency>
+
+		<!-- DB -->
+
+		<dependency>
+			<groupId>com.microsoft.sqlserver</groupId>
+			<artifactId>mssql-jdbc</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>net.sf.log4jdbc</groupId>
+			<artifactId>log4jdbc</artifactId>
+		</dependency>
+
+
+		<!-- Project modules: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSales.blcommon</artifactId>
+			<version>1.3.10-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSales.dal</artifactId>
+			<version>1.3.10-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSales.blcoreintf</artifactId>
+			<version>1.3.10-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSales.blcoreimpl</artifactId>
+			<version>1.3.10-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSales.blfacadeto</artifactId>
+			<version>1.3.10-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSales.blfacadeintf</artifactId>
+			<version>1.3.10-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSales.blfacadeimpl</artifactId>
+			<version>1.3.10-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSales.webclientto</artifactId>
+			<version>1.3.10-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+
+		<!-- SENCHAPKG for ExtJs 6 -->
+		<dependency>
+			<groupId>com.bcpraha.lib.sencha</groupId>
+			<artifactId>lib.Sencha.bc.common</artifactId>
+			<version>${bc.lib-sencha-common-version}</version>
+			<type>senchapkg</type>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.sencha</groupId>
+			<artifactId>lib.Sencha.bc.theme</artifactId>
+			<version>${bc.lib-sencha-theme-version}</version>
+			<type>senchapkg</type>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.sencha</groupId>
+			<artifactId>lib.Sencha.bc.theme-triton</artifactId>
+			<version>${bc.lib-sencha-theme-triton-version}</version>
+			<type>senchapkg</type>
+		</dependency>
+
+
+	</dependencies>
+</project>

@@ -1,0 +1,55 @@
+.header-container-citroen,
+.header-container-peugeot,
+.header-container-ds {
+	background-color: white;
+}
+
+.top-margin-3 {
+	margin-top: 3px;
+}
+
+.white-background-citroen {
+	background-color: white;
+}
+
+.background-citroen {
+	background-color: white;
+}
+
+.background-peugeot {
+	background-color: $peugeot-app-header;
+}
+
+.background-ds {
+	background-color: $ds-app-header;
+}
+
+.white-background-ds {
+	background-color: white;
+}
+
+.highlight-background-ds {
+	background-color: $ds-highlight-background-color;
+}
+
+.highlight-background-peugeot {
+	background-color: $peugeot-highlight-background-color;
+}
+
+.highlight-background-citroen {
+	background-color: $citroen-highlight-background-color;
+}
+
+.highlight-background-neutral {
+	background-color: #efefef;
+}
+
+.top-100 {
+	top: 100px !important;
+}
+
+.x-container {
+	.x-form-item-label {
+		vertical-align: middle;
+	}
+}

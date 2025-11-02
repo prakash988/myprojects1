@@ -1,0 +1,270 @@
+$imgResourcePath: get_resource_path('images');
+
+.confirmation-background-ds {
+	background-color: $dialog-color-ds
+}
+
+.confirmation-background-peugeot {
+	background-color: #e0e0e0
+}
+
+.confirmation-background-citroen {
+	background-color: #e0e0e0
+}
+
+.confirmation-body-ds {
+	background-color: white;
+	border-radius: 15px;
+	padding: 20px 20px 20px 20px;
+	border-width: 3px;
+	border-style: solid;
+	border-color: white
+}
+
+.confirmation-body-citroen {
+	background-color: #c9c9c9;
+	border-radius: 15px;
+	padding: 20px 20px 20px 20px;
+	border-width: 3px;
+	border-style: solid;
+	border-color: #c9c9c9
+}
+
+.confirmation-body-peugeot {
+	background-color: #c9c9c9;
+	border-radius: 15px;
+	padding: 20px 20px 20px 20px;
+	border-width: 3px;
+	border-style: solid;
+	border-color: #c9c9c9
+}
+
+.confirmation-header-peugeot {
+	background-color: white;
+	border-radius: 15px;
+	padding: 20px 20px 20px 20px;
+	border-width: 3px;
+	border-style: solid;
+	border-color: #c9c9c9;
+}
+
+.confirmation-header-citroen {
+	background-color: white;
+	border-radius: 15px;
+	padding: 20px 20px 20px 20px;
+	border-width: 3px;
+	border-style: solid;
+	border-color: #c9c9c9;
+}
+
+.confirmation-header-ds {
+	background-color: $ds-app-header;
+	border-radius: 15px;
+	padding: 20px 20px 20px 20px;
+	border-width: 3px;
+	border-style: solid;
+	border-color: $dialog-color-ds;
+}
+
+.confirmation-header-logo-peugeot {
+	background: url($imgResourcePath + '/component/main/header-logo-peugeot.png') no-repeat left center;
+}
+
+.confirm-title-text-peugeot {
+	color: #c9c9c9;
+	background: {
+		position: left center;
+		repeat: no-repeat;
+		image: url($imgResourcePath + '/component/confirmation/confirm_title_peugeot.png');
+	}
+}
+
+.confirmation-header-logo-ds {
+	background: url($imgResourcePath + '/component/main/header-logo-ds.png') no-repeat left center;
+}
+
+.confirm-title-text-ds {
+	color: #c9c9c9;
+	background: {
+		position: left center;
+		repeat: no-repeat;
+		image: url($imgResourcePath + '/component/confirmation/confirm_title_ds.png');
+	}
+}
+
+.confirmation-header-logo-citroen {
+	background: url($imgResourcePath + '/component/main/header-logo-citroen.png') no-repeat left center;
+}
+
+.confirm-title-text-citroen {
+	color: #c9c9c9;
+	background: {
+		position: left center;
+		repeat: no-repeat;
+		image: url($imgResourcePath + '/component/confirmation/confirm_title_citroen.png');
+	}
+}
+
+.confirmation-body-content-ds {
+	background-color: #1d1717;
+	border-radius: 15px;
+	padding: 80px 20px 20px 80px;
+	border-width: 3px;
+	border-style: solid;
+	border-color: white;
+	box-shadow: 5px 5px 20px 20px white;
+	font-size: 14px;
+}
+
+.confirmation-body-content-peugeot {
+	background-color: white;
+	border-radius: 15px;
+	padding: 80px 20px 20px 80px;
+	border-width: 3px;
+	border-style: solid;
+	border-color: #c9c9c9;
+	box-shadow: 5px 5px 20px 20px #c9c9c9;
+	font-size: 14px;
+}
+
+.confirmation-body-content-citroen {
+	background-color: white;
+	border-radius: 15px;
+	padding: 80px 20px 20px 80px;
+	border-width: 3px;
+	border-style: solid;
+	border-color: #c9c9c9;
+	box-shadow: 5px 5px 20px 20px #c9c9c9;
+	font-size: 14px;
+}
+
+.confirmation-body-content-footer-ds {
+	background-color: white;
+
+	.confirmation-text-ds {
+		background-color: white !important;
+
+		.x-autocontainer-innerCt {
+			background-color: white !important;
+			color: black;
+			font-size: 14px;
+			line-height: 14px;
+		}
+	}
+}
+
+.confirmation-body-content-footer-citroen {
+	background-color: #c9c9c9;
+
+	.confirmation-text-citroen {
+		background-color: #c9c9c9 !important;
+
+		.x-autocontainer-innerCt {
+			background-color: #c9c9c9 !important;
+			font-size: 14px;
+			line-height: 14px;
+		}
+	}
+}
+
+.confirmation-body-content-footer-peugeot {
+	background-color: #c9c9c9;
+
+	.confirmation-text-peugeot {
+		background-color: #c9c9c9 !important;
+
+		.x-autocontainer-innerCt {
+			background-color: #c9c9c9 !important;
+			font-size: 14px;
+			line-height: 14px;
+		}
+	}
+}
+
+.confirmation-text-peugeot {
+	.x-autocontainer-innerCt {
+		font-family: peugeotNormal;
+		color: $link-color-peugeot;
+		font-size: 14px;
+		line-height: 14px;
+	}
+
+	.phone-number {
+		color: darken($link-color-peugeot, 40%) !important;
+	}
+}
+
+.confirmation-text-citroen {
+	.x-autocontainer-innerCt {
+		font-family: ubuntu;
+		color: $link-color-citroen;
+		font-size: 14px;
+		line-height: 14px;
+	}
+}
+
+.confirmation-text-ds {
+	.x-autocontainer-innerCt {
+		font-family: ds_roboto;
+		color: white;
+		font-size: 14px;
+		line-height: 14px;
+	}
+}
+
+.confirmation-link-ds {
+	a {
+		color: $link-color-ds !important;
+	}
+}
+
+.psafs-mainTab {
+	.psafs-header-container {
+		.x-field.x-form-item:not(.x-form-readonly):not(.icon-mapper-font-awesome) {
+			margin-top: 2px;
+			margin-bottom: 0;
+		}
+	}
+}
+
+.mainTab-citroen, .x-window-dialog-window-ui-citroen {
+	a {
+		color: $link-color-citroen;
+	}
+}
+
+.mainTab-peugeot, .x-window-dialog-window-ui-peugeot {
+	a {
+		color: $link-color-peugeot;
+	}
+}
+
+.mainTab-ds, .x-window-dialog-window-ui-ds {
+	a {
+		color: $link-color-ds;
+	}
+}
+
+/* make tab panel items smaller by setting smaller padding */
+.x-tab.x-box-item.x-tab-top {
+	padding-top: 4px;
+	padding-bottom: 4px;
+
+	/* adjust position of close icons */
+	.x-tab-close-btn {
+		top: 0
+	}
+}
+
+.top-separator-citroen,
+.top-separator-peugeot,
+.top-separator-ds {
+	width: 1px !important;
+	background-color: #e3dfdf !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	cursor: initial;
+	top: 7px !important;
+	height: 15px !important;
+	pointer-events: none;
+}

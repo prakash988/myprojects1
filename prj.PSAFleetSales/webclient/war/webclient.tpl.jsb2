@@ -1,0 +1,1237 @@
+{
+	"projectName" : "PSAFleetSales",
+	"deployDir" : "run",
+	"licenseText" : "???",
+	"pkgs" : [{
+				"name" : "BC All JS",
+				"file" : "product/bc/bc-all.js",
+				"isDebug" : true,
+				"isExportedToJsp" : true,
+				maven : {
+					groupId : 'com.bcpraha.lib.javascript',
+					artifactId : 'lib.JavaScript.bc.common'
+				},
+				"fileIncludes" : [{
+					"text" : "Global.js",
+					"path" : "js/"
+				}, 
+						/*
+						 * { "text" : "Version.js", "path" : "jsgen/constants/" },
+						 */
+						{
+					"text" : "bc-lang-de.js",
+					"path" : "js/i18n/"
+				}, {
+					"text" : "bc-lang-scope.js",
+					"path" : "js/i18n/"
+				}, {
+					"text" : "ResourceManagement.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "GenJsonToMetadata.js",
+					"path" : "jsgen/constants/"
+				}, {
+					"text" : "GenJsonEnumMetadata.js",
+					"path" : "jsgen/constants/"
+				}, {
+					"text" : "ComponentConstants.js",
+					"path" : "js/constants/"
+				}, {
+					"text" : "Override.js",
+					"path" : "js/"
+				}, {
+					"text" : "ApplicationInitialization.js",
+					"path" : "js/"
+				}, {
+					"text" : "ObjectManager.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "ExceptionUtils.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "ResourceUtils.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "RequestUtils.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "GeneralUtils.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "MessageUtils.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "StringUtils.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "DateUtils.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "ArrayUtils.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "ObjectUtils.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "HtmlUtils.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "ElementUtils.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "RecordUtils.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "PermissionResolver.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "SystemUtils.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "LinkManagement.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "ComponentFactory.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "FormatUtils.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "FormUtils.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "GridUtils.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "DialogUtils.js",
+					"path" : "js/util/"
+				}, {
+					"text" : "Models.js",
+					"path" : "js/data/"
+				}, {
+					"text" : "MessageBox.js",
+					"path" : "js/component/"
+				}, {
+					"text" : "Container.js",
+					"path" : "js/component/"
+				}, {
+					"text" : "ProgressContainer.js",
+					"path" : "js/component/"
+				}, {
+					"text" : "Button.js",
+					"path" : "js/component/"
+				}, {
+					"text" : "PagingToolbar.js",
+					"path" : "js/component/"
+				}, {
+					"text" : "Panel.js",
+					"path" : "js/component/"
+				}, {
+					"text" : "Window.js",
+					"path" : "js/component/"
+				}, {
+					"text" : "TopInfoPanel.js",
+					"path" : "js/component/"
+				}, {
+					"text" : "Dialog.js",
+					"path" : "js/component/"
+				}, {
+					"text" : "FormDialog.js",
+					"path" : "js/component/"
+				}, {
+					"text" : "WizardContainer.js",
+					"path" : "js/component/"
+				}, {
+					"text" : "SchedulerPanel.js",
+					"path" : "js/component/"
+				}, {
+					"text" : "IconComboPlugin.js",
+					"path" : "js/component/plugin/"
+				}, {
+					"text" : "UserContextProviderPlugin.js",
+					"path" : "js/component/plugin/"
+				}, {
+					"text" : "GroupedKeyValuePlugin.js",
+					"path" : "js/component/plugin/"
+				}, {
+					"text" : "CommunicationEventExtenderPlugin.js",
+					"path" : "js/component/plugin/"
+				}, {
+					"text" : "ModeChangeable.js",
+					"path" : "js/component/tab/mixin/"
+				}, {
+					"text" : "Refreshable.js",
+					"path" : "js/component/tab/mixin/"
+				}, {
+					"text" : "Chainable.js",
+					"path" : "js/component/tab/mixin/"
+				}, {
+					"text" : "Tab.js",
+					"path" : "js/component/tab/"
+				}, {
+					"text" : "SlaveTab.js",
+					"path" : "js/component/tab/"
+				}, {
+					"text" : "MasterTab.js",
+					"path" : "js/component/tab/"
+				}, {
+					"text" : "MasterTabBrowse.js",
+					"path" : "js/component/tab/"
+				}, {
+					"text" : "MasterTabDetail.js",
+					"path" : "js/component/tab/"
+				}, {
+					"text" : "HistoryManager.js",
+					"path" : "js/component/tab/"
+				}, {
+					"text" : "BasicTabPanel.js",
+					"path" : "js/component/tab/"
+				}, {
+					"text" : "MasterTabPanel.js",
+					"path" : "js/component/tab/"
+				}, {
+					"text" : "SlaveTabPanel.js",
+					"path" : "js/component/tab/"
+				}, {
+					"text" : "JsonWriter.js",
+					"path" : "js/component/data/"
+				}, {
+					"text" : "JsonReader.js",
+					"path" : "js/component/data/"
+				}, {
+					"text" : "Store.js",
+					"path" : "js/component/data/"
+				}, {
+					"text" : "GridStore.js",
+					"path" : "js/component/data/"
+				}, {
+					"text" : "EnumStore.js",
+					"path" : "js/component/data/"
+				}, {
+					"text" : "ArrayStore.js",
+					"path" : "js/component/data/"
+				}, {
+					"text" : "PropertyStore.js",
+					"path" : "js/component/data/"
+				}, {
+					"text" : "GlobalStore.js",
+					"path" : "js/component/data/"
+				}, {
+					"text" : "AjaxProxy.js",
+					"path" : "js/component/data/"
+				}, {
+					"text" : "BasicForm.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "HiddenField.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "TextArea.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "TextField.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "DateField.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "SmartDateField.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "DateTimeFieldGroupContainer.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "NumberField.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "YearNumberField.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "Checkbox.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "ApprovingCheckbox.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "CheckboxGroup.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "RadioGroup.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "ComboBox.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "EnumCombo.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "KeyValueCombo.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "FilterCombo.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "FilterEnumCombo.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "StringFilterCombo.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "IconCombo.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "BooleanIconCombo.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "CheckIconCombo.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "BooleanCombo.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "FormPanel.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "HtmlEditor.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "AbstractFieldContainer.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "TextFieldContainer.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "TemplateFieldContainer.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "DateFieldContainer.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "NumberFieldContainer.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "EuroFieldContainer.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "PercentFieldContainer.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "ImageFieldContainer.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "YesNoImageFieldContainer.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "DocumentFieldContainer.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "FilterDateField.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "FilterDateComparisonField.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "FilterNumberField.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "FilterNumberComparisonField.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "FileUploadField.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "Label.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "AbstractItemSelectorContainer.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "MultiItemSelectorContainer.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "GridItemSelectorContainer.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "CheckboxContainer.js",
+					"path" : "js/component/form/"
+				}, {
+					"text" : "GridPanel.js",
+					"path" : "js/component/grid/"
+				}, {
+					"text" : "BrowseGridPanel.js",
+					"path" : "js/component/grid/"
+				}, {
+					"text" : "DialogGridPanel.js",
+					"path" : "js/component/grid/"
+				}, {
+					"text" : "PropertyHeaderContainer.js",
+					"path" : "js/component/grid/"
+				}, {
+					"text" : "PropertyGrid.js",
+					"path" : "js/component/grid/"
+				}, {
+					"text" : "GridDialog.js",
+					"path" : "js/component/grid/"
+				}, {
+					"text" : "GridHeaderFilter.js",
+					"path" : "js/component/grid/plugin/"
+				}, {
+					"text" : "GridExport.js",
+					"path" : "js/component/grid/plugin/"
+				}, {
+					"text" : "Column.js",
+					"path" : "js/component/grid/column/"
+				}, {
+					"text" : "DateColumn.js",
+					"path" : "js/component/grid/column/"
+				}, {
+					"text" : "BooleanIconColumn.js",
+					"path" : "js/component/grid/column/"
+				}, {
+					"text" : "EnumColumn.js",
+					"path" : "js/component/grid/column/"
+				}, {
+					"text" : "NumberColumn.js",
+					"path" : "js/component/grid/column/"
+				}, {
+					"text" : "EuroCurrencyColumn.js",
+					"path" : "js/component/grid/column/"
+				}, {
+					"text" : "PercentColumn.js",
+					"path" : "js/component/grid/column/"
+				}, {
+					"text" : "EmptyColumn.js",
+					"path" : "js/component/grid/column/"
+				}, {
+					"text" : "DocumentColumn.js",
+					"path" : "js/component/grid/column/"
+				}, {
+					"text" : "DocumentIconColumn.js",
+					"path" : "js/component/grid/column/"
+				}, {
+					"text" : "PortalPanel.js",
+					"path" : "js/component/portal/"
+				}, {
+					"text" : "Portlet.js",
+					"path" : "js/component/portal/"
+				}, {
+					"text" : "bc-ext-lang-de.js",
+					"path" : "js/i18n/"
+				}]
+			}, {
+				"name" : "PSAFS Common JS",
+				"file" : "product/psafs/psafs-common.js",
+				"isDebug" : true,
+				"isExportedToJsp" : true,
+				"fileIncludes" : [{
+							"text" : "psafs-lang-de.js",
+							"path" : "static/src/product/psafs/js/i18n/"
+						}, {
+							"text" : "psafs-lang-de_DE_P.js",
+							"path" : "static/src/product/psafs/js/i18n/"
+						}, {
+							"text" : "psafs-lang-de_DE_C.js",
+							"path" : "static/src/product/psafs/js/i18n/"
+						}, {
+							"text" : "GenJsonEnumMetadata.js",
+							"path" : "static/src/product/psafs/jsgen/constant/"
+						}, {
+							"text" : "GenJsonToMetadata.js",
+							"path" : "static/src/product/psafs/jsgen/constant/"
+						}, {
+							"text" : "version.js",
+							"path" : "static/src/product/psafs/jsgen/"
+						}, {
+							"text" : "PresentationConstant.js",
+							"path" : "static/src/product/psafs/js/common/constant/"
+						}, {
+							"text" : "Override.js",
+							"path" : "static/src/product/psafs/js/common/"
+						}, {
+							"text" : "ApplicationInitialization.js",
+							"path" : "static/src/product/psafs/js/common/"
+						}, {
+							"text" : "TopControlMenu.js",
+							"path" : "static/src/product/psafs/js/common/"
+						}, {
+							"text" : "TopMenu.js",
+							"path" : "static/src/product/psafs/js/common/"
+						}, {
+							"text" : "Layout.js",
+							"path" : "static/src/product/psafs/js/common/"
+						}, {
+							"text" : "MainTabPanel.js",
+							"path" : "static/src/product/psafs/js/common/"
+						}, {
+							"text" : "PermissionResolver.js",
+							"path" : "static/src/product/psafs/js/common/"
+						}, {
+							"text" : "TopToolbarBtn.js",
+							"path" : "static/src/product/psafs/js/common/component/"
+						}, {
+							"text" : "SlaveTab.js",
+							"path" : "static/src/product/psafs/js/common/component/tab/"
+						}, {
+							"text" : "Panel.js",
+							"path" : "static/src/product/psafs/js/common/component/gmap/"
+						}, {
+							"text" : "LastUpdateDateField.js",
+							"path" : "static/src/product/psafs/js/common/component/form/"
+						}, {
+							"text" : "BirthdayField.js",
+							"path" : "static/src/product/psafs/js/common/component/form/"
+						}, {
+							"text" : "DateField.js",
+							"path" : "static/src/product/psafs/js/common/component/form/"
+						}, {
+							"text" : "UserContextCombo.js",
+							"path" : "static/src/product/psafs/js/common/component/form/"
+						}, {
+							"text" : "IconCombo.js",
+							"path" : "static/src/product/psafs/js/common/component/form/"
+						}, {
+							"text" : "BooleanLockIconCombo.js",
+							"path" : "static/src/product/psafs/js/common/component/form/"
+						}, {
+							"text" : "KeyValueCombo.js",
+							"path" : "static/src/product/psafs/js/common/component/form/"
+						}, {
+							"text" : "TrafficLightCombo.js",
+							"path" : "static/src/product/psafs/js/common/component/form/"
+						}, {
+							"text" : "TrafficLightImageFieldContainer.js",
+							"path" : "static/src/product/psafs/js/common/component/form/"
+						}, {
+							"text" : "WhispererCombo.js",
+							"path" : "static/src/product/psafs/js/common/component/form/"
+						}, {
+							"text" : "SalesAreaWhispererCombo.js",
+							"path" : "static/src/product/psafs/js/common/component/form/"
+						}, {
+							"text" : "SmartFileUploadField.js",
+							"path" : "static/src/product/psafs/js/common/component/form/"
+						}, {
+							"text" : "FileUploadFieldContainer.js",
+							"path" : "static/src/product/psafs/js/common/component/form/"
+						}, {
+							"text" : "GroupedMultiItemSelectorContainer.js",
+							"path" : "static/src/product/psafs/js/common/component/form/"
+						}, {
+							"text" : "TrafficLightColumn.js",
+							"path" : "static/src/product/psafs/js/common/component/grid/"
+						}, {
+							"text" : "IconColumn.js",
+							"path" : "static/src/product/psafs/js/common/component/grid/"
+						}, {
+							"text" : "CommentIconColumn.js",
+							"path" : "static/src/product/psafs/js/common/component/grid/"
+						}, {
+							"text" : "BooleanLockIconColumn.js",
+							"path" : "static/src/product/psafs/js/common/component/grid/"
+						},{
+							"text" : "GeneratedDocumentIconColumn.js",
+							"path" : "static/src/product/psafs/js/common/component/grid/"
+						}, {
+							"text" : "ChartTheme.js",
+							"path" : "static/src/product/psafs/js/common/component/chart/theme/"
+						},{
+							"text" : "SummaryRowNumberer.js",
+							"path" : "static/src/product/psafs/js/common/component/grid/"
+						}, {
+							"text" : "CommonUtils.js",
+							"path" : "static/src/product/psafs/js/common/util/"
+						},{
+							"text" : "GridUtils.js",
+							"path" : "static/src/product/psafs/js/common/util/"
+						}, {
+							"text" : "LoginUtils.js",
+							"path" : "static/src/product/psafs/js/common/util/"
+						}, {
+							"text" : "RequestUtils.js",
+							"path" : "static/src/product/psafs/js/common/util/"
+						}, {
+							"text" : "ComponentFactory.js",
+							"path" : "static/src/product/psafs/js/common/util/"
+						},{
+							"text" : "ImageFieldContainer.js",
+							"path" : "static/src/product/psafs/js/common/component/form/"
+						}]
+			}, {
+				"name" : "PSAFS OPV JS",
+				"file" : "product/psafs/psafs-opv.js",
+				"isDebug" : true,
+				"isExportedToJsp" : true,
+				"fileIncludes" : [{
+							"text" : "OpvUtils.js",
+							"path" : "static/src/product/psafs/js/opv/util/"
+						}]
+			}, {
+				"name" : "PSAFS CONFIRMATION JS",
+				"file" : "product/psafs/psafs-confirmation.js",
+				"isDebug" : true,
+				"isExportedToJsp" : true,
+				"fileIncludes" : [{
+							"text" : "ApplicationInitialization.js",
+							"path" : "static/src/product/psafs/js/confirmation/"
+						}]
+			}, {
+				"name" : "PSAFS Admin JS",
+				"file" : "product/psafs/psafs-admin.js",
+				"isDebug" : true,
+				"isExportedToJsp" : true,
+				"fileIncludes" : [{
+							"text" : "createUserPasswordDialogView.js",
+							"path" : "static/src/product/psafs/js/admin/user/"
+						}, {
+							"text" : "createUserBrowseSubView.js",
+							"path" : "static/src/product/psafs/js/admin/user/"
+						}, {
+							"text" : "createUserDetailDialogView.js",
+							"path" : "static/src/product/psafs/js/admin/user/"
+						},{
+							"text" : "createAdminDetailView.js",
+							"path" : "static/src/product/psafs/js/admin/"
+						},{
+							"text" : "createUserCreateDialogView.js",
+							"path" : "static/src/product/psafs/js/admin/user/"
+						}, {
+							"text" : "createUserMergeDialogView.js",
+							"path" : "static/src/product/psafs/js/admin/user/"
+						}, {
+							"text" : "createUserBrowseData.js",
+							"path" : "static/src/product/psafs/js/admin/user/"
+						},{
+							"text" : "createExternalSystemLogBrowseView.js",
+							"path" : "static/src/product/psafs/js/admin/extsys/"
+						},{
+							"text" : "createExternalSystemLogBrowseData.js",
+							"path" : "static/src/product/psafs/js/admin/extsys/"
+						},{
+							"text" : "ReportUtils.js",
+							"path" : "static/src/product/psafs/js/admin/report/util/"
+						},{
+							"text" : "createUserLoginStatisticsReportSetupDialogView.js",
+							"path" : "static/src/product/psafs/js/admin/report/"
+						},{
+							"text" : "createCustomerContactReportSetupDialogView.js",
+							"path" : "static/src/product/psafs/js/admin/report/"
+						},{
+							"text" : "createContactFrequencyReportSetupDialogView.js",
+							"path" : "static/src/product/psafs/js/admin/report/"
+						},{
+							"text" : "createContactFrequencyPerCustomerReportSetupDialogView.js",
+							"path" : "static/src/product/psafs/js/admin/report/"
+						},{
+							"text" : "createCustomerContractConditionImportSetupDialogView.js",
+							"path" : "static/src/product/psafs/js/admin/customer/"
+						},{
+							"text" : "createCustomerPerformanceReportSetupDialog.js",
+							"path" : "static/src/product/psafs/js/admin/report/"
+					}]
+			}, {
+				"name" : "PSAFS Login JS",
+				"file" : "product/psafs/psafs-login.js",
+				"isDebug" : true,
+				"isExportedToJsp" : true,
+				"fileIncludes" : [{
+							"text" : "LoginUser.js",
+							"path" : "static/src/product/psafs/js/common/login/"
+						}]
+			}, {
+				"name" : "PSAFS Dahboard JS",
+				"file" : "product/psafs/psafs-dashboard.js",
+				"isDebug" : true,
+				"isExportedToJsp" : true,
+				"fileIncludes" : [{
+							"text" : "createDashboardView.js",
+							"path" : "static/src/product/psafs/js/dashboard/"
+						}, {
+							"text" : "createNewsPortletView.js",
+							"path" : "static/src/product/psafs/js/dashboard/"
+						}, {
+							"text" : "createRetailCarPortletView.js",
+							"path" : "static/src/product/psafs/js/dashboard/"
+						}, {
+							"text" : "createContactPortletView.js",
+							"path" : "static/src/product/psafs/js/dashboard/"
+						}, {
+							"text" : "createCustomerPortletView.js",
+							"path" : "static/src/product/psafs/js/dashboard/"
+						}, {
+							"text" : "createCustomerContractPortletView.js",
+							"path" : "static/src/product/psafs/js/dashboard/"
+						},{
+							"text" : "createSimplePortletView.js",
+							"path" : "static/src/product/psafs/js/dashboard/"
+						},{
+							"text" : "createCustomerPerformancePortletView.js",
+							"path" : "static/src/product/psafs/js/dashboard/"
+						},{
+							"text" : "DashboardUtils.js",
+							"path" : "static/src/product/psafs/js/dashboard/util/"
+						}]
+			}, {
+				"name" : "PSAFS Dealer JS",
+				"file" : "product/psafs/psafs-dealer.js",
+				"isDebug" : true,
+				"isExportedToJsp" : true,
+				"fileIncludes" : [{
+							"text" : "createDealerBrowseData.js",
+							"path" : "static/src/product/psafs/js/dealer/"
+						}, {
+							"text" : "createDealerBrowseView.js",
+							"path" : "static/src/product/psafs/js/dealer/"
+						}, {
+							"text" : "createDealerDetailView.js",
+							"path" : "static/src/product/psafs/js/dealer/"
+						}, {
+							"text" : "createDealerPersonDetailDialogView.js",
+							"path" : "static/src/product/psafs/js/dealer/"
+						}, {
+							"text" : "createDealerPersonSubView.js",
+							"path" : "static/src/product/psafs/js/dealer/"
+						}, {
+							"text" : "createDealerContactSubView.js",
+							"path" : "static/src/product/psafs/js/dealer/"
+						}, {
+							"text" : "createDealerContactBrowseData.js",
+							"path" : "static/src/product/psafs/js/dealer/"
+							}, {
+							"text" : "createDealerDocumentBrowseData.js",
+							"path" : "static/src/product/psafs/js/dealer/"
+						}, {
+							"text" : "createDealerDocumentDetailDialogView.js",
+							"path" : "static/src/product/psafs/js/dealer/"
+						}, {
+							"text" : "createDealerDocumentSubView.js",
+							"path" : "static/src/product/psafs/js/dealer/"
+						},{
+							"text" : "createDealerCareFormPanelView.js",
+							"path" : "static/src/product/psafs/js/dealer/care/"
+						},{
+							"text" : "createDealerCareSubView.js",
+							"path" : "static/src/product/psafs/js/dealer/care/"
+						}]
+			}, {
+				"name" : "PSAFS Customer JS",
+				"file" : "product/psafs/psafs-customer.js",
+				"isDebug" : true,
+				"isExportedToJsp" : true,
+				"fileIncludes" : [{
+							"text" : "CustomerWhispererCombo.js",
+							"path" : "static/src/product/psafs/js/customer/component/form/"
+						},{
+							"text" : "UserWhispererCombo.js",
+							"path" : "static/src/product/psafs/js/customer/component/form/"
+						}, {
+							"text" : "CustomerUtils.js",
+							"path" : "static/src/product/psafs/js/customer/util/"
+						}, {
+							"text" : "ContractTypeCombo.js",
+							"path" : "static/src/product/psafs/js/customer/component/form/"
+						}, {
+							"text" : "ContractStateImageFieldContainer.js",
+							"path" : "static/src/product/psafs/js/customer/component/form/"
+						}, {
+							"text" : "ContractStateCombo.js",
+							"path" : "static/src/product/psafs/js/customer/component/form/"
+						}, {
+							"text" : "EmailSupportTypeCombo.js",
+							"path" : "static/src/product/psafs/js/customer/component/form/"
+						}, {
+							"text" : "CarModelCombo.js",
+							"path" : "static/src/product/psafs/js/customer/component/form/"
+						}, {
+							"text" : "FinancingTypeCombo.js",
+							"path" : "static/src/product/psafs/js/customer/component/form/"
+						}, {
+							"text" : "CarBonusApplicationPdfIconColumn.js",
+							"path" : "static/src/product/psafs/js/customer/component/grid/"
+						},{
+							"text" : "CustomerContractEmployeeCertificateCheckColumn.js",
+							"path" : "static/src/product/psafs/js/customer/component/grid/"
+						}, {
+							"text" : "createCustomerCreateDialogView.js",
+							"path" : "static/src/product/psafs/js/customer/"
+						}, {
+							"text" : "createCustomerBrowseData.js",
+							"path" : "static/src/product/psafs/js/customer/"
+						}, {
+							"text" : "createCustomerBrowseView.js",
+							"path" : "static/src/product/psafs/js/customer/"
+						}, {
+							"text" : "createCustomerFindingDialogView.js",
+							"path" : "static/src/product/psafs/js/customer/"
+						}, {
+							"text" : "createCustomerDetailView.js",
+							"path" : "static/src/product/psafs/js/customer/"
+						}, {
+							"text" : "createCustomerDocumentBrowseData.js",
+							"path" : "static/src/product/psafs/js/customer/document/"
+						}, {
+							"text" : "createCustomerDocumentSubView.js",
+							"path" : "static/src/product/psafs/js/customer/document/"
+						}, {
+							"text" : "createCustomerDocumentDetailDialogView.js",
+							"path" : "static/src/product/psafs/js/customer/document/"
+						}, {
+							"text" : "createCustomerPersonDetailDialogView.js",
+							"path" : "static/src/product/psafs/js/customer/person/"
+						}, {
+							"text" : "createCustomerPersonDetailFormPanelView.js",
+							"path" : "static/src/product/psafs/js/customer/person/"
+						}, {
+							"text" : "createCustomerPersonSubView.js",
+							"path" : "static/src/product/psafs/js/customer/person/"
+						}, {
+							"text" : "createCustomerPersonOtherPersonalDataSubView.js",
+							"path" : "static/src/product/psafs/js/customer/person/"
+						}, {
+							"text" : "createCustomerPersonInterestSubView.js",
+							"path" : "static/src/product/psafs/js/customer/person/"
+						}, {
+							"text" : "createCustomerPersonContactConsentSubView.js",
+							"path" : "static/src/product/psafs/js/customer/person/"
+						}, {
+							"text" : "createCustomerPersonCareSubView.js",
+							"path" : "static/src/product/psafs/js/customer/person/"
+						}, {
+							"text" : "createCustomerContactBrowseData.js",
+							"path" : "static/src/product/psafs/js/customer/contact/"
+						}, {
+							"text" : "createCustomerContactSubView.js",
+							"path" : "static/src/product/psafs/js/customer/contact/"
+						}, {
+							"text" : "createCustomerCareSubView.js",
+							"path" : "static/src/product/psafs/js/customer/care/"
+						}, {
+							"text" : "createCustomerCareFormPanelView.js",
+							"path" : "static/src/product/psafs/js/customer/care/"
+						}, {
+							"text" : "createCustomerSubsidizedSalesSubView.js",
+							"path" : "static/src/product/psafs/js/customer/"
+						}, {
+							"text" : "createCustomerProfileSubView.js",
+							"path" : "static/src/product/psafs/js/customer/profile/"
+						}, {
+							"text" : "createCustomerProfileFormPanelView.js",
+							"path" : "static/src/product/psafs/js/customer/profile/"
+						}, {
+							"text" : "createCustomerContractFormPanelView.js",
+							"path" : "static/src/product/psafs/js/customer/contract/"
+						}, {
+							"text" : "createCustomerContractSubView.js",
+							"path" : "static/src/product/psafs/js/customer/contract/"
+						}, {
+							"text" : "createCustomerContractBrowseData.js",
+							"path" : "static/src/product/psafs/js/customer/contract/"
+						}, {
+							"text" : "createCustomerContractBrowseView.js",
+							"path" : "static/src/product/psafs/js/customer/contract/"
+						}, {
+							"text" : "createCustomerContractEmployeeCertificateBrowseData.js",
+							"path" : "static/src/product/psafs/js/customer/contract/employeecertificate/"
+						}, {
+							"text" : "createCustomerContractEmployeeCertificateBrowseView.js",
+							"path" : "static/src/product/psafs/js/customer/contract/employeecertificate/"
+						},{
+							"text" : "createCustomerContractEmployeeCertificateDetailDialogView.js",
+							"path" : "static/src/product/psafs/js/customer/contract/employeecertificate/"
+						}, {
+							"text" : "createCustomerContractResponsibleUserDialogView.js",
+							"path" : "static/src/product/psafs/js/customer/contract/"
+						}, {
+							"text" : "createCurrentCustomerContractDetailView.js",
+							"path" : "static/src/product/psafs/js/customer/contract/"
+						},{
+							"text" : "createCustomerDealerAccessDataSubView.js",
+							"path" : "static/src/product/psafs/js/customer/dealeraccess/"
+						}, {
+							"text" : "createCustomerDealerAccessDataFormPanelView.js",
+							"path" : "static/src/product/psafs/js/customer/dealeraccess/"
+						}, {
+							"text" : "createCustomerDealerAccessDataBrowseData.js",
+							"path" : "static/src/product/psafs/js/customer/dealeraccess/"
+						}, {
+							"text" : "createCustomerBranchSubView.js",
+							"path" : "static/src/product/psafs/js/customer/"
+						}, {
+							"text" : "createCustomerAddressDataFormPanelView.js",
+							"path" : "static/src/product/psafs/js/customer/address/"
+						}, {
+							"text" : "createCustomerAddressDataSubView.js",
+							"path" : "static/src/product/psafs/js/customer/address/"
+						}, {
+							"text" : "createCustomerWizardDialogView.js",
+							"path" : "static/src/product/psafs/js/customer/"
+						}, {
+							"text" : "createCustomerCarBonusApplicationBrowseData.js",
+							"path" : "static/src/product/psafs/js/customer/carbonus/"
+						}, {
+							"text" : "createCustomerCarBonusApplicationBrowseSubView.js",
+							"path" : "static/src/product/psafs/js/customer/carbonus/"
+						}, {
+							"text" : "createCustomerCarBonusApplicationBrowseView.js",
+							"path" : "static/src/product/psafs/js/customer/carbonus/"
+						}, {
+							"text" : "createCustomerCarBonusApplicationDetailDialogView.js",
+							"path" : "static/src/product/psafs/js/customer/carbonus/"
+						}, {
+							"text" : "createCustomerCarBonusApplicationDetailFormPanelView.js",
+							"path" : "static/src/product/psafs/js/customer/carbonus/"
+							}, {
+							"text" : "createCustomerSubsidiarySubView.js",
+							"path" : "static/src/product/psafs/js/customer/subsidiary/"
+						}, {
+							"text" : "createCustomerSubsidiaryBrowseData.js",
+							"path" : "static/src/product/psafs/js/customer/subsidiary/"
+						}, {
+							"text" : "createCustomerSubsidiaryFormPanelView.js",
+							"path" : "static/src/product/psafs/js/customer/subsidiary/"
+						}, {
+							"text" : "createCustomerInterestFormPanelView.js",
+							"path" : "static/src/product/psafs/js/customer/interest/"
+						}, {
+							"text" : "createCustomerInterestSubView.js",
+							"path" : "static/src/product/psafs/js/customer/interest/"
+						}, {
+							"text" : "createCustomerInterestBrowseSubView.js",
+							"path" : "static/src/product/psafs/js/customer/interest/"
+						}, {
+							"text" : "createCustomerInterestBrowseData.js",
+							"path" : "static/src/product/psafs/js/customer/interest/"
+						}, {
+							"text" : "createCustomerInterestDetailDialogView.js",
+							"path" : "static/src/product/psafs/js/customer/interest/"
+						}, {
+							"text" : "createCustomerInterestModificationBySelectionDialogView.js",
+							"path" : "static/src/product/psafs/js/customer/interest/"
+						}, {
+							"text" : "createCustomerSelectionBrowseView.js",
+							"path" : "static/src/product/psafs/js/customer/selection/"
+						}, {
+							"text" : "createCustomerSelectionBrowseData.js",
+							"path" : "static/src/product/psafs/js/customer/selection/"
+						}, {
+							"text" : "createCustomerSelectionNameDialogView.js",
+							"path" : "static/src/product/psafs/js/customer/selection/"
+						}, {
+							"text" : "createCustomerSelectionDetailView.js",
+							"path" : "static/src/product/psafs/js/customer/selection/"
+						}, {
+							"text" : "createCustomerSelectionMemberBrowseData.js",
+							"path" : "static/src/product/psafs/js/customer/selection/"
+						}, {
+							"text" : "createCustomerSelectionIndividualLookupDialogView.js",
+							"path" : "static/src/product/psafs/js/customer/selection/"
+						}, {
+							"text" : "createCustomerSelectionFilteredLookupDialogView.js",
+							"path" : "static/src/product/psafs/js/customer/selection/"
+						}, {
+							"text" : "createCustomerUserBrowseData.js",
+							"path" : "static/src/product/psafs/js/customer/user/"
+						}, {
+							"text" : "createCustomerUserBrowseView.js",
+							"path" : "static/src/product/psafs/js/customer/user/"
+						},{
+							"text" : "createCustomerUserBrowseSubView.js",
+							"path" : "static/src/product/psafs/js/customer/user/"
+						},{
+							"text" : "createCustomerUserDetailDialogView.js",
+							"path" : "static/src/product/psafs/js/customer/user/"
+						},{
+							"text" : "createCustomerUserBrowseGridPanelView.js",
+							"path" : "static/src/product/psafs/js/customer/user/"
+						},{
+							"text" : "createCustomerUserDataSubView.js",
+							"path" : "static/src/product/psafs/js/customer/user/"
+						},{
+							"text" : "createCustomerPortalSubView.js",
+							"path" : "static/src/product/psafs/js/customer/portal/"
+						},{
+							"text" : "createCustomerSalesTargetDetailDialogView.js",
+							"path" : "static/src/product/psafs/js/customer/performance/"
+						},{
+							"text" : "createCustomerPerformanceBrowseData.js",
+							"path" : "static/src/product/psafs/js/customer/performance/"
+						},{
+							"text" : "createCustomerPerformanceBrowseView.js",
+							"path" : "static/src/product/psafs/js/customer/performance/"
+						}]
+			}, {
+				"name" : "PSAFS Document JS",
+				"file" : "product/psafs/psafs-document.js",
+				"isDebug" : true,
+				"isExportedToJsp" : true,
+				"fileIncludes" : [{
+							"text" : "createDataDocumentBrowseData.js",
+							"path" : "static/src/product/psafs/js/document/"
+						}, {
+							"text" : "createDataDocumentSubView.js",
+							"path" : "static/src/product/psafs/js/document/"
+						}]
+			}, {
+				"name" : "PSAFS Contact JS",
+				"file" : "product/psafs/psafs-contact.js",
+				"isDebug" : true,
+				"isExportedToJsp" : true,
+				"fileIncludes" : [{
+							"text" : "ContactUtils.js",
+							"path" : "static/src/product/psafs/js/contact/util/"
+						}, {
+							"text" : "ContactTrafficLightImageFieldContainer.js",
+							"path" : "static/src/product/psafs/js/contact/component/form/"
+						}, {
+							"text" : "ContactTrafficLightCombo.js",
+							"path" : "static/src/product/psafs/js/contact/component/form/"
+						}, {
+							"text" : "ContactTrafficLightColumn.js",
+							"path" : "static/src/product/psafs/js/contact/component/grid/"
+						}, {
+							"text" : "createContactBrowseData.js",
+							"path" : "static/src/product/psafs/js/contact/"
+						}, {
+							"text" : "createContactBrowseView.js",
+							"path" : "static/src/product/psafs/js/contact/"
+						}, {
+							"text" : "createContactDetailView.js",
+							"path" : "static/src/product/psafs/js/contact/"
+						}, {
+							"text" : "createContactCreateDialogView.js",
+							"path" : "static/src/product/psafs/js/contact/"
+						}, {
+							"text" : "createOtherPersonDetailDialogView.js",
+							"path" : "static/src/product/psafs/js/contact/"
+						}, {
+							"text" : "createContactPersonSubView.js",
+							"path" : "static/src/product/psafs/js/contact/"
+						}, {
+							"text" : "createContactProtocolData.js",
+							"path" : "static/src/product/psafs/js/contact/"
+						}, {
+							"text" : "createContactProtocolSubView.js",
+							"path" : "static/src/product/psafs/js/contact/"
+						}]
+			}, {
+				"name" : "PSAFS News JS",
+				"file" : "product/psafs/psafs-news.js",
+				"isDebug" : true,
+				"isExportedToJsp" : true,
+				"fileIncludes" : [{
+							"text" : "createNewsBrowseData.js",
+							"path" : "static/src/product/psafs/js/news/"
+						}, {
+							"text" : "createNewsBrowseView.js",
+							"path" : "static/src/product/psafs/js/news/"
+						}, {
+							"text" : "createNewsDetailDialogView.js",
+							"path" : "static/src/product/psafs/js/news/"
+						}]
+			}, {
+				"name" : "PSAFS Car JS",
+				"file" : "product/psafs/psafs-car.js",
+				"isDebug" : true,
+				"isExportedToJsp" : true,
+				"fileIncludes" : [{
+							"text" : "RetailCarStore.js",
+							"path" : "static/src/product/psafs/js/car/data/"
+						}]
+			}, {
+				"name" : "PSAFS Task JS",
+				"file" : "product/psafs/psafs-task.js",
+				"isDebug" : true,
+				"isExportedToJsp" : true,
+				"fileIncludes" : [{
+							"text" : "TaskTrafficLightImageFieldContainer.js",
+							"path" : "static/src/product/psafs/js/task/component/form/"
+						}, {
+							"text" : "TaskTrafficLightCombo.js",
+							"path" : "static/src/product/psafs/js/task/component/form/"
+						}, {
+							"text" : "TaskStateCombo.js",
+							"path" : "static/src/product/psafs/js/task/component/form/"
+						}, {
+							"text" : "TaskStateColumn.js",
+							"path" : "static/src/product/psafs/js/task/component/grid/"
+						}, {
+							"text" : "createTaskPortletView.js",
+							"path" : "static/src/product/psafs/js/dashboard/"
+						}, {
+							"text" : "createTaskBrowseData.js",
+							"path" : "static/src/product/psafs/js/task/"
+						}, {
+							"text" : "createTaskBrowseView.js",
+							"path" : "static/src/product/psafs/js/task/"
+						}, {
+							"text" : "createTaskDetailDialogView.js",
+							"path" : "static/src/product/psafs/js/task/"
+						}]
+			},{
+				"name" : "PSAFS System JS",
+				"file" : "product/psafs/psafs-system.js",
+				"isDebug" : true,
+				"isExportedToJsp" : true,
+				"fileIncludes" : [{
+							"text" : "createSystemInfoDialog.js",
+							"path" : "static/src/product/psafs/js/system/"
+						}, {
+							"text" : "createSystemUserPasswordDialogView.js",
+							"path" : "static/src/product/psafs/js/system/"
+						}, {
+							"text" : "SystemMessageUtils.js",
+							"path" : "static/src/product/psafs/js/system/message/util/"
+						}, {
+							"text" : "SystemMessageProvider.js",
+							"path" : "static/src/product/psafs/js/system/message/util/"
+						}, {
+							"text" : "createInfoSystemDialogView.js",
+							"path" : "static/src/product/psafs/js/system/message/"
+						}, {
+							"text" : "AuthorizeUser.js",
+							"path" : "static/src/product/psafs/js/system/"
+						},{
+							"text" : "createContactPersonsView.js",
+							"path" : "static/src/product/psafs/js/system/contactperson/"
+						}]
+			}, {
+				"name" : "PSAFS CUSTOMER PORTAL JS",
+				"file" : "product/psafs/psafs-customerportal.js",
+				"isDebug" : true,
+				"isExportedToJsp" : true,
+				"fileIncludes" : [{
+							"text" : "createCustomerUserNotesView.js",
+							"path" : "static/src/product/psafs/js/customerportal/"
+						}]
+			}, {
+				"name" : "PSAFS All JS",
+				"file" : "product/psafs/psafs-all.js",
+				"isDebug" : true,
+				"includeDeps" : true,
+				"pkgDeps" : ["product/psafs/psafs-common.js", "product/psafs/psafs-login.js", "product/psafs/psafs-dashboard.js",
+						"product/psafs/psafs-news.js", "product/psafs/psafs-car.js", "product/psafs/psafs-system.js","product/psafs/psafs-customerportal.js", "product/psafs/psafs-dealer.js", "product/psafs/psafs-customer.js", "product/psafs/psafs-task.js", "product/psafs/psafs-document.js", "product/psafs/psafs-contact.js", "product/psafs/psafs-admin.js", "product/psafs/psafs-opv.js", "product/psafs/psafs-confirmation.js"],
+				"fileIncludes" : []
+			}, {
+				"name" : "BCPSAFS All JS",
+				"file" : "product/bcpsafs-all.js",
+				"isDebug" : true,
+				"includeDeps" : true,
+				"pkgDeps" : ["product/bc/bc-all.js", "product/psafs/psafs-all.js"],
+				"fileIncludes" : []
+			}, {
+				maven : {
+					groupId : 'com.bcpraha.lib.javascript',
+					artifactId : 'lib.JavaScript.extjs.ux'
+				},
+				"name" : "Ext Ux All JS",
+				"file" : "product/ext/ux/ux-all.js",
+				"isDebug" : true,
+				"fileIncludes" : [{
+							"text" : "RowExpander.js",
+							"path" : "js/expander/"
+						}, {
+							"text" : "TabCloseMenu.js",
+							"path" : "js/tab/"
+						}, {
+							"text" : "MultiSelect.js",
+							"path" : "js/form/"
+						}, {
+							"text" : "ItemSelector.js",
+							"path" : "js/form/"
+						}, {
+							"text" : "PortalDropZone.js",
+							"path" : "js/portal/"
+						}, {
+							"text" : "Portlet.js",
+							"path" : "js/portal/"
+						}, {
+							"text" : "PortalColumn.js",
+							"path" : "js/portal/"
+						}, {
+							"text" : "PortalPanel.js",
+							"path" : "js/portal/"
+						}, {
+							"text" : "Panel.js",
+							"path" : "js/gmap/"
+						}]
+			}, {
+				maven : {
+					groupId : 'com.bcpraha.lib.javascript',
+					artifactId : 'lib.JavaScript.extjs.ux'
+				},
+				"name" : "Ext Ux All CSS",
+				"file" : "product/ext/ux/resources/css/ux-all.css",
+				"isDebug" : true,
+				"fileIncludes" : [{
+							"text" : "portal.css",
+							"path" : "resources/css/"
+						}, {
+							"text" : "ItemSelector.css",
+							"path" : "resources/css/"
+						}]
+			}, {
+				maven : {
+					groupId : 'com.bcpraha.lib.javascript',
+					artifactId : 'lib.JavaScript.extjs.gridheaderfilter'
+				},
+				"name" : "Grid header filter",
+				"file" : "product/ext/gridheaderfilter/GridHeaderFilter.js",
+				"isDebug" : true,
+				"fileIncludes" : [{
+							"text" : "GridHeaderFilter.js",
+							"path" : "/"
+						}]
+			}, {
+				maven : {
+					groupId : 'com.bcpraha.lib.javascript',
+					artifactId : 'lib.JavaScript.extjs.scheduler'
+				},
+				"name" : "Ext scheduler",
+				"file" : "product/ext/scheduler/resources/css/sch-all.css",
+				"isDebug" : true,
+				"fileIncludes" : [{
+							"text" : "sch-all.css",
+							"path" : "resources/css/"
+						}]
+			}],
+	"resources" : [{
+				maven : {
+					groupId : 'com.bcpraha.lib.javascript',
+					artifactId : 'lib.JavaScript.extjs.productive'
+				},
+				"src" : "/",
+				"dest" : "product/ext/",
+				"filters" : "ext-all.js|ext-all-debug.js"
+			}, {
+				maven : {
+					groupId : 'com.bcpraha.lib.javascript',
+					artifactId : 'lib.JavaScript.extjs.productive'
+				},
+				"src" : "locale/",
+				"dest" : "product/ext/locale/",
+				"filters" : ".*"
+			}, {
+				maven : {
+					groupId : 'com.bcpraha.lib.javascript',
+					artifactId : 'lib.JavaScript.extjs.ux'
+				},
+				"src" : "resources/",
+				"dest" : "product/ext/ux/resources/",
+				"filters" : ".*"
+			}, {
+				maven : {
+					groupId : 'com.bcpraha.lib.javascript',
+					artifactId : 'lib.JavaScript.extjs.scheduler'
+				},
+				"dest" : "product/ext/scheduler/",
+				"src" : "js/",
+				"filters" : "sch-all.js|sch-all-debug.js"
+			}, {
+				maven : {
+					groupId : 'com.bcpraha.lib.javascript',
+					artifactId : 'lib.JavaScript.extjs.scheduler'
+				},
+				"src" : "resources/images/",
+				"dest" : "product/ext/scheduler/resources/images/",
+				"filters" : ".*"
+			}]
+}

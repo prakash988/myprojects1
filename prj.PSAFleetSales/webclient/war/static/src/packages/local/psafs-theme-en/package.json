@@ -1,0 +1,49 @@
+{
+    /**
+     * The name of the package.
+     */
+    "name": "psafs-theme-en",
+
+    "sencha": {
+        "namespace": "",
+        "type": "theme",
+        "extend": "psafs-theme",
+        "toolkit": "classic",
+        "creator": "Petr Darbujan",
+        "summary": "PSA Fleet Sales - English theme",
+        "detailedDescription": "A theme package for PSA Fleet Sales application - english version",
+        "version": "2.0.0",
+        "compatVersion": "2.0.0",
+        "format": "1",
+        "slicer": {
+            "js": [
+                {
+                    "path": "${package.dir}/sass/example/custom.js",
+                    "isWidgetManifest": true
+                }
+            ]
+        },
+        "output": "${package.dir}/build",
+        "local": true,
+        "sass" : {
+            "namespace": "",
+            "etc": [
+                "${package.dir}/sass/etc/all.scss"
+             ],
+            "var": [
+                "${package.dir}/sass/var"
+            ],
+            "src": [
+                "${package.dir}/sass/src"
+            ]
+        },
+		 "classpath": [
+            "${package.dir}/src"
+        ],
+        "overrides": [
+            "${package.dir}/overrides"
+        ],
+        "framework": "ext",
+        "requires": []
+    }
+}

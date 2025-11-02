@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="contact_protocol" pageWidth="802" pageHeight="53" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="802" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" whenResourceMissingType="Empty" uuid="c686944b-d87b-4224-b725-a61d77412a68">
+	<property name="ireport.zoom" value="1.3310000000000004"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<field name="keyword" class="java.lang.String"/>
+	<field name="description" class="java.lang.String"/>
+	<field name="decision" class="java.lang.String"/>
+	<field name="responsibility" class="java.lang.String"/>
+	<field name="deadline" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="20" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="58378d0d-33fd-4032-af74-dd55e819108b" x="0" y="0" width="327" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Als Ergebnis des heutigen Gesprächs wird Folgendes festgehalten:]]></text>
+			</staticText>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="16" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="f9009f9e-993b-4cf4-8d67-bb9876cda99b" mode="Opaque" x="0" y="0" width="100" height="16" forecolor="#FFFFFF" backcolor="#003366"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Thema]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="7c200825-9ffa-4bd4-891e-8e234ca4f9f9" mode="Opaque" x="101" y="0" width="230" height="16" forecolor="#FFFFFF" backcolor="#003366"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Information]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="2996b3ec-6390-4297-a20a-407ffe2b7291" mode="Opaque" x="332" y="0" width="153" height="16" forecolor="#FFFFFF" backcolor="#003366"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Entscheidung / Aktion]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="2fb3a8c2-f259-450b-b8ad-783c302bd56a" mode="Opaque" x="486" y="0" width="160" height="16" forecolor="#FFFFFF" backcolor="#003366"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Verantwortlich]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="c39735b5-003e-4e69-a948-4f65a711bc7e" mode="Opaque" x="647" y="0" width="155" height="16" forecolor="#FFFFFF" backcolor="#003366"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Deadline]]></text>
+			</staticText>
+			<line>
+				<reportElement uuid="5fdb82e6-43b1-46be-96e6-2393aefef9eb" x="100" y="0" width="1" height="16" forecolor="#FFFFFF"/>
+			</line>
+			<line>
+				<reportElement uuid="7e46e6b8-f9ef-4898-8259-d84bff910ed8" x="331" y="0" width="1" height="16" forecolor="#FFFFFF"/>
+			</line>
+			<line>
+				<reportElement uuid="52234281-9604-4e02-b8fd-0eeb787d0f76" x="485" y="0" width="1" height="16" forecolor="#FFFFFF"/>
+			</line>
+			<line>
+				<reportElement uuid="42b7e9c6-3027-4442-a352-a6fcfce21506" x="646" y="0" width="1" height="16" forecolor="#FFFFFF"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="17" splitType="Stretch">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="405cd62a-4b75-45b2-8b78-34dd0c2baf30" positionType="Float" stretchType="RelativeToTallestObject" x="1" y="0" width="99" height="16" forecolor="#545454"/>
+				<textElement>
+					<paragraph leftIndent="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{keyword}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="bf84765a-76c6-4639-a97a-29029bcc3b63" positionType="Float" stretchType="RelativeToTallestObject" x="101" y="0" width="230" height="16" forecolor="#545454"/>
+				<textElement>
+					<paragraph leftIndent="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{description}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="b0c75ef2-5abf-4cf3-870d-1fde26d5fb53" positionType="Float" stretchType="RelativeToTallestObject" x="332" y="0" width="153" height="16" forecolor="#545454"/>
+				<textElement>
+					<paragraph leftIndent="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{decision}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="3444a08c-d3d9-45cc-b99e-f73cd16cf493" positionType="Float" stretchType="RelativeToTallestObject" x="486" y="0" width="160" height="16" forecolor="#545454"/>
+				<textElement>
+					<paragraph leftIndent="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{responsibility}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement uuid="8bda9c17-fdf2-450e-99ec-aa3b3c009a10" positionType="Float" stretchType="RelativeToTallestObject" x="647" y="0" width="154" height="16" forecolor="#545454"/>
+				<textElement>
+					<paragraph leftIndent="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{deadline}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement uuid="3bc31b6d-73e5-4787-92eb-f4b39e899a21" stretchType="RelativeToBandHeight" x="0" y="0" width="1" height="16"/>
+			</line>
+			<line>
+				<reportElement uuid="7e48eda9-ea53-49ed-a3a6-45ae1013d353" stretchType="RelativeToBandHeight" x="100" y="0" width="1" height="16"/>
+			</line>
+			<line>
+				<reportElement uuid="2dec39c2-566f-4c30-8142-daca7613adcf" stretchType="RelativeToBandHeight" x="331" y="0" width="1" height="16"/>
+			</line>
+			<line>
+				<reportElement uuid="dcf30fbb-4740-4695-b432-e3a35313c39d" stretchType="RelativeToBandHeight" x="485" y="0" width="1" height="16"/>
+			</line>
+			<line>
+				<reportElement uuid="5f3501a2-250d-4e97-a7c2-b44b54317b4d" stretchType="RelativeToBandHeight" x="646" y="0" width="1" height="16"/>
+			</line>
+			<line>
+				<reportElement uuid="c23c4c44-30e2-48ad-bb47-96503b2a7fe4" stretchType="RelativeToBandHeight" x="801" y="0" width="1" height="16"/>
+			</line>
+			<line>
+				<reportElement uuid="e3e96c87-ef77-4ca5-a1b4-bb7a8c1022d8" positionType="FixRelativeToBottom" x="0" y="16" width="802" height="1"/>
+			</line>
+		</band>
+	</detail>
+</jasperReport>

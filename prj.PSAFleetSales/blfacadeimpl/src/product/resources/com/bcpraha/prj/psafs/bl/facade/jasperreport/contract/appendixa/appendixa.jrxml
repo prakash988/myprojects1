@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.3.0.final using JasperReports Library version 6.3.0  -->
+<!-- 2018-11-29T11:02:30 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="appendixa" pageWidth="595" pageHeight="842" columnWidth="455" leftMargin="50" rightMargin="90" topMargin="40" bottomMargin="52" uuid="5bd39cc3-5212-47c6-9c1a-a91d3d8bfa5c">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSales\\trunk\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\contract\\appendixa\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="text1_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "contract_text1.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="COMMON_SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSales\\trunk\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\contract\\common\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="attachment_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{COMMON_SUBREPORT_DIR} + "common_carModelBonus.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="text2_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "contract_text2.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="text3_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "contract_text3.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="subscription_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "contract_subscription.jasper"]]></defaultValueExpression>
+	</parameter>
+	<field name="businessCustomerNumber" class="java.lang.String"/>
+	<field name="customerName" class="java.lang.String"/>
+	<field name="customerStreet" class="java.lang.String"/>
+	<field name="customerStreetNumber" class="java.lang.String"/>
+	<field name="customerCity" class="java.lang.String"/>
+	<field name="customerZip" class="java.lang.String"/>
+	<field name="isMandantDealer" class="java.lang.Boolean"/>
+	<field name="dealerName" class="java.lang.String"/>
+	<field name="dealerStreet" class="java.lang.String"/>
+	<field name="dealerStreetNumber" class="java.lang.String"/>
+	<field name="dealerCity" class="java.lang.String"/>
+	<field name="dealerZip" class="java.lang.String"/>
+	<field name="validSince" class="java.util.Date"/>
+	<field name="validUntil" class="java.util.Date"/>
+	<field name="isCertificateEmployee" class="java.lang.Boolean"/>
+	<field name="carModelBonusList" class="java.util.List"/>
+	<field name="currentDate" class="java.util.Date"/>
+	<field name="customerContractTypeCode" class="java.lang.String"/>
+	<field name="carModelCommentList" class="java.util.List"/>
+	<field name="customerContractTypeAlias" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="50" splitType="Stretch">
+			<subreport>
+				<reportElement x="0" y="0" width="455" height="50" uuid="91bd14ba-b2c7-4873-9ed0-df989bac3cb2"/>
+				<subreportParameter name="customerName">
+					<subreportParameterExpression><![CDATA[$F{customerName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="startDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{validSince})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="isCertificateEmployee">
+					<subreportParameterExpression><![CDATA[$F{isCertificateEmployee}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="contractTypeCode">
+					<subreportParameterExpression><![CDATA[$F{customerContractTypeCode}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="businessCustomerNumber">
+					<subreportParameterExpression><![CDATA[$F{businessCustomerNumber}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="currentDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{currentDate})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dealerCity">
+					<subreportParameterExpression><![CDATA[$F{dealerCity}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="isMandantDealer">
+					<subreportParameterExpression><![CDATA[$F{isMandantDealer}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="endDate">
+					<subreportParameterExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{validUntil})]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dealerName">
+					<subreportParameterExpression><![CDATA[$F{dealerName}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="customerCity">
+					<subreportParameterExpression><![CDATA[$F{customerCity}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="customerContractTypeAlias">
+					<subreportParameterExpression><![CDATA[$F{customerContractTypeAlias}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{carModelBonusList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{attachment_subreportExpression}]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="50">
+			<subreport>
+				<reportElement x="0" y="0" width="455" height="50" uuid="e9253d6b-2e52-44e7-8cc4-f3f1d24c9e8e"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{carModelCommentList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{COMMON_SUBREPORT_DIR} + "common_carModelComment.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

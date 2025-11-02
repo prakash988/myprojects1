@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.3.0.final using JasperReports Library version 6.3.0  -->
+<!-- 2018-10-11T15:21:00 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="kamSalesArea" pageWidth="595" pageHeight="842" columnWidth="515" leftMargin="40" rightMargin="40" topMargin="20" bottomMargin="20" uuid="808f0bf6-799e-4315-a240-13703c8cd57c">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<parameter name="peugeotLogo_src" class="java.lang.String">
+		<defaultValueExpression><![CDATA["peugeot_logo.jpg"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="citroenLogo_src" class="java.lang.String">
+		<defaultValueExpression><![CDATA["citroen_logo.jpg"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<parameter name="dsLogo_src" class="java.lang.String">
+		<defaultValueExpression><![CDATA["ds_logo.jpg"]]></defaultValueExpression>
+	</parameter>
+	<field name="currentDate" class="java.util.Date"/>
+	<field name="salesAreaList" class="java.util.List"/>
+	<field name="mandantCode" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="145">
+			<image>
+				<reportElement x="0" y="2" width="63" height="53" uuid="b911e010-0402-4ac2-92b8-b7b6f0cd765e"/>
+				<imageExpression><![CDATA["P".equals($F{mandantCode}) ? $P{SUBREPORT_DIR} +  $P{peugeotLogo_src} 
+: "C".equals($F{mandantCode}) ?  $P{SUBREPORT_DIR} +  $P{citroenLogo_src} 
+: "D".equals($F{mandantCode}) ?   $P{SUBREPORT_DIR} +  $P{dsLogo_src} :  ""]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="0" y="55" width="555" height="35" uuid="02feca07-04cc-4e4d-9aff-5a014ba9aed2"/>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="20" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Definition KAM Distrikte]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="90" width="555" height="23" uuid="23643d49-6840-45bc-8949-d054201d66fd"/>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{currentDate})]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="125" splitType="Stretch">
+			<subreport>
+				<reportElement x="0" y="0" width="555" height="83" uuid="2a757343-d889-4aaf-9f3a-7e694c0015cc"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{salesAreaList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "kamsalesarea_subreport1.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

@@ -1,0 +1,15 @@
+.header-padding-10 {
+	.x-panel-header {
+		.x-box-inner {
+			height: 40px !important;
+
+			.x-tab-bar {
+				height: 40px !important;
+
+				.x-tab-bar-body {
+					padding-top: 10px !important;
+				}
+			}
+		}
+	}
+}

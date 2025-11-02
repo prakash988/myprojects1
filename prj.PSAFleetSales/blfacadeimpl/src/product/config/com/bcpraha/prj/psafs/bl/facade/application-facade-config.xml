@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xmlns:context="http://www.springframework.org/schema/context"
+	   xmlns:security="http://www.springframework.org/schema/security"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+	http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+	http://www.springframework.org/schema/security https://www.springframework.org/schema/security/spring-security.xsd">
+
+	<!-- DEFAULT CONFIGS -->
+
+	<import resource="classpath:/com/bcpraha/prj/psafs/bl/core/application-core-config.xml"/>
+	<import resource="classpath:/com/bcpraha/common/spring/security/default-security-config.xml"/>
+
+	<context:component-scan base-package="com.bcpraha.prj.psafs.bl.facade"/>
+
+	<bean class="com.bcpraha.prj.psafs.bl.facade.common.BCcAccessFacadeAroundAspect"/>
+
+	<bean class="com.bcpraha.common.spring.common.validation.BCcBeanValidAnnotationValidator">
+		<property name="toValidationRequired" value="true"/>
+		<property name="filterExpression"
+				  value="within(com.bcpraha.prj.psafs.bl.facade.common.BCcCommonFacade+) and !execution(public * com.bcpraha.prj.psafs.bl.facade..*.get*DetailForNew*(..)) and !execution(public * com.bcpraha.prj.psafs.bl.facade..*.get*WizardForNew*(..))"/>
+	</bean>
+
+	<bean class="com.bcpraha.common.spring.security.validation.BCcAuthorizeAnnotationMethodValidator">
+		<property name="filterExpression"
+				  value="!execution(public * com.bcpraha.prj.psafs.bl.facade.extsys.BCcExternalSystemFacade.validateOpvRequest(..)) and !execution(public * com.bcpraha.prj.psafs.bl.facade.extsys.BCcExternalSystemFacade.getOpvMandant(..)) and !within(com.bcpraha.prj.psafs.bl.facade.session.BCcSessionFacade) and within(com.bcpraha.prj.psafs.bl.facade.common.BCcCommonFacade+)"/>
+	</bean>
+
+	<bean id="permissionEvaluator" class="com.bcpraha.prj.psafs.bl.facade.common.security.BCcPermissionEvaluator"/>
+
+	<bean id="authenticationProvider" class="com.bcpraha.prj.psafs.bl.facade.common.security.BCcAuthenticationProvider"/>
+
+	<security:authentication-manager>
+		<security:authentication-provider ref="authenticationProvider"/>
+	</security:authentication-manager>
+
+
+</beans>

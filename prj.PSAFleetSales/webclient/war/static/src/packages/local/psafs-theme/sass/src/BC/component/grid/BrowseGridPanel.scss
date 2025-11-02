@@ -1,0 +1,68 @@
+/* -------------------------------------------------------------- */
+.browse-grid-header-citroen {
+	background-color: $citroen-header;
+}
+
+.browse-grid-citroen {
+	.x-grid-header-ct {
+		background-color: $citroen-header !important;
+	}
+
+	.x-column-header {
+		background-color: $citroen-header !important;
+	}
+
+	.x-form-trigger-wrap {
+		background-color: white !important;
+	}
+
+	.x-action-col-icon {
+		color: $trigger-color-citroen;
+	}
+}
+
+/* -------------------------------------------------------------- */
+.browse-grid-header-peugeot {
+	background-color: $peugeot-header;
+}
+
+.browse-grid-peugeot {
+	.x-grid-header-ct {
+		background-color: $peugeot-header !important;
+	}
+
+	.x-column-header {
+		background-color: $peugeot-header !important;
+	}
+
+	.x-form-trigger-wrap {
+		background-color: white !important;
+	}
+
+	.x-action-col-icon {
+		color: $trigger-color-peugeot;
+	}
+}
+
+/* -------------------------------------------------------------- */
+.browse-grid-header-ds {
+	background-color: $ds-header;
+}
+
+.browse-grid-ds {
+	.x-grid-header-ct {
+		background-color: $ds-header !important;
+	}
+
+	.x-column-header {
+		background-color: $ds-header !important;
+	}
+
+	.x-form-trigger-wrap {
+		background-color: white !important;
+	}
+
+	.x-action-col-icon {
+		color: $trigger-color-ds;
+	}
+}

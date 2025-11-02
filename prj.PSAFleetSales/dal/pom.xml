@@ -1,0 +1,77 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.psafs</groupId>
+		<artifactId>prj.PSAFleetSales.parentpom</artifactId>
+		<version>1.3.10-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.PSAFleetSales.dal</artifactId>
+	<packaging>jar</packaging>
+	<name>prj.PSAFleetSales.dal</name>
+	<url>${psafsSiteProjectUrl}</url>
+
+	<description>!!!TODO missing description prj.PSAFleetSales.dal!!!</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.PSAFleetSales.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.PSAFleetSales.git</url>
+	  <tag>HEAD</tag>
+  </scm>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.entitymetadata-plugin</artifactId>
+				<version>${bctool-entity-metadata-plugin-version}</version>
+				<executions>
+					<execution>
+						<id>generate-entity-metadata</id>
+						<goals>
+							<goal>generate</goal>
+						</goals>
+						<phase>generate-sources</phase>
+					</execution>
+				</executions>
+				<configuration>
+					<!-- PLUGIN IS CLOSED UNTIL WE CREATED SOME RELEVANT INPUT -->
+					<sourceFolder>${project.basedir}/src/product/java/com/bcpraha/prj/psafs/dal/eo</sourceFolder>
+					<destinationPackage>com.bcpraha.prj.psafs.dal.metadata</destinationPackage>
+					<destinationFileName>BCcgEntityMetadata.java</destinationFileName>
+					<ignoreEntityPrefixValues>
+						<ignoreEntityPrefixValue>BCc</ignoreEntityPrefixValue>
+					</ignoreEntityPrefixValues>
+					<ignoreFields>
+						<ignoreField>serialVersionUID</ignoreField>
+						<ignoreField>classRevisionID</ignoreField>
+					</ignoreFields>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+	<dependencies>
+		<!-- Common BC libraries: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.lib.java.spring</groupId>
+			<artifactId>lib.Java.spring.common</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.java.spring</groupId>
+			<artifactId>lib.Java.spring.orm</artifactId>
+		</dependency>
+
+		<!-- Project modules: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSales.blcommonto</artifactId>
+			<version>1.3.10-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+	</dependencies>
+
+</project>
+

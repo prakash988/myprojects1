@@ -1,0 +1,16 @@
+<component name="ArtifactManager">
+  <artifact type="exploded-war" name="develop.war">
+    <output-path>$PROJECT_DIR$/webclient/run/bld/psafs_develop</output-path>
+    <root id="root">
+      <element id="artifact" artifact-name="prj.PSAFleetSales.webclient:war exploded" />
+      <element id="directory" name="static">
+        <element id="directory" name="src">
+          <element id="dir-copy" path="$PROJECT_DIR$/webclient/war/static/src" />
+        </element>
+        <element id="directory" name="run">
+          <element id="dir-copy" path="$PROJECT_DIR$/webclient/war/static/run" />
+        </element>
+      </element>
+    </root>
+  </artifact>
+</component>

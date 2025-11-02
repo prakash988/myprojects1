@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.3.0.final using JasperReports Library version 6.3.0  -->
+<!-- 2021-07-14T11:35:17 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="models" pageWidth="491" pageHeight="13" columnWidth="491" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="0fe44168-2c5f-46fd-a84d-bdc4c5dc7474">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<parameter name="isActionBonusSupported" class="java.lang.Boolean"/>
+	<parameter name="isActionCodeSupported" class="java.lang.Boolean"/>
+	<field name="carModelName" class="java.lang.String"/>
+	<field name="discount" class="java.math.BigDecimal"/>
+	<field name="bonus" class="java.math.BigDecimal"/>
+	<field name="actionBonus" class="java.math.BigDecimal"/>
+	<field name="actionCode" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="13" splitType="Stretch">
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="155" height="13" isPrintWhenDetailOverflows="true" forecolor="#3C3947" uuid="de28cba0-2d27-4694-a6d7-8a94d4f23ff4"/>
+				<box>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#3C3947"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#F2F2F2"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="11" isBold="false"/>
+					<paragraph leftIndent="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{carModelName}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="155" y="0" width="83" height="13" isPrintWhenDetailOverflows="true" forecolor="#3C3947" uuid="9a336e50-a66d-4b4d-86c1-e557dd04febb"/>
+				<box>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#F2F2F2"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="11" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{discount}==null ? "" : ($F{discount}+"%")]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="238" y="0" width="83" height="13" isPrintWhenDetailOverflows="true" forecolor="#3C3947" uuid="0781966d-5302-4a55-a087-58cd91d4b2af"/>
+				<box>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#F2F2F2"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="11" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{bonus}==null ? "" : ($F{bonus}+"%")]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="321" y="0" width="83" height="13" isPrintWhenDetailOverflows="true" forecolor="#3C3947" uuid="b65f5b4f-0ab6-4134-98b0-0f0fe31e9ead"/>
+				<box>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#F2F2F2"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="11" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{actionBonus}!=null && $P{isActionBonusSupported}) ? ($F{actionBonus}+"%") : ""]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="404" y="0" width="87" height="13" isPrintWhenDetailOverflows="true" forecolor="#3C3947" uuid="d88e502f-e046-42c9-bc82-536f5b4ebde1"/>
+				<box>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#F2F2F2"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#3C3947"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="11" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{actionCode}!=null && $P{isActionCodeSupported}) ? $F{actionCode} : ""]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

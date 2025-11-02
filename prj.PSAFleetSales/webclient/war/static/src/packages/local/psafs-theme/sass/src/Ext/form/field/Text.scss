@@ -1,0 +1,35 @@
+// quick dirty alternatove solution
+
+::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
+	color: $placeholder-color;
+	opacity: 1; /* Firefox */
+}
+
+:-ms-input-placeholder { /* Internet Explorer 10-11 */
+	color: $placeholder-color;
+}
+
+::-ms-input-placeholder { /* Microsoft Edge */
+	color: $placeholder-color;
+}
+
+.x-form-trigger-default {
+	width: 20px;
+	line-height: 20px;
+}
+
+.x-form-trigger-default:before {
+	vertical-align: middle;
+}
+
+.x-form-text-default {
+	color: #3c3947;
+	padding: 2px 5px 2px;
+	background-color: #fff;
+	font: 500 13px/17px arial, tahoma, helvetica, sans-serif;
+	min-height: 18px;
+}
+
+.x-form-text:not(.x-form-textarea):not(.icon-mapper-fieldSub-font-awesome) {
+	height: 22px;
+}

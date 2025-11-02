@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- For assistance related to logback-translator or configuration -->
+<!-- files in general, please contact the logback user mailing list -->
+<!-- at http://www.qos.ch/mailman/listinfo/logback-user -->
+<!-- -->
+<!-- For professional support please see -->
+<!-- http://www.qos.ch/shop/products/professionalSupport -->
+<!-- -->
+<configuration>
+
+	<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>%d{HH:mm:ss.SSS,CET} %-5p [%c{1}] %m%n</pattern>
+		</encoder>
+	</appender>
+
+	<appender name="LOGFILE"
+		class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<!--See http://logback.qos.ch/manual/appenders.html#RollingFileAppender -->
+		<!--and http://logback.qos.ch/manual/appenders.html#TimeBasedRollingPolicy -->
+		<!--for further documentation -->
+		<File>/tomcat9/logs/psafs/psafs.log</File>
+		<Encoding>UTF-8</Encoding>
+		<encoder>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS, CET} %-5p [%c{1}] %m%n</pattern>
+		</encoder>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- daily rollover -->
+			<fileNamePattern>/tomcat9/logs/psafs/psafs_%d{yyyy-MM-dd}.log
+			</fileNamePattern>
+		</rollingPolicy>
+	</appender>
+
+	<appender name="PERFORMANCEMONITORLOGBL"
+			  class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<!--See http://logback.qos.ch/manual/appenders.html#RollingFileAppender -->
+		<!--and http://logback.qos.ch/manual/appenders.html#TimeBasedRollingPolicy -->
+		<!--for further documentation -->
+		<File>/tomcat9/logs/psafs/psafs_performanceMonitor_bl.log
+		</File>
+		<Encoding>UTF-8</Encoding>
+		<encoder>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS, CET} %-5p [%c{1}] %m%n</pattern>
+		</encoder>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- daily rollover -->
+			<fileNamePattern>/tomcat9/logs/psafs/psafs_performanceMonitor_bl_%d{yyyy-MM-dd}.log
+			</fileNamePattern>
+		</rollingPolicy>
+	</appender>
+
+	<logger name="com.bcpraha.prj.psafs" level="ALL" />
+	<logger name="net.sf.json" level="WARN" />
+
+	<logger name="jdbc.sqltiming" level="OFF" />
+	<logger name="jdbc.audit" level="OFF" />
+	<logger name="jdbc.connection" level="OFF" />
+	<logger name="jdbc.sqlonly" level="OFF" />
+	<logger name="jdbc.resultset" level="OFF" />
+
+	<!-- View beans to get information about user response. -->
+	<logger name="com.bcpraha.common.spring.web.view" level="ALL" />
+	<!-- Limiting the response logging in order to reduce log verboseness -->
+	<logger name="com.bcpraha.common.spring.web.view.BCcMappingJacksonJsonView"
+		level="INFO" />
+
+	<logger name="PERFORMANCE_MONITOR_BL_LOGGER" level="ALL" additivity="false">
+		<appender-ref ref="PERFORMANCEMONITORLOGBL" />
+	</logger>
+
+	<root level="INFO">
+		<appender-ref ref="LOGFILE" />
+	</root>
+
+</configuration>

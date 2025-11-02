@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	   xmlns:mvc="http://www.springframework.org/schema/mvc" xmlns:aop="http://www.springframework.org/schema/aop"
+	   xsi:schemaLocation="http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd
+		http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc.xsd
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
+
+	<!-- DEFAULT CONFIGS -->
+	<import
+		resource="classpath:/com/bcpraha/common/spring/common/default-global-config.xml"/>
+	<import
+		resource="classpath:/com/bcpraha/common/spring/web/default-webapp-config.xml"/>
+
+	<!-- Auto enable annotation-config -->
+	<context:component-scan base-package="com.bcpraha.prj.psafs.pl"/>
+
+
+	<!-- Locale -->
+	<bean class=" org.springframework.context.support.PropertySourcesPlaceholderConfigurer">
+		<property name="location">
+			<value>WEB-INF/config/application.properties</value>
+		</property>
+	</bean>
+
+
+	<bean id="abstractLocaleResolver"
+		  class="org.springframework.web.servlet.i18n.SessionLocaleResolver"
+		  abstract="true">
+		<property name="defaultLocale" value="${application.locale}"/>
+	</bean>
+
+	<!-- MVC -->
+
+	<mvc:interceptors>
+		<bean
+			class="com.bcpraha.prj.psafs.pl.interceptor.BCcPsafsContextInterceptor"/>
+		<bean
+			class="com.bcpraha.prj.psafs.pl.interceptor.BCcHttpParamLoggingInterceptor"/>
+		<bean
+			class="com.bcpraha.prj.psafs.pl.interceptor.BCcPerformanceMonitorInterceptor"/>
+	</mvc:interceptors>
+
+	<!-- Auto enable controllers -->
+	<mvc:annotation-driven conversion-service="conversionService"/>
+
+	<!-- Custom serializer -->
+	<bean id="jsonSerializer" class="com.bcpraha.prj.psafs.pl.json.BCcCustomJsonSerializer"/>
+
+	<!-- CONVERSIONS -->
+
+	<bean name="conversionService"
+		  class="org.springframework.context.support.ConversionServiceFactoryBean"
+		  parent="abstractConversionService">
+		<property name="converters">
+			<list merge="true">
+			</list>
+		</property>
+	</bean>
+
+	<!-- Exception resolvers ordering -->
+
+	<bean id="userNotLoggedInExceptionHandler"
+		  class="com.bcpraha.prj.psafs.pl.exception.handler.BCcPsafsUserNotLoggedInExceptionHandler"/>
+
+	<bean id="exceptionHandlerResolver" parent="abstractExceptionHandlerResolver">
+		<property name="registeredExceptionHandlers">
+			<list merge="true">
+				<bean
+					class="com.bcpraha.prj.psafs.pl.exception.handler.BCcSecurityExceptionHandler"/>
+				<bean
+					class="com.bcpraha.prj.psafs.pl.exception.handler.BCcConcurrentDeadlockExceptionHandler"/>
+				<bean
+					class="com.bcpraha.prj.psafs.pl.exception.handler.BCcConstraintViolationExceptionHandler"/>
+				<bean
+					class="com.bcpraha.common.spring.web.exception.handler.BCcDataNotFoundExceptionHandler"/>
+				<bean
+					class="com.bcpraha.common.spring.web.exception.handler.BCcLocalizedExceptionHandler"/>
+			</list>
+		</property>
+	</bean>
+
+	<!-- Session beans -->
+	<bean class="com.bcpraha.prj.psafs.pl.login.BCcUserLoginParameter"
+		  scope="session">
+		<aop:scoped-proxy proxy-target-class="true"/>
+	</bean>
+
+	<!-- WEB -->
+
+	<!-- Re-initialize application context to get web oriented beans as well -->
+	<bean
+		class="com.bcpraha.common.spring.common.context.BCcApplicationContextProvider"/>
+
+	<!-- grid management -->
+	<bean class="com.bcpraha.common.util.grid.config.BCcGridConfigurationManager">
+		<constructor-arg>
+			<bean class="com.bcpraha.prj.psafs.pl.grid.BCcGridConfigurationService"/>
+		</constructor-arg>
+	</bean>
+
+	<!-- client session -->
+	<bean class="com.bcpraha.prj.psafs.pl.session.BCcClientSession"
+		  scope="session">
+		<aop:scoped-proxy proxy-target-class="false"/>
+	</bean>
+
+	<!-- MULTIPART -->
+
+	<bean id="multipartResolver" parent="abstractMultipartResolver">
+		<!-- the maximum file size in bytes (10 MB by default) -->
+		<property name="maxUploadSize" value="10485760"/>
+	</bean>
+
+</beans>

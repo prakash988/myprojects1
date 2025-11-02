@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="contact_category" columnCount="5" printOrder="Horizontal" pageWidth="802" pageHeight="36" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="160" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" whenResourceMissingType="Empty" uuid="af111f31-3bba-4e5f-ba48-645f19aaacdf">
+	<property name="ireport.zoom" value="1.3310000000000004"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<field name="itemName" class="java.lang.String"/>
+	<field name="selected" class="java.lang.Boolean"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="20" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="01dffe74-6ce0-49c0-ad9f-30760a6d10be" x="0" y="0" width="119" height="20"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Aufgabe des Kontaktes: ]]></text>
+			</staticText>
+		</band>
+	</title>
+	<detail>
+		<band height="16" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="b3c337dd-b5c2-465f-9b5f-e54ad2aa3672" x="20" y="0" width="140" height="16" forecolor="#545454"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{itemName}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement uuid="cae8bdf4-5775-4fd6-abd8-55f6d3d207df" x="3" y="2" width="12" height="12" forecolor="#CCCCCC"/>
+				<graphicElement>
+					<pen lineWidth="0.25"/>
+				</graphicElement>
+			</rectangle>
+			<frame>
+				<reportElement uuid="4bcf43f1-4960-4b83-beb4-075c11e78d15" x="3" y="2" width="12" height="12">
+					<printWhenExpression><![CDATA[Boolean.TRUE.equals($F{selected})]]></printWhenExpression>
+				</reportElement>
+				<line>
+					<reportElement uuid="8b3a3e6b-050f-403d-b247-c6ab7a3ef846" x="0" y="0" width="12" height="12"/>
+					<graphicElement>
+						<pen lineWidth="0.25"/>
+					</graphicElement>
+				</line>
+				<line direction="BottomUp">
+					<reportElement uuid="77db1a71-999d-42bf-ab59-3caec4e80fb7" x="0" y="0" width="12" height="12"/>
+					<graphicElement>
+						<pen lineWidth="0.25"/>
+					</graphicElement>
+				</line>
+			</frame>
+		</band>
+	</detail>
+</jasperReport>

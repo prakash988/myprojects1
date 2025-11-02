@@ -1,0 +1,18 @@
+$imgResourcePath: get_resource_path('images');
+
+.psafs-dashboard-car-bonus-button {
+	background: url(get_resource_path('images') + '/view/dashboard/car-bonus.png') no-repeat center center !important;
+	width: 130px;
+	height: 130px;
+}
+
+.padding-top-5 {
+	.x-panel-body-bcFormPanel {
+		padding-top: 5px !important;
+		padding-bottom: 5px !important;
+	}
+}
+
+.margin-top-5 {
+	margin-top: -3px !important;
+}

@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.2.2.final using JasperReports Library version 6.2.2  -->
+<!-- 2016-06-30T16:42:57 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="contactFrequency" pageWidth="900" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="900" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" isIgnorePagination="true" uuid="9575974f-dfe3-44c2-9778-9844b85ecd6f">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSales\\trunk\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\contactfrequency\\"]]></defaultValueExpression>
+	</parameter>
+	<field name="responsibleUserName" class="java.lang.String"/>
+	<field name="contactTypeNamesString" class="java.lang.String"/>
+	<field name="customerClassificationName" class="java.lang.String"/>
+	<field name="isDirectCustomerCare" class="java.lang.Boolean"/>
+	<field name="exportDate" class="java.util.Date"/>
+	<field name="contactTargetTypeName" class="java.lang.String"/>
+	<field name="year" class="java.lang.Integer"/>
+	<field name="reportItemList" class="java.util.List"/>
+	<title>
+		<band height="176" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="300" height="16" backcolor="#CCCCCC" uuid="6d6d20a7-4a3b-4ae4-8ca6-da7c1299cbb6"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="11" isBold="true"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Kontaktfrequenz KAM]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="32" width="120" height="16" uuid="5b6cb64c-033a-43d9-b780-97769689b8f3"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="11"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[KAM:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="64" width="120" height="16" uuid="d41a9ad4-8629-4831-adbf-55a9d4b823ea"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="11"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Kontaktart:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="80" width="120" height="16" uuid="f31d3f3d-c42f-4b7a-bc36-a6c26ed81661"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="11"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Klassifizierung:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="96" width="120" height="16" uuid="b104132b-c302-4813-9d5a-ef7843ff9420"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="11"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Direkte Betreuung:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="112" width="120" height="16" uuid="e291c107-a7eb-4d1c-919b-611a7cb4a862"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="11"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Auswertungsjahr:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="32" width="420" height="16" uuid="65841b78-77d4-4168-8797-416e4ecf5cc6"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="11"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{responsibleUserName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="64" width="420" height="16" uuid="41ec7335-d7d5-4e86-b546-037e64c1e9ed"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="11"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{contactTypeNamesString}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="80" width="420" height="16" uuid="3d05b8ee-cdf6-4a9b-891d-25af7e9563e6"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="11"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{customerClassificationName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="96" width="420" height="16" uuid="02811c43-dbad-4579-a735-e2f46c2335b4"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="11"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{isDirectCustomerCare} == null
+    ? "alle"
+    : $F{isDirectCustomerCare}.booleanValue()
+        ? "Ja"
+        : "Nein"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="112" width="420" height="16" uuid="5f3c8a14-12e3-461c-b6ba-0c8a6733175a"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="11"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{year}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="16" width="120" height="16" uuid="4e7c5d49-2703-407c-97e3-fc875038ca19"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="11"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="128" width="120" height="16" uuid="5d683fed-cafc-4e67-82b3-e328ccd1268a"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="11"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="160" width="120" height="16" uuid="588ec247-e6d9-4e31-b198-80de2b02a8ed"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="11"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="120" y="144" width="180" height="16" backcolor="#CCCCCC" uuid="89e7f56c-b514-4683-a889-1331d959fa9b"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="11" isBold="true"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy HH:mm:ss").format($F{exportDate})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="144" width="120" height="16" backcolor="#CCCCCC" uuid="feeaeef4-558d-4be4-b087-c35073001dad"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="11" isBold="true"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Stand:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="48" width="120" height="16" uuid="d8f94ac7-050a-4afd-bd6b-a49feb287c2b"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="11"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<text><![CDATA[Kontakt mit:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="48" width="420" height="16" uuid="ffd9e685-c7ab-4fe7-8653-ab5caeb2fac5"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="11"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{contactTargetTypeName}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<detail>
+		<band height="32" splitType="Stretch">
+			<subreport>
+				<reportElement x="0" y="0" width="900" height="32" uuid="6ae6cc13-0af8-4d83-8420-1092669a894b"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{reportItemList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "contactFrequency_frequencyData.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

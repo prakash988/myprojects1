@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.3.0.final using JasperReports Library version 6.3.0  -->
+<!-- 2021-01-05T08:38:13 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="contract_subscription" pageWidth="455" pageHeight="135" whenNoDataType="AllSectionsNoDetail" columnWidth="455" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" whenResourceMissingType="Empty" uuid="03dbb3dc-ebe1-452f-8d67-b9c7c2b6754d">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="currentDate" class="java.lang.String"/>
+	<parameter name="customerName" class="java.lang.String"/>
+	<parameter name="dealerName" class="java.lang.String"/>
+	<parameter name="customerCity" class="java.lang.String"/>
+	<parameter name="dealerCity" class="java.lang.String"/>
+	<parameter name="contractTypeCode" class="java.lang.String"/>
+	<title>
+		<band height="135" splitType="Stretch">
+			<line>
+				<reportElement x="12" y="72" width="195" height="1" uuid="d58d489c-2d80-4ff2-b785-bb2924de7e29"/>
+			</line>
+			<line>
+				<reportElement x="260" y="72" width="195" height="1" uuid="e5e5ba17-0659-4a6a-86cc-08486cb820fb"/>
+			</line>
+			<textField>
+				<reportElement x="12" y="73" width="195" height="57" uuid="8b093a6b-f698-42d2-beed-99b102395dfb"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Unterschrift / Stempel\n" + $P{customerName}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="260" y="73" width="195" height="57" uuid="8c870e00-785a-4b2d-8e90-5d301918cd0f"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Unterschrift / Stempel\n" + (("242".equals($P{contractTypeCode})) ? $P{dealerName} : "CITROËN Deutschland GmbH")]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="12" y="2" width="195" height="28" uuid="00777374-883c-4c1f-9b2d-24c587ded96a"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{customerCity} + ", " + $P{currentDate}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="260" y="2" width="195" height="28" uuid="1c9df354-5313-4db3-bebc-f59dd07b211e"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(("242".equals($P{contractTypeCode})) ? ($P{dealerCity} + ", ") : "Rüsselsheim, ") + $P{currentDate}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+</jasperReport>

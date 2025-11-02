@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xmlns="http://java.sun.com/xml/ns/javaee"
+		 xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd"
+		 id="WebApp_ID" version="2.5">
+
+	<display-name>prj.PSAFleetSales.webclient</display-name>
+
+	<!-- ******************** CONTEXT PARAMS *********************** -->
+
+	<!-- this variable can be used to locate root directory where the application 
+		is placed (ie. for logging purposes) -->
+	<context-param>
+		<param-name>contextConfigLocation</param-name>
+		<param-value>/WEB-INF/config/application-config.xml</param-value>
+	</context-param>
+
+	<!-- ******************** LISTENERS *********************** -->
+
+	<!-- sets xml parser properties in the context of application for correct 
+		running while Spring initialization process -->
+	<listener>
+		<listener-class>com.bcpraha.prj.psafs.pl.common.servlet.BCcPsafsServletContextListener</listener-class>
+	</listener>
+
+	<!-- standard Spring listeners -->
+	<listener>
+		<listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+	</listener>
+
+	<!-- ******************** FILTERS *********************** -->
+
+	<filter>
+		<display-name>CharacterEncodingFilter</display-name>
+		<filter-name>CharacterEncodingFilter</filter-name>
+		<filter-class>org.springframework.web.filter.CharacterEncodingFilter</filter-class>
+		<init-param>
+			<param-name>encoding</param-name>
+			<param-value>UTF-8</param-value>
+		</init-param>
+		<init-param>
+			<param-name>forceEncoding</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</filter>
+	<filter-mapping>
+		<filter-name>CharacterEncodingFilter</filter-name>
+		<url-pattern>*.upmedia</url-pattern>
+		<url-pattern>*.downmedia</url-pattern>
+		<url-pattern>*.json</url-pattern>
+		<url-pattern>*.view</url-pattern>
+	</filter-mapping>
+
+	<filter>
+		<!-- Processes serving of static files. It must be processed after the character encoding filter !!! -->
+		<display-name>StaticServingFilter</display-name>
+		<filter-name>StaticServingFilter</filter-name>
+		<filter-class>com.bcpraha.prj.psafs.pl.filter.BCcStaticServingFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>StaticServingFilter</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+
+	<!-- ******************** SERVLETS *********************** -->
+
+	<servlet>
+		<servlet-name>PSAFleetSales-servlet</servlet-name>
+		<servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+		<init-param>
+			<param-name>contextConfigLocation</param-name>
+			<param-value>/WEB-INF/config/webapp-config.xml</param-value>
+		</init-param>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+
+	<servlet-mapping>
+		<servlet-name>PSAFleetSales-servlet</servlet-name>
+				<url-pattern>/pages/*</url-pattern>
+		<!-- Following whitelisting is done in the StaticServingFilter
+
+			<url-pattern>*.json</url-pattern>
+			<url-pattern>*.view</url-pattern>
+			<url-pattern>*.downmedia</url-pattern>
+			<url-pattern>*.upmedia</url-pattern>-->
+
+	</servlet-mapping>
+
+	<!-- ******************** OTHER CONFIGS *********************** -->
+
+	<session-config>
+		<session-timeout>120</session-timeout>
+	</session-config>
+
+	<jsp-config>
+		<taglib>
+			<taglib-uri>/spring</taglib-uri>
+			<taglib-location>/WEB-INF/tld/spring.tld</taglib-location>
+		</taglib>
+	</jsp-config>
+</web-app>

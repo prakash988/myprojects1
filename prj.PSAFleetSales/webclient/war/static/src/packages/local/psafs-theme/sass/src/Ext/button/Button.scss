@@ -1,0 +1,117 @@
+.text-16-green {
+	color: $glyph-green;
+	font-size: $fa-font-size;
+}
+
+.icon-button-refresh {
+	@extend .icon-button-refresh;
+	@extend .icon-button-refresh;
+	@extend .text-16-green;
+}
+
+.icon-button-detailGrid-add {
+	@extend .fa;
+	@extend .fa-plus;
+	@extend .text-16-green;
+}
+
+.icon-button-ok {
+	@extend .icon-button-ok;
+	@extend .text-16-green;
+}
+
+.fa-chevron-circle-right {
+	@extend .fa-chevron-circle-right;
+	@extend .text-16-green;
+}
+
+.icon-button-edit {
+	@extend .icon-button-edit;
+	@extend .text-16-green;
+}
+
+.icon-button-edit {
+	@extend .fa;
+	@extend .fa-pencil;
+	@extend .text-16-green;
+}
+
+.icon-button-close {
+	@extend .icon-button-close;
+	@extend .text-16-green;
+}
+
+.icon-button-save {
+	@extend .icon-button-save;
+	@extend .text-16-green;
+}
+
+.icon-button-detailGrid-detail {
+	@extend .icon-button-detailGrid-detail;
+	@extend .text-16-green;
+}
+
+.icon-button-detailGrid-remove {
+	@extend .icon-button-detailGrid-remove;
+	@extend .text-16-green;
+}
+
+.icon-button-import {
+	@extend .icon-button-import;
+	@extend .text-16-green;
+}
+
+.icon-button-report {
+	@extend .icon-button-report;
+	@extend .text-16-green;
+}
+
+.icon-button-pdf {
+	@extend .icon-button-pdf;
+	@extend .text-16-green;
+}
+
+.icon-excel {
+	@extend .icon-excel;
+	@extend .text-16-green;
+}
+
+.icon-button-next {
+	@extend .icon-button-next;
+	@extend .text-16-green;
+}
+
+.icon-button-previous {
+	@extend .icon-button-previous;
+	@extend .text-16-green;
+}
+
+.icon-button-copy {
+	@extend .icon-button-copy;
+	@extend .text-16-green;
+}
+
+.icon-button-choose {
+	@extend .icon-button-choose;
+	@extend .text-16-green;
+}
+
+.icon-button-choose {
+	@extend .icon-button-choose;
+	@extend .text-16-green;
+}
+
+.icon-button-status {
+	@extend .icon-button-status;
+	@extend .text-16-green;
+}
+
+.icon-button-split {
+	@extend .fa;
+	@extend .fa-code-fork;
+	@extend .text-16-green;
+}
+
+.button-text-black .x-btn-inner-default-small {
+	color: black !important;
+}

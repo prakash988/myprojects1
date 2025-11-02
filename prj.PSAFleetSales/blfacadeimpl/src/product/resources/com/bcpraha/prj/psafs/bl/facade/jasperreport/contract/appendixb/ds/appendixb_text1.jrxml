@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.3.0.final using JasperReports Library version 6.3.0  -->
+<!-- 2022-04-26T12:05:36 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="appendixb_text1" pageWidth="455" pageHeight="730" whenNoDataType="AllSectionsNoDetail" columnWidth="455" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="d291a6fa-a5cc-4089-aa0f-fb58a5d4d84a">
+	<property name="ireport.zoom" value="1.331000000000001"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="startDate" class="java.lang.String"/>
+	<parameter name="endDate" class="java.lang.String"/>
+	<parameter name="advertisingSubsidySteps" class="java.lang.String"/>
+	<parameter name="currentDate" class="java.lang.String"/>
+	<parameter name="customerName" class="java.lang.String"/>
+	<parameter name="customerCity" class="java.lang.String"/>
+	<parameter name="advertisingSubsidyListSize" class="java.lang.Integer"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="581" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="311" height="34" uuid="0f488f0c-e511-40c4-9a11-61c96c029053"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Bedingungen:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="24" y="45" width="431" height="49" uuid="e0ed4314-8a3e-4b33-a26d-ade564239b1c"/>
+				<textElement textAlignment="Justified">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Der WKZ wird ab dem 1. Fahrzeug,"+( $P{advertisingSubsidyListSize}>1 ? "jedoch nur bei Abnahme von der o.g. Mindestmengen" : "" ) +" innerhalb des Vertragszeitraums ("+$P{startDate}+" bis "+$P{endDate}+") auf das nachfolgend beschriebene Konto ausgezahlt:"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="45" width="24" height="20" uuid="8911774b-767a-47d5-be79-b8f82bf06100"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[•	]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="39" y="94" width="100" height="20" uuid="b701ccd4-022d-43e8-af3e-ff9f97d76640"/>
+				<textElement>
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Kreditinstitut:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="39" y="114" width="100" height="20" uuid="1d9878dc-a9ab-4cfb-9152-7c01f3dd2d11"/>
+				<textElement>
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[IBAN:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="39" y="134" width="100" height="20" uuid="917e5c4c-dbd6-496b-abbf-cfcdec5266df"/>
+				<textElement>
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[BIC:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="39" y="154" width="100" height="20" uuid="ab91967f-100c-48ab-8431-bf23421ed2d4"/>
+				<textElement>
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[USt.-ID-Nr.:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="139" y="94" width="207" height="20" uuid="4cae1edf-933d-40a8-bfed-066f76dca879"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement>
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="139" y="114" width="207" height="20" uuid="73adbd83-823b-474c-b486-61e6ddfb5e8b"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement>
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="139" y="134" width="207" height="20" uuid="6ea78c35-a4ff-4ee4-a33c-7ca2563a0e46"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement>
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="163" y="154" width="183" height="20" uuid="6454f143-b8a8-4ea8-9872-959dc9e1dd4e"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement>
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="139" y="159" width="24" height="20" uuid="53526fc9-95cd-49cd-8a3d-f9e7a903110f"/>
+				<textElement>
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[DE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="24" y="179" width="431" height="14" uuid="78479ab1-08ba-4eba-8505-74c3418770f8"/>
+				<textElement textAlignment="Justified">
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Änderungen bedürfen der rechtzeitigen, schriftlichen Mitteilung des Kunden.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="24" y="203" width="431" height="43" uuid="0415cbea-c1f8-4dd7-9f98-8231c7cc9067">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified">
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Der WKZ wird nur für die Zulassung von Neufahrzeugen gewährt. Für Umschreibungen von Vorführ- oder so genannten Null-Kilometer-Fahrzeugen wird kein WKZ ausgezahlt.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="24" y="256" width="431" height="43" uuid="5c6af67f-b478-4958-a0eb-c6013997fa22">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified">
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Werbekostenzuschüsse werden nur fällig, wenn der entsprechende Berechtigungsschein durch den abwickelnden  DS Vertragspartner bei Meldung des Fahrzeugs eingelöst wird.]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="24" y="309" width="431" height="43" uuid="e20cc04f-3431-46f6-a1f0-e5a59e689073">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Die Gutschrift hierzu erfolgt nach Meldung des  "+$P{advertisingSubsidySteps}+" Fahrzeugs durch die CITROËN Deutschland GmbH rückwirkend für alle gemeldeten Fahrzeuge und wird dann fortlaufend nach Meldung jedes weiteren Fahrzeugs gezahlt "]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="24" y="362" width="431" height="42" uuid="65eb3238-2a2d-49e6-b6d6-34136216214f">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Justified">
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Der WKZ endet gemäß der Ihnen bekannten Businesspartner-Bedingungen des § 1 ebenfalls mit Auslaufen des Rahmenabkommens, ohne dass es einer Kündigung bedarf. ]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="262" y="441" width="195" height="28" uuid="4f7a21a7-aa52-4960-b801-9e7bcb2e22ca">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Rüsselsheim, " + $P{currentDate}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="14" y="441" width="195" height="28" uuid="c20c0117-9cca-43cc-b6c6-2577ce0f269f">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{customerCity} + ", " + $P{currentDate}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="262" y="512" width="195" height="42" uuid="365bc438-d640-450f-a70e-fbad32aeeea2">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Unterschrift / Stempel\nCitroën Deutschland GmbH"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="14" y="512" width="195" height="42" uuid="57afdb60-dc78-43db-8e22-5097f395e78f">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Unterschrift / Stempel\n" + $P{customerName}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="203" width="24" height="20" uuid="96a13db7-dd45-4b1b-8b7e-c190e02b691f">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[•	]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="256" width="24" height="20" uuid="73dbeb09-3a6f-4f0e-96e0-1bf610270e57">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[•	]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="309" width="24" height="20" uuid="0ab37eb6-2303-414e-932a-05ae6d889198">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[•	]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="362" width="24" height="20" uuid="7c0485d0-4204-4461-a129-a0be81e20cb2">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<text><![CDATA[•	]]></text>
+			</staticText>
+		</band>
+	</title>
+</jasperReport>
