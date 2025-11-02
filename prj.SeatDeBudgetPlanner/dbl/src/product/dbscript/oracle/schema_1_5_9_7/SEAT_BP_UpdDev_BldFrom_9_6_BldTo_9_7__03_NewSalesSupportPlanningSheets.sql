@@ -1,0 +1,119 @@
+/*
+	Creates new sales support planning sheets
+
+	(c) 2012 Baader Computer, Roman Kunovsky
+*/
+
+insert into DPL_PLANNING_INSTRUMENT (
+	PLANNING_INSTRUMENT_ID,
+	PLANNING_YEAR_ID,
+	PLANNING_INSTRUMENT_TYPE
+)
+values (
+	34,
+	3,
+	'TRIB'
+);
+
+insert into DPL_PI_INPUT (
+	PI_INPUT_ID,
+	PLANNING_INSTRUMENT_ID,
+	INPUT_NAME,
+	IS_FINAL,
+	VOLUME_BASIS_VERSION_ID
+)
+values (
+	34001,
+	34,
+	'Input 01',
+	0,
+	33402
+);
+
+insert into DPL_PI_VERSION (
+	PI_VERSION_ID,
+	PI_INPUT_ID,
+	VERSION_NAME,
+	IS_FINAL
+)
+values (
+	34001,
+	34001,
+	'Variante 01',
+	0
+);
+
+
+/* Creation of the sales support planning sheet */
+
+insert into DPL_PLANNING_SHEET (
+	PLANNING_SHEET_ID,
+	PI_VERSION_ID,
+	STATE,
+	CC_STRUCTURE_ID,
+	DATA_SOURCE_TYPE
+)
+values (
+	3401,
+	34001,
+	'D',
+	5000,
+	'AK'
+);
+
+insert into DPL_SS_PLANNING_SHEET (
+	PLANNING_SHEET_ID,
+	CC_GROUP_ID
+)
+values (
+	3401,
+	1001
+);
+
+
+insert into DPL_PS_CC_CONTEXT (
+	PS_CC_CONTEXT_ID,
+	PLANNING_SHEET_ID,
+	CUSTOMER_CATEGORY_ID,
+	ACTIVE,
+	PLANNING_CUSTOMER_CATEGORY
+)
+values (
+	230,
+	3401,
+	65,
+	1,
+	1
+);
+
+insert into DPL_PS_CC_CONTEXT (
+	PS_CC_CONTEXT_ID,
+	PLANNING_SHEET_ID,
+	CUSTOMER_CATEGORY_ID,
+	ACTIVE,
+	PLANNING_CUSTOMER_CATEGORY
+)
+values (
+	231,
+	3401,
+	3,
+	1,
+	1
+);
+
+insert into DPL_PS_CC_CONTEXT (
+	PS_CC_CONTEXT_ID,
+	PLANNING_SHEET_ID,
+	CUSTOMER_CATEGORY_ID,
+	ACTIVE,
+	PLANNING_CUSTOMER_CATEGORY
+)
+values (
+	232,
+	3401,
+	4,
+	1,
+	1
+);
+
+commit;

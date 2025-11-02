@@ -1,0 +1,143 @@
+$base-color: #d1c6c1 !default;
+//$base-color: #c8f446 !default;
+$color: #2c2a29;
+$base-active-color: white;
+//$link-color: #003e51;
+$link-color: #487380;
+$font-family: seatBcn-Medium, roboto-v20-latin-regular, proxima_nova_regular, arial, tahoma, helvetica, sans-serif !default;
+$font-weight: 400;
+$btn-footer-toolbar-color: $color;
+$btn-toolbar-bg-color: #c8f446;
+$btn-footer-toolbar-bg-color: $btn-toolbar-bg-color;
+$button-color-active: #e8e2e0;
+$placeholder-color: lightgrey;
+
+$tab-bg-color: #d1c6c1;
+$navigation-toolbar-menu-bg-color-active: $tab-bg-color;
+$footer-toolbar-bg-color: $tab-bg-color;
+$main-toolbar-bg-color: white;
+
+$tab-toolbar-bg-color: #b3a097;
+$tab-toolbar-bg-color-active: $navigation-toolbar-menu-bg-color-active;
+
+//$scrollbar-bg-color: #b3a097;
+
+$dashboard-header-bg-color: #ea5d1a;
+$panel-border-color: $dashboard-header-bg-color;
+$dashboard-header-color: white;
+
+$field-editable-bg-color: lighten(#ea5d1a,20);
+
+$window-header-bg-color: $dashboard-header-bg-color;
+
+//$invalid-bg-color: #ea8577;
+
+//$grid-color: $color;
+
+//$glyph-green: #1abc9c;
+//
+//$JLR-base-gray: #777;
+//
+//$JLR-action-color: #3333;  // JLR-action-color is used for active clickable components (buttons, links, triggers)
+//
+//
+//$JRL-dialog-color: #8c8c8c;
+//
+//
+
+$dialog-color: #8c8c8c;
+
+$cell-edit-color: #ec7f37;
+//
+//$tab-bg-color-JLR: #8c8c8c;
+//
+//
+//$portlet-color-JLR: #8c8c8c;
+//
+//$button-main-menu-color-JLR: #ffffff;
+//
+//$button-main-menu-color-over-JLR: #e1412d;
+//
+//$button-bg-color-JLR: #333;
+//
+//$trigger-color-JLR: #333;
+//
+//$field-border-color-JLR: #8c8c8c;
+//
+//$JLR-header: #f6f6f6;
+//
+////$JLR-app-header: #1d1717;
+//$JLR-app-header: #1f1f1f;
+//
+//$app-menu-item-active-background-color: dynamic(#1e90ff);
+//
+//
+//$JLR-action-button-border: #333;
+//$JLR-action-button-background: #333;
+//$JLR-action-button-text: white;
+//$JLR-action-button-icon: white;
+//
+//
+$APP-form-field-editable-color: #9f948e;
+$form-field-editable-background: transparent;                          //bc triton theme
+$form-field-editable-border-color: $APP-form-field-editable-color;
+$form-field-editable-trigger-color: $APP-form-field-editable-color;    //bc triton theme
+
+$invalid-form-field-border-color: #333;
+
+//$JLR-border-color: #bbbbbb;
+//$JLR-line-height: 17px;
+//
+//
+//$link-color-JLR: #333;
+//
+//$APP-list-bg-color-selected: #333;
+//
+//$JLR-tab: #e1412d;
+//
+//$JLR-top-toolbar-button-over: #8c8c8c;
+//
+//$APP-font-color: #666666;
+//
+//$JLR-highlight-background-color: #8c8c8c;
+//
+$font-size: 13px !default;
+$fa-font-size: 16px;
+//
+//$button-background-neutral-gray: #cdcdcd;
+//
+//
+///**
+//* File contains the application variables which are used in the special module
+//*/
+//$ldsc-image-folder-name: "images/ldsc";
+//$ldsc-common-image-folder-name: $ldsc-image-folder-name + "/common";
+//$ldsc-icons-folder-name: "icons";
+//
+//$mandant-context-name: 'common' !default;
+//$mandant-data-link-name: 'common-link' !default;
+//$mandant-image-folder-name: $ldsc-image-folder-name + "/" + $mandant-context-name;
+//
+//$mandant-ext-theme: "ext_" +  $mandant-context-name;
+//
+///* Indicator */
+//$mandant-loading-indicator-width: 220px !default;
+//$mandant-loading-indicator-height: 80px !default;
+//
+///**/
+//$mandant-header-height: 80px !default;
+//$mandant-header-width: 350px !default;
+//$mandant-top-header-bg: #FFFFFF !default;
+//$mandant-header-text-color: #000000 !default;
+//$mandant-color: #002355 !default;
+//
+///* icons prefix name */
+//
+//$small_icon_suffix: '_16x16' !default;
+//$large_icon_suffix: '_32x32' !default;
+//
+//$cancel-icon: 'cancel-icon';
+//$open-icon: 'open-icon';
+//$process-icon: 'process-icon';
+//$done-icon: 'done-icon';
+

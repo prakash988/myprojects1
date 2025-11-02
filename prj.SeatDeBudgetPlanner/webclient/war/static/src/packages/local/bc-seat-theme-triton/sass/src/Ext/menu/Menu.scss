@@ -1,0 +1,5 @@
+@include extjs-menu-ui(
+	$ui: 'navigation-toolbar-menu',
+	$ui-background-color: $navigation-toolbar-menu-bg-color-active,
+	$ui-border-color: $navigation-toolbar-menu-bg-color-active
+);

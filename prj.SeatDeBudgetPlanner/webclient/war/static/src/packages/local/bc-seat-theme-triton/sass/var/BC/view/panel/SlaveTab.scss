@@ -1,0 +1,14 @@
+
+/* background colors      */
+$slaveTab-base-color: transparent;
+$slaveTab-base-color-active: $tab-toolbar-bg-color-active;
+$slaveTab-base-color-over: #000;
+$slaveTab-base-color-disabled: darken($slaveTab-base-color, 15%);
+
+/* font colors */
+$slaveTab-color: $color;
+$slaveTab-color-active: $dashboard-header-bg-color;
+$slaveTab-color-over: $color;
+$slaveTab-color-disabled: lighten($slaveTab-color,20%);
+
+

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	   xmlns:mvc="http://www.springframework.org/schema/mvc" xmlns:aop="http://www.springframework.org/schema/aop"
+	   xsi:schemaLocation="http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd
+		http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc.xsd
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
+
+	<!-- DEFAULT CONFIGS -->
+	<import
+		resource="classpath:/com/bcpraha/common/spring/common/default-global-config.xml"/>
+	<import
+		resource="classpath:/com/bcpraha/common/spring/web/default-webapp-config.xml"/>
+
+	<!-- Auto enable annotation-config -->
+	<context:component-scan base-package="com.bcpraha.prj.sdbp.pl"/>
+
+	<!-- MVC -->
+
+	<mvc:interceptors>
+		<mvc:interceptor>
+			<mvc:mapping path="/**"/>
+			<mvc:exclude-mapping path="/status_servlet.view"/>
+			<bean class="com.bcpraha.prj.sdbp.pl.interceptor.BCcContextInterceptor"/>
+		</mvc:interceptor>
+
+		<bean class="com.bcpraha.prj.sdbp.pl.interceptor.BCcHttpParamLoggingInterceptor"/>
+
+		<mvc:interceptor>
+			<mvc:mapping path="/**"/>
+			<mvc:exclude-mapping path="/status_servlet.view"/>
+			<bean class="com.bcpraha.prj.sdbp.pl.interceptor.BCcRefreshInterceptor"/>
+		</mvc:interceptor>
+
+		<mvc:interceptor>
+			<mvc:mapping path="/**"/>
+			<mvc:exclude-mapping path="/status_servlet.view"/>
+			<bean class="com.bcpraha.prj.sdbp.pl.interceptor.BCcSessionExpirationInterceptor"/>
+		</mvc:interceptor>
+
+		<mvc:interceptor>
+			<mvc:mapping path="/**"/>
+			<mvc:exclude-mapping path="/status_servlet.view"/>
+			<bean class="com.bcpraha.prj.sdbp.pl.interceptor.BCcPerformanceMonitorInterceptor"/>
+		</mvc:interceptor>
+	</mvc:interceptors>
+
+	<!-- Auto enable controllers -->
+	<mvc:annotation-driven conversion-service="conversionService"/>
+
+	<!-- Custom serializer -->
+	<bean id="jsonSerializer" class="com.bcpraha.prj.sdbp.pl.json.BCcCustomJsonSerializer"/>
+
+	<!-- CONVERSIONS -->
+
+	<bean name="conversionService"
+		  class="org.springframework.context.support.ConversionServiceFactoryBean"
+		  parent="abstractConversionService">
+		<property name="converters">
+			<list merge="true">
+			</list>
+		</property>
+	</bean>
+
+	<!-- Exception resolvers ordering -->
+
+	<bean id="userNotLoggedInExceptionHandler"
+		  class="com.bcpraha.prj.sdbp.pl.exception.handler.BCcSeatdebpUserNotLoggedInExceptionHandler"/>
+
+	<bean id="exceptionHandlerResolver" parent="abstractExceptionHandlerResolver">
+		<property name="registeredExceptionHandlers">
+			<list merge="true">
+				<bean
+					class="com.bcpraha.prj.sdbp.pl.exception.handler.BCcSecurityExceptionHandler"/>
+				<bean
+					class="com.bcpraha.prj.sdbp.pl.exception.handler.BCcConcurrentDeadlockExceptionHandler"/>
+				<bean
+					class="com.bcpraha.prj.sdbp.pl.exception.handler.BCcConstraintViolationExceptionHandler"/>
+				<bean
+					class="com.bcpraha.common.spring.web.exception.handler.BCcDataNotFoundExceptionHandler"/>
+				<bean
+					class="com.bcpraha.common.spring.web.exception.handler.BCcValidationExceptionHandler"/>
+				<bean
+					class="com.bcpraha.common.spring.web.exception.handler.BCcLocalizedExceptionHandler"/>
+			</list>
+		</property>
+	</bean>
+
+	<!-- Session beans -->
+	<bean class="com.bcpraha.prj.sdbp.pl.login.BCcUserLoginParameter"
+		  scope="session">
+		<aop:scoped-proxy proxy-target-class="true"/>
+	</bean>
+
+	<!-- WEB -->
+
+	<!-- Re-initialize application context to get web oriented beans as well -->
+	<bean
+		class="com.bcpraha.common.spring.common.context.BCcApplicationContextProvider"/>
+
+	<!-- grid management -->
+	<bean class="com.bcpraha.common.util.grid.config.BCcGridConfigurationManager">
+		<constructor-arg>
+			<bean class="com.bcpraha.prj.sdbp.pl.grid.BCcGridConfigurationService"/>
+		</constructor-arg>
+	</bean>
+
+	<!-- MULTIPART -->
+	<bean id="fileTypeValidator"
+		  class=" com.bcpraha.common.spring.web.file.BCcMultipartFileTypeValidator">
+		<property name="allowedFileExtensionSet">
+			<set>
+				<value>docx</value>
+				<value>xlsx</value>
+				<value>xlsm</value>
+				<value>pptx</value>
+				<value>pdf</value>
+				<value>pdfa</value>
+				<value>jpeg</value>
+				<value>jpg</value>
+				<value>png</value>
+			</set>
+		</property>
+		<property name="allowedMimeTypeSet">
+			<set>
+				<value>application/vnd.openxmlformats-officedocument.wordprocessingml.document</value>
+				<value>application/vnd.openxmlformats-officedocument.spreadsheetml.sheet</value>
+				<value>application/vnd.ms-excel.sheet.macroEnabled.12</value>
+				<value>application/vnd.openxmlformats-officedocument.presentationml.presentation</value>
+				<value>application/pdf</value>
+				<value>image/jpeg</value>
+				<value>image/png</value>
+			</set>
+		</property>
+		<property name="examineFileContent" value="true"/>
+	</bean>
+
+	<bean id="multipartResolver" parent="abstractMultipartResolver">
+		<!-- the maximum file size in bytes (10 MB by default) -->
+		<property name="maxUploadSize" value="10485760"/>
+		<property name="multipartFileValidatorList">
+			<list>
+				<ref bean="fileTypeValidator"/>
+			</list>
+		</property>
+	</bean>
+
+</beans>

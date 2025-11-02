@@ -1,0 +1,113 @@
+/*
+  Creates new sales support actions
+
+  (c) 2011 Baader Computer, Roman Kunovsky
+*/
+
+insert into TPL_GS_APPLICATION (
+  GS_APPLICATION_ID,
+  GS_ACTION_DEF_ID,
+  APPLICATION_STATE,
+  AMOUNT,
+  VIN,
+  COMMISSION_NUMBER,
+  COMMISSION_YEAR,
+  CAR_MODEL_CODE,
+  CUSTOMER_CATEGORY_CODE,
+  DEALER_NUMBER,
+  DEALER_CONTRACT_TYPE,
+  WHOLESALE_CONTRACT_NUMBER,
+  CAR_MODEL_EQUIPMENT,
+  IS_SPECIAL_CAR_MODEL,
+  IS_INVOICED,
+  INVOICE_DATE,
+  REPORT_MONTH,
+  REPORT_YEAR
+)
+values (
+  1,
+  400000793,
+  'V',
+  50,
+  'VSSZZZ1PZAR053839',
+  null,
+  null,
+  '1P1',
+  'HDL TW',
+  '47546',
+  1,
+  null,
+  'STYLE',
+  0,
+  1,
+  to_date('2012-01-01', 'yyyy-mm-dd'),
+  1,
+  2012
+);
+
+insert into TPL_GS_APPLICATION (
+  GS_APPLICATION_ID,
+  GS_ACTION_DEF_ID,
+  APPLICATION_STATE,
+  AMOUNT,
+  VIN,
+  COMMISSION_NUMBER,
+  COMMISSION_YEAR,
+  CAR_MODEL_CODE,
+  CUSTOMER_CATEGORY_CODE,
+  DEALER_NUMBER,
+  DEALER_CONTRACT_TYPE,
+  WHOLESALE_CONTRACT_NUMBER,
+  CAR_MODEL_EQUIPMENT,
+  IS_SPECIAL_CAR_MODEL,
+  IS_INVOICED,
+  INVOICE_DATE,
+  REPORT_MONTH,
+  REPORT_YEAR
+)
+values (
+  2,
+  400000793,
+  'V',
+  100,
+  'VSSZZZ1PZAR053831',
+  null,
+  null,
+  '1P1',
+  null,
+  '47546',
+  1,
+  null,
+  'STYLE',
+  0,
+  1,
+  to_date('2012-01-01', 'yyyy-mm-dd'),
+  1,
+  2012
+);
+
+/* 3302 */
+
+insert into DPL_PS_SS_ACTION (
+  PS_SS_ACTION_ID,
+  PLANNING_SHEET_ID,
+  GS_ACTION_DEF_ID,
+  ACTION_NAME,
+  ABSTRACT_ACTION_START_DATE,
+  ABSTRACT_ACTION_END_DATE,
+  ABSTRACT_VALUE_CONTEXT_TYPE,
+  SORT_ORDER
+)
+values (
+  3,
+  3302,
+  1,
+  null,
+  null,
+  null,
+  null,
+  1
+);
+
+
+commit;

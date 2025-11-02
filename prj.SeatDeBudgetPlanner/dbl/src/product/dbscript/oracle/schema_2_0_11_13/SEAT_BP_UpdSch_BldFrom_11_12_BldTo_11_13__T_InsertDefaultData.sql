@@ -1,0 +1,360 @@
+/*
+  Inserts default data
+
+  (c) 2021 Baader Computer, Roman Kunovsky
+*/
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13001,
+  13000,
+  65,
+  0,
+  1
+);
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13002,
+  13000,
+  115,
+  0,
+  1
+);
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13003,
+  13000,
+  58,
+  0,
+  1
+);
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13004,
+  13000,
+  51,
+  0,
+  1
+);
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13005,
+  13000,
+  23,
+  0,
+  1
+);
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13006,
+  13000,
+  99,
+  0,
+  1
+);
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13007,
+  13000,
+  100,
+  0,
+  1
+);
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13008,
+  13000,
+  101,
+  0,
+  1
+);
+
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13009,
+  13000,
+  72,
+  0,
+  1
+);
+
+
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13010,
+  13000,
+  34,
+  0,
+  1
+);
+
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13011,
+  13000,
+  63,
+  0,
+  1
+);
+
+
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13001,
+  13000,
+  65,
+  0,
+  1
+);
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13002,
+  13000,
+  115,
+  0,
+  1
+);
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13003,
+  13000,
+  58,
+  0,
+  1
+);
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13004,
+  13000,
+  51,
+  0,
+  1
+);
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13005,
+  13000,
+  23,
+  0,
+  1
+);
+
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13006,
+  13000,
+  99,
+  0,
+  1
+);
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13007,
+  13000,
+  100,
+  0,
+  1
+);
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13008,
+  13000,
+  101,
+  0,
+  1
+);
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13009,
+  13000,
+  72,
+  0,
+  1
+);
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13010,
+  13000,
+  34,
+  0,
+  1
+);
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13011,
+  13000,
+  63,
+  0,
+  1
+);
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  13012,
+  13000,
+  76,
+  1,
+  1
+);
+
+
+commit;

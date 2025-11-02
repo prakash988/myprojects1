@@ -1,0 +1,115 @@
+//.x-window-header-default-top {
+//	background-color: #ea5d1a;
+//}
+//
+//.x-window-default {
+//	border-color: #ea5d1a;
+//}
+//
+.x-toolbar-footer {
+	background-color: $tab-bg-color;
+}
+
+.x-window.x-layer.x-window-default.x-border-box{
+	padding: 0 !important;
+}
+
+.x-window-header {
+	padding: 5px 10px;
+
+	.x-title-text-dialog-window-ui-neutral {
+		padding-top: 5px !important;
+	}
+
+	.x-box-inner {
+		height: 20px !important;
+	}
+}
+
+.x-title-text-navigation-JLR {
+	color: white;
+}
+
+.window-default-padding:not(.form-dialog-window) {
+	.x-window-body {
+		padding: 14px !important;
+	}
+}
+
+
+.x-toolbar-docked-bottom {
+	//background-color: white;
+	padding-right: 10px;
+	padding-left: 10px;
+	//border-top: 1px solid #6f6464
+	border-top: 1px solid white !important;
+}
+
+.x-toolbar-docked-bottom .x-toolbar-item:last-child {
+	margin: 0 !important;
+}
+
+
+.x-window-dialog-window-ui-neutral {
+	//padding: 0 !important;
+
+	.x-panel-body-bcFormPanel {
+		background-color: white !important;
+	}
+
+	.#{$prefix}panel-bcFormPanel .#{$prefix}field:not(.#{$prefix}item-disabled):not(.#{$prefix}form-readonly) {
+
+		.x-form-trigger-wrap {
+			border-width: 0px 0px 1px 0px;
+		}
+
+		.#{$prefix}form-field.#{$prefix}form-text, .#{$prefix}form-field, .#{$prefix}form-text {
+			background: white !important;
+		}
+	}
+
+	.#{$prefix}field:not(.#{$prefix}item-disabled):not(.#{$prefix}form-readonly) {
+
+		.x-form-trigger-wrap {
+			border-width: 0px 0px 1px 0px;
+		}
+
+		.#{$prefix}form-field.#{$prefix}form-text, .#{$prefix}form-field, .#{$prefix}form-text {
+			background: white !important;
+		}
+	}
+}
+
+.x-window-dialog-window-ui-JLR {
+	padding: 0 !important;
+
+	.x-title-text {
+		color: white;
+	}
+
+	.x-panel-body-bcFormPanel {
+		background-color: white !important;
+	}
+
+	.#{$prefix}panel-bcFormPanel .#{$prefix}field:not(.#{$prefix}item-disabled):not(.#{$prefix}form-readonly) {
+
+		.x-form-trigger-wrap {
+			border-width: 0px 0px 1px 0px;
+		}
+
+		.#{$prefix}form-field.#{$prefix}form-text, .#{$prefix}form-field, .#{$prefix}form-text {
+			background: white !important;
+		}
+	}
+
+	.#{$prefix}field:not(.#{$prefix}item-disabled):not(.#{$prefix}form-readonly) {
+
+		.x-form-trigger-wrap {
+			border-width: 0px 0px 1px 0px;
+		}
+
+		.#{$prefix}form-field.#{$prefix}form-text, .#{$prefix}form-field, .#{$prefix}form-text {
+			background: white !important;
+		}
+	}
+}

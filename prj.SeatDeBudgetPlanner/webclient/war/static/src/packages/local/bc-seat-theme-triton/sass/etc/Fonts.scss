@@ -1,0 +1,32 @@
+$fontsResourcePath: get_resource_path('fonts');
+
+@font-face {
+	font-family: 'seatBcnBlack';
+	src: url($fontsResourcePath + '/woff/SEATBCN-Black.woff') format('woff'),
+		url($fontsResourcePath + '/woff2/SEATBCN-Black.woff2') format('woff2'),
+		url($fontsResourcePath + '/eot/SEATBCN-Black.eot') format('eot');
+}
+
+@font-face {
+	font-family: 'seatBcn-BlackItalic';
+	src: url($fontsResourcePath + '/SeatBcn-BlackItalic.ttf') format('truetype');
+}
+
+@font-face {
+	font-family: 'seatBcnBold';
+	src:url($fontsResourcePath + '/woff/SEATBCN-Bold.woff') format('woff'),
+		url($fontsResourcePath + '/woff2/SEATBCN-Bold.woff2') format('woff2'),
+		url($fontsResourcePath + '/eot/SEATBCN-Bold.eot') format('eot');
+}
+
+@font-face {
+	font-family: 'seatBcn-Medium';
+	src:url($fontsResourcePath + '/woff/SEATBCN-Medium.woff') format('woff'),
+		url($fontsResourcePath + '/woff2/SEATBCN-Medium.woff2') format('woff2'),
+		url($fontsResourcePath + '/eot/SEATBCN-Medium.eot') format('eot');
+}
+
+@font-face {
+	font-family: 'seatBcn-Regular';
+	src: url($fontsResourcePath + '/woff2/SEATBCN-Regular.woff2') format('woff2');
+}

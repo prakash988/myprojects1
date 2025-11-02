@@ -1,0 +1,71 @@
+!.keep
+!.gitignore
+
+/.idea/sonarlint.xml
+/.idea/sonarlint-state.xml
+/.idea/sonarlint/*
+
+#
+/.idea/artifacts/prj_*.xml
+/.idea/libraries/*
+/.idea/compiler.xml
+/.idea/jarRepositories.xml
+/.idea/git_toolbox_prj.xml
+/.idea/modules.xml
+**/*.iml
+
+#
+/run/
+/*/run/
+/target/
+/*/target/
+
+#
+/*/src/product/javagen/*
+/*/src/product/javaqdslgen/*
+/*/test-output/*
+
+# /blcommon/src/develop/resources/com/bcpraha/prj/sdbp/bl/common/i18n/
+/blcommon/src/develop/resources/com/bcpraha/prj/sdbp/bl/common/i18n/SDBP_Common_newKeys_java.txt
+/blcommon/src/develop/resources/com/bcpraha/prj/sdbp/bl/common/i18n/SDBP_Common_ref_DB_java.back-000.xls
+
+# /webclient/src/develop/resources/i18n/js/
+/webclient/src/develop/resources/i18n/js/SDBP_newKeys_js.txt
+/webclient/src/develop/resources/i18n/js/SDBP_ref_DB_js.back-000.xls
+
+# /webclient/war/
+/webclient/war/sdbp.jsb2
+/webclient/war/webclient.jsb2
+
+# /webclient/war/WEB-INF/config/
+/webclient/war/WEB-INF/config/jdbc.properties
+/webclient/war/WEB-INF/config/quartz.properties
+/webclient/war/WEB-INF/config/version.properties
+/webclient/war/WEB-INF/config/versionInfo.properties
+
+# /webclient/war/WEB-INF/jsp/include/jspgen/
+/webclient/war/WEB-INF/jsp/include/jspgen/*
+
+# /webclient/war/WEB-INF/logs/
+/webclient/war/WEB-INF/logs/*.log
+
+# /webclient/war/static/
+/webclient/war/static/src/packages/release/*
+/webclient/war/static/src/packages/snapshot/*
+/webclient/war/static/run/*
+/webclient/war/static/src/build/
+/webclient/war/static/src/app/metadata/*
+/webclient/war/static/src/app/modelGen/*
+/webclient/war/static/src/bootstrap.css
+/webclient/war/static/src/bootstrap.js
+/webclient/war/static/src/classic.json
+/webclient/war/static/src/classic.jsonp
+/webclient/war/static/src/classic-audi.jsonp
+/webclient/war/static/src/classic-seat_cupra.jsonp
+/webclient/war/static/src/classic-audi.json
+/webclient/war/static/src/classic-seat_cupra.json
+/webclient/war/static/src/classic-cupra.json
+/webclient/war/static/src/classic-cupra.jsonp
+
+# environments
+/environments/audi-deploy/war/WEB-INF/config/versionNumber.properties

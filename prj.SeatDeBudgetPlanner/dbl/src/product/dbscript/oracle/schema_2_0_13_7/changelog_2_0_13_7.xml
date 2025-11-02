@@ -1,0 +1,54 @@
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_13_6_BldTo_13_7__B_AlterObjects_A" author="KDS">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_13_6_BldTo_13_7__B_AlterObjects_A.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_13_6_BldTo_13_7__B_AlterObjects_B" author="KDS">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_13_6_BldTo_13_7__B_AlterObjects_B.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_13_6_BldTo_13_7__C_UpdateCustomerCategoryStructure" author="KDS">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_13_6_BldTo_13_7__C_UpdateCustomerCategoryStructure.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_13_6_BldTo_13_7__D_GenerateValueLevels" author="KDS">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_13_6_BldTo_13_7__D_GenerateValueLevels.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_13_6_BldTo_13_7__E_RegenerateValueContexts" author="KDS">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_13_6_BldTo_13_7__E_RegenerateValueContexts.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_13_6_BldTo_13_7__F_UpdateUserRoles" author="KDS">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_13_6_BldTo_13_7__F_UpdateUserRoles.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_13_6_BldTo_13_7__G_RegenerateValueContexts" author="KDS">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_13_6_BldTo_13_7__G_RegenerateValueContexts.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_13_6_BldTo_13_7__Z_CurrentVersion" author="KDS">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_13_6_BldTo_13_7__Z_CurrentVersion.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_13_6_BldTo_13_7__A_UpdateSystemConfiguration" author="KDS">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_13_6_BldTo_13_7__A_UpdateSystemConfiguration.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_13_6_BldTo_13_7__B_UpdateCustomerCategoryStructure.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_13_6_BldTo_13_7__B_UpdateCustomerCategoryStructure.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_13_6_BldTo_13_7__C_UpdateCarModels.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_13_6_BldTo_13_7__C_UpdateCarModels.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_13_6_BldTo_13_7__D_GenerateValueLevels.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_13_6_BldTo_13_7__D_GenerateValueLevels.sql" relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_13_6_BldTo_13_7__E_RegenerateValueContexts.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_13_6_BldTo_13_7__E_RegenerateValueContexts.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdProduct_BldFrom_13_6_BldTo_13_7__01_UpdateSystemConfiguration.sql" author="KDS">
+		<sqlFile path="AUDI_BP_UpdProduct_BldFrom_13_6_BldTo_13_7__01_UpdateSystemConfiguration.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdProduct_BldFrom_13_6_BldTo_13_7__02_UpdateSystemConfiguration" author="KDS">
+		<sqlFile path="AUDI_BP_UpdProduct_BldFrom_13_6_BldTo_13_7__02_UpdateSystemConfiguration.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdProduct_BldFrom_13_6_BldTo_13_7__03_InsertVolumeForecastInstruments2022.sql" author="KDS">
+		<sqlFile path="AUDI_BP_UpdProduct_BldFrom_13_6_BldTo_13_7__03_InsertVolumeForecastInstruments2022.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+</databaseChangeLog>

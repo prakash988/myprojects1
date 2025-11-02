@@ -1,0 +1,8 @@
+$imgResourcePath: get_resource_path('images');
+
+.header-main-logo{
+	background-image: url(get_resource_path('images') + '/component/main/cupra_logo.png');
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 55%;
+}

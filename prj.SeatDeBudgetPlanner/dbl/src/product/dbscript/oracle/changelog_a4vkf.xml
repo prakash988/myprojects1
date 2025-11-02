@@ -1,0 +1,19 @@
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+    <include file="data/schema_2_0_13_7/changelog_2_0_13_7.xml" relativeToChangelogFile="true"/>
+    <include file="data/schema_2_1_14_0/changelog_2_1_14_0.xml" relativeToChangelogFile="true"/>
+    <include file="data/schema_2_1_14_1/changelog_2_1_14_1.xml" relativeToChangelogFile="true"/>
+    <include file="data/schema_2_1_14_2/changelog_2_1_14_2.xml" relativeToChangelogFile="true"/>
+    <include file="data/schema_2_1_14_3/changelog_2_1_14_3.xml" relativeToChangelogFile="true"/>
+    <include file="data/schema_2_1_14_4/changelog_2_1_14_4.xml" relativeToChangelogFile="true"/>
+    <include file="data/schema_2_1_14_5/changelog_2_1_14_5.xml" relativeToChangelogFile="true"/>
+    <include file="data/schema_2_1_14_6/changelog_2_1_14_6.xml" relativeToChangelogFile="true"/>
+    <include file="data/schema_2_1_14_7/changelog_2_1_14_7.xml" relativeToChangelogFile="true"/>
+    <include file="data/schema_2_1_14_8/changelog_2_1_14_8.xml" relativeToChangelogFile="true"/>
+    <include file="data/schema_2_1_14_9/changelog_2_1_14_9.xml" relativeToChangelogFile="true"/>
+    <include file="data/schema_2_1_14_10/changelog_2_1_14_10.xml" relativeToChangelogFile="true"/>
+
+</databaseChangeLog>

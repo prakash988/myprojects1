@@ -1,0 +1,11 @@
+//.x-box-item:not(.x-item-disabled or .x-form-readonly) .x-form-item-body.x-form-text-field-body  .x-form-trigger:hover{
+//	background-color: pink;
+//}
+
+.#{$prefix}field:not(.#{$prefix}item-disabled):not(.#{$prefix}form-readonly) .#{$prefix}form-item-body.#{$prefix}form-text-field-body  .#{$prefix}form-trigger:hover{
+	background-color: $base-field-trigger-bg-color-over;
+}
+
+.#{$prefix}field.#{$prefix}item-disabled .#{$prefix}form-item-body.#{$prefix}form-text-field-body .#{$prefix}form-trigger, .#{$prefix}field.#{$prefix}form-readonly .#{$prefix}form-item-body.#{$prefix}form-text-field-body .#{$prefix}form-trigger:hover{
+	cursor: default;
+}

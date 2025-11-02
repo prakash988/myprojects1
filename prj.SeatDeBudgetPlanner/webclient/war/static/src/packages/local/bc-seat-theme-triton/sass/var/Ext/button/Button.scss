@@ -1,0 +1,116 @@
+///* all buttons */
+
+//$button-default-glyph-color: #97948e;  //SEASC
+//$button-default-color: white;        //SEASC
+//
+////$button-default-border-radius: 34px 34px 34px 34px;   //SEASC?
+////$button-small-border-radius: 34px 34px 34px 34px;      //SEASC?
+////$button-medium-border-radius: 34px 34px 34px 34px;     //SEASC?
+////$button-large-border-radius: 34px 34px 34px 34px;     //SEASC?
+//
+//$button-default-border-radius: 32px;   //SEASC?
+//$button-small-border-radius: 33px;      //SEASC?
+//$button-medium-border-radius: 34px;     //SEASC?
+//$button-large-border-radius: 35px;     //SEASC?
+//
+//
+//$button-small-padding: 8px;
+//$button-small-background-color: #97948e;
+//
+//
+//
+//
+///* default button */
+////$button-default-color-disabled: lighten($button-default-color, 90%);
+//$button-default-color-focus: dynamic($button-default-color);
+//$button-default-color-focus-over: null;
+//$button-default-color-over: white;
+//$background-color: $base-color;
+//$button-default-color: $base-active-color;
+//$button-default-background-color: $base-color;
+////$button-default-background-color-disabled: white;
+//$button-default-background-color-focus: white; //$button-default-background-color;
+//$button-default-background-color-over: #1f1f1f; //lighten($button-default-background-color, 25%);
+//$button-default-background-color-focus-over: #1f1f1f; //lighten($button-default-background-color, 25%);
+//$button-default-border-color: #97948e;
+//$button-default-border-color-focus: #1f1f1f;
+//$button-default-border-color-over: #1f1f1f;
+//$button-default-border-color-disabled: #ccc;
+//$button-opacity-disabled: 0.3;
+//
+//
+///* default toolbar button */
+$bc-main-toolbar-btn-text-color: $color;
+$bc-main-toolbar-btn-hover-text-color: $color;
+$bc-main-toolbar-btn-hover-text-color: $color;
+$bc-main-toolbar-btn-hover-text-color: $color;
+
+$button-default-background-color: $btn-toolbar-bg-color;
+$bc-main-toolbar-btn-bgcolor: $btn-toolbar-bg-color;
+$bc-main-toolbar-btn-hover-bgcolor: $button-color-active;
+
+$button-toolbar-border-color: $btn-toolbar-bg-color;
+
+$button-toolbar-color: $btn-footer-toolbar-color;   //SEAT
+$button-toolbar-color-focus: $button-toolbar-color;
+$button-toolbar-color-focus-over: $button-toolbar-color;
+$button-toolbar-color-over: $button-toolbar-color;
+$button-toolbar-color-pressed: $button-toolbar-color;
+$button-toolbar-color-pressed-over: $button-toolbar-color;
+$button-toolbar-color-focus-pressed: $button-toolbar-color;
+
+
+$button-toolbar-glyph-color: $button-toolbar-color;
+$button-toolbar-glyph-color-over: $button-toolbar-color-focus; //SEASC
+//
+//
+$button-toolbar-background-color: $btn-footer-toolbar-bg-color;
+$button-toolbar-background-color-over: $button-toolbar-background-color;
+$button-toolbar-background-color-focus: $button-toolbar-background-color;
+$button-toolbar-background-color-pressed: $button-toolbar-background-color;
+$button-toolbar-background-color-pressed-over: $button-toolbar-background-color;
+$button-toolbar-background-color-focus-pressed: $button-toolbar-background-color;
+$button-toolbar-background-color-focus-over: $button-toolbar-background-color;
+//
+//$button-border-radius: 34px 34px 34px 34px;
+//$button-toolbar-border-radius: 34px 34px 34px 34px;
+//
+//$button-toolbar-background-color-focus: #535353;
+//$button-toolbar-background-color-over: darken(#97948e, 20%);
+//$button-toolbar-border-color: $button-toolbar-color;
+//$button-toolbar-border-color-focus: $button-toolbar-color;
+////$button-toolbar-border-color-disabled: #ccc; //lighten($button-toolbar-color, 90%);
+////$button-toolbar-background-color-disabled: white;
+//$button-toolbar-opacity-disabled: 0.2;
+//
+//
+$button-default-base-color: $btn-footer-toolbar-bg-color;
+$button-default-base-color-over: $button-default-base-color;
+$button-default-base-color-focus: $button-default-base-color;
+$button-default-base-color-pressed: $button-default-base-color;
+$button-default-background-color-over: $button-default-base-color;
+$button-default-background-color-pressed: $button-default-base-color;
+
+///* plain toolbar buttons - e.g. grid-toolbar*/
+////$button-plain-toolbar-border-color: blue;
+////$button-plain-toolbar-background-color: red;
+////$button-plain-toolbar-color: yellow;
+////$button-plain-toolbar-glyph-color: green;
+////
+////$button-plain-toolbar-background-color-pressed: pink;
+////$plain-toolbar-background-color-pressed: pink;
+//
+//
+//
+//
+//$bc-top-control-toolbar-btn-padding: dynamic(0px 7px);
+$bc-top-control-toolbar-btn-bgcolor: transparent;
+$bc-top-control-toolbar-btn-hover-bgcolor: transparent;
+$bc-top-control-toolbar-btn-text-color: $btn-toolbar-bg-color;
+$bc-top-control-toolbar-btn-hover-text-color: lighten($btn-toolbar-bg-color,10);
+//$bc-top-control-toolbar-btn-body-outline-width-focus: dynamic(0px);
+//$bc-top-control-toolbar-btn-border-radius: dynamic(0px);
+//$bc-top-control-toolbar-btn-border-width: dynamic(0px);
+//$bc-top-control-toolbar-btn-arrow-width: dynamic(0px);
+//$bc-top-control-toolbar-btn-disabled-opacity: dynamic(1);
+//$bc-top-control-toolbar-btn-font-size: dynamic($font-size);

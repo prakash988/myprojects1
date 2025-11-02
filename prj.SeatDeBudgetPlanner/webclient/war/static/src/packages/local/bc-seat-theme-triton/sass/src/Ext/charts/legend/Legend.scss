@@ -1,0 +1,30 @@
+.#{$prefix}legend-horizontal {
+
+	.#{$prefix}legend-item {
+		display: inline-block;
+
+		border-right: 0px;
+
+		&:first-child {
+			border-left: $chart-legend-item-border;
+			border-bottom-left-radius: $chart-legend-border-radius;
+			border-top-left-radius: $chart-legend-border-radius;
+		}
+
+		&:last-child {
+			border-right: $chart-legend-item-border;
+		}
+	}
+	&.#{$prefix}rtl .#{$prefix}legend-item {
+		&:first-child {
+			border-right: $chart-legend-item-border;
+			border-bottom-right-radius: $chart-legend-border-radius;
+			border-top-right-radius: $chart-legend-border-radius;
+		}
+		&:last-child {
+			border-right: none;
+			border-bottom-left-radius: $chart-legend-border-radius;
+			border-top-left-radius: $chart-legend-border-radius;
+		}
+	}
+}

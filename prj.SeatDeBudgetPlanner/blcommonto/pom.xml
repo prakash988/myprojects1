@@ -1,0 +1,96 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.sdbp</groupId>
+		<artifactId>prj.SeatDeBudgetPlanner.parentpom</artifactId>
+		<version>2.0.1-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.SeatDeBudgetPlanner.blcommonto</artifactId>
+	<packaging>jarto</packaging>
+	<name>prj.SeatDeBudgetPlanner.blcommonto</name>
+	<url>${sdbpSiteProjectUrl}</url>
+
+	<description>!!!TODO, add project description of prj.SeatDeBudgetPlanner.blcommonto!!!</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.SeatDeBudgetPlanner.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.SeatDeBudgetPlanner.git</url>
+	  <tag>HEAD</tag>
+  </scm>
+
+	<build>
+		<resources>
+			<resource>
+				<directory>src/develop/resources</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+			<resource>
+				<directory>src/product/config</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+		</resources>
+		<extensions>
+			<extension>
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.transferobject-packaging-plugin</artifactId>
+				<version>${bctool-transferobject-packaging-plugin-version}</version>
+			</extension>
+		</extensions>
+		<plugins>
+			<plugin>
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.transferobjectmetadata-plugin</artifactId>
+				<version>${bctool-to-metadata-plugin-version}</version>
+				<executions>
+					<execution>
+						<id>generate-sdbp-common-tometadata</id>
+						<goals>
+							<goal>generate-java-to-metadata</goal>
+						</goals>
+						<phase>process-resources</phase>
+						<configuration>
+							<destinationPackage>com.bcpraha.prj.sdbp.bl.common.to.common.metadata</destinationPackage>
+							<packageToScan>com.bcpraha.prj.sdbp.bl.common.to</packageToScan>
+							<annotationDriven>true</annotationDriven>
+							<generatePackage>true</generatePackage>
+							<ignorePackagePrefixes>
+								<ignorePackagePrefix>com.bcpraha.prj.sdbp.bl.common.to</ignorePackagePrefix>
+							</ignorePackagePrefixes>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+	<dependencies>
+		<!-- Common BC libraries: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.lib.java.common</groupId>
+			<artifactId>lib.Java.common.resmng</artifactId>
+			<type>jar</type>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.java.common</groupId>
+			<artifactId>lib.Java.common.util</artifactId>
+			<type>jar</type>
+		</dependency>
+
+		<!-- Project modules: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.prj.sdbp</groupId>
+			<artifactId>prj.SeatDeBudgetPlanner.blcommon</artifactId>
+			<version>2.0.1-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+	</dependencies>
+
+</project>

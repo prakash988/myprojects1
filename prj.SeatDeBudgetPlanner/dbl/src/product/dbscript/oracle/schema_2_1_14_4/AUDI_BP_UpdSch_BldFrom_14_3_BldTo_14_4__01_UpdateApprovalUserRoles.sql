@@ -1,0 +1,30 @@
+/*
+  Updates the the approval user roles
+
+  (c) 2022 Baader Computer, Roman Kunovsky
+*/
+
+update LPA_PAP_APPROVAL_USER_ROLE
+set USER_ROLE_DEF_ID = 9
+where PAP_APPROVAL_USER_ROLE_ID = 104;
+
+delete from LPA_PAP_APPROVAL_USER_ROLE
+where PAP_APPROVAL_USER_ROLE_ID = 105;
+
+
+update LPA_PAP_APPROVAL_USER_ROLE
+set USER_ROLE_DEF_ID = 9
+where PAP_APPROVAL_USER_ROLE_ID = 204;
+
+update LPA_PAP_APPROVAL_USER_ROLE
+set USER_ROLE_DEF_ID = 11
+where PAP_APPROVAL_USER_ROLE_ID = 205;
+
+update LPA_PAP_APPROVAL_USER_ROLE
+set USER_ROLE_DEF_ID = 10
+where PAP_APPROVAL_USER_ROLE_ID = 206;
+
+
+commit;
+
+

@@ -1,0 +1,73 @@
+.x-grid-item {
+	//color: $grid-color !important;
+	padding-top: 4px;
+	padding-bottom: 4px;
+}
+
+.multiselector {
+	.x-panel-header-default {
+		background-color: transparent;
+	}
+}
+
+.multiselector .x-panel-header-default {
+	background-color: transparent;
+}
+
+.multiselector .x-panel-body-default {
+	background-color: transparent;
+}
+
+/*
+.x-grid-item-selected {
+	border-top-style: solid;
+	border-top-color: #f2e3b2;
+
+	.x-grid-cell-row-numberer {
+		background-color: #ffefbb !important;
+	}
+
+	.x-grid-cell-inner-row-numberer {
+		background-color: #ffefbb !important;
+	}
+}
+
+.x-grid-item-alt {
+	border-top-style: solid;
+	border-top-color: #f2e3b2;
+
+	.x-grid-cell-row-numberer {
+		background-color: #f6f6f6;
+	}
+
+	.x-grid-cell-inner-row-numberer {
+		background-color: #f6f6f6;
+	}
+}
+
+.x-grid-item-alt .x-grid-item-over {
+	border-top-style: solid;
+	border-top-color: #f2e3b2;
+
+	.x-grid-cell-row-numberer {
+		background-color: #ffefbb;
+	}
+
+	.x-grid-cell-inner-row-numberer {
+		background-color: #ffefbb;
+	}
+}
+
+.x-grid-item-over {
+	border-top-style: solid;
+	border-top-color: #f2e3b2;
+
+	.x-grid-cell-row-numberer {
+		background-color: #f6f6f6;
+	}
+
+	.x-grid-cell-inner-row-numberer {
+		background-color: #f6f6f6;
+	}
+}
+*/

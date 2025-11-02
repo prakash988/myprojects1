@@ -1,0 +1,17 @@
+$selected-color: #d1c6c1;
+$border-color: $selected-color;
+@include extjs-panel-ui(
+	$ui: 'bbDetailCustomerGrid',
+	$ui-border-color: $border-color,
+	$ui-body-background-color: $selected-color,
+	$ui-body-border-color: $border-color,
+	$ui-header-background-color: $selected-color,
+	$ui-header-background-gradient: 'none',
+	$ui-header-focus-outline-style: 'none',
+	$ui-header-border-color: $border-color,
+	$ui-tool-focus-outline-style: 'none',
+	$ui-wrap-border-color: $border-color
+);
+
+
+$accordion-tool-glyph-color: #2c2a29;

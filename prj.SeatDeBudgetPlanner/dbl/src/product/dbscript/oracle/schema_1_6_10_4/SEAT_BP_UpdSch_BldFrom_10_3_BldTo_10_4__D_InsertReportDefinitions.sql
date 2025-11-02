@@ -1,0 +1,302 @@
+/*
+  Inserts report definitions
+
+  (c) 2012 Baader Computer, Roman Kunovsky
+*/
+
+insert into LRP_REPORT (
+  REPORT_ID,
+  REPORT_NAME,
+  REPORT_CODE
+)
+values (
+  1,
+  'Modellgesamtübersicht',
+  'V_CAR_MODEL_OVERVIEW'
+);
+
+insert into LRP_REPORT_CC_CONTEXT(
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE
+)
+values (
+  101,
+  1,
+  5000,
+  65,
+  1
+);
+
+insert into LRP_REPORT_CC_CONTEXT(
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE
+)
+values (
+  102,
+  1,
+  5000,
+  3,
+  1
+);
+
+insert into LRP_REPORT_CC_CONTEXT(
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE
+)
+values (
+  103,
+  1,
+  5000,
+  58,
+  1
+);
+
+insert into LRP_REPORT_CC_CONTEXT(
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE
+)
+values (
+  104,
+  1,
+  5000,
+  51,
+  1
+);
+
+insert into LRP_REPORT_CC_CONTEXT(
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE
+)
+values (
+  105,
+  1,
+  5000,
+  23,
+  1
+);
+
+insert into LRP_REPORT_CC_CONTEXT(
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE
+)
+values (
+  106,
+  1,
+  5000,
+  72,
+  1
+);
+
+insert into LRP_REPORT_CC_CONTEXT(
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE
+)
+values (
+  107,
+  1,
+  5000,
+  34,
+  1
+);
+
+insert into LRP_REPORT_CC_CONTEXT(
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE
+)
+values (
+  108,
+  1,
+  5000,
+  49,
+  1
+);
+
+insert into LRP_REPORT_CC_CONTEXT(
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE
+)
+values (
+  109,
+  1,
+  5000,
+  38,
+  1
+);
+
+
+
+
+insert into LRP_REPORT (
+  REPORT_ID,
+  REPORT_NAME,
+  REPORT_CODE
+)
+values (
+  2,
+  'Übersicht nach Vertriebskanal',
+  'V_CUSTOMER_CATEGORY_OVERVIEW'
+);
+
+insert into LRP_REPORT_CC_CONTEXT(
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE
+)
+values (
+  201,
+  2,
+  5000,
+  65,
+  1
+);
+
+insert into LRP_REPORT_CC_CONTEXT(
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE
+)
+values (
+  202,
+  2,
+  5000,
+  3,
+  1
+);
+
+insert into LRP_REPORT_CC_CONTEXT(
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE
+)
+values (
+  203,
+  2,
+  5000,
+  58,
+  1
+);
+
+insert into LRP_REPORT_CC_CONTEXT(
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE
+)
+values (
+  204,
+  2,
+  5000,
+  51,
+  1
+);
+
+insert into LRP_REPORT_CC_CONTEXT(
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE
+)
+values (
+  205,
+  2,
+  5000,
+  23,
+  1
+);
+
+insert into LRP_REPORT_CC_CONTEXT(
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE
+)
+values (
+  206,
+  2,
+  5000,
+  72,
+  1
+);
+
+insert into LRP_REPORT_CC_CONTEXT(
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE
+)
+values (
+  207,
+  2,
+  5000,
+  34,
+  1
+);
+
+insert into LRP_REPORT_CC_CONTEXT(
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE
+)
+values (
+  208,
+  2,
+  5000,
+  49,
+  1
+);
+
+insert into LRP_REPORT_CC_CONTEXT(
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE
+)
+values (
+  209,
+  2,
+  5000,
+  38,
+  1
+);
+
+

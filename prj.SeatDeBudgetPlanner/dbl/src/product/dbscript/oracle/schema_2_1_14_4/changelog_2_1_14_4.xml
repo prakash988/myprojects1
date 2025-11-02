@@ -1,0 +1,57 @@
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__A_CheckCurrentSchemaVersion.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__A_CheckCurrentSchemaVersion.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__B_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__B_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__C_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__C_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__D_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__D_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__E_UpdatePromoteActionTypes.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__E_UpdatePromoteActionTypes.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__F_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__F_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__G_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__G_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__H_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__H_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__I_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__I_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__J_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__J_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__K_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__K_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__L_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__L_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_14_3_BldTo_14_4__01_UpdateApprovalUserRoles.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_14_3_BldTo_14_4__01_UpdateApprovalUserRoles.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_14_3_BldTo_14_4__02_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_14_3_BldTo_14_4__02_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_14_3_BldTo_14_4__03_InsertPlanningYear2021.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_14_3_BldTo_14_4__03_InsertPlanningYear2021.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__Z_CurrentVersion.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_3_BldTo_14_4__Z_CurrentVersion.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_14_3_BldTo_14_4__99_RightsForAudiUserGroups.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_14_3_BldTo_14_4__99_RightsForAudiUserGroups.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+</databaseChangeLog>

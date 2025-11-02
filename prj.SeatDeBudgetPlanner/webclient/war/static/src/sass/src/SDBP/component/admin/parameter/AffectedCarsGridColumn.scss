@@ -1,0 +1,36 @@
+.affectedCarsGridColumn {
+	cursor: pointer;
+
+	&.x-grid-td {
+		vertical-align: middle;
+		text-align: center;
+
+		&.x-grid-item-focused > .x-grid-cell-inner:before {
+			border: none;
+		}
+	}
+
+
+	> .x-grid-cell-inner {
+		height: 1.2em;
+		font-size: 12px;
+		padding: 0;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.x-mask-msg-text {
+		padding: 0px;
+		height: 16px;
+		width: 16px;
+	}
+
+	//.fa-sync {
+	//	transition: transform .2s ease-in-out;
+	//}
+	//
+	//&:hover .fa-sync {
+	//	transform: scale(1.2);
+	//}
+}

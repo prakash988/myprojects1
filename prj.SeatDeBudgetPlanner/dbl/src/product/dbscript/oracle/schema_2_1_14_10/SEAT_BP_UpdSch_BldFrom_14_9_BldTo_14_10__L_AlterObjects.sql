@@ -1,0 +1,11 @@
+/*
+  Alter objects
+
+  (c) 2023 Baader Computer, Roman Kunovsky
+*/
+
+ALTER TABLE DPL_CORRECTION_PP_CM ADD IS_INCLUDED Number(1,0) NOT NULL
+/
+
+ALTER TABLE DPL_CORRECT_PP_CM_HISTORY ADD IS_INCLUDED Number(1,0) NOT NULL
+/

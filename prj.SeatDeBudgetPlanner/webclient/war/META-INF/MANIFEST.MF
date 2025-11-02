@@ -1,0 +1,422 @@
+Manifest-Version: 1.0
+Class-Path: lib.Java.spring.web-3.0.2-SNAPSHOT.jar lib.Java.spring.commo
+ n-3.0.2-SNAPSHOT.jar lib.Java.com.bcpraha.prj.sdbp.bl.facade.com.bcprah
+ a.prj.sdbp.bl.facade.to.common.to.com.bcpraha.prj.sdbp.bl.facade.to.com
+ mon.util-3.0.2-SNAPSHOT.jar lib.Java.com.bcpraha.prj.sdbp.bl.facade.com
+ .bcpraha.prj.sdbp.bl.facade.to.common.to.com.bcpraha.prj.sdbp.bl.facade
+ .to.common.commonto-3.0.2-SNAPSHOT.jar lib.Java.com.bcpraha.prj.sdbp.bl
+ .facade.com.bcpraha.prj.sdbp.bl.facade.to.common.to.com.bcpraha.prj.sdb
+ p.bl.facade.to.common.resmng-3.0.2-SNAPSHOT.jar prj.SeatDeBudgetPlanner
+ .blcommon-1.6.30-SNAPSHOT.jar lib.Customers.seatdesso-3.0.2-SNAPSHOT.ja
+ r lib.Java.com.bcpraha.prj.sdbp.bl.facade.com.bcpraha.prj.sdbp.bl.facad
+ e.to.common.to.com.bcpraha.prj.sdbp.bl.facade.to.common.com.bcpraha.prj
+ .sdbp.bl.facade.com.bcpraha.prj.sdbp.bl.facade.to.common.to.com.bcpraha
+ .prj.sdbp.bl.facade.to.common-3.0.2-SNAPSHOT.jar prj.SeatDeBudgetPlanne
+ r.blcoreintf-1.6.30-SNAPSHOT.jar lib.Java.spring.orm-3.0.2-SNAPSHOT.jar
+  lib.Java.hibernate.core-3.0.2-SNAPSHOT.jar prj.SeatDeBudgetPlanner.blc
+ oreimpl-1.6.30-SNAPSHOT.jar prj.SeatDeBudgetPlanner.blfacadeto-1.6.30-S
+ NAPSHOT.jar prj.SeatDeBudgetPlanner.blfacadeintf-1.6.30-SNAPSHOT.jar pr
+ j.SeatDeBudgetPlanner.blfacadeimpl-1.6.30-SNAPSHOT.jar prj.SeatDeBudget
+ Planner.dal-1.6.30-SNAPSHOT.jar prj.SeatDeBudgetPlanner.plcommon-1.6.30
+ -SNAPSHOT.jar prj.SeatDeBudgetPlanner.webclientto-1.6.30-SNAPSHOT.jar o
+ rg.springframework.web-3.1.1.RELEASE.jar com.springsource.org.aopallian
+ ce-1.0.0.jar org.springframework.aop-3.1.1.RELEASE.jar org.springframew
+ ork.beans-3.1.1.RELEASE.jar org.springframework.asm-3.1.1.RELEASE.jar o
+ rg.springframework.context-3.1.1.RELEASE.jar org.springframework.core-3
+ .1.1.RELEASE.jar org.springframework.web.com.bcpraha.prj.sdbp.pl.common
+ .servlet-3.1.1.RELEASE.jar org.springframework.context.support-3.1.1.RE
+ LEASE.jar org.springframework.expression-3.1.1.RELEASE.jar javassist-3.
+ 9.0.GA.jar jaxb-api-2.1.jar stax-api-1.0-2.jar activation-1.1.jar stand
+ ard-1.1.2.jar jstl-1.2.jar jdbc-12.1.0.2.0.jar cglib-2.2.jar asm-3.1.ja
+ r logback-classic-0.9.26.jar logback-core-0.9.26.jar slf4j-api-1.6.1.ja
+ r log4jdbc-1.2beta2.jar commons-fileupload-1.2.2.jar commons-io-2.0.jar
+  dwr-2.0.5.jar jdom-1.1.jar xalan-2.7.1.jar serializer-2.7.1.jar xml-ap
+ is-1.3.04.jar org.springframework.orm-3.1.1.RELEASE.jar org.springframe
+ work.jdbc-3.1.1.RELEASE.jar jackson-mapper-lgpl-1.6.2.jar jackson-core-
+ lgpl-1.6.2.jar json-lib-2.4.jar commons-beanutils-1.8.0.jar commons-col
+ lections-3.2.1.jar com.bcpraha.prj.sdbp.bl.facade.to.commons-lang-2.4.j
+ ar commons-logging-1.1.1.jar ezmorph-1.0.6.jar jsr250-api-1.0.jar javax
+ .mail-api-1.4.4.jar commons-codec-1.2.jar quartz-1.8.6.jar aspectjweave
+ r-1.6.8.jar seat-user-1.7.jar jcl-over-slf4j-1.6.1.jar validation-api-1
+ .0.0.GA.jar hibernate-core-3.6.1.Final.jar antlr-2.7.6.jar dom4j-1.6.1.
+ jar hibernate-commons-annotations-3.2.0.Final.jar hibernate-jpa-2.0-api
+ -1.0.0.Final.jar jta-1.1.jar hibernate-validator-4.2.0.Final.jar jpa-ap
+ i-2.0-cr-1.jar c3p0-0.9.2-pre5.jar mchange-commons-java-0.2.3.jar org.s
+ pringframework.transaction-3.1.1.RELEASE.jar quartz-2.2.1.jar c3p0-0.9.
+ 1.1.jar aspectjweaver-1.9.1.jar seat-user-1.9.1.jar prj.SeatDeBudgetPla
+ nner.blcommon-2.0.0-SNAPSHOT.jar prj.SeatDeBudgetPlanner.blcoreintf-2.0
+ .0-SNAPSHOT.jar prj.SeatDeBudgetPlanner.blcoreimpl-2.0.0-SNAPSHOT.jar p
+ rj.SeatDeBudgetPlanner.blfacadeto-2.0.0-SNAPSHOT.jar prj.SeatDeBudgetPl
+ anner.blfacadeintf-2.0.0-SNAPSHOT.jar prj.SeatDeBudgetPlanner.blfacadei
+ mpl-2.0.0-SNAPSHOT.jar prj.SeatDeBudgetPlanner.webclientto-2.0.0-SNAPSH
+ OT.jar prj.SeatDeBudgetPlanner.dal-2.0.0-SNAPSHOT.jar lib.Java.spring.o
+ rm-4.0.4-SNAPSHOT.jar lib.Java.spring.com.bcpraha.prj.sdbp.bl.facade.co
+ m.bcpraha.prj.sdbp.bl.facade.to.common.to.com.bcpraha.prj.sdbp.bl.facad
+ e.to.common-4.0.4-SNAPSHOT.jar spring-context-support-5.0.3.RELEASE.jar
+  jasypt-1.9.2.jar lib.Java.hibernate.core-4.0.4-SNAPSHOT.jar hibernate-
+ core-5.2.12.Final.jar jboss-logging-3.3.0.Final.jar hibernate-jpa-2.1-a
+ pi-1.0.0.Final.jar antlr-2.7.7.jar jboss-transaction-api_1.2_spec-1.0.1
+ .Final.jar jandex-2.0.3.Final.jar classmate-1.3.0.jar hibernate-commons
+ -annotations-5.0.1.Final.jar hibernate-validator-5.1.1.Final.jar valida
+ tion-api-1.1.0.Final.jar hibernate-validator-cdi-5.1.1.Final.jar spring
+ -orm-5.0.3.RELEASE.jar spring-jdbc-5.0.3.RELEASE.jar javax.annotation-a
+ pi-1.3.1.jar jsr305-3.0.2.jar c3p0-0.9.5.2.jar mchange-commons-java-0.2
+ .11.jar lib.Java.spring.web-4.0.4-SNAPSHOT.jar spring-aop-5.0.3.RELEASE
+ .jar spring-beans-5.0.3.RELEASE.jar spring-context-5.0.3.RELEASE.jar sp
+ ring-core-5.0.3.RELEASE.jar spring-jcl-5.0.3.RELEASE.jar spring-express
+ ion-5.0.3.RELEASE.jar lib.Java.com.bcpraha.prj.sdbp.bl.facade.common.to
+ .com.bcpraha.prj.sdbp.bl.facade.to.common.resmng-4.0.4-SNAPSHOT.jar lib
+ .Java.com.bcpraha.prj.sdbp.bl.facade.com.bcpraha.prj.sdbp.bl.facade.to.
+ common.to.com.bcpraha.prj.sdbp.bl.facade.to.common.com.bcpraha.prj.sdbp
+ .bl.facade.com.bcpraha.prj.sdbp.bl.facade.to.common.to.common-4.0.4-SNA
+ PSHOT.jarjcl-over-slf4j-1.7.7.jar lib.Java.com.bcpraha.prj.sdbp.bl.faca
+ de.com.bcpraha.prj.sdbp.bl.facade.to.common.to.com.bcpraha.prj.sdbp.bl.
+ facade.to.common.util-4.0.4-SNAPSHOT.jar commons-beanutils-1.9.3.jar co
+ mmons-collections-3.2.2.jar commons-codec-1.5.jar lib.Java.com.bcpraha.
+ prj.sdbp.bl.facade.com.bcpraha.prj.sdbp.bl.facade.to.common.to.com.bcpr
+ aha.prj.sdbp.bl.facade.to.common.commonto-4.0.4-SNAPSHOT.jar prj.SeatDe
+ BudgetPlanner.blcommonto-2.0.0-SNAPSHOT.jar spring-tx-5.0.3.RELEASE.jar
+  slf4j-api-1.7.7.jar jackson-core-2.9.0.jar jackson-databind-2.9.0.jar 
+ jackson-annotations-2.9.0.jar jackson-dataformat-xml-2.9.0.jar jackson-
+ module-jaxb-annotations-2.9.0.jar stax2-api-3.1.4.jar woodstox-core-5.0
+ .3.jar commons-logging-1.2.jar commons-fileupload-1.3.1.jar commons-io-
+ 2.4.jar spring-security-web-5.0.1.RELEASE.jar spring-security-core-5.0.
+ 1.RELEASE.jar spring-web-5.0.3.RELEASE.jar spring-webmvc-5.0.3.RELEASE.
+ jar jaxb-api-2.2.7.jar cglib-3.0.jar asm-4.0.jar javassist-3.18.1-GA.ja
+ r logback-classic-1.1.2.jar logback-core-1.1.2.jar lib.Customers.seatde
+ sso-4.0.3.jar lib.Customers.quartz.blcommon-4.0.3.jar spring-oxm-5.0.3.
+ RELEASE.jar lib.Customers.quartz.blfacadeto-4.0.3.jar lib.Customers.qua
+ rtz.blfacadeimpl-4.0.3.jar lib.Java.spring.com.bcpraha.prj.sdbp.bl.faca
+ de.to.common-4.0.4-SNAPSHOT.jar lib.Java.com.bcpraha.prj.sdbp.bl.facade
+ .to.common.util-4.0.4-SNAPSHOT.jar lib.Java.com.bcpraha.prj.sdbp.bl.fac
+ ade.to.common.resmng-4.0.4-SNAPSHOT.jar lib.Java.com.bcpraha.prj.sdbp.b
+ l.facade.to.common.commonto-4.0.4-SNAPSHOT.jar lib.Java.com.bcpraha.prj
+ .sdbp.bl.facade.to.common.com.bcpraha.prj.sdbp.bl.facade.to.common-4.0.
+ 4-SNAPSHOT.jar jcl-over-slf4j-1.7.7.jar lib.Java.spring.common-4.0.4-SN
+ APSHOT.jar lib.Java.common.util-4.0.4-SNAPSHOT.jar lib.Java.common.resm
+ ng-4.0.4-SNAPSHOT.jar lib.Java.common.commonto-4.0.4-SNAPSHOT.jar lib.J
+ ava.common.common-4.0.4-SNAPSHOT.jar commons-lang-2.4.jar lib.Java.comm
+ on.commonto-4.0.3.jar lib.Java.spring.security-4.0.4-SNAPSHOT.jar sprin
+ g-security-config-5.0.1.RELEASE.jar annotations-17.0.0.jar poi-ooxml-3.
+ 9.jar poi-3.9.jar poi-ooxml-schemas-3.9.jar xmlbeans-2.3.0.jar stax-api
+ -1.0.1.jar xml-apis-1.0.b2.jar javax.mail-1.4.4.jar lib.Customers.seatd
+ esso-4.0.4-SNAPSHOT.jar seatclasses8-dev4compileonly-1.2.1.jar lib.Java
+ .spring.orm-4.0.4.jar lib.Java.spring.common-4.0.4.jar lib.Java.hiberna
+ te.core-4.0.4.jar lib.Java.spring.web-4.0.4.jar lib.Java.common.resmng-
+ 4.0.4.jar lib.Java.common.common-4.0.4.jar lib.Java.common.util-4.0.4.j
+ ar lib.Java.common.commonto-4.0.4.jar lib.Customers.seatdesso-4.0.4.jar
+  lib.Customers.quartz.blcommon-4.0.4.jar lib.Customers.quartz.blfacadet
+ o-4.0.4.jar lib.Java.spring.security-4.0.4.jar lib.Customers.quartz.blf
+ acadeimpl-4.0.4.jar lib.Java.spring.orm-4.5.0-SNAPSHOT.jar lib.Java.spr
+ ing.common-4.5.0-SNAPSHOT.jar lib.Java.hibernate.core-4.5.0-SNAPSHOT.ja
+ r lib.Java.spring.web-4.5.0-SNAPSHOT.jar lib.Java.common.resmng-4.5.0-S
+ NAPSHOT.jar lib.Java.common.common-4.5.0-SNAPSHOT.jar lib.Java.common.u
+ til-4.5.0-SNAPSHOT.jar lib.Java.common.commonto-4.5.0-SNAPSHOT.jar lib.
+ Java.spring.security-4.5.0-SNAPSHOT.jar spring-context-support-5.2.0.RE
+ LEASE.jar quartz-2.3.1.jar HikariCP-java7-2.4.13.jar jasypt-1.9.3.jar h
+ ibernate-core-5.4.6.Final.jar jboss-logging-3.3.2.Final.jar javax.persi
+ stence-api-2.2.jar byte-buddy-1.9.11.jar jboss-transaction-api_1.2_spec
+ -1.1.1.Final.jar jandex-2.0.5.Final.jar classmate-1.3.4.jar javax.activ
+ ation-api-1.2.0.jar dom4j-2.1.1.jar hibernate-commons-annotations-5.1.0
+ .Final.jar jaxb-runtime-2.3.1.jar txw2-2.3.1.jar istack-commons-runtime
+ -3.0.7.jar stax-ex-1.8.jar FastInfoset-1.2.15.jar hibernate-validator-6
+ .0.17.Final.jar validation-api-2.0.1.Final.jar hibernate-validator-cdi-
+ 6.0.17.Final.jar spring-orm-5.2.0.RELEASE.jar spring-jdbc-5.2.0.RELEASE
+ .jar javax.annotation-api-1.3.2.jar c3p0-0.9.5.4.jar mchange-commons-ja
+ va-0.2.15.jar jackson-core-2.10.0.jar jackson-databind-2.10.0.jar jacks
+ on-annotations-2.10.0.jar jackson-dataformat-xml-2.10.0.jar jackson-mod
+ ule-jaxb-annotations-2.10.0.jar jakarta.xml.bind-api-2.3.2.jar jakarta.
+ activation-api-1.2.1.jar stax2-api-4.2.jar woodstox-core-6.0.1.jar gson
+ -2.8.5.jar spring-security-web-5.2.0.RELEASE.jar spring-security-core-5
+ .2.0.RELEASE.jar spring-aop-5.2.0.RELEASE.jar spring-beans-5.2.0.RELEAS
+ E.jar spring-context-5.2.0.RELEASE.jar spring-core-5.2.0.RELEASE.jar sp
+ ring-jcl-5.2.0.RELEASE.jar spring-expression-5.2.0.RELEASE.jar spring-w
+ eb-5.2.0.RELEASE.jar spring-webmvc-5.2.0.RELEASE.jar commons-lang3-3.9.
+ jar commons-beanutils-1.9.4.jar javax.mail-api-1.6.2.jar commons-codec-
+ 1.13.jar spring-tx-5.2.0.RELEASE.jar spring-oxm-5.2.0.RELEASE.jar javax
+ .mail-1.6.2.jar spring-security-config-5.2.0.RELEASE.jar jaxb-api-2.3.1
+ .jar lib.Java.spring.orm-4.5.0.jar lib.Java.spring.common-4.5.0.jar lib
+ .Java.hibernate.core-4.5.0.jar lib.Java.spring.web-4.5.0.jar lib.Java.c
+ ommon.resmng-4.5.0.jar lib.Java.common.common-4.5.0.jar lib.Java.common
+ .util-4.5.0.jar lib.Java.common.commonto-4.5.0.jar lib.Java.spring.secu
+ rity-4.5.0.jar lib.Customers.seatdesso-4.5.0.jar lib.Customers.quartz.b
+ lcommon-4.5.0.jar lib.Customers.quartz.blfacadeto-4.5.0.jar lib.Custome
+ rs.quartz.blfacadeimpl-4.5.0.jar lib.Java.spring.orm-4.5.1-SNAPSHOT.jar
+  lib.Java.spring.common-4.5.1-SNAPSHOT.jar lib.Java.hibernate.core-4.5.
+ 1-SNAPSHOT.jar lib.Java.spring.web-4.5.1-SNAPSHOT.jar lib.Java.common.r
+ esmng-4.5.1-SNAPSHOT.jar lib.Java.common.common-4.5.1-SNAPSHOT.jar lib.
+ Java.common.util-4.5.1-SNAPSHOT.jar lib.Java.common.commonto-4.5.1-SNAP
+ SHOT.jar lib.Customers.seatdesso-4.5.1-SNAPSHOT.jar lib.Customers.quart
+ z.blcommon-4.5.1-SNAPSHOT.jar lib.Customers.quartz.blfacadeto-4.5.1-SNA
+ PSHOT.jar lib.Java.spring.security-4.5.1-SNAPSHOT.jar lib.Customers.qua
+ rtz.blfacadeimpl-4.5.1-SNAPSHOT.jar lib.Java.spring.orm-4.5.2-SNAPSHOT.
+ jar lib.Java.spring.common-4.5.2-SNAPSHOT.jar lib.Java.hibernate.core-4
+ .5.2-SNAPSHOT.jar lib.Java.spring.web-4.5.2-SNAPSHOT.jar lib.Java.commo
+ n.resmng-4.5.2-SNAPSHOT.jar lib.Java.common.common-4.5.2-SNAPSHOT.jar l
+ ib.Java.common.util-4.5.2-SNAPSHOT.jar lib.Java.common.commonto-4.5.2-S
+ NAPSHOT.jar lib.Customers.seatdesso-4.5.2-SNAPSHOT.jar lib.Customers.qu
+ artz.blcommon-4.5.2-SNAPSHOT.jar lib.Customers.quartz.blfacadeto-4.5.2-
+ SNAPSHOT.jar lib.Java.spring.security-4.5.2-SNAPSHOT.jar lib.Customers.
+ quartz.blfacadeimpl-4.5.2-SNAPSHOT.jar lib.Java.hibernate.querydsl-4.5.
+ 2-SNAPSHOT.jar ecj-4.3.1.jar javax.inject-1.jar querydsl-apt-4.3.1.jar 
+ querydsl-codegen-4.3.1.jar codegen-0.6.8.jar reflections-0.9.9.jar anno
+ tations-2.0.1.jar querydsl-jpa-4.3.1.jar querydsl-core-4.3.1.jar guava-
+ 18.0.jar mysema-commons-lang-0.2.4.jar bridge-method-annotation-1.13.ja
+ r activation-1.1.1.jar poi-ooxml-4.1.1.jar poi-4.1.1.jar commons-collec
+ tions4-4.4.jar commons-math3-3.6.1.jar poi-ooxml-schemas-4.1.1.jar xmlb
+ eans-3.1.0.jar commons-compress-1.19.jar curvesapi-1.06.jar lib.Custome
+ rs.common.taxation-1.0.0.jar lib.Java.spring.orm-4.5.2.jar lib.Java.spr
+ ing.common-4.5.2.jar lib.Java.hibernate.core-4.5.2.jar lib.Java.spring.
+ web-4.5.2.jar lib.Java.common.resmng-4.5.2.jar lib.Java.common.common-4
+ .5.2.jar lib.Java.common.util-4.5.2.jar lib.Java.common.commonto-4.5.2.
+ jar lib.Customers.seatdesso-4.5.2.jar lib.Customers.quartz.blcommon-4.5
+ .2.jar lib.Customers.quartz.blfacadeto-4.5.2.jar lib.Java.spring.securi
+ ty-4.5.2.jar lib.Customers.quartz.blfacadeimpl-4.5.2.jar lib.Java.hiber
+ nate.querydsl-4.5.2.jar lib.Java.spring.orm-4.5.3-SNAPSHOT.jar lib.Java
+ .spring.common-4.5.3-SNAPSHOT.jar spring-context-support-5.2.6.RELEASE.
+ jar lib.Java.hibernate.core-4.5.3-SNAPSHOT.jar hibernate-core-5.4.19.Fi
+ nal.jar byte-buddy-1.10.10.jar jandex-2.1.3.Final.jar classmate-1.5.1.j
+ ar dom4j-2.1.3.jar spring-orm-5.2.6.RELEASE.jar spring-jdbc-5.2.6.RELEA
+ SE.jar lib.Java.spring.web-4.5.3-SNAPSHOT.jar spring-security-web-5.3.3
+ .RELEASE.jar spring-security-core-5.3.3.RELEASE.jar spring-aop-5.2.6.RE
+ LEASE.jar spring-beans-5.2.6.RELEASE.jar spring-context-5.2.6.RELEASE.j
+ ar spring-core-5.2.6.RELEASE.jar spring-jcl-5.2.6.RELEASE.jar spring-ex
+ pression-5.2.6.RELEASE.jar spring-web-5.2.6.RELEASE.jar spring-webmvc-5
+ .2.6.RELEASE.jar lib.Java.common.resmng-4.5.3-SNAPSHOT.jar lib.Java.com
+ mon.common-4.5.3-SNAPSHOT.jar commons-lang3-3.4.jar lib.Java.common.uti
+ l-4.5.3-SNAPSHOT.jar lib.Java.common.commonto-4.5.3-SNAPSHOT.jar lib.Cu
+ stomers.seatdesso-4.5.3-SNAPSHOT.jar lib.Customers.quartz.blcommon-4.5.
+ 3-SNAPSHOT.jar spring-tx-5.2.6.RELEASE.jar spring-oxm-5.2.6.RELEASE.jar
+  lib.Customers.quartz.blfacadeto-4.5.3-SNAPSHOT.jar lib.Java.spring.sec
+ urity-4.5.3-SNAPSHOT.jar spring-security-config-5.3.3.RELEASE.jar lib.C
+ ustomers.quartz.blfacadeimpl-4.5.3-SNAPSHOT.jar lib.Java.hibernate.quer
+ ydsl-4.5.3-SNAPSHOT.jar lib.Java.hibernate.core-4.5.3.jar lib.Java.spri
+ ng.orm-4.5.3.jar lib.Java.spring.common-4.5.3.jar lib.Java.spring.web-4
+ .5.3.jar lib.Java.spring.security-4.5.3.jar lib.Java.hibernate.querydsl
+ -4.5.3.jar lib.Java.common.resmng-4.5.3.jar lib.Java.common.common-4.5.
+ 3.jar lib.Java.common.util-4.5.3.jar lib.Java.common.commonto-4.5.3.jar
+  lib.Customers.seatdesso-4.5.3.jar lib.Customers.quartz.blcommon-4.5.3.
+ jar lib.Customers.quartz.blfacadeto-4.5.3.jar lib.Customers.quartz.blfa
+ cadeimpl-4.5.3.jar prj.SeatDeBudgetPlanner.blcommon-2.0.1-SNAPSHOT.jar 
+ prj.SeatDeBudgetPlanner.blcoreintf-2.0.1-SNAPSHOT.jar prj.SeatDeBudgetP
+ lanner.blcommonto-2.0.1-SNAPSHOT.jar prj.SeatDeBudgetPlanner.blcoreimpl
+ -2.0.1-SNAPSHOT.jar prj.SeatDeBudgetPlanner.blfacadeto-2.0.1-SNAPSHOT.j
+ ar prj.SeatDeBudgetPlanner.blfacadeintf-2.0.1-SNAPSHOT.jar prj.SeatDeBu
+ dgetPlanner.blfacadeimpl-2.0.1-SNAPSHOT.jar prj.SeatDeBudgetPlanner.dal
+ -2.0.1-SNAPSHOT.jar prj.SeatDeBudgetPlanner.webclientto-2.0.1-SNAPSHOT.
+ jar lib.Customers.vwg.appmonitor-1.0.0-SNAPSHOT.jar spring-security-oau
+ th2-client-5.3.3.RELEASE.jar oauth2-oidc-sdk-7.5.jar jcip-annotations-1
+ .0-1.jar content-type-2.0.jar lang-tag-1.4.4.jar spring-security-oauth2
+ -core-5.3.3.RELEASE.jar spring-security-oauth2-jose-5.3.3.RELEASE.jar n
+ imbus-jose-jwt-8.18.1.jar json-smart-2.3.jar accessors-smart-1.2.jar li
+ b.Customers.vwg.sso.audide-11.0.0-SNAPSHOT.jar lib.Customers.vwg.sso.co
+ mmon-11.0.0-SNAPSHOT.jar lib.Java.spring.orm-11.0.0-SNAPSHOT.jar lib.Ja
+ va.spring.common-11.0.0-SNAPSHOT.jar spring-context-support-5.2.20.RELE
+ ASE.jar quartz-2.3.2.jar slf4j-api-1.7.36.jar javax.el-api-3.0.0.jar ja
+ vax.el-2.2.6.jar lib.Java.hibernate.core-11.0.0-SNAPSHOT.jar hibernate-
+ core-5.4.33.Final.jar jboss-logging-3.4.1.Final.jar byte-buddy-1.11.12.
+ jar jandex-2.2.3.Final.jar hibernate-commons-annotations-5.1.2.Final.ja
+ r jaxb-runtime-2.3.5.jar txw2-2.3.5.jar istack-commons-runtime-3.0.12.j
+ ar jakarta.activation-1.2.2.jar hibernate-validator-6.0.23.Final.jar hi
+ bernate-validator-cdi-6.0.23.Final.jar spring-orm-5.2.20.RELEASE.jar sp
+ ring-jdbc-5.2.20.RELEASE.jar c3p0-0.9.5.5.jar mchange-commons-java-0.2.
+ 19.jar lib.Java.spring.web-11.0.0-SNAPSHOT.jar jackson-core-2.11.4.jar 
+ jackson-databind-2.11.4.jar jackson-annotations-2.11.4.jar jackson-data
+ format-xml-2.11.4.jar jackson-module-jaxb-annotations-2.11.4.jar stax2-
+ api-4.2.1.jar woodstox-core-6.0.3.jar commons-fileupload-1.4.jar common
+ s-io-2.11.0.jar spring-security-web-5.3.13.RELEASE.jar spring-security-
+ core-5.3.13.RELEASE.jar spring-aop-5.2.20.RELEASE.jar spring-beans-5.2.
+ 20.RELEASE.jar spring-context-5.2.20.RELEASE.jar spring-core-5.2.20.REL
+ EASE.jar spring-jcl-5.2.20.RELEASE.jar spring-expression-5.2.20.RELEASE
+ .jar spring-security-config-5.3.13.RELEASE.jar spring-security-oauth2-c
+ lient-5.3.13.RELEASE.jar spring-security-oauth2-core-5.3.13.RELEASE.jar
+  spring-security-oauth2-jose-5.3.13.RELEASE.jar nimbus-jose-jwt-8.23.ja
+ r json-smart-2.4.8.jar accessors-smart-2.4.8.jar asm-9.1.jar spring-web
+ -5.2.20.RELEASE.jar spring-webmvc-5.2.20.RELEASE.jar jakarta.xml.bind-a
+ pi-2.3.3.jar jakarta.activation-api-1.2.2.jar javassist-3.28.0-GA.jar t
+ aglibs-standard-impl-1.2.5.jar lib.Java.common.resmng-11.0.0-SNAPSHOT.j
+ ar lib.Java.common.common-11.0.0-SNAPSHOT.jar logback-classic-1.2.11.ja
+ r logback-core-1.2.11.jar jcl-over-slf4j-1.7.36.jar commons-lang3-3.12.
+ 0.jar lib.Java.common.util-11.0.0-SNAPSHOT.jar commons-codec-1.15.jar l
+ ib.Java.common.commonto-11.0.0-SNAPSHOT.jar lib.Customers.vwg.sso.seatd
+ e-11.0.0-SNAPSHOT.jar lib.Customers.common.taxation-11.1.1-SNAPSHOT.jar
+  lib.Customers.common.quartz.blcommon-11.0.0-SNAPSHOT.jar spring-tx-5.2
+ .20.RELEASE.jar spring-oxm-5.2.20.RELEASE.jar poi-ooxml-4.1.2.jar poi-4
+ .1.2.jar SparseBitSet-1.2.jar poi-ooxml-schemas-4.1.2.jar commons-compr
+ ess-1.21.jar lib.Java.spring.security-11.0.0-SNAPSHOT.jar lib.Customers
+ .common.quartz.blfacadeto-11.0.0-SNAPSHOT.jar aspectjweaver-1.9.9.1.jar
+  lib.Customers.common.quartz.blfacadeimpl-11.0.0-SNAPSHOT.jar querydsl-
+ codegen-5.0.0.jar querydsl-core-5.0.0.jar codegen-utils-5.0.0.jar ecj-3
+ .26.0.jar classgraph-4.8.108.jar lib.Java.hibernate.querydsl-11.0.0-SNA
+ PSHOT.jar querydsl-jpa-5.0.0.jar lib.Customers.vwg.appmonitor-11.0.0-SN
+ APSHOT.jar spring-context-support-5.2.22.RELEASE.jar javax.el-3.0.0.jar
+  spring-orm-5.2.22.RELEASE.jar spring-jdbc-5.2.22.RELEASE.jar jackson-c
+ ore-2.13.3.jar jackson-databind-2.13.3.jar jackson-annotations-2.13.3.j
+ ar jackson-dataformat-xml-2.13.3.jar woodstox-core-6.2.7.jar spring-aop
+ -5.2.22.RELEASE.jar spring-beans-5.2.22.RELEASE.jar spring-context-5.2.
+ 22.RELEASE.jar spring-core-5.2.22.RELEASE.jar spring-jcl-5.2.22.RELEASE
+ .jar spring-expression-5.2.22.RELEASE.jar spring-web-5.2.22.RELEASE.jar
+  spring-webmvc-5.2.22.RELEASE.jar jstl-impl-1.2.jar jsp-api-2.1.jar jst
+ l-api-1.2.jar spring-tx-5.2.22.RELEASE.jar spring-oxm-5.2.22.RELEASE.ja
+ r jmimemagic-0.1.5.jar lib.Customers.common.icapavgw.clientbundle-11.0.
+ 1-SNAPSHOT.jar lib.Customers.common.icapavgw.clientimpl-11.0.1-SNAPSHOT
+ .jar lib.Customers.common.icapavgw.clientintf-11.0.1-SNAPSHOT.jar lib.C
+ ustomers.common.ws.spring.icap.clientbundle-11.3.1-SNAPSHOT.jar lib.Cus
+ tomers.common.ws.spring.icap.client-11.3.1-SNAPSHOT.jar lib.Customers.c
+ ommon.ws.common.calldef.common-11.3.1-SNAPSHOT.jar lib.Customers.common
+ .ws.icap.client-11.3.1-SNAPSHOT.jar lib.Customers.common.ws.common.call
+ def.client-11.3.1-SNAPSHOT.jar lib.Customers.common.ws.icap.common-11.3
+ .1-SNAPSHOT.jar jakarta.xml.soap-api-1.4.2.jar lib.Customers.common.ws.
+ icap.to.common-11.3.1-SNAPSHOT.jar lib.Customers.common.ws.spring.icap.
+ common-11.3.1-SNAPSHOT.jar spring-webflux-5.2.22.RELEASE.jar reactor-co
+ re-3.4.16.jar reactive-streams-1.0.3.jar lib.Customers.common.ws.spring
+ .icap.co.common-11.3.1-SNAPSHOT.jar lib.Customers.common.ws.spring.clie
+ nt-11.3.1-SNAPSHOT.jar reactor-netty-1.0.17.jar reactor-netty-core-1.0.
+ 17.jar netty-handler-proxy-4.1.75.Final.jar netty-codec-socks-4.1.75.Fi
+ nal.jar netty-resolver-dns-4.1.75.Final.jar netty-codec-dns-4.1.75.Fina
+ l.jar netty-resolver-dns-native-macos-4.1.75.Final-osx-x86_64.jar netty
+ -resolver-dns-classes-macos-4.1.75.Final.jar netty-transport-native-epo
+ ll-4.1.75.Final-linux-x86_64.jar netty-transport-native-unix-common-4.1
+ .75.Final.jar netty-transport-classes-epoll-4.1.75.Final.jar reactor-ne
+ tty-http-1.0.17.jar netty-codec-http-4.1.75.Final.jar netty-codec-http2
+ -4.1.75.Final.jar reactor-netty-incubator-quic-0.0.6.jar netty-incubato
+ r-codec-native-quic-0.0.26.Final-linux-x86_64.jar netty-incubator-codec
+ -classes-quic-0.0.26.Final.jar reactor-netty-http-brave-1.0.17.jar brav
+ e-instrumentation-http-5.13.7.jar brave-5.13.7.jar zipkin-reporter-brav
+ e-2.16.3.jar zipkin-reporter-2.16.3.jar zipkin-2.23.2.jar netty-handler
+ -4.1.75.Final.jar netty-common-4.1.75.Final.jar netty-resolver-4.1.75.F
+ inal.jar netty-buffer-4.1.75.Final.jar netty-transport-4.1.75.Final.jar
+  netty-codec-4.1.75.Final.jar lib.Customers.common.ws.spring.common-11.
+ 3.1-SNAPSHOT.jar lib.Customers.common.ws.common.clientbundle-11.3.1-SNA
+ PSHOT.jar lib.Customers.common.ws.common.client-11.3.1-SNAPSHOT.jar htt
+ pclient-4.5.13.jar lib.Customers.common.icapavgw.clientto-11.0.1-SNAPSH
+ OT.jar lib.Customers.common.ws.common.common-11.3.1-SNAPSHOT.jar lib.Cu
+ stomers.common.ws.common.to-11.3.1-SNAPSHOT.jar lib.Customers.common.ta
+ xation-11.3.1-SNAPSHOT.jar lib.Customers.common.quartz.blcommon-11.3.1-
+ SNAPSHOT.jar lib.Customers.common.quartz.blfacadeto-11.3.1-SNAPSHOT.jar
+  lib.Customers.common.quartz.blfacadeimpl-11.3.1-SNAPSHOT.jar lib.Custo
+ mers.common.icapavgw.clientbundle-11.3.1-SNAPSHOT.jar lib.Customers.com
+ mon.icapavgw.clientimpl-11.3.1-SNAPSHOT.jar lib.Customers.common.icapav
+ gw.clientintf-11.3.1-SNAPSHOT.jar reactor-core-3.4.18.jar reactor-netty
+ -1.0.19.jar reactor-netty-core-1.0.19.jar netty-handler-proxy-4.1.77.Fi
+ nal.jar netty-codec-socks-4.1.77.Final.jar netty-resolver-dns-4.1.77.Fi
+ nal.jar netty-codec-dns-4.1.77.Final.jar netty-resolver-dns-native-maco
+ s-4.1.77.Final-osx-x86_64.jar netty-resolver-dns-classes-macos-4.1.77.F
+ inal.jar netty-transport-native-epoll-4.1.77.Final-linux-x86_64.jar net
+ ty-transport-native-unix-common-4.1.77.Final.jar netty-transport-classe
+ s-epoll-4.1.77.Final.jar reactor-netty-http-1.0.19.jar netty-codec-http
+ -4.1.77.Final.jar netty-codec-http2-4.1.77.Final.jar reactor-netty-incu
+ bator-quic-0.0.8.jar reactor-netty-http-brave-1.0.19.jar brave-instrume
+ ntation-http-5.13.9.jar brave-5.13.9.jar netty-handler-4.1.77.Final.jar
+  netty-common-4.1.77.Final.jar netty-resolver-4.1.77.Final.jar netty-bu
+ ffer-4.1.77.Final.jar netty-transport-4.1.77.Final.jar netty-codec-4.1.
+ 77.Final.jar lib.Customers.common.icapavgw.clientto-11.3.1-SNAPSHOT.jar
+  lib.Customers.common.icapavgw.clientimpl-11.0.1-SNAPSHOT-tests.jar lib
+ .Customers.common.quartz.blcommon-11.3.1.jar lib.Customers.common.quart
+ z.blfacadeto-11.3.1.jar lib.Customers.common.quartz.blfacadeimpl-11.3.1
+ .jar lib.Customers.common.icapavgw.clientbundle-11.3.1.jar lib.Customer
+ s.common.icapavgw.clientimpl-11.3.1.jar lib.Customers.common.icapavgw.c
+ lientintf-11.3.1.jar lib.Customers.common.ws.spring.icap.clientbundle-1
+ 1.3.1.jar lib.Customers.common.ws.spring.icap.client-11.3.1.jar lib.Cus
+ tomers.common.ws.common.calldef.common-11.3.1.jar lib.Customers.common.
+ ws.icap.client-11.3.1.jar lib.Customers.common.ws.common.calldef.client
+ -11.3.1.jar lib.Customers.common.ws.icap.common-11.3.1.jar lib.Customer
+ s.common.ws.icap.to.common-11.3.1.jar lib.Customers.common.ws.spring.ic
+ ap.common-11.3.1.jar lib.Customers.common.ws.spring.icap.co.common-11.3
+ .1.jar lib.Customers.common.ws.spring.client-11.3.1.jar lib.Customers.c
+ ommon.ws.spring.common-11.3.1.jar lib.Customers.common.ws.common.client
+ bundle-11.3.1.jar lib.Customers.common.ws.common.client-11.3.1.jar lib.
+ Customers.common.icapavgw.clientto-11.3.1.jar lib.Customers.common.ws.c
+ ommon.common-11.3.1.jar lib.Customers.common.ws.common.to-11.3.1.jar li
+ b.Customers.common.icapavgw.clientimpl-11.3.1-tests.jar lib.Java.spring
+ .orm-11.0.0.jar lib.Java.spring.common-11.0.0.jar lib.Java.hibernate.co
+ re-11.0.0.jar lib.Java.spring.web-11.0.0.jar lib.Java.common.resmng-11.
+ 0.0.jar lib.Java.common.common-11.0.0.jar lib.Java.common.util-11.0.0.j
+ ar lib.Java.common.commonto-11.0.0.jar lib.Customers.vwg.sso.seatde-11.
+ 5.1-SNAPSHOT.jar lib.Customers.common.taxation-11.3.1.jar lib.Java.spri
+ ng.security-11.0.0.jar lib.Customers.vwg.sso.audide-11.5.1-SNAPSHOT.jar
+  lib.Customers.vwg.sso.common-11.5.1-SNAPSHOT.jar lib.Java.hibernate.qu
+ erydsl-11.0.0.jar lib.Customers.vwg.appmonitor-11.5.1-SNAPSHOT.jar lib.
+ Java.spring.orm-11.0.1-SNAPSHOT.jar lib.Java.spring.common-11.0.1-SNAPS
+ HOT.jar lib.Java.hibernate.core-11.0.1-SNAPSHOT.jar lib.Java.spring.web
+ -11.0.1-SNAPSHOT.jar lib.Java.common.resmng-11.0.1-SNAPSHOT.jar lib.Jav
+ a.common.common-11.0.1-SNAPSHOT.jar lib.Java.common.util-11.0.1-SNAPSHO
+ T.jar reflections-0.10.2.jar lib.Java.common.commonto-11.0.1-SNAPSHOT.j
+ ar lib.Customers.common.taxation-11.3.2-SNAPSHOT.jar lib.Customers.comm
+ on.quartz.blcommon-11.3.2-SNAPSHOT.jar lib.Java.spring.security-11.0.1-
+ SNAPSHOT.jar lib.Customers.common.quartz.blfacadeto-11.3.2-SNAPSHOT.jar
+  lib.Customers.common.quartz.blfacadeimpl-11.3.2-SNAPSHOT.jar lib.Java.
+ hibernate.querydsl-11.0.1-SNAPSHOT.jar lib.Customers.common.icapavgw.cb
+ f-11.3.2-SNAPSHOT.jar lib.Customers.common.icapavgw.cbfimpl-11.3.2-SNAP
+ SHOT.jar lib.Customers.common.icapavgw.cbfintf-11.3.2-SNAPSHOT.jar lib.
+ Customers.common.ws.spring.icap.ccf-11.3.2-SNAPSHOT.jar lib.Customers.c
+ ommon.ws.spring.icap.ccutils-11.3.2-SNAPSHOT.jar lib.Customers.common.w
+ s.common.calldef.common-11.3.2-SNAPSHOT.jar lib.Customers.common.ws.ica
+ p.ccutils-11.3.2-SNAPSHOT.jar lib.Customers.common.ws.common.calldef.cc
+ utils-11.3.2-SNAPSHOT.jar lib.Customers.common.ws.icap.common-11.3.2-SN
+ APSHOT.jar lib.Customers.common.ws.icap.to.common-11.3.2-SNAPSHOT.jar l
+ ib.Customers.common.ws.spring.icap.common-11.3.2-SNAPSHOT.jar lib.Custo
+ mers.common.ws.spring.icap.co.common-11.3.2-SNAPSHOT.jar lib.Customers.
+ common.ws.spring.ccutils-11.3.2-SNAPSHOT.jar lib.Customers.common.ws.sp
+ ring.common-11.3.2-SNAPSHOT.jar lib.Customers.common.ws.common.ccf-11.3
+ .2-SNAPSHOT.jar lib.Customers.common.ws.common.ccutils-11.3.2-SNAPSHOT.
+ jar lib.Customers.common.icapavgw.cbfto-11.3.2-SNAPSHOT.jar lib.Custome
+ rs.common.ws.common.common-11.3.2-SNAPSHOT.jar lib.Customers.common.ws.
+ common.to-11.3.2-SNAPSHOT.jar lib.Customers.common.icapavgw.cbfimpl-11.
+ 3.2-SNAPSHOT-tests.jar lib.Java.spring.orm-11.109.2.jar lib.Java.spring
+ .common-11.109.2.jar spring-context-support-5.2.24.RELEASE.jar lib.Java
+ .hibernate.core-11.109.2.jar spring-orm-5.2.24.RELEASE.jar spring-jdbc-
+ 5.2.24.RELEASE.jar lib.Java.spring.web-11.109.2.jar jackson-core-2.13.5
+ .jar jackson-databind-2.13.5.jar jackson-annotations-2.13.5.jar jackson
+ -dataformat-xml-2.13.5.jar woodstox-core-6.2.8.jar gson-2.8.9.jar sprin
+ g-security-web-5.4.11.jar spring-security-core-5.4.11.jar spring-aop-5.
+ 2.24.RELEASE.jar spring-beans-5.2.24.RELEASE.jar spring-context-5.2.24.
+ RELEASE.jar spring-core-5.2.24.RELEASE.jar spring-jcl-5.2.24.RELEASE.ja
+ r spring-expression-5.2.24.RELEASE.jar spring-security-config-5.4.11.ja
+ r spring-security-oauth2-client-5.4.11.jar oauth2-oidc-sdk-8.36.2.jar c
+ ontent-type-2.1.jar spring-security-oauth2-core-5.4.11.jar spring-secur
+ ity-oauth2-jose-5.4.11.jar spring-web-5.2.24.RELEASE.jar spring-webmvc-
+ 5.2.24.RELEASE.jar javassist-3.29.2-GA.jar lib.Java.common.resmng-11.10
+ 9.2.jar lib.Java.common.util-11.109.2.jar commons-text-1.10.0.jar bcpki
+ x-jdk15on-1.65.jar bcprov-jdk15on-1.70.jar lib.Java.common.commonto-11.
+ 109.2.jar lib.Customers.vwg.sso.seatde-11.106.1.jar lib.Customers.commo
+ n.taxation-11.106.1.jar lib.Customers.common.quartz.blcommon-11.106.1.j
+ ar spring-tx-5.2.24.RELEASE.jar spring-oxm-5.2.24.RELEASE.jar lib.Java.
+ spring.security-11.109.2.jar lib.Customers.vwg.sso.audide-11.106.1.jar 
+ lib.Customers.vwg.sso.common-11.106.1.jar lib.Customers.common.quartz.b
+ lfacadeto-11.106.1.jar aspectjweaver-1.9.19.jar jsoup-1.15.2.jar flying
+ -saucer-pdf-openpdf-9.1.22.jar openpdf-1.3.11.jar juniversalchardet-2.3
+ .0.jar flying-saucer-core-9.1.22.jar lib.Customers.common.quartz.blfaca
+ deimpl-11.106.1.jar lib.Java.hibernate.querydsl-11.109.2.jar lib.Custom
+ ers.common.icapavgw.cbfintf-11.106.1.jar lib.Java.common.common-11.109.
+ 2.jar lib.Customers.common.ws.spring.icap.ccf-11.106.1.jar lib.Customer
+ s.common.ws.spring.icap.ccutils-11.106.1.jar lib.Customers.common.ws.co
+ mmon.calldef.common-11.106.1.jar jackson-datatype-jsr310-2.13.5.jar lib
+ .Customers.common.ws.icap.ccutils-11.106.1.jar lib.Customers.common.ws.
+ common.calldef.ccutils-11.106.1.jar lib.Customers.common.ws.icap.common
+ -11.106.1.jar lib.Customers.common.ws.icap.to.common-11.106.1.jar lib.C
+ ustomers.common.ws.spring.icap.common-11.106.1.jar spring-webflux-5.2.2
+ 4.RELEASE.jar reactor-core-3.4.26.jar reactive-streams-1.0.4.jar lib.Cu
+ stomers.common.ws.spring.icap.co.common-11.106.1.jar lib.Customers.comm
+ on.ws.spring.ccutils-11.106.1.jar reactor-netty-1.0.27.jar reactor-nett
+ y-core-1.0.27.jar netty-handler-proxy-4.1.86.Final.jar netty-codec-sock
+ s-4.1.86.Final.jar netty-resolver-dns-4.1.86.Final.jar netty-codec-dns-
+ 4.1.86.Final.jar netty-resolver-dns-native-macos-4.1.86.Final-osx-x86_6
+ 4.jar netty-resolver-dns-classes-macos-4.1.86.Final.jar netty-transport
+ -native-epoll-4.1.86.Final-linux-x86_64.jar netty-transport-classes-epo
+ ll-4.1.86.Final.jar reactor-netty-http-1.0.27.jar netty-codec-http-4.1.
+ 86.Final.jar netty-codec-http2-4.1.86.Final.jar reactor-netty-incubator
+ -quic-0.0.16.jar netty-incubator-codec-native-quic-0.0.35.Final-linux-x
+ 86_64.jar netty-incubator-codec-classes-quic-0.0.35.Final.jar reactor-n
+ etty-http-brave-1.0.27.jar brave-instrumentation-http-5.14.1.jar brave-
+ 5.14.1.jar netty-handler-4.1.86.Final.jar netty-common-4.1.86.Final.jar
+  netty-resolver-4.1.86.Final.jar netty-buffer-4.1.86.Final.jar netty-tr
+ ansport-4.1.86.Final.jar netty-transport-native-unix-common-4.1.86.Fina
+ l.jar netty-codec-4.1.86.Final.jar lib.Customers.common.ws.spring.commo
+ n-11.106.1.jar lib.Customers.common.ws.common.ccf-11.106.1.jar lib.Cust
+ omers.common.ws.common.cutils-11.106.1.jar lib.Customers.common.icapavg
+ w.cbfto-11.106.1.jar lib.Customers.common.ws.common.common-11.106.1.jar
+  lib.Customers.common.ws.common.to-11.106.1.jar lib.Customers.common.ic
+ apavgw.cbf-11.106.1.jar lib.Customers.common.icapavgw.cbfimpl-11.106.1.
+ jar lib.Customers.vwg.appmonitor-11.106.1.jar
+

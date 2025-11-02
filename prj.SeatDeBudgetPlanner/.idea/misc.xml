@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="EntryPointsManager">
+    <list size="2">
+      <item index="0" class="java.lang.String" itemvalue="com.bcpraha.common.common.datamng.annotation.PlTO" />
+      <item index="1" class="java.lang.String" itemvalue="com.bcpraha.common.common.enums.annotation.PlEnum" />
+    </list>
+    <pattern value="com.bcpraha.common.common.datamng.BCcSmartDataObject" hierarchically="true" />
+    <writeAnnotations>
+      <writeAnnotation name="com.bcpraha.common.spring.common.AutowiredLogger" />
+      <writeAnnotation name="javax.persistence.Column" />
+      <writeAnnotation name="javax.persistence.Id" />
+      <writeAnnotation name="javax.persistence.JoinColumn" />
+      <writeAnnotation name="javax.persistence.JoinColumns" />
+    </writeAnnotations>
+  </component>
+  <component name="FrameworkDetectionExcludesConfiguration">
+    <file type="web" url="file://$PROJECT_DIR$/webclient" />
+  </component>
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/pom.xml" />
+      </list>
+    </option>
+    <option name="ignoredFiles">
+      <set>
+        <option value="$PROJECT_DIR$/plcommon/pom.xml" />
+      </set>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="false" project-jdk-name="11" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/classes" />
+  </component>
+  <component name="SvnBranchConfigurationManager">
+    <option name="myConfigurationMap">
+      <map>
+        <entry key="$PROJECT_DIR$">
+          <value>
+            <SvnBranchConfiguration>
+              <option name="branchUrls">
+                <list>
+                  <option value="http://svn.svc.bcl:8081/prj.SeatDeBudgetPlanner/branches" />
+                  <option value="http://svn.svc.bcl:8081/prj.SeatDeBudgetPlanner/tags" />
+                </list>
+              </option>
+              <option name="trunkUrl" value="http://svn.svc.bcl:8081/prj.SeatDeBudgetPlanner/trunk" />
+            </SvnBranchConfiguration>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

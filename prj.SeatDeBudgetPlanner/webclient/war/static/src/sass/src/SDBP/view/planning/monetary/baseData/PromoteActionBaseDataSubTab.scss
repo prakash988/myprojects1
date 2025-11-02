@@ -1,0 +1,14 @@
+.radioBackgroundStyle .x-panel-bcFormPanel .bc-mark-editable-fields .x-field:not(.x-item-disabled):not(.x-form-readonly) .x-form-radio-default {
+	background-position: -13px 0;
+}
+
+.volumeBasisTable{
+	border: 1px solid #b4b3b3;
+	border-collapse: collapse;
+	.volumeBasisTableHeader{
+		background-color: #e3e3e3;
+	}
+	th, td{
+		border: 1px solid #b4b3b3;
+	}
+}

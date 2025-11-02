@@ -1,0 +1,29 @@
+
+
+//.radio-button-JLR {
+//	:before {
+//		color: $trigger-color-JLR !important;
+//	}
+//
+//	.x-form-field.x-form-radio {
+//		background-color: white !important;
+//	}
+//}
+
+.radio-invalid {
+	:before {
+		color: #cf4c35 !important;
+	}
+
+	.x-form-field.x-form-radio {
+		background-color: white !important;
+	}
+}
+
+//-----------------------------------------------------------------
+
+//.radio-button-JLR.x-item-disabled {
+//	:before {
+//		color: gray !important;
+//	}
+//}

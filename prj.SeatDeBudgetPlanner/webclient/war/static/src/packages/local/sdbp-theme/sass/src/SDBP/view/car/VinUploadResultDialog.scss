@@ -1,0 +1,23 @@
+.car-selection-result {
+	background-color: #e8e8e8;
+
+	.car-selection-icon {
+		height: 32px !important;
+		width: 32px !important;
+		margin-right: 10px !important;
+	}
+
+	.x-window-body {
+		background-color: #e8e8e8;
+		border: 0;
+	}
+
+	.x-toolbar {
+		border: 0;
+	}
+
+	.car-selection-button-ok {
+		border-color: #bbb;
+		background-color: #f8f8f8;
+	}
+}

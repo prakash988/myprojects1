@@ -1,0 +1,64 @@
+/*
+  Update of the customer categoy structure XIV. (clusters)
+
+  (c) 2021 Baader Computer, Roman Kunovsky
+*/
+
+update LCU_CC_STRUCTURE_ITEM
+set CUSTOMER_CLUSTER_ID = 11
+where CC_STRUCTURE_ID = 14000 and CUSTOMER_CATEGORY_ID = 111;
+
+update LCU_CC_STRUCTURE_ITEM
+set CUSTOMER_CLUSTER_ID = 11
+where CC_STRUCTURE_ID = 14000 and CUSTOMER_CATEGORY_ID in (112, 113, 114, 125);
+
+update LCU_CC_STRUCTURE_ITEM
+set CUSTOMER_CLUSTER_ID = 13
+where CC_STRUCTURE_ID = 14000 and CUSTOMER_CATEGORY_ID in (116, 117, 118, 119);
+
+update LCU_CC_STRUCTURE_ITEM
+set CUSTOMER_CLUSTER_ID = 22
+where CC_STRUCTURE_ID = 14000 and CUSTOMER_CATEGORY_ID = 35;
+
+update LCU_CC_STRUCTURE_ITEM
+set CUSTOMER_CLUSTER_ID = 14
+where CC_STRUCTURE_ID = 14000 and CUSTOMER_CATEGORY_ID in (120, 121);
+
+update LCU_CC_STRUCTURE_ITEM
+set CUSTOMER_CLUSTER_ID = 12
+where CC_STRUCTURE_ID = 14000 and CUSTOMER_CATEGORY_ID = 122;
+
+
+
+/*
+ select 
+    ccs.CC_STRUCTURE_ID,
+   -- ccs.ACTIVE as IS_ACTIVE,
+    ccsi.ACTIVE,
+    ccsi.IS_PUBLISHED,
+    ccsi.SORT_ORDER,
+--    ccs.CREATE_DATE,
+    cc.CUSTOMER_CATEGORY_ID,
+    ccsi.PARENT_CUSTOMER_CATEGORY_ID,
+    coalesce(ccsi.CUSTOMER_CATEGORY_NAME, cc.CUSTOMER_CATEGORY_NAME) AS CUSTOMER_CATEGORY_NAME,
+    coalesce(ccsi.CUSTOMER_CATEGORY_CODE, cc.CUSTOMER_CATEGORY_CODE) AS CUSTOMER_CATEGORY_CODE,
+    ccsi.CUSTOMER_CLUSTER_ID,
+    ccl.CUSTOMER_CLUSTER_NAME
+  from LCU_CC_STRUCTURE ccs  
+       join LCU_CC_STRUCTURE_ITEM ccsi on (ccs.CC_STRUCTURE_ID = ccsi.CC_STRUCTURE_ID)
+       join LCU_CUSTOMER_CATEGORY cc on (ccsi.CUSTOMER_CATEGORY_ID = cc.CUSTOMER_CATEGORY_ID) 
+       left outer join LCU_CUSTOMER_CLUSTER ccl on (ccl.CUSTOMER_CLUSTER_ID = ccsi.CUSTOMER_CLUSTER_ID)
+  where ccs.cc_structure_id = 14000
+  order by ccs.CC_STRUCTURE_ID, ccsi.SORT_ORDER;
+
+select *
+from lcu_customer_category cc
+where not exists (select 1 from LCU_CC_STRUCTURE_ITEM ccsi where ccsi.CC_STRUCTURE_ID = 12000 and ccsi.CUSTOMER_CATEGORY_ID = cc.CUSTOMER_CATEGORY_ID);
+
+select *
+from v_customer_category_structure
+where cc_structure_id = 11000;
+*/
+
+commit;
+

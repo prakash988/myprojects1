@@ -1,0 +1,249 @@
+/*
+  Establishing of the new customer category structure XII.
+
+  (c) 2020 Baader Computer, Roman Kunovsky
+*/
+
+update LCU_CC_STRUCTURE 
+set ACTIVE = 0, VALID_UNTIL =  to_date('2020-12-17 23:59:59', 'yyyy-mm-dd hh24:mi:ss')
+where CC_STRUCTURE_ID = 11000;
+
+/* New customer category structure */
+insert into LCU_CC_STRUCTURE (CC_STRUCTURE_ID, ACTIVE, CC_STRUCTURE_NAME, CC_STRUCTURE_CODE, VALID_SINCE, VALID_UNTIL) 
+values (12000, 0, 'XII.', 'STRUCTURE_12', to_date('2020-12-18 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),  to_date('2040-12-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'));
+
+/* Adopt the previous structure */
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  IS_PUBLISHED,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+select 12000, 
+  12000 + CUSTOMER_CATEGORY_ID, 
+  CUSTOMER_CATEGORY_ID, 
+  PARENT_CUSTOMER_CATEGORY_ID,
+  IS_PUBLISHED,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+from LCU_CC_STRUCTURE_ITEM
+where CC_STRUCTURE_ID = 11000;
+
+
+
+/* Changes in the new customer category structure */
+
+update LCU_CC_STRUCTURE_ITEM
+set ACTIVE = 0 
+where CC_STRUCTURE_ID = 12000 and CUSTOMER_CATEGORY_ID in (53, 6, 7, 8, 9, 11, 12, 13, 16, 22, 20, 14, 17, 62, 23, 24, 28, 52, 25, 26, 27, 29, 30, 31, 32, 33, 78);
+
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME  
+)
+values (
+  104,
+  'MOBILP',
+  'Mobilhaltung'
+);
+
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  IS_PUBLISHED,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+values (
+  12000,
+  12104,
+  104,
+  58,
+  1,
+  1,
+  119,
+  null,
+  null
+);
+
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME  
+)
+values (
+  105,
+  'GKSFDEMO',
+  'Small Fleet Testwagen - VFW'
+);
+
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  IS_PUBLISHED,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+values (
+  12000,
+  12105,
+  105,
+  61,
+  1,
+  1,
+  241,
+  null,
+  null
+);
+
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME  
+)
+values (
+  106,
+  'GKSFAKTIO',
+  'Small Fleet Testwagen - taktisch'
+);
+
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  IS_PUBLISHED,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+values (
+  12000,
+  12106,
+  106,
+  61,
+  1,
+  1,
+  242,
+  null,
+  null
+);
+
+update LCU_CUSTOMER_CATEGORY
+set CUSTOMER_CATEGORY_CODE = 'CC9100'
+where CUSTOMER_CATEGORY_CODE = 'GKSERVICEP';
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME  
+)
+values (
+  107,
+  'GKSERVICEP',
+  'gewerbliche Servicepartner'
+);
+
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  IS_PUBLISHED,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+values (
+  12000,
+  12107,
+  107,
+  61,
+  1,
+  1,
+  243,
+  null,
+  null
+);
+
+
+
+
+/* Adopt the previous structure for customer category group items */
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+select 
+  CC_GROUP_ITEM_CONTEXT_ID + 12000, 
+  CC_GROUP_ITEM_ID, 
+  12000,
+  ACTIVE
+from LCU_CC_GROUP_ITEM_CONTEXT
+where CC_STRUCTURE_ID = 11000;
+
+
+/* Changing active structure within the system */
+
+update LCU_CC_STRUCTURE 
+set ACTIVE = 0 
+where CC_STRUCTURE_ID <> 12000;
+
+update LCU_CC_STRUCTURE 
+set ACTIVE = 1 
+where CC_STRUCTURE_ID = 12000;
+
+/*
+ select 
+    ccs.CC_STRUCTURE_ID,
+   -- ccs.ACTIVE as IS_ACTIVE,
+    ccsi.ACTIVE,
+    ccsi.IS_PUBLISHED,
+    ccsi.SORT_ORDER,
+--    ccs.CREATE_DATE,
+    cc.CUSTOMER_CATEGORY_ID,
+    ccsi.PARENT_CUSTOMER_CATEGORY_ID,
+    coalesce(ccsi.CUSTOMER_CATEGORY_NAME, cc.CUSTOMER_CATEGORY_NAME) AS CUSTOMER_CATEGORY_NAME,
+    coalesce(ccsi.CUSTOMER_CATEGORY_CODE, cc.CUSTOMER_CATEGORY_CODE) AS CUSTOMER_CATEGORY_CODE
+  from LCU_CC_STRUCTURE ccs  
+       join LCU_CC_STRUCTURE_ITEM ccsi on (ccs.CC_STRUCTURE_ID = ccsi.CC_STRUCTURE_ID)
+       join LCU_CUSTOMER_CATEGORY cc on (ccsi.CUSTOMER_CATEGORY_ID = cc.CUSTOMER_CATEGORY_ID) 
+  where ccs.cc_structure_id = 12000
+  order by ccs.CC_STRUCTURE_ID, ccsi.SORT_ORDER;
+
+select *
+from lcu_customer_category cc
+where not exists (select 1 from LCU_CC_STRUCTURE_ITEM ccsi where ccsi.CC_STRUCTURE_ID = 12000 and ccsi.CUSTOMER_CATEGORY_ID = cc.CUSTOMER_CATEGORY_ID);
+
+select *
+from v_customer_category_structure
+where cc_structure_id = 11000;
+*/
+ 
+--rollback;
+commit;
+

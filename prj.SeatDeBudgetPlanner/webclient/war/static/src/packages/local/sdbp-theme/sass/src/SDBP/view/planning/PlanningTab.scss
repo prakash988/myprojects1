@@ -1,0 +1,59 @@
+$imgResourcePath: get_resource_path('images');
+
+.favouritable-grid, {
+	.x-grid-cell-inner {
+		background: url($imgResourcePath + '/tree/leaf.gif') left center no-repeat;
+		padding-left: 22px;
+	}
+
+	&.isFavourite .x-grid-cell-inner {
+		&:before {
+			position: absolute;
+			display: inline-block;
+			font-family: 'Font Awesome 5 Pro Solid';
+			text-shadow: -1px 0 black, 0 1px black, 1px 0 black, 0 -1px black;
+			font-weight: 900;
+			font-size: 10px;
+			content: '\f005';
+			color: #ffd700;
+			border: none;
+			top: auto;
+			right: auto;
+			left: 5px;
+			bottom: 0;
+		}
+	}
+}
+
+.favouritable-tree.isFavourite {
+	.x-tree-icon-leaf:after {
+		font-family: 'Font Awesome 5 Pro Solid';
+		text-shadow: -1px 0 black, 0 1px black, 1px 0 black, 0 -1px black;
+		font-weight: 900;
+		font-size: 10px;
+		content: '\f005';
+		color: #ffd700;
+		margin-left: 5px;
+	}
+}
+
+.grid-tooltip-table {
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-collapse: collapse;
+
+	td {
+		padding: .5em;
+	}
+
+	tr:nth-child(odd) {
+		background-color: darken($grid-row-cell-alt-background-color, 10%);
+	}
+}
+
+.planning-tab-subgrid {
+	border-width: 1px;
+	border-style: solid;
+	border-color: #d0d0d0;
+}

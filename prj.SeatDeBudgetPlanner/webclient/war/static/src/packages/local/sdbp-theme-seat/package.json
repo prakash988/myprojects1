@@ -1,0 +1,42 @@
+{
+    "name": "sdbp-theme-seat",
+    "sencha": {
+        "namespace": "",
+        "type": "theme",
+        "extend": "sdbp-theme",
+        "toolkit": "classic",
+        "creator": "Petr Darbujan",
+        "summary": "A theme for the SEAT Budget Planner project - SEAT",
+        "detailedDescription": "A theme for the SEAT",
+        "version": "2.0.0",
+        "compatVersion": "2.0.0",
+        "format": "1",
+        "slicer": {
+            "js": [
+                {
+                    "path": "${package.dir}/sass/example/custom.js",
+                    "isWidgetManifest": true
+                }
+            ]
+        },
+        "output": "${package.dir}/build",
+        "local": true,
+        "sass" : {
+            "namespace": "",
+            "etc": [
+                "${package.dir}/sass/etc/all.scss"
+             ],
+            "var": [
+                "${package.dir}/sass/var"
+            ],
+            "src": [
+                "${package.dir}/sass/src"
+            ]
+        },
+        "overrides": [
+            "${package.dir}/overrides"
+        ],
+        "framework": "ext",
+        "requires": []
+    }
+}

@@ -1,0 +1,143 @@
+/*
+  Inserts default data
+
+  (c) 2016 Baader Computer, Roman Kunovsky
+*/
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  8001,
+  8000,
+  65,
+  0,
+  1
+);
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  8002,
+  8000,
+  3,
+  0,
+  1
+);
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  8003,
+  8000,
+  58,
+  0,
+  1
+);
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  8004,
+  8000,
+  51,
+  0,
+  1
+);
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  8005,
+  8000,
+  23,
+  0,
+  1
+);
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  8006,
+  8000,
+  72,
+  0,
+  1
+);
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  8007,
+  8000,
+  34,
+  0,
+  1
+);
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  8008,
+  8000,
+  38,
+  0,
+  1
+);
+
+insert into LPL_SPECIAL_CMR_CC_CONTEXT (
+  SPECIAL_CMR_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  8009,
+  8000,
+  63,
+  0,
+  1
+);
+
+
+commit;

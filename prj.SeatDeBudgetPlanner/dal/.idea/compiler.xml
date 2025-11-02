@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Annotation profile for prj.SeatDeBudgetPlanner.dal" enabled="true">
+        <sourceOutputDir name="run/bld/generated-sources/annotations" />
+        <sourceTestOutputDir name="run/bld/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="prj.SeatDeBudgetPlanner.dal" />
+      </profile>
+    </annotationProcessing>
+  </component>
+</project>

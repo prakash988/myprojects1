@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<artifactId>tool.Maven.bcpomjava</artifactId>
+		<groupId>com.bcpraha.tool.maven.pom</groupId>
+		<version>4.0.2</version>
+	</parent>
+
+	<groupId>com.bcpraha.prj.sdbp</groupId>
+	<artifactId>prj.SeatDeBudgetPlanner.vwnfzdeploy</artifactId>
+	<packaging>war</packaging>
+	<name>prj.SeatDeBudgetPlanner.aggregator</name>
+	<version>2.0.1-SNAPSHOT</version>
+
+
+	<description>SEAT Budget Planner: WV NFZ deploy</description>
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.SeatDeBudgetPlanner.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.SeatDeBudgetPlanner.git</url>
+		<tag>HEAD</tag>
+	</scm>
+
+	<properties>
+		<package-version>2.1.309</package-version>
+		<package-name>935_VKFBND-webcenter-release-${package-version}</package-name>
+
+		<CURRENT_PROJECT_VERSION>2.0.1-SNAPSHOT</CURRENT_PROJECT_VERSION>
+		<jdbc-version>12.1.0.2</jdbc-version>
+		<liquibase-version>4.6.1</liquibase-version>
+
+		<warDirectory>${project.basedir}/war</warDirectory>
+		<cfg.dir>${warDirectory}/WEB-INF/config</cfg.dir>
+		<cfgtpl.dir>${warDirectory}/WEB-INF/config/tpl</cfgtpl.dir>
+	</properties>
+
+	<build>
+		<directory>run/bld</directory>
+		<finalName>${package-name}</finalName>
+
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>filter-constants</id>
+						<goals>
+							<goal>copy-resources</goal>
+						</goals>
+						<phase>generate-sources</phase>
+						<configuration>
+							<!-- outputDirectory is overridden by targetPath in resource definition -->
+							<outputDirectory>${project.basedir}</outputDirectory>
+							<resources>
+								<resource>
+									<directory>${cfgtpl.dir}</directory>
+									<targetPath>${cfg.dir}</targetPath>
+									<filtering>true</filtering>
+								</resource>
+							</resources>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-war-plugin</artifactId>
+				<configuration>
+					<overlays>
+						<overlay>
+							<groupId>com.bcpraha.prj.sdbp</groupId>
+							<artifactId>prj.SeatDeBudgetPlanner.webclient-sdbp-audi</artifactId>
+						</overlay>
+					</overlays>
+					<warSourceExcludes>WEB-INF/config/tpl/</warSourceExcludes>
+				</configuration>
+			</plugin>
+			<plugin>
+				<artifactId>maven-assembly-plugin</artifactId>
+				<version>2.5.3</version>
+				<configuration>
+					<descriptors>
+						<descriptor>src/assembly/descriptor.xml</descriptor>
+					</descriptors>
+					<tarLongFileMode>warn</tarLongFileMode>
+					<appendAssemblyId>false</appendAssemblyId>
+				</configuration>
+				<executions>
+					<execution>
+						<id>create-archive</id>
+						<phase>package</phase>
+						<goals>
+							<goal>single</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+	<dependencies>
+		<dependency>
+			<groupId>com.oracle</groupId>
+			<artifactId>ojdbc7</artifactId>
+			<version>${jdbc-version}</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.liquibase</groupId>
+			<artifactId>liquibase-core</artifactId>
+			<version>${liquibase-version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.bcpraha.prj.sdbp</groupId>
+			<artifactId>prj.SeatDeBudgetPlanner.webclient-sdbp-audi</artifactId>
+			<version>${CURRENT_PROJECT_VERSION}</version>
+			<type>war</type>
+		</dependency>
+	</dependencies>
+
+
+</project>

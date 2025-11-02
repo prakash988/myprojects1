@@ -1,0 +1,6 @@
+.icon-excel {
+	@extend .fa;
+	@extend .fa-file-excel;
+	@extend .fa-lg;
+	font-size: $fa-font-size;
+}

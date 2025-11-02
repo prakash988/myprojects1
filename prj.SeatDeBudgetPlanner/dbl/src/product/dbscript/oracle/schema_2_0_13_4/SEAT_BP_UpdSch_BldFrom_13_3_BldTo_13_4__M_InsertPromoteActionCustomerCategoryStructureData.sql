@@ -1,0 +1,118 @@
+/*
+  Updates of the promote action data for the latest customer category structure
+
+  (c) 2021 Baader Computer, Roman Kunovsky
+*/
+
+
+/* Adopt the previous structure */
+
+insert into LPA_PACC_APPROVAL_USER_ROLE (
+  PACC_APPROVAL_USER_ROLE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  USER_ROLE_DEF_ID,
+  PROMOTE_ACTION_PARAMETER_ID
+)
+values (
+  15001,
+  15051,
+  17,
+  1
+);
+
+insert into LPA_PACC_APPROVAL_USER_ROLE (
+  PACC_APPROVAL_USER_ROLE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  USER_ROLE_DEF_ID,
+  PROMOTE_ACTION_PARAMETER_ID
+)
+values (
+  15002,
+  15051,
+  17,
+  2
+);
+
+
+insert into LPA_PACC_APPROVAL_USER_ROLE (
+  PACC_APPROVAL_USER_ROLE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  USER_ROLE_DEF_ID,
+  PROMOTE_ACTION_PARAMETER_ID
+)
+values (
+  15003,
+  15099,
+  17,
+  1
+);
+
+insert into LPA_PACC_APPROVAL_USER_ROLE (
+  PACC_APPROVAL_USER_ROLE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  USER_ROLE_DEF_ID,
+  PROMOTE_ACTION_PARAMETER_ID
+)
+values (
+  15004,
+  15099,
+  17,
+  2
+);
+
+
+insert into LPA_PACC_APPROVAL_USER_ROLE (
+  PACC_APPROVAL_USER_ROLE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  USER_ROLE_DEF_ID,
+  PROMOTE_ACTION_PARAMETER_ID
+)
+values (
+  15005,
+  15100,
+  17,
+  1
+);
+
+insert into LPA_PACC_APPROVAL_USER_ROLE (
+  PACC_APPROVAL_USER_ROLE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  USER_ROLE_DEF_ID,
+  PROMOTE_ACTION_PARAMETER_ID
+)
+values (
+  15006,
+  15100,
+  17,
+  2
+);
+
+insert into LPA_PACC_APPROVAL_USER_ROLE (
+  PACC_APPROVAL_USER_ROLE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  USER_ROLE_DEF_ID,
+  PROMOTE_ACTION_PARAMETER_ID
+)
+values (
+  15007,
+  15101,
+  17,
+  1
+);
+
+insert into LPA_PACC_APPROVAL_USER_ROLE (
+  PACC_APPROVAL_USER_ROLE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  USER_ROLE_DEF_ID,
+  PROMOTE_ACTION_PARAMETER_ID
+)
+values (
+  15008,
+  15101,
+  17,
+  2
+);
+
+commit;
+
+

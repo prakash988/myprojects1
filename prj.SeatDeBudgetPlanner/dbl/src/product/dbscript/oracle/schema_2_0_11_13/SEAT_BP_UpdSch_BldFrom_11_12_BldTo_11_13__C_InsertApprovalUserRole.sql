@@ -1,0 +1,47 @@
+/*
+  Inserts new promote action customer categoryapproval user role
+
+  (c) 2020 Baader Computer
+*/
+
+
+insert into LPA_PACC_APPROVAL_USER_ROLE (
+  PACC_APPROVAL_USER_ROLE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  USER_ROLE_DEF_ID,
+  PROMOTE_ACTION_PARAMETER_ID
+)
+values (
+  10003,
+  10051,
+  17,
+  2
+);
+
+insert into LPA_PACC_APPROVAL_USER_ROLE (
+  PACC_APPROVAL_USER_ROLE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  USER_ROLE_DEF_ID,
+  PROMOTE_ACTION_PARAMETER_ID
+)
+values (
+  11004,
+  11051,
+  17,
+  2
+);
+
+insert into LPA_PACC_APPROVAL_USER_ROLE (
+  PACC_APPROVAL_USER_ROLE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  USER_ROLE_DEF_ID,
+  PROMOTE_ACTION_PARAMETER_ID
+)
+values (
+  11005,
+  11059,
+  17,
+  2
+);
+
+commit;

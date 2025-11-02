@@ -1,0 +1,159 @@
+/*
+  Inserts default data
+
+  (c) 2014 Baader Computer, Roman Kunovsky
+*/
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  6001,
+  6000,
+  65,
+  0,
+  1
+);
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  6002,
+  6000,
+  3,
+  0,
+  1
+);
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  6003,
+  6000,
+  58,
+  0,
+  1
+);
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  6004,
+  6000,
+  51,
+  0,
+  1
+);
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  6005,
+  6000,
+  23,
+  0,
+  1
+);
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  6006,
+  6000,
+  72,
+  0,
+  1
+);
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  6007,
+  6000,
+  34,
+  0,
+  1
+);
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  6008,
+  6000,
+  38,
+  0,
+  1
+);
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  6009,
+  6000,
+  49,
+  0,
+  1
+);
+
+insert into LPL_UPE_CC_CONTEXT (
+  UPE_CC_CONTEXT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  IS_DEFAULT,
+  ACTIVE
+)
+values (
+  6010,
+  6000,
+  76,
+  1,
+  1
+);
+
+
+
+commit;

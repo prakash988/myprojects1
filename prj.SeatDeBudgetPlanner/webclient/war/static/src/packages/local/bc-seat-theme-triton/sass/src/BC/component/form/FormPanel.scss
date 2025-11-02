@@ -1,0 +1,17 @@
+.form-default-padding {
+	.x-panel-body-bcFormPanel {
+		padding: 14px !important;
+
+		.x-autocontainer-innerCt {
+			padding: 0 !important;
+		}
+	}
+}
+
+.x-panel-body.x-panel-body-formPanel-ui.x-panel-body-formPanel-ui {
+	padding-top: 0 !important;
+}
+
+//.#{$prefix}panel-bcFormPanel .psafs-recommended-field .#{$prefix}form-field.#{$prefix}form-text {
+//	border: 1px solid $ldsc-form-recommended-field-color;
+//}

@@ -1,0 +1,143 @@
+/*
+  Establishing of the new customer category structure VII.
+
+  (c) 2014 Baader Computer, Roman Kunovsky
+*/
+
+/* New customer category structure */
+insert into LCU_CC_STRUCTURE (CC_STRUCTURE_ID, ACTIVE, CC_STRUCTURE_NAME, CC_STRUCTURE_CODE) values (7000, 0, 'VII.', 'STRUCTURE_7');
+
+/* New customer categories  */
+insert into LCU_CUSTOMER_CATEGORY (CUSTOMER_CATEGORY_ID, CUSTOMER_CATEGORY_NAME, CUSTOMER_CATEGORY_CODE) values (60, 'HDL Aktionsfahrzeuge', 'HDL AKTION');
+
+insert into LCU_CUSTOMER_CATEGORY (CUSTOMER_CATEGORY_ID, CUSTOMER_CATEGORY_NAME, CUSTOMER_CATEGORY_CODE) values (61, 'Small Fleet', 'CC2250');
+insert into LCU_CUSTOMER_CATEGORY (CUSTOMER_CATEGORY_ID, CUSTOMER_CATEGORY_NAME, CUSTOMER_CATEGORY_CODE) values (62, 'Small Fleet Testwagen', 'GKSFTEST');
+
+/* Adopt the previous structure */
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+select 7000, 
+  7000 + CUSTOMER_CATEGORY_ID, 
+  CUSTOMER_CATEGORY_ID, 
+  PARENT_CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+from LCU_CC_STRUCTURE_ITEM
+where CC_STRUCTURE_ID = 6000;
+
+
+/* Changes in the new customer category structure */
+
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+values (
+  7000, 
+  7060, 
+  60, 
+  58,
+  1,
+  110,
+  null,
+  null
+);
+
+update LCU_CC_STRUCTURE_ITEM
+set PARENT_CUSTOMER_CATEGORY_ID = 61, SORT_ORDER = 235, CUSTOMER_CATEGORY_NAME = 'Small Fleet Kunden'
+where CC_STRUCTURE_ID = 7000 and CUSTOMER_CATEGORY_ID = 10;
+
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+values (
+  7000, 
+  7061, 
+  61, 
+  51,
+  1,
+  230,
+  null,
+  null
+);
+
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+values (
+  7000, 
+  7062, 
+  62, 
+  61,
+  1,
+  240,
+  null,
+  null
+);
+
+
+/* Adopt the previous structure for customer category group items */
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+select 
+  CC_GROUP_ITEM_CONTEXT_ID + 10000, 
+  CC_GROUP_ITEM_ID, 
+  7000,
+  ACTIVE
+from LCU_CC_GROUP_ITEM_CONTEXT
+where CC_STRUCTURE_ID = 6000;
+
+
+/* Changing active structure within the system */
+
+update LCU_CC_STRUCTURE 
+set ACTIVE = 0 
+where CC_STRUCTURE_ID <> 7000;
+
+update LCU_CC_STRUCTURE 
+set ACTIVE = 1 
+where CC_STRUCTURE_ID = 7000;
+
+/*
+select *
+from v_customer_category_structure
+where cc_structure_id = 7000;
+*/
+
+commit;
+

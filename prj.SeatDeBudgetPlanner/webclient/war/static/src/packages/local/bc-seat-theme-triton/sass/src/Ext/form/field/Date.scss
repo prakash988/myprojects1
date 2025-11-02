@@ -1,0 +1,16 @@
+
+.datefield {
+	:before {
+		color: $form-field-editable-trigger-color;
+	}
+}
+
+
+.datefield.x-item-disabled {
+	:before {
+		visibility: hidden;
+	}
+	.x-form-time-trigger {
+		visibility: hidden;
+	}
+}

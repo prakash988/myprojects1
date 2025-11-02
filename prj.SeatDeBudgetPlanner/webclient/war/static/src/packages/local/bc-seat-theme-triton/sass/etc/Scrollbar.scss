@@ -1,0 +1,20 @@
+/* width */
+::-webkit-scrollbar {
+	width: 15px;
+	height: 15px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+	background: #f1f1f1;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+	background: $tab-toolbar-bg-color;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+	background: darken($tab-toolbar-bg-color,30);
+}

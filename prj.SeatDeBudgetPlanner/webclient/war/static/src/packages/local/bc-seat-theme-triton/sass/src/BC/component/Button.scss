@@ -1,0 +1,442 @@
+// -------------- Top toolbar buttons
+
+
+// Dialog action button
+@include extjs-button-small-ui(
+	$ui: 'main-menu-button',
+	$color: #666,
+	$color-over: #3a3a3a,
+	$background-color: transparent,
+	$background-color-over: #222,
+	$background-color-focus: white,
+	$background-color-over: white,
+	$border-color: transparent,
+	$font-size: 14px,
+	$padding: 10px 16px,
+	$arrow-glyph-color: #666,
+	$border-radius: 0px //$line-height: 22px
+);
+
+@include extjs-button-small-ui(
+	$ui: 'main-header-button',
+	$color: #1e1e1e,
+	$color-over: #9e9fa9,
+	$background-color: transparent,
+	$background-color-focus: white,
+	$background-color-over: white,
+	$border-color: transparent,
+	$font-size: 12px,
+	$padding: 0px 5px
+);
+
+@include extjs-button-small-ui(
+	$ui: 'grid-toolbar-button',
+	$arrow-glyph-color: orange,
+	$glyph-color: pink,
+	$color: #1e1e1e,
+	$color-over: #9e9fa9,
+	$color: red,
+	$color-over: green,
+	$background-color: yellow,
+		//$background-color-over: #222,
+	$border-color: blue //$font-size: 12px,
+	//$padding: 5px 5px
+);
+
+// ui: segmented-button --------------------------------------------------------------------------------------
+@include extjs-button-small-ui(
+	$ui: 'segmented-button',
+	$color: #1e1e1e,
+	$color-over: white,
+	$color-pressed: #000,
+	$background-color: transparent,
+	$background-color-pressed: transparent,
+	$background-color-over: #222,
+	$background-color-focus: transparent,
+	$background-color-focus-over: transparent,
+	$border-color: transparent,
+	$font-size: 14px,
+	$font-weight-focus-pressed: bold,
+	$font-weight-pressed: bold,
+	$glyph-color: #919191,
+	$padding: 7px 5px
+);
+
+// -----------------------------------------------------------------------------------------------------------
+// mandant grid plugin
+// names of classes: "jaguar" and "land_rover" are take from BCnMandant.id.toLowerCase()
+//.x-btn.x-btn-segmented-button-small.jaguar.x-btn-pressed,
+//.x-btn.x-btn-segmented-button-small.jaguar.x-btn-over {
+//	background-color: #a61120;
+//
+//	.x-btn-inner {
+//		color: white;
+//		//font-weight: bold;
+//	}
+//}
+//
+//.x-btn.x-btn-segmented-button-small.land_rover.x-btn-pressed,
+//.x-btn.x-btn-segmented-button-small.land_rover.x-btn-over {
+//	background-color: #115fa6;
+//
+//	.x-btn-inner {
+//		color: white;
+//		//font-weight: bold;
+//	}
+//}
+//
+//.x-btn.x-btn-segmented-button-small.jlr.x-btn-pressed,
+//.x-btn.x-btn-segmented-button-small.jlr.x-btn-over {
+//	background-color: #878787;
+//
+//	.x-btn-inner {
+//		color: white;
+//		//font-weight: bold;
+//	}
+//}
+
+// -----------------------------------------------------------------------------------------------------------
+
+// segmented buttons
+.x-btn.x-btn-pressed.x-btn-segmented-button-small {
+	cursor: default;
+
+	.x-btn-icon-el-segmented-button-small {
+		color: #222;
+	}
+}
+
+.x-btn.x-btn-over:not(.x-btn-pressed).x-btn-segmented-button-small {
+
+	.x-btn-icon-el-segmented-button-small {
+		color: white;
+	}
+}
+
+
+// -----------------------------------------------------------------------------------------------------------
+//.x-grid-paging-toolbar, .calendar-view-toolbar, .common-grid-toolbar {
+//	.x-btn-inner-plain-toolbar-small {
+//		color: #919191;
+//	}
+//
+//	.x-btn-icon-el-plain-toolbar-small {
+//		color: #919191;
+//	}
+//}
+
+.x-grid-paging-toolbar .x-btn-over, .calendar-view-toolbar .x-btn-over, .common-grid-toolbar .x-btn-over {
+	.x-btn-inner-plain-toolbar-small {
+		color: #2c2a29;
+	}
+
+	//.x-btn-icon-el-plain-toolbar-small {
+	//	//color: white;
+	//	color: #ea5d1a;
+	//}
+}
+
+.x-grid-paging-toolbar .x-btn-pressed, .calendar-view-toolbar .x-btn-pressed, .common-grid-toolbar .x-btn-pressed {
+	.x-btn-inner-plain-toolbar-small {
+		color: #919191;
+	}
+}
+
+.x-btn-over {
+	.x-btn-icon-el-default-small, .x-btn-icon-el-default-toolbar-small, .x-btn-icon-el-plain-toolbar-small {
+		color: $color;
+	}
+
+	.x-btn-icon-el-plain-toolbar-small {
+		color: $color;
+	}
+}
+
+.x-keyboard-mode .x-btn-focus.x-btn-over.x-btn-default-small,
+.x-keyboard-mode .x-btn-focus.x-btn-over.x-btn-plain-toolbar-small,
+.x-keyboard-mode .x-btn-focus.x-btn-over.x-btn-default-toolbar-small {
+	background-color: $btn-toolbar-bg-color-click;
+}
+
+.x-keyboard-mode .x-btn-focus.x-btn-over.x-btn-icon-el-plain-toolbar-small {
+	background-color: black;
+}
+
+
+// formLine buttons are prepared to fit form line height
+.formLine-button {
+	height: 24px !important;
+	padding-top: 5px;
+	margin-top: 1px !important;
+
+	.x-btn-icon .x-btn-icon-el {
+		font-size: 13px;
+	}
+}
+
+.formLine-fileUpload-button {
+	height: 22px !important;
+	padding-top: 4px;
+	margin-top: 1px !important;
+
+	.x-btn-icon .x-btn-icon-el {
+		font-size: 13px;
+	}
+}
+
+
+//-------------------------------------------------------------------------------------------------
+
+
+//@include extjs-button-small-ui(
+//	$ui: 'dialog-action-button-neutral',
+//	$color: white,
+//	$background-color: $dialog-color-JLR,
+//	$border-color: $dialog-color-JLR,
+//	$inner-border-color: $dialog-color-JLR
+//);
+//
+//@include extjs-button-small-ui(
+//	$ui: 'detailTab-action-button-neutral',
+//	$color: white,
+//	$background-color: $dialog-color-JLR,
+//	$border-color: $JLR-border-color,
+//	$inner-border-color: $JLR-border-color
+//);
+//
+//@include extjs-button-small-ui(
+//	$ui: 'dialog-action-button-neutral-white',
+//	$color: black,
+//	$background-color: white,
+//	$border-color: $JLR-border-color,
+//	$inner-border-color: $JLR-border-color
+//);
+//
+//
+//@include extjs-button-small-ui(
+//	$ui: 'detailTab-action-button-JLR',
+//	$color: white,
+//	$color-pressed: $JLR-action-button-text,
+//	$background-color: $JLR-action-button-background,
+//	$border-color: $JLR-action-button-border
+//);
+
+//.x-btn-detailTab-action-button-JLR-small {
+//	.x-btn-icon-el-detailTab-action-button-ds-small::before {
+//		color: $JLR-action-button-icon !important;
+//	}
+//}
+//
+//.x-btn-detailTab-action-button-JLR-small.x-btn-menu-active {
+//	.x-btn-icon-el-detailTab-action-button-JLR-small::before {
+//		color: $JLR-action-button-icon !important;
+//	}
+//
+//	.x-btn-wrap-detailTab-action-button-JLR-small::after {
+//		color: $JLR-action-button-icon !important;
+//	}
+//}
+//
+//.x-btn-detailTab-action-button-JLR-small.x-btn-over {
+//	.x-btn-icon-el-detailTab-action-button-JLR-small::before {
+//		color: $JLR-action-button-icon !important;
+//	}
+//
+//	.x-btn-wrap-detailTab-action-button-JLR-small::after {
+//		color: $JLR-action-button-icon !important;
+//	}
+//}
+//
+//// export button ds
+//
+//.export-button-JLR {
+//	color: white !important;
+//	background-color: $field-border-color-JLR !important;
+//	border-color: $field-border-color-JLR !important;
+//
+//	.x-btn-inner.x-btn-inner-plain-toolbar-small {
+//		color: white !important;
+//	}
+//
+//	:after {
+//		color: white !important;
+//	}
+//
+//	:before {
+//		color: white !important;
+//	}
+//}
+//
+//.export-icon-button-JLR {
+//	color: $JLR-action-button-background;
+//
+//	:before {
+//		color: $JLR-action-button-background !important;
+//	}
+//
+//	:after {
+//		color: $JLR-action-button-background !important;
+//	}
+//}
+//
+//.export-button-JLR.x-btn-pressed {
+//	color: white !important;
+//	background-color: $field-border-color-JLR;
+//
+//	.x-btn-inner.x-btn-inner-plain-toolbar-small {
+//		color: white !important;
+//	}
+//
+//	:after {
+//		color: white !important;
+//	}
+//
+//	:before {
+//		color: white !important;
+//	}
+//}
+//
+//.export-button-JLR.x-btn-over {
+//	color: white !important;
+//	background-color: $button-bg-color-JLR !important;
+//	border-color: $button-bg-color-JLR !important;
+//
+//	.x-btn-inner.x-btn-inner-plain-toolbar-small {
+//		color: white !important;
+//	}
+//
+//	:after {
+//		color: white !important;
+//	}
+//
+//	:before {
+//		color: white !important;
+//	}
+//}
+//
+//
+//// export menu button
+//// JLR
+//.export-menu-button-JLR {
+//	.x-menu-body {
+//		.x-box-inner {
+//			background-color: #ececee !important;
+//		}
+//	}
+//
+//	background-color: white;
+//
+//	.x-menu-item-text {
+//		color: $JLR-base-gray;
+//	}
+//}
+//
+//.export-menu-button-JLR.x-menu-item-active {
+//	background-color: $button-bg-color-JLR;
+//	color: $JLR-base-gray;
+//
+//	.x-menu-item-text {
+//		color: white;
+//	}
+//}
+
+.icon-buttonEmail::after {
+	//font-size: $fa-font-size;
+	color: #000000;
+	font: normal normal normal 16px/1 'Font Awesome 5 Pro';
+	//content: "\f0b0";
+	content: "\f0e0";
+	display: inline-block;
+	left: -1px;
+	top: -2px;
+	position: absolute;
+}
+
+.icon-buttonEmail::before {
+	//font-size: $fa-font-size;
+	color: #000000;
+	font: normal normal normal 14px/1 'Font Awesome 5 Pro';
+	//content: "\f00d";
+	content: "\f061";
+	display: inline-block;
+	left: 8px;
+	top: 4px;
+	position: absolute;
+}
+
+.icon-emailHistory::after {
+	//font-size: $fa-font-size;
+	color: #000000;
+	font: normal normal normal 16px/1 'Font Awesome 5 Pro';
+	//content: "\f0b0";
+	content: "\f0e0";
+	display: inline-block;
+	left: -1px;
+	top: -2px;
+	position: absolute;
+}
+
+.icon-emailHistory::before {
+	//font-size: $fa-font-size;
+	color: #000000;
+	font: normal normal normal 14px/1 'Font Awesome 5 Pro';
+	//content: "\f00d";
+	content: "\f05a";
+	display: inline-block;
+	left: 8px;
+	top: 4px;
+	position: absolute;
+}
+
+// SEAT ---------------------------------------------------------------------
+
+.x-btn-wrap-main-menu-button-small.x-btn-arrow-right:after {
+	width: 10px;
+	content: '\f107';
+	font: 16px/1 'Font Awesome 5 Pro Solid';
+	//color: #97948e;
+	color: #666;
+}
+
+.x-btn-default-small, .x-btn-default-toolbar-small, .x-btn-plain-toolbar-small {
+	padding: 8px;
+}
+
+.x-btn-default-small {
+	border-color: $btn-toolbar-bg-color;
+}
+
+.x-btn-icon-el-default-small {
+	color: $btn-color;
+}
+
+.x-btn-inner-default-small {
+	color: $btn-color;
+}
+
+.x-toolbar.x-toolbar-main-navigation-toolbar .x-btn .x-btn-inner.x-btn-inner-main-menu-button-small:hover{
+	text-decoration: underline;
+	text-decoration-color: $dashboard-header-bg-color;
+	text-decoration-width: 2px;
+}
+
+.x-btn.x-btn-disabled.x-btn-seatTopControlToolbarButton-small .x-btn-inner-seatTopControlToolbarButton-small {
+	color: #666;
+}
+
+//.x-btn-inner-seatTopControlToolbarButton-small {
+//	font: 100 13px/16px seatBcn-Regular, arial, tahoma, helvetica, sans-serif;
+//	color: #666;
+//	padding: 0 5px;
+//	max-width: 100%;
+//}
+
+
+a {
+	color: $link-color;
+}
+
+.x-splitter-vertical {
+	width: 16px !important;
+}
+

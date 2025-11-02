@@ -1,0 +1,92 @@
+<head>
+    <meta http-equiv='Content-Type' content='text/html; charset=UTF-8'/>
+
+    <style>
+
+        @page {
+            size: A4;
+            margin: 50px 50px 140px;
+            @bottom-center {
+                font-family: Helvetica, serif;
+                content: element(footer);
+            }
+        }
+
+        .footer {
+            position: running(footer);
+            text-align: center;
+        }
+
+        .pagenumber:before {
+            content: counter(page);
+        }
+
+        body {
+            font-family: Helvetica, serif;
+            font-size: 11px;
+            box-sizing: content-box;
+        }
+
+        span.left{
+            display: block;
+            float:left;
+            clear: both;
+        }
+
+        span.right{
+            display: block;
+            float:right;
+            clear: both;
+        }
+
+        .tiny {
+            font-size: 9px;
+        }
+
+        .large {
+            font-size: 13px;
+        }
+
+        .line {
+            width: 100%;
+            margin-top: 5px;
+            margin-left: auto;
+            margin-right: auto;
+            border-top: 1px dashed rgb(160, 160, 160);
+        }
+
+        a {
+            color: blue;
+            text-decoration: underline;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        tr.dataRow {
+            page-break-inside: avoid;
+        }
+
+        td {
+            /*width: 100%;*/
+            border-top: 1px solid rgb(190, 190, 190);
+            border-bottom: 1px solid rgb(190, 190, 190);
+            vertical-align:top;
+        }
+
+        td.category {
+            width: 25%;
+            font-weight: bold;
+            background-color: rgb(236, 236, 236);
+            border-left: 1px solid rgb(190, 190, 190);
+            padding-left: 3px;
+        }
+
+        td.text {
+            border-right: 1px solid rgb(190, 190, 190);
+        }
+
+    </style>
+</head>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xmlns:context="http://www.springframework.org/schema/context"
+	   xmlns:task="http://www.springframework.org/schema/task"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+	http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+	http://www.springframework.org/schema/task http://www.springframework.org/schema/task/spring-task.xsd">
+
+	<!-- DEFAULT CONFIGS -->
+
+	<import
+		resource="classpath:/com/bcpraha/common/spring/common/default-global-config.xml"/>
+	<import
+		resource="classpath:/com/bcpraha/common/spring/common/default-application-config.xml"/>
+	<import resource="classpath:/com/bcpraha/prj/sdbp/dal/database-config.xml" />
+
+	<context:component-scan base-package="com.bcpraha.prj.sdbp.bl.common"/>
+	<context:component-scan base-package="com.bcpraha.prj.sdbp.bl.core"/>
+
+	<!-- Session object -->
+
+	<bean
+		class="${seatSsoService.class:com.bcpraha.prj.sdbp.bl.core.extsys.sso.BCcSeatdebpSsoDefaultService}">
+		<property name="userDatabaseFileName" value="${seatSsoService.userDatabaseFileName:}"/>
+	</bean>
+
+	<bean id="applicationLinkConfiguration"
+		  class="com.bcpraha.prj.sdbp.bl.core.system.BCcApplicationLinkConfiguration">
+		<property name="loginUrl" value="${applicationLink.loginUrl}"/>
+		<property name="bp1Url" value="${applicationLink.bp1Url}"/>
+	</bean>
+
+	<bean id="applicationConfigurationProvider"
+		  class="com.bcpraha.prj.sdbp.bl.core.system.BCcApplicationConfigurationProvider">
+		<property name="defaultMandant" value="${application.defaultMandant}"/>
+		<property name="defaultLocale" value="${application.defaultLocale}"/>
+		<property name="developMode" value="${application.developMode}"/>
+		<property name="logFileDirectory" value="${application.logFileDirectory}"/>
+	</bean>
+
+	<bean id="virusScannerProvider" class="com.bcpraha.prj.sdbp.bl.core.resource.BCcDummyVirusScannerProvider"/>
+
+
+	<!-- cache -->
+
+	<bean id="globalStateCache"
+		  class="com.bcpraha.common.util.cache.state.BCcGlobalStateCache"/>
+	<bean id="processCache"
+		  class="com.bcpraha.common.util.cache.process.BCcProcessCache">
+		<property name="globalStateCache" ref="globalStateCache"/>
+	</bean>
+
+	<!-- support for scheduled/asynchronous processes -->
+
+	<task:scheduler id="myScheduler" pool-size="10"/>
+
+	<bean id="myExecutor" class="org.springframework.core.task.SimpleAsyncTaskExecutor">
+		<property name="concurrencyLimit" value="100"/>
+	</bean>
+
+	<task:annotation-driven executor="myExecutor"
+							scheduler="myScheduler"/>
+
+	<!-- support for export -->
+
+	<bean id="xlsExportService"
+		  class="com.bcpraha.prj.sdbp.bl.core.common.export.BCcSeatdebpSxssfDataExportService">
+	</bean>
+
+	<!-- Bean validation -->
+	<bean
+		class="org.springframework.validation.beanvalidation.MethodValidationPostProcessor"/>
+
+
+
+</beans>

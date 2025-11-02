@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<!-- INITIALIZE MAIL SERVICE -->
+
+	<bean class="com.bcpraha.common.util.mail.BCcMailService"/>
+
+	<!-- INITIALIZE SPECIFIC MAIL SERVICE CONFIGURATIONS -->
+
+	<bean id="primaryMailServerConfiguration"
+		  class="com.bcpraha.common.common.mail.BCcgdEmailServerConfigurationITO">
+		<property name="enabled" value="${email.primaryServer.enabled}"/>
+		<property name="smtp" value="${email.primaryServer.smtp}"/>
+		<property name="port" value="${email.primaryServer.port}"/>
+		<property name="auth" value="${email.primaryServer.auth}"/>
+		<property name="username" value="${email.primaryServer.username}"/>
+		<property name="password" value="${email.primaryServer.password}"/>
+	</bean>
+
+	<bean id="secondaryMailServerConfiguration"
+		  class="com.bcpraha.common.common.mail.BCcgdEmailServerConfigurationITO">
+		<property name="enabled" value="${email.secondaryServer.enabled}"/>
+		<property name="smtp" value="${email.secondaryServer.smtp}"/>
+		<property name="port" value="${email.secondaryServer.port}"/>
+		<property name="auth" value="${email.secondaryServer.auth}"/>
+		<property name="username" value="${email.secondaryServer.username}"/>
+		<property name="password" value="${email.secondaryServer.password}"/>
+	</bean>
+
+	<bean id="abstractEmailConfigurationTemplate"
+		  class="com.bcpraha.common.common.mail.BCcgdEmailConfigurationTemplateITO"
+		  abstract="true">
+		<property name="emailServerConfigurationList">
+			<list value-type="com.bcpraha.common.common.mail.BCiEmailServerConfigurationITO">
+				<ref bean="primaryMailServerConfiguration"/>
+				<ref bean="secondaryMailServerConfiguration"/>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="extsysNotificationEmailConfigurationTemplate"
+		  class="com.bcpraha.prj.sdbp.bl.common.to.extsys.BCcgdExternalSystemNotificationEmailConfigurationTemplateITO"
+		  parent="abstractEmailConfigurationTemplate">
+		<property name="enabled" value="${email.extsysNotification.enabled}"/>
+		<property name="contentType" value="${email.extsysNotification.contentType}"/>
+		<property name="fromField" value="${email.extsysNotification.from}"/>
+		<property name="toField" value="${email.extsysNotification.to}"/>
+		<property name="ccField" value="${email.extsysNotification.cc}"/>
+		<property name="bccField" value="${email.extsysNotification.bcc}"/>
+		<property name="subject" value="${email.extsysNotification.subject}"/>
+		<property name="subjectPostfix" value="${email.extsysNotification.subjectPostfix}"/>
+		<property name="body" value="${email.extsysNotification.body}"/>
+	</bean>
+
+
+</beans>

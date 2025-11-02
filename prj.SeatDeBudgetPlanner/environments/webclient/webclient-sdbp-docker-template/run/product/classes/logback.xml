@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- For assistance related to logback-translator or configuration -->
+<!-- files in general, please contact the logback user mailing list -->
+<!-- at http://www.qos.ch/mailman/listinfo/logback-user -->
+<!-- -->
+<!-- For professional support please see -->
+<!-- http://www.qos.ch/shop/products/professionalSupport -->
+<!-- -->
+<configuration>
+	<variable resource="system.default.properties"/>
+
+	<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<!-- See Logging_Spezifikation.docx describing the exact log entry structure. Here are a few technical details:
+	 UUID prefix BC-DEV- means DEVelopment log. ... Unique log IDs have prefix to be able to distinguish what log they come from.
+	 log_uuid ... MDC variable system.httpSessionId that is stored to MDC by BCcLogginFilterAddingGUID
+	 %-5p means the priority of the logging event should be left justified to a width of five characters
+	 %c{1} ... logger - see https://logging.apache.org/log4j/2.x/manual/layouts.html
+	 %mdc{httpSessionId} ... http session id stored in MDC -->
+			<pattern>[%d{yyyy-MM-dd HH:mm:ss.SSS, CET}] [vkfb2a-%X{log_uuid}] [%-5p] [%c{1}] [%thread] [%mdc{httpSessionId}] %replace(%msg){'\n','&#xd;'} %replace(%exception){'\n','&#xd;'} %nopexception %n
+			</pattern>
+		</encoder>
+	</appender>
+
+	<appender name="LOGFILE"
+			  class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<!--See http://logback.qos.ch/manual/appenders.html#RollingFileAppender -->
+		<!--and http://logback.qos.ch/manual/appenders.html#TimeBasedRollingPolicy -->
+		<!--for further documentation -->
+		<File>${catalina.base}/logs/vkfb2a.log</File>
+		<filter class="com.bcpraha.prj.sdbp.pl.common.logging.BCcLoggingFilterAddingGUID"/>
+
+		<encoder>
+			<Encoding>UTF-8</Encoding>
+			<!-- See Logging_Spezifikation.docx describing the exact log entry structure. Here are a few technical details:
+			     UUID prefix BC-DEV- means DEVelopment log. ... Unique log IDs have prefix to be able to distinguish what log they come from.
+			     log_uuid ... MDC variable system.httpSessionId that is stored to MDC by BCcLogginFilterAddingGUID
+			     %-5p means the priority of the logging event should be left justified to a width of five characters
+                 %c{1} ... logger - see https://logging.apache.org/log4j/2.x/manual/layouts.html
+                 %mdc{httpSessionId} ... http session id stored in MDC -->
+			<pattern>[^EVENT^] [%d{yyyy-MM-dd HH:mm:ss.SSS, CET}] [vkfb2a-%X{log_uuid}] [%-5p] [%c{1}] [%thread] [%mdc{httpSessionId}] %msg
+				%xException [^/EVENT^]%n
+			</pattern>
+		</encoder>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- delete all archived logs older than 30 days -->
+			<maxHistory>10</maxHistory>
+			<!-- daily rollover -->
+			<fileNamePattern>${catalina.base}/logs/vkfb2a_%d{yyyy-MM-dd}.log.gz</fileNamePattern>
+		</rollingPolicy>
+	</appender>
+
+	<appender name="PERFORMANCEMONITORLOGBL"
+			  class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<!--See http://logback.qos.ch/manual/appenders.html#RollingFileAppender -->
+		<!--and http://logback.qos.ch/manual/appenders.html#TimeBasedRollingPolicy -->
+		<!--for further documentation -->
+		<File>${catalina.base}/logs/vkfb2a_performanceMonitor_bl.log
+		</File>
+		<encoder>
+			<Encoding>UTF-8</Encoding>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS, CET} %-5p [%c{1}] %m%n</pattern>
+		</encoder>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- delete all archived logs older than 30 days -->
+			<maxHistory>10</maxHistory>
+			<!-- daily rollover -->
+			<fileNamePattern>${catalina.base}/logs/vkfb2a_performanceMonitor_bl_%d{yyyy-MM-dd}.log.gz
+			</fileNamePattern>
+		</rollingPolicy>
+	</appender>
+
+
+	<logger name="com.bcpraha.prj.sdbp" level="${LOG_LEVEL_com.bcpraha.prj.sdbp}"/>
+	<!-- Level of loggers in com.bcpraha.prj.sdbp.dal.common.orm package (mainly TransactionManager) -->
+	<logger name="com.bcpraha.prj.sdbp.dal" level="${LOG_LEVEL_com.bcpraha.prj.sdbp.dal}"/>
+
+	<logger name="com.bcpraha.lib.bai" level="${LOG_LEVEL_com.bcpraha.lib.bai}"/>
+	<logger name="com.bcpraha.lib.idp" level="${LOG_LEVEL_com.bcpraha.lib.idp}"/>
+	<logger name="com.bcpraha.lib.ws" level="${LOG_LEVEL_com.bcpraha.lib.ws}"/>
+	<logger name="com.bcpraha.lib.customer.vwg.bai" level="${LOG_LEVEL_com.bcpraha.lib.vwg.bai}"/>
+	<logger name="com.bcpraha.lib.customer.vwg.idp" level="${LOG_LEVEL_com.bcpraha.lib.vwg.idp}"/>
+	<logger name="com.bcpraha.lib.customer.vwg.ws" level="${LOG_LEVEL_com.bcpraha.lib.vwg.ws}"/>
+
+	<logger name="jdbc.sqltiming" level="ALL"/>
+	<logger name="jdbc.audit" level="OFF"/>
+	<logger name="jdbc.connection" level="OFF"/>
+	<logger name="jdbc.sqlonly" level="OFF"/>
+	<logger name="jdbc.resultset" level="OFF"/>
+	<logger name="net.sf.jmimemagic.MagicParser" level="OFF"/>
+
+	<logger name="PERFORMANCE_MONITOR_BL_LOGGER" level="ALL" additivity="false">
+		<appender-ref ref="PERFORMANCEMONITORLOGBL"/>
+	</logger>
+
+	<logger name="PERFORMANCE_MONITOR_PL_LOGGER" level="ALL" additivity="false">
+		<appender-ref ref="PERFORMANCEMONITORLOGPL"/>
+	</logger>
+
+	<root level="INFO">
+		<appender-ref ref="LOGFILE"/>
+		<appender-ref ref="CONSOLE"/>
+	</root>
+
+</configuration>

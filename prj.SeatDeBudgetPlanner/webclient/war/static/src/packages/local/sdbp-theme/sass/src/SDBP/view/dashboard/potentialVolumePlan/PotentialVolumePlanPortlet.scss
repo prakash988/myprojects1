@@ -1,0 +1,5 @@
+$imgResourcePath: get_resource_path('images');
+
+.sdbp-dashboard-potentialVolumePlanOverview-button {
+    background: url(get_resource_path('images') + '/view/dashboard/planningSheets.png') no-repeat center center !important;
+}

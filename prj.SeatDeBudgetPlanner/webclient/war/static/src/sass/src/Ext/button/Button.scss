@@ -1,0 +1,39 @@
+.btn-icon-sync {
+	@extend .fas;
+	@extend .fa-sync;
+}
+
+.btn-icon-history {
+	@extend .fa;
+	@extend .fa-history;
+}
+
+.btn-icon-arrow-up {
+	@extend .fa;
+	@extend .fa-arrow-up;
+}
+
+.btn-icon-arrow-down {
+	@extend .fa;
+	@extend .fa-arrow-down;
+}
+
+.btn-icon-check-circle {
+	@extend .fa;
+	@extend .fa-check-circle;
+}
+
+.btn-icon-info-circle {
+	@extend .fas;
+	@extend .fa-info-circle;
+}
+
+.btn-icon-publish {
+	@extend .fa;
+	@extend .fa-file-alt;
+}
+
+.btn-icon-freeze {
+	@extend .fa;
+	@extend .fa-snowflake;
+}

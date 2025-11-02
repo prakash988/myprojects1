@@ -1,0 +1,406 @@
+/*
+  Insert new user roles
+
+  (c) 2020 Baader Computer, Roman Kunovsky
+*/
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  8,
+  'P2073R400',
+  'VKF_LTG'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  9,
+  'P2073R401',
+  'VKF'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  10,
+  'P2073R410',
+  'PRAEMIEN_LTG'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  11,
+  'P2073R411',
+  'PRAEMIEN'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  12,
+  'P2073R420',
+  'FINANZ_LTG'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  13,
+  'P2073R421',
+  'FINANZ'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  14,
+  'P2073R430',
+  'VERTRIEB_LTG'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  15,
+  'P2073R431',
+  'VERTRIEB_HANDEL'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  16,
+  'P2073R432',
+  'VERTRIEB_HANDEL_LTG'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  17,
+  'P2073R440',
+  'GK_LTG'
+);
+
+insert into LSY_USER_ROLE_DEF (
+  USER_ROLE_DEF_ID,
+  USER_ROLE_CODE,
+  USER_ROLE_NAME
+)
+values (
+  18,
+  'P2073R441',
+  'GK'
+);
+
+
+
+insert into LPA_PA_PARAMETER (
+  PROMOTE_ACTION_PARAMETER_ID,
+  PROMOTE_ACTION_TYPE_GROUP_ID,
+  PROMOTE_ACTION_TYPE_ID,
+  PROMOTE_ACTION_SECTION_TYPE
+)
+values (
+  1,
+  null,
+  null,
+  'B'
+);
+
+insert into LPA_PAP_APPROVAL_USER_ROLE (
+  PAP_APPROVAL_USER_ROLE_ID,
+  PROMOTE_ACTION_PARAMETER_ID,
+  USER_ROLE_DEF_ID,
+  SORT_ORDER
+)
+values (
+  101,
+  1,
+  8,
+  1
+);
+
+insert into LPA_PAP_APPROVAL_USER_ROLE (
+  PAP_APPROVAL_USER_ROLE_ID,
+  PROMOTE_ACTION_PARAMETER_ID,
+  USER_ROLE_DEF_ID,
+  SORT_ORDER
+)
+values (
+  102,
+  1,
+  9,
+  2
+);
+
+insert into LPA_PAP_APPROVAL_USER_ROLE (
+  PAP_APPROVAL_USER_ROLE_ID,
+  PROMOTE_ACTION_PARAMETER_ID,
+  USER_ROLE_DEF_ID,
+  SORT_ORDER
+)
+values (
+  103,
+  1,
+  12,
+  3
+);
+
+insert into LPA_PAP_APPROVAL_USER_ROLE (
+  PAP_APPROVAL_USER_ROLE_ID,
+  PROMOTE_ACTION_PARAMETER_ID,
+  USER_ROLE_DEF_ID,
+  SORT_ORDER
+)
+values (
+  104,
+  1,
+  13,
+  4
+);
+
+insert into LPA_PAP_APPROVAL_USER_ROLE (
+  PAP_APPROVAL_USER_ROLE_ID,
+  PROMOTE_ACTION_PARAMETER_ID,
+  USER_ROLE_DEF_ID,
+  SORT_ORDER
+)
+values (
+  105,
+  1,
+  14,
+  5
+);
+
+insert into LPA_PAP_APPROVAL_USER_ROLE (
+  PAP_APPROVAL_USER_ROLE_ID,
+  PROMOTE_ACTION_PARAMETER_ID,
+  USER_ROLE_DEF_ID,
+  SORT_ORDER
+)
+values (
+  106,
+  1,
+  16,
+  6
+);
+
+insert into LPA_PAP_APPROVAL_USER_ROLE (
+  PAP_APPROVAL_USER_ROLE_ID,
+  PROMOTE_ACTION_PARAMETER_ID,
+  USER_ROLE_DEF_ID,
+  SORT_ORDER
+)
+values (
+  107,
+  1,
+  17,
+  7
+);
+
+insert into LPA_PAP_APPROVAL_USER_ROLE (
+  PAP_APPROVAL_USER_ROLE_ID,
+  PROMOTE_ACTION_PARAMETER_ID,
+  USER_ROLE_DEF_ID,
+  SORT_ORDER
+)
+values (
+  108,
+  1,
+  18,
+  8
+);
+
+
+
+insert into LPA_PA_PARAMETER (
+  PROMOTE_ACTION_PARAMETER_ID,
+  PROMOTE_ACTION_TYPE_GROUP_ID,
+  PROMOTE_ACTION_TYPE_ID,
+  PROMOTE_ACTION_SECTION_TYPE
+)
+values (
+  2,
+  null,
+  null,
+  'T'
+);
+
+insert into LPA_PAP_APPROVAL_USER_ROLE (
+  PAP_APPROVAL_USER_ROLE_ID,
+  PROMOTE_ACTION_PARAMETER_ID,
+  USER_ROLE_DEF_ID,
+  SORT_ORDER
+)
+values (
+  201,
+  2,
+  8,
+  1
+);
+
+insert into LPA_PAP_APPROVAL_USER_ROLE (
+  PAP_APPROVAL_USER_ROLE_ID,
+  PROMOTE_ACTION_PARAMETER_ID,
+  USER_ROLE_DEF_ID,
+  SORT_ORDER
+)
+values (
+  202,
+  2,
+  9,
+  2
+);
+
+insert into LPA_PAP_APPROVAL_USER_ROLE (
+  PAP_APPROVAL_USER_ROLE_ID,
+  PROMOTE_ACTION_PARAMETER_ID,
+  USER_ROLE_DEF_ID,
+  SORT_ORDER
+)
+values (
+  203,
+  2,
+  10,
+  3
+);
+
+insert into LPA_PAP_APPROVAL_USER_ROLE (
+  PAP_APPROVAL_USER_ROLE_ID,
+  PROMOTE_ACTION_PARAMETER_ID,
+  USER_ROLE_DEF_ID,
+  SORT_ORDER
+)
+values (
+  204,
+  2,
+  11,
+  4
+);
+
+insert into LPA_PAP_APPROVAL_USER_ROLE (
+  PAP_APPROVAL_USER_ROLE_ID,
+  PROMOTE_ACTION_PARAMETER_ID,
+  USER_ROLE_DEF_ID,
+  SORT_ORDER
+)
+values (
+  205,
+  2,
+  12,
+  5
+);
+
+insert into LPA_PAP_APPROVAL_USER_ROLE (
+  PAP_APPROVAL_USER_ROLE_ID,
+  PROMOTE_ACTION_PARAMETER_ID,
+  USER_ROLE_DEF_ID,
+  SORT_ORDER
+)
+values (
+  206,
+  2,
+  13,
+  6
+);
+
+insert into LPA_PAP_APPROVAL_USER_ROLE (
+  PAP_APPROVAL_USER_ROLE_ID,
+  PROMOTE_ACTION_PARAMETER_ID,
+  USER_ROLE_DEF_ID,
+  SORT_ORDER
+)
+values (
+  207,
+  2,
+  14,
+  7
+);
+
+insert into LPA_PAP_APPROVAL_USER_ROLE (
+  PAP_APPROVAL_USER_ROLE_ID,
+  PROMOTE_ACTION_PARAMETER_ID,
+  USER_ROLE_DEF_ID,
+  SORT_ORDER
+)
+values (
+  208,
+  2,
+  15,
+  8
+);
+
+insert into LPA_PAP_APPROVAL_USER_ROLE (
+  PAP_APPROVAL_USER_ROLE_ID,
+  PROMOTE_ACTION_PARAMETER_ID,
+  USER_ROLE_DEF_ID,
+  SORT_ORDER
+)
+values (
+  209,
+  2,
+  16,
+  9
+);
+
+insert into LPA_PAP_APPROVAL_USER_ROLE (
+  PAP_APPROVAL_USER_ROLE_ID,
+  PROMOTE_ACTION_PARAMETER_ID,
+  USER_ROLE_DEF_ID,
+  SORT_ORDER
+)
+values (
+  210,
+  2,
+  17,
+  10
+);
+
+insert into LPA_PAP_APPROVAL_USER_ROLE (
+  PAP_APPROVAL_USER_ROLE_ID,
+  PROMOTE_ACTION_PARAMETER_ID,
+  USER_ROLE_DEF_ID,
+  SORT_ORDER
+)
+values (
+  211,
+  2,
+  18,
+  11
+);
+
+
+commit;

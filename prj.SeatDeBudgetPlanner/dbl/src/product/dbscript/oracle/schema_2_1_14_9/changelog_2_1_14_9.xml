@@ -1,0 +1,49 @@
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_8_BldTo_14_9__A_CheckCurrentSchemaVersion.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_8_BldTo_14_9__A_CheckCurrentSchemaVersion.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_8_BldTo_14_9__B_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_8_BldTo_14_9__B_AlterObjects.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_8_BldTo_14_9__C_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_8_BldTo_14_9__C_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_8_BldTo_14_9__Z_CurrentVersion.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_8_BldTo_14_9__Z_CurrentVersion.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_14_8_BldTo_14_9__01_UpdateCustomerCategoryStructure.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_14_8_BldTo_14_9__01_UpdateCustomerCategoryStructure.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_14_8_BldTo_14_9__02_GenerateValueLevels.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_14_8_BldTo_14_9__02_GenerateValueLevels.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_14_8_BldTo_14_9__03_RegenerateValueContexts.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_14_8_BldTo_14_9__03_RegenerateValueContexts.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_14_8_BldTo_14_9__04_UpdateCustomerCategoryStructure.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_14_8_BldTo_14_9__04_UpdateCustomerCategoryStructure.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_14_8_BldTo_14_9__05_GenerateValueLevels.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_14_8_BldTo_14_9__05_GenerateValueLevels.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_14_8_BldTo_14_9__06_RegenerateValueContexts.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_14_8_BldTo_14_9__06_RegenerateValueContexts.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_14_8_BldTo_14_9__07_UpdateModelSet2023.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_14_8_BldTo_14_9__07_UpdateModelSet2023.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_14_8_BldTo_14_9__08_GenerateValueLevels.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_14_8_BldTo_14_9__08_GenerateValueLevels.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_14_8_BldTo_14_9__09_RegenerateValueContexts.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_14_8_BldTo_14_9__09_RegenerateValueContexts.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+
+</databaseChangeLog>

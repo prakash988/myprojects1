@@ -1,0 +1,45 @@
+//$seat-main-toolbar-bgcolor: $base-color;
+$toolbar-background-color: $footer-toolbar-bg-color;
+$body-background-color: $tab-bg-color;
+
+@include extjs-toolbar-ui(
+	$ui: 'seat-main-navigation-toolbar',
+	$background-color: $main-toolbar-bg-color,
+	$separator-color: transparent,
+	$separator-horizontal-margin: 0,
+	$horizontal-spacing: 0,
+	$vertical-spacing: 0
+)
+
+@include extjs-button-small-ui(
+	$ui: 'seat-main-navigation-toolbar-button',
+	$color: #666,
+	$color-over: #3a3a3a,
+	$background-color: transparent,
+	$background-color-over: #222,
+	$background-color-focus: white,
+	$background-color-over: white,
+	$border-color: transparent,
+	$font-size: 14px,
+	$padding: 10px 16px,
+	$arrow-glyph-color: #666,
+	$border-radius: 0px //$line-height: 22px
+);
+
+//@include extjs-toolbar-ui(
+//	$ui: 'main-sub-menu-toolbar',
+//	$background-color: $tab-bar-bg-color,
+//	$separator-color: transparent,
+//	$separator-horizontal-margin: 0,
+//	$horizontal-spacing: 0,
+//	$vertical-spacing: 0
+//)
+
+//@include extjs-toolbar-ui(
+//	$ui: 'main-header-toolbar',
+//	$background-color: transparent,
+//	$separator-color: transparent,
+//	$separator-horizontal-margin: 0,
+//	$horizontal-spacing: 0,
+//	$vertical-spacing: 0
+//)

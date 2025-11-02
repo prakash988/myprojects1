@@ -1,0 +1,8 @@
+//tr.green-grid-row td {
+//	background-color: lightgreen !important;
+//}
+
+tr.green-grid-row td {
+	background-color: $cell-highlighted-selected-bg-color!important;
+	color: white;
+}

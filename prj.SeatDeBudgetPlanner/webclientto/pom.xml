@@ -1,0 +1,73 @@
+
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.sdbp</groupId>
+		<artifactId>prj.SeatDeBudgetPlanner.parentpom</artifactId>
+		<version>2.0.1-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.SeatDeBudgetPlanner.webclientto</artifactId>
+	<packaging>jarto</packaging>
+	<name>prj.SeatDeBudgetPlanner.webclientto</name>
+	<url>${sdbpSiteProjectUrl}</url>
+
+	<description>SEAT Budget Planner: PL TO library</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.SeatDeBudgetPlanner.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.SeatDeBudgetPlanner.git</url>
+	  <tag>HEAD</tag>
+  </scm>
+
+	<build>
+		<extensions>
+			<extension>
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.transferobject-packaging-plugin</artifactId>
+				<version>${bctool-transferobject-packaging-plugin-version}</version>
+			</extension>
+		</extensions>
+		<plugins>
+			<plugin>
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.transferobjectmetadata-plugin</artifactId>
+				<version>${bctool-to-metadata-plugin-version}</version>
+				<executions>
+					<execution>
+						<id>generate-sdbp-webclient-tometadata</id>
+						<goals>
+							<goal>generate-java-to-metadata</goal>
+						</goals>
+						<phase>process-resources</phase>
+						<configuration>
+							<destinationPackage>com.bcpraha.prj.sdbp.pl.to.common.metadata</destinationPackage>
+							<packageToScan>com.bcpraha.prj.sdbp.pl.to</packageToScan>
+							<annotationDriven>true</annotationDriven>
+							<generatePackage>true</generatePackage>
+							<ignorePackagePrefixes>
+								<ignorePackagePrefix>com.bcpraha.prj.sdbp.pl.to</ignorePackagePrefix>
+							</ignorePackagePrefixes>
+						</configuration>
+					</execution>
+				</executions>
+				<configuration>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+	<dependencies>
+
+		<!-- Project modules: Compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.prj.sdbp</groupId>
+			<artifactId>prj.SeatDeBudgetPlanner.blfacadeto</artifactId>
+			<version>2.0.1-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+	</dependencies>
+</project>

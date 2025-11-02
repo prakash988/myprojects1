@@ -1,0 +1,28 @@
+.icon-filter {
+	@extend .fa;
+	@extend .fa-filter;
+}
+
+.valid-period-warning {
+	background-image: url(get_resource_path('images') + '/view/planning/monetary/budget/analysis/validPeriodWarning.png');
+	background-repeat: no-repeat;
+	background-size: contain;
+	float: right;
+	height: 21px;
+	width: 26px;
+}
+
+.group-a-main {
+	text-align:center;
+	background-color: $budgetAnalysisDetail-group-a-main-bg;
+}
+.group-a-supporting{
+	background-color: $budgetAnalysisDetail-group-a-supp-bg;
+}
+.group-b-main{
+	text-align:center;
+	background-color: $budgetAnalysisDetail-group-b-main-bg;
+}
+.group-b-supporting{
+	background-color: $budgetAnalysisDetail-group-b-supp-bg;
+}

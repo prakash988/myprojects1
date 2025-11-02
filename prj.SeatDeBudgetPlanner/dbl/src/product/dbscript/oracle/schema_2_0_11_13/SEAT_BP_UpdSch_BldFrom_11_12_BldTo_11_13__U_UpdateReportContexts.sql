@@ -1,0 +1,105 @@
+/*
+  Updates of the reports for the latest customer category structure
+
+  (c) 2021 Baader Computer, Roman Kunovsky
+*/
+
+
+/* Adopt the previous structure */
+insert into LRP_REPORT_CC_CONTEXT (
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  COLOR
+)
+select 
+  REPORT_CC_CONTEXT_ID + 1000,
+  REPORT_ID,
+  13000,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  COLOR
+from LRP_REPORT_CC_CONTEXT
+where CC_STRUCTURE_ID = 12000;
+
+update LRP_REPORT_CC_CONTEXT
+set CUSTOMER_CATEGORY_ID = 115
+where CC_STRUCTURE_ID = 13000 and CUSTOMER_CATEGORY_ID = 3;
+
+update LRP_REPORT_CC_CONTEXT
+set CUSTOMER_CATEGORY_ID = 99
+where CC_STRUCTURE_ID = 13000 and CUSTOMER_CATEGORY_ID = 59;
+
+insert into LRP_REPORT_CC_CONTEXT (
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  COLOR
+)
+values (
+  7110,
+  1,
+  13000,
+  100,
+  1,
+  null
+);
+
+insert into LRP_REPORT_CC_CONTEXT (
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  COLOR
+)
+values (
+  7210,
+  2,
+  13000,
+  100,
+  1,
+  null
+);
+
+
+insert into LRP_REPORT_CC_CONTEXT (
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  COLOR
+)
+values (
+  7111,
+  1,
+  13000,
+  101,
+  1,
+  null
+);
+
+insert into LRP_REPORT_CC_CONTEXT (
+  REPORT_CC_CONTEXT_ID,
+  REPORT_ID,
+  CC_STRUCTURE_ID,
+  CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  COLOR
+)
+values (
+  7211,
+  2,
+  13000,
+  101,
+  1,
+  null
+);
+
+commit;
+

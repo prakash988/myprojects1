@@ -1,0 +1,12 @@
+.x-dashboard-panel {
+    border: none;
+    margin-top: 12px;
+
+
+}
+
+.x-dashboard-panel .x-panel-header {
+    background-color: transparent;
+    color: #97948e;
+    border-bottom: 1px solid #97948e;
+}

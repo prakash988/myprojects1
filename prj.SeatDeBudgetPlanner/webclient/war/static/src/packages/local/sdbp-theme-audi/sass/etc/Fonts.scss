@@ -1,0 +1,31 @@
+$fontsResourcePath: get_resource_path('fonts');
+
+@font-face {
+	font-family: 'AudiType-Italic';
+	src:url($fontsResourcePath + '/AudiType-Italic_4.03.woff') format('woff'),
+	url($fontsResourcePath + '/AudiType-Italic_4.03.woff2') format('woff2'),
+}
+
+@font-face {
+	font-family: 'AudiType-BoldItalic';
+	src:url($fontsResourcePath + '/AudiType-BoldItalic_4.03.woff') format('woff'),
+		url($fontsResourcePath + '/AudiType-BoldItalic_4.03.woff2') format('woff2'),
+}
+
+@font-face {
+	font-family: 'AudiType-Bold';
+	src:url($fontsResourcePath + '/AudiType-Bold_4.03.woff') format('woff'),
+		url($fontsResourcePath + '/AudiType-Bold_4.03.woff2') format('woff2'),
+}
+
+@font-face {
+	font-family: 'AudiType-Normal';
+	src: url($fontsResourcePath + '/AudiType-Normal_4.03.woff') format('woff'),
+	url($fontsResourcePath + '/AudiType-Normal_4.03.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'AudiType-Variable';
+	src: url($fontsResourcePath + '/AudiTypeVF_4.033.ttf') format('truetype'),
+	url($fontsResourcePath + '/AudiTypeVF_4.033.woff2') format('woff2');
+}

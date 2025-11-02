@@ -1,0 +1,171 @@
+/*
+  Establishing of the new customer category structure IV.
+
+  (c) 2011 Baader Computer, Roman Kunovsky
+*/
+
+/* New customer category structure */
+insert into LCU_CC_STRUCTURE (CC_STRUCTURE_ID, ACTIVE, CC_STRUCTURE_NAME, CC_STRUCTURE_CODE) values (4000, 0, 'IV.', 'STRUCTURE_4');
+
+/* New customer categories  */
+insert into LCU_CUSTOMER_CATEGORY (CUSTOMER_CATEGORY_ID, CUSTOMER_CATEGORY_NAME, CUSTOMER_CATEGORY_CODE) values (65, 'Einzelkunden', 'CC1200');
+
+
+/* Adopt the previous structure */
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+select 4000, 
+  4000 + CUSTOMER_CATEGORY_ID, 
+  CUSTOMER_CATEGORY_ID, 
+  PARENT_CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+from LCU_CC_STRUCTURE_ITEM
+where CC_STRUCTURE_ID = 3000;
+
+
+/* Changes in the new customer category structure */
+
+update LCU_CC_STRUCTURE_ITEM
+set CUSTOMER_CATEGORY_NAME = 'Privatkunden'
+where CC_STRUCTURE_ID = 4000 and CUSTOMER_CATEGORY_ID = 2;
+
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+values (
+  4000, 
+  4065, 
+  65, 
+  1,
+  1,
+  15,
+  null,
+  null
+);
+
+update LCU_CC_STRUCTURE_ITEM
+set PARENT_CUSTOMER_CATEGORY_ID = 65
+where CC_STRUCTURE_ID = 4000 and CUSTOMER_CATEGORY_ID in (2, 64, 21, 15, 19, 53);
+
+update LCU_CC_STRUCTURE_ITEM
+set PARENT_CUSTOMER_CATEGORY_ID = null
+where CC_STRUCTURE_ID = 4000 and CUSTOMER_CATEGORY_ID = 51;
+
+delete from LCU_CC_STRUCTURE_ITEM
+where CC_STRUCTURE_ID = 4000 and CUSTOMER_CATEGORY_ID = 5;
+
+update LCU_CC_STRUCTURE_ITEM
+set CUSTOMER_CATEGORY_NAME = 'Einzelkunden/VFW/Testwagen'
+where CC_STRUCTURE_ID = 4000 and CUSTOMER_CATEGORY_ID = 1;
+
+
+/* Customer category group */
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  40021,
+  10021,
+  4000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM (
+  CC_GROUP_ITEM_ID,
+  CC_GROUP_ID,
+  CUSTOMER_CATEGORY_ID
+)
+values (
+  10024,
+  1002,
+  51
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  10024,
+  10024,
+  1000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  20024,
+  10024,
+  2000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  30024,
+  10024,
+  3000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  40023,
+  10023,
+  4000,
+  0
+);
+
+
+
+/* Changing active structure within the system */
+update LCU_CC_STRUCTURE 
+set ACTIVE = 0 
+where CC_STRUCTURE_ID <> 4000;
+
+update LCU_CC_STRUCTURE 
+set ACTIVE = 1 
+where CC_STRUCTURE_ID = 4000;
+
+
+commit;
+

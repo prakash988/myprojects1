@@ -1,0 +1,91 @@
+/*
+  Inserts of the test data
+
+  (c) 2020 Baader Computer, Roman Kunovsky
+*/
+
+insert into DPA_EXT_INCENTIVE_ACTION (
+  EXTERNAL_INCENTIVE_ACTION_ID,
+  PROMOTE_ACTION_ID,
+  YEAR,
+  ACTION_CODE,
+  ACTION_NAME,
+  VALID_SINCE,
+  VALID_UNTIL,
+  ACTION_STATE,
+  ACCOUNT_NAME,
+  BUDGET_NAME,
+  NEW_APPLICATION_COUNT,
+  NEW_APPLICATION_AMOUNT,
+  EXPORTED_APPLICATION_COUNT,
+  EXPORTED_APPLICATION_AMOUNT,
+  BOOKED_APPLICATION_COUNT,
+  BOOKED_APPLICATION_AMOUNT,
+  DECLINED_APPLICATION_COUNT,
+  DECLINED_APPLICATION_AMOUNT
+)
+values (
+  11,
+  1,
+  2019,
+  '2019TestAction01',
+  'Test action 01',
+  to_date('2019-01-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2019-12-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  'B',
+  'Internal',
+  'SEAT',
+  10,
+  5680.7,
+  15,
+  12650.9,
+  5,
+  4300,
+  0,
+  0
+);
+
+
+insert into DPA_EXT_INCENTIVE_ACTION (
+  EXTERNAL_INCENTIVE_ACTION_ID,
+  PROMOTE_ACTION_ID,
+  YEAR,
+  ACTION_CODE,
+  ACTION_NAME,
+  VALID_SINCE,
+  VALID_UNTIL,
+  ACTION_STATE,
+  ACCOUNT_NAME,
+  BUDGET_NAME,
+  NEW_APPLICATION_COUNT,
+  NEW_APPLICATION_AMOUNT,
+  EXPORTED_APPLICATION_COUNT,
+  EXPORTED_APPLICATION_AMOUNT,
+  BOOKED_APPLICATION_COUNT,
+  BOOKED_APPLICATION_AMOUNT,
+  DECLINED_APPLICATION_COUNT,
+  DECLINED_APPLICATION_AMOUNT
+)
+values (
+  12,
+  1,
+  2019,
+  '2019TestAction02',
+  'Test action 02',
+  to_date('2019-10-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2019-12-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  'B',
+  'SEAT',
+  'SEAT Intern',
+  8,
+  10000,
+  20,
+  21000,
+  0,
+  0,
+  1,
+  500
+);
+
+
+commit;

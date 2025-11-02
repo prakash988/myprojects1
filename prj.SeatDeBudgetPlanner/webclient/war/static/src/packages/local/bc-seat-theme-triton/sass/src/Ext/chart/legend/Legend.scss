@@ -1,0 +1,13 @@
+
+
+// It prevents rendering of vertical line (border-right) between legend-buttons
+.#{$prefix}legend-horizontal {
+
+	.#{$prefix}legend-item {
+		border-right: 0px !important;
+
+		&:last-child {
+			border-right: $chart-legend-item-border !important;
+		}
+	}
+}

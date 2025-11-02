@@ -1,0 +1,11 @@
+$imgResourcePath: get_resource_path('images');
+
+.checkbox-dash .x-tree-checkbox {
+	//background-image: url($imgResourcePath + '/form/checkbox-dash.png');
+	&:before {
+		@extend .far;
+		@extend .fa-minus-square;
+	}
+	height: 13px;
+	width: 13px;
+}

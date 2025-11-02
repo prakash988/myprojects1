@@ -1,0 +1,168 @@
+/*
+  Establishing of the new customer category structure VIII.
+
+  (c) 2016 Baader Computer, Roman Kunovsky
+*/
+
+/* New customer category structure */
+insert into LCU_CC_STRUCTURE (CC_STRUCTURE_ID, ACTIVE, CC_STRUCTURE_NAME, CC_STRUCTURE_CODE) values (8000, 0, 'VIII.', 'STRUCTURE_8');
+
+/* Adopt the previous structure */
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+select 8000, 
+  8000 + CUSTOMER_CATEGORY_ID, 
+  CUSTOMER_CATEGORY_ID, 
+  PARENT_CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+from LCU_CC_STRUCTURE_ITEM
+where CC_STRUCTURE_ID = 7000;
+
+
+/* Changes in the new customer category structure */
+
+
+update LCU_CC_STRUCTURE_ITEM
+set CUSTOMER_CATEGORY_NAME = 'Taktische Zulassungen'
+where CC_STRUCTURE_ID = 8000 and CUSTOMER_CATEGORY_ID in (58, 60);
+
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+values (
+  8000, 
+  8014, 
+  14, 
+  11,
+  1,
+  223,
+  'Diplomat',
+  'GKDIPLOM'
+);
+
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+values (
+  8000, 
+  8017, 
+  17, 
+  11,
+  1,
+  226,
+  'Rettungsdienste',
+  'GKRETTUN'
+);
+
+
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+values (
+  8000, 
+  8063, 
+  63, 
+  71,
+  1,
+  404,
+  'Interne',
+  null
+);
+
+update LCU_CC_STRUCTURE_ITEM
+set PARENT_CUSTOMER_CATEGORY_ID = 63, CUSTOMER_CATEGORY_NAME = 'Intern SEAT Deutschland'
+where CC_STRUCTURE_ID = 8000 and CUSTOMER_CATEGORY_ID = 49;
+
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+values (
+  8000, 
+  8018, 
+  18, 
+  63,
+  1,
+  407,
+  'Intern Mitarbeiterleasing Handel',
+  'INTMLHDL'
+);
+
+
+/* Adopt the previous structure for customer category group items */
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+select 
+  CC_GROUP_ITEM_CONTEXT_ID + 10000, 
+  CC_GROUP_ITEM_ID, 
+  8000,
+  ACTIVE
+from LCU_CC_GROUP_ITEM_CONTEXT
+where CC_STRUCTURE_ID = 7000;
+
+
+update LCU_CC_STRUCTURE_ITEM
+set SORT_ORDER = SORT_ORDER + 110
+where CC_STRUCTURE_ID = 8000 and CUSTOMER_CATEGORY_ID in (63, 49, 18);
+
+/* Changing active structure within the system */
+
+update LCU_CC_STRUCTURE 
+set ACTIVE = 0 
+where CC_STRUCTURE_ID <> 8000;
+
+update LCU_CC_STRUCTURE 
+set ACTIVE = 1 
+where CC_STRUCTURE_ID = 8000;
+
+/*
+select *
+from v_customer_category_structure
+where cc_structure_id = 8000;
+*/
+
+commit;
+

@@ -1,0 +1,71 @@
+//$panel-body-background-color: white;
+
+//.x-panel-body-default {
+//	background: #f3f3f3; //SEAT
+//	border-color: #f3f3f3;
+//	color: black;
+//	font-size: 13px;
+//	font-weight: 300;
+//	font-family: seatBcn-Medium, arial, tahoma, helvetica, sans-serif;
+//	border-width: 1px;
+//	border-style: solid;
+//}
+
+.x-panel-default {
+	border-color: #b3a097;
+	padding: 0;
+}
+
+//PDA: this style is copied from lib_Sencha_bc_theme-triton
+//TODO parametrize Bg-color
+.x-panel-bcFormPanel .bc-mark-editable-fields .x-field:not(.x-item-disabled):not(.x-form-readonly) .x-form-field.x-form-text,
+.x-panel-bcFormPanel .bc-mark-editable-fields .x-field:not(.x-item-disabled):not(.x-form-readonly) .x-form-field,
+.x-panel-bcFormPanel .bc-mark-editable-fields .x-field:not(.x-item-disabled):not(.x-form-readonly) .x-form-text {
+	background: $field-editable-bg-color;
+}
+
+
+.x-panel-header-default-framed-horizontal {
+	padding: 5px 10px;
+}
+
+.x-dashboard-panel {
+	.x-splitter-vertical {
+		width: 16px !important;
+	}
+}
+
+.x-dashboard-panel {
+	margin-top: 16px;
+	border-width: 0px;
+
+	.x-panel-header {
+		background-color: $dashboard-header-bg-color;
+		border-width: 0px 0px 1px 0px !important;
+		padding: 10px;
+	}
+
+	.x-panel-header-title-default-framed {
+		color: $dashboard-header-color;
+	}
+
+	.x-tool-tool-el {
+		color: $dashboard-header-color;
+	}
+}
+
+//.x-panel-body-default {
+//	color: #333333;
+//}
+
+//.x-panel-header.main-sub-menu-toolbar {
+//	background-color: $tab-toolbar-bg-color;
+//	.x-tab{
+//		.x-tab-active{
+//			background-color: $tab-bg-color;
+//		}
+//		.x-tab-inner{
+//			color: $color
+//		}
+//	}
+//}

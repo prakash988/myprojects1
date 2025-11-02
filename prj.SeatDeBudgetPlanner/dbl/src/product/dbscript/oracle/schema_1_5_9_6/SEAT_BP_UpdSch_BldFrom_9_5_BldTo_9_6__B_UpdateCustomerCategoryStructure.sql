@@ -1,0 +1,830 @@
+ /*
+  Update of the new customer category structure V.
+
+  (c) 2012 Baader Computer, Roman Kunovsky
+*/
+
+/* New customer categories  */
+insert into LCU_CUSTOMER_CATEGORY (CUSTOMER_CATEGORY_ID, CUSTOMER_CATEGORY_NAME, CUSTOMER_CATEGORY_CODE) values (70, 'Handel', 'CC0100');
+insert into LCU_CUSTOMER_CATEGORY (CUSTOMER_CATEGORY_ID, CUSTOMER_CATEGORY_NAME, CUSTOMER_CATEGORY_CODE) values (71, 'Direktvertrieb', 'CC0200');
+insert into LCU_CUSTOMER_CATEGORY (CUSTOMER_CATEGORY_ID, CUSTOMER_CATEGORY_NAME, CUSTOMER_CATEGORY_CODE) values (72, 'Lagerfahrzeuge', 'CC8000');
+
+/* Delete unused customer categories */
+delete from LCU_CC_STRUCTURE_ITEM
+where CC_STRUCTURE_ITEM_ID in (5001, 5063);
+
+
+/* New customer categories  */
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+values (
+  5000, 
+  5070, 
+  70, 
+  null,
+  1,
+  5,
+  null,
+  null
+);
+
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+values (
+  5000, 
+  5071, 
+  71, 
+  null,
+  1,
+  365,
+  null,
+  null
+);
+
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+values (
+  5000, 
+  5072, 
+  72, 
+  70,
+  1,
+  361,
+  null,
+  null
+);
+
+update LCU_CC_STRUCTURE_ITEM
+set ACTIVE = 1
+where CC_STRUCTURE_ITEM_ID = 5067;
+
+update LCU_CC_STRUCTURE_ITEM
+set PARENT_CUSTOMER_CATEGORY_ID = 72
+where CC_STRUCTURE_ID = 5000 and CUSTOMER_CATEGORY_ID in (69, 67); 
+
+update LCU_CC_STRUCTURE_ITEM
+set PARENT_CUSTOMER_CATEGORY_ID = 70
+where CC_STRUCTURE_ID = 5000 and CUSTOMER_CATEGORY_ID in (65, 3, 58, 51, 23, 72); 
+
+update LCU_CC_STRUCTURE_ITEM
+set PARENT_CUSTOMER_CATEGORY_ID = 71
+where CC_STRUCTURE_ID = 5000 and CUSTOMER_CATEGORY_ID in (34, 38, 49); 
+
+
+update LCU_CC_STRUCTURE_ITEM
+set SORT_ORDER = 400
+where CC_STRUCTURE_ID = 5000 and CUSTOMER_CATEGORY_ID = 37; 
+
+update LCU_CC_STRUCTURE_ITEM
+set SORT_ORDER = 420
+where CC_STRUCTURE_ID = 5000 and CUSTOMER_CATEGORY_ID = 39; 
+
+
+update LCU_CC_STRUCTURE_ITEM
+set SORT_ORDER = 362
+where CC_STRUCTURE_ID = 5000 and CUSTOMER_CATEGORY_ID = 67; 
+
+update LCU_CC_STRUCTURE_ITEM
+set SORT_ORDER = 363
+where CC_STRUCTURE_ID = 5000 and CUSTOMER_CATEGORY_ID = 69; 
+
+
+/* Definition of the alias "Einzelkunden/VFW" 1001 */
+
+insert into LCU_CC_GROUP_ITEM (
+  CC_GROUP_ITEM_ID,
+  CC_GROUP_ID,
+  CUSTOMER_CATEGORY_ID
+)
+values (
+  10013,
+  1001,
+  65 /* Einzelkunden */
+);
+
+insert into LCU_CC_GROUP_ITEM (
+  CC_GROUP_ITEM_ID,
+  CC_GROUP_ID,
+  CUSTOMER_CATEGORY_ID
+)
+values (
+  10014,
+  1001,
+  3 /* VFW */
+);
+
+insert into LCU_CC_GROUP_ITEM (
+  CC_GROUP_ITEM_ID,
+  CC_GROUP_ID,
+  CUSTOMER_CATEGORY_ID
+)
+values (
+  10015,
+  1001,
+  58 /* zus‰tzliche VFW */
+);
+
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  10013,
+  10013,
+  1000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  10014,
+  10014,
+  1000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  10015,
+  10015,
+  1000,
+  0
+);
+
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  20013,
+  10013,
+  2000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  20014,
+  10014,
+  2000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  20015,
+  10015,
+  2000,
+  0
+);
+
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  30013,
+  10013,
+  3000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  30014,
+  10014,
+  3000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  30015,
+  10015,
+  3000,
+  0
+);
+
+
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  40013,
+  10013,
+  4000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  40014,
+  10014,
+  4000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  40015,
+  10015,
+  4000,
+  0
+);
+
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  50011,
+  10011,
+  5000,
+  0
+);
+
+
+/* Definition of the alias "Groﬂabnehmer" 1002 */
+
+insert into LCU_CC_GROUP_ITEM (
+  CC_GROUP_ITEM_ID,
+  CC_GROUP_ID,
+  CUSTOMER_CATEGORY_ID
+)
+values (
+  10025,
+  1002,
+  23 /* Lizenznehmer */
+);
+
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  10025,
+  10025,
+  1000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  20025,
+  10025,
+  2000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  30025,
+  10025,
+  3000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  40025,
+  10025,
+  4000,
+  0
+);
+
+
+/* Definition of the alias "Leistungsbonus" 1004 */
+
+insert into LCU_CUSTOMER_CATEGORY (CUSTOMER_CATEGORY_ID, CUSTOMER_CATEGORY_NAME, CUSTOMER_CATEGORY_CODE) values (74, 'Leistungsbonus', 'CCC_LB2');
+
+/* Delete old one */
+delete from LCU_CC_STRUCTURE_ITEM
+where CC_STRUCTURE_ITEM_ID = 5056;
+
+/* New customer categories  */
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+values (
+  5000, 
+  5074, 
+  74, 
+  null,
+  0,
+  540,
+  null,
+  null
+);
+
+/* Activate the alias for VKH planning */
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  74001,
+  74,
+  'TRIPR',
+  1
+);
+
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  74002,
+  74,
+  'TRIB',
+  1
+);
+
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  74003,
+  74,
+  'TRIFC',
+  1
+);
+
+/* Definition of the alias items */
+
+insert into LCU_CC_ALIAS (
+  CUSTOMER_CATEGORY_ID,
+  IS_PARENT_CUSTOMER_CATEGORY
+)
+values (
+  74,
+  0
+);
+
+
+insert into LCU_CC_ALIAS_ITEM (
+  CC_ALIAS_ITEM_ID,
+  CUSTOMER_CATEGORY_ALIAS_ID,
+  CUSTOMER_CATEGORY_ID
+)
+values (
+  7401,
+  74,
+  65
+);
+
+insert into LCU_CC_ALIAS_ITEM (
+  CC_ALIAS_ITEM_ID,
+  CUSTOMER_CATEGORY_ALIAS_ID,
+  CUSTOMER_CATEGORY_ID
+)
+values (
+  7402,
+  74,
+  3
+);
+
+insert into LCU_CC_ALIAS_ITEM (
+  CC_ALIAS_ITEM_ID,
+  CUSTOMER_CATEGORY_ALIAS_ID,
+  CUSTOMER_CATEGORY_ID
+)
+values (
+  7403,
+  74,
+  58
+);
+
+insert into LCU_CC_ALIAS_ITEM (
+  CC_ALIAS_ITEM_ID,
+  CUSTOMER_CATEGORY_ALIAS_ID,
+  CUSTOMER_CATEGORY_ID
+)
+values (
+  7404,
+  74,
+  51
+);
+
+insert into LCU_CC_ALIAS_ITEM (
+  CC_ALIAS_ITEM_ID,
+  CUSTOMER_CATEGORY_ALIAS_ID,
+  CUSTOMER_CATEGORY_ID
+)
+values (
+  7405,
+  74,
+  23
+);
+
+/* Definition of the group context items */
+
+insert into LCU_CC_GROUP_ITEM (
+  CC_GROUP_ITEM_ID,
+  CC_GROUP_ID,
+  CUSTOMER_CATEGORY_ID
+)
+values (
+  10043,
+  1004,
+  74 /* Leistungsbonus alias */
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  10043,
+  10043,
+  1000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  20043,
+  10043,
+  2000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  30043,
+  10043,
+  3000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  40043,
+  10043,
+  4000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  50041,
+  10041,
+  5000,
+  0
+);
+
+
+/* Definition of the alias "Preisausgleiche" 1005 */
+
+insert into LCU_CUSTOMER_CATEGORY (CUSTOMER_CATEGORY_ID, CUSTOMER_CATEGORY_NAME, CUSTOMER_CATEGORY_CODE) values (75, 'Preisausgleiche', 'CCA_PA2');
+
+/* Delete old one */
+delete from LCU_CC_STRUCTURE_ITEM
+where CC_STRUCTURE_ITEM_ID = 5057;
+
+/* New customer categories  */
+insert into LCU_CC_STRUCTURE_ITEM (
+  CC_STRUCTURE_ID,
+  CC_STRUCTURE_ITEM_ID,
+  CUSTOMER_CATEGORY_ID,
+  PARENT_CUSTOMER_CATEGORY_ID,
+  ACTIVE,
+  SORT_ORDER,
+  CUSTOMER_CATEGORY_NAME,
+  CUSTOMER_CATEGORY_CODE
+)
+values (
+  5000, 
+  5075, 
+  75, 
+  null,
+  0,
+  550,
+  null,
+  null
+);
+
+/* Activate the alias for VKH planning */
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  75001,
+  75,
+  'TRIPR',
+  1
+);
+
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  75002,
+  75,
+  'TRIB',
+  1
+);
+
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  75003,
+  75,
+  'TRIFC',
+  1
+);
+
+
+/* Definition of the alias items */
+
+insert into LCU_CC_ALIAS (
+  CUSTOMER_CATEGORY_ID,
+  IS_PARENT_CUSTOMER_CATEGORY
+)
+values (
+  75,
+  0
+);
+
+
+insert into LCU_CC_ALIAS_ITEM (
+  CC_ALIAS_ITEM_ID,
+  CUSTOMER_CATEGORY_ALIAS_ID,
+  CUSTOMER_CATEGORY_ID
+)
+values (
+  7501,
+  75,
+  65
+);
+
+insert into LCU_CC_ALIAS_ITEM (
+  CC_ALIAS_ITEM_ID,
+  CUSTOMER_CATEGORY_ALIAS_ID,
+  CUSTOMER_CATEGORY_ID
+)
+values (
+  7502,
+  75,
+  3
+);
+
+insert into LCU_CC_ALIAS_ITEM (
+  CC_ALIAS_ITEM_ID,
+  CUSTOMER_CATEGORY_ALIAS_ID,
+  CUSTOMER_CATEGORY_ID
+)
+values (
+  7503,
+  75,
+  58
+);
+
+insert into LCU_CC_ALIAS_ITEM (
+  CC_ALIAS_ITEM_ID,
+  CUSTOMER_CATEGORY_ALIAS_ID,
+  CUSTOMER_CATEGORY_ID
+)
+values (
+  7504,
+  75,
+  51
+);
+
+insert into LCU_CC_ALIAS_ITEM (
+  CC_ALIAS_ITEM_ID,
+  CUSTOMER_CATEGORY_ALIAS_ID,
+  CUSTOMER_CATEGORY_ID
+)
+values (
+  7505,
+  75,
+  23
+);
+
+
+/* Definition of the group context items */
+
+insert into LCU_CC_GROUP_ITEM (
+  CC_GROUP_ITEM_ID,
+  CC_GROUP_ID,
+  CUSTOMER_CATEGORY_ID
+)
+values (
+  10053,
+  1005,
+  75 /* Preisausgleiche alias */
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  10053,
+  10053,
+  1000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  20053,
+  10053,
+  2000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  30053,
+  10053,
+  3000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  40053,
+  10053,
+  4000,
+  0
+);
+
+insert into LCU_CC_GROUP_ITEM_CONTEXT (
+  CC_GROUP_ITEM_CONTEXT_ID,
+  CC_GROUP_ITEM_ID,
+  CC_STRUCTURE_ID,
+  ACTIVE
+)
+values (
+  50051,
+  10051,
+  5000,
+  0
+);
+
+
+
+commit;
+

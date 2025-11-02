@@ -1,0 +1,206 @@
+/**
+ * Update customer category contexts
+ * (c) 2010 Baader Computer, Roman Kunovsky
+ */
+
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  50001,
+  50,
+  'TRIPR',
+  1
+);
+
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  50002,
+  50,
+  'TRIB',
+  1
+);
+
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  50003,
+  50,
+  'TRIFC',
+  1
+);
+
+
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  54001,
+  54,
+  'TRIPR',
+  1
+);
+
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  54002,
+  54,
+  'TRIB',
+  1
+);
+
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  54003,
+  54,
+  'TRIFC',
+  1
+);
+
+
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  55001,
+  55,
+  'TRIPR',
+  1
+);
+
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  55002,
+  55,
+  'TRIB',
+  1
+);
+
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  55003,
+  55,
+  'TRIFC',
+  1
+);
+
+
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  56001,
+  56,
+  'TRIPR',
+  1
+);
+
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  56002,
+  56,
+  'TRIB',
+  1
+);
+
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  56003,
+  56,
+  'TRIFC',
+  1
+);
+
+
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  57001,
+  57,
+  'TRIPR',
+  1
+);
+
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  57002,
+  57,
+  'TRIB',
+  1
+);
+
+insert into LCU_CC_CONTEXT (
+  CC_CONTEXT_ID,
+  CUSTOMER_CATEGORY_ID,
+  PLANNING_INSTRUMENT_TYPE,
+  ACTIVE
+)
+values (
+  57003,
+  57,
+  'TRIFC',
+  1
+);
+
+
+commit;

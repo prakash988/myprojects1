@@ -1,0 +1,69 @@
+/*
+  Creates new sales support actions
+
+  (c) 2011 Baader Computer, Roman Kunovsky
+*/
+
+
+insert into DPL_SS_ASSISTANT_ACTION_REL (
+  SS_ASSISTANT_ACTION_REL_ID,
+  SS_ASSISTANT_ID,
+  SS_ASSISTANT_ACTION_ID,
+  ACTION_NAME,
+  SORT_ORDER
+)
+values (
+  10101,
+  101,
+  330101,
+  'AKTION 1',
+  1
+);
+
+insert into DPL_SS_ASSISTANT_ACTION_REL (
+  SS_ASSISTANT_ACTION_REL_ID,
+  SS_ASSISTANT_ID,
+  SS_ASSISTANT_ACTION_ID,
+  ACTION_NAME,
+  SORT_ORDER
+)
+values (
+  10102,
+  101,
+  330102,
+  'AKTION 2',
+  2
+);
+
+insert into DPL_SS_ASSISTANT_ACTION_REL (
+  SS_ASSISTANT_ACTION_REL_ID,
+  SS_ASSISTANT_ID,
+  SS_ASSISTANT_ACTION_ID,
+  ACTION_NAME,
+  SORT_ORDER
+)
+values (
+  330101,
+  330101,
+  330101,
+  'AKTION 1',
+  1
+);
+
+insert into DPL_SS_ASSISTANT_ACTION_REL (
+  SS_ASSISTANT_ACTION_REL_ID,
+  SS_ASSISTANT_ID,
+  SS_ASSISTANT_ACTION_ID,
+  ACTION_NAME,
+  SORT_ORDER
+)
+values (
+  330102,
+  330102,
+  330102,
+  'AKTION 1',
+  1
+);
+
+
+commit;

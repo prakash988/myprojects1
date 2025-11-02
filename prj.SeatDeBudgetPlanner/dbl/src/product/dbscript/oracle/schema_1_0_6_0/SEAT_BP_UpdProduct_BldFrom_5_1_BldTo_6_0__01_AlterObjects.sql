@@ -1,0 +1,33 @@
+/*
+  Alter objects for productive environment
+
+  (c) 2011 Baader Computer, Roman Kunovsky
+*/
+
+create or replace view V_ESR_GS_APPLICATION as
+select 
+  gsa.ID_GS_VORGANG          AS GS_APPLICATION_ID,
+  gsa.ID_GS_DEF              AS GS_ACTION_DEF_ID,
+  gsa.VORGANG_STATUS         AS APPLICATION_STATE,
+  gsa.NETTO_BETRAG           AS AMOUNT,
+  gsa.FGN                    AS VIN,
+  gsa.KOMMISSION_NUMMER      AS COMMISSION_NUMBER,
+  gsa.KOMMISSION_NUMMER_JAHR AS COMMISSION_YEAR,
+  gsa.CARLINE_CODE           AS CAR_MODEL_CODE,
+  gsa.MODELL_AUSSTATTUNG     AS CAR_MODEL_EQUIPMENT,
+  gsa.IST_SONDERMODELL       AS IS_SPECIAL_CAR_MODEL,
+  case 
+    when gsa.AKTUELL_IST_ORIG_ODER_BRIEF = 'O' then kfz.KUNDENKATEGORIE
+    when gsa.AKTUELL_IST_ORIG_ODER_BRIEF = 'B' then gsa.KUNDENKATEGORIE
+    else null
+  end                        AS CUSTOMER_CATEGORY_CODE,
+  gsa.HNUMMER                AS DEALER_NUMBER,
+  gsa.HAENDLER_VERTRAG_TYP   AS DEALER_CONTRACT_TYPE,
+  gsa.GK_VERTRAG_NR          AS WHOLESALE_CONTRACT_NUMBER,
+  gsa.REPORT_MONAT           AS REPORT_MONTH,
+  gsa.REPORT_JAHR            AS REPORT_YEAR,
+  gsa.IST_FAKTURIERT         AS IS_INVOICED,
+  gsa.FAKTURA_DATUM          AS INVOICE_DATE
+from SYN_V_GS_VKH_ANTRAG gsa
+     join V_DWH_BESTELLUNG_KFZ kfz on (kfz.KOMMISSIONS_NR = gsa.KOMMISSION_NUMMER and kfz.KOMMISSIONS_NR_JAHR = gsa.KOMMISSION_NUMMER_JAHR)
+/

@@ -1,0 +1,497 @@
+/*
+  Inserts of the test data
+
+  (c) 2020 Baader Computer, Roman Kunovsky
+*/
+
+insert into DPA_PROMOTE_ACTION (
+  PROMOTE_ACTION_ID,
+  PROMOTE_ACTION_CODE,
+  PROMOTE_ACTION_NAME,
+  PLANNING_YEAR_ID,
+  PROMOTE_ACTION_TYPE_ID,
+  DATA_SOURCE_TYPE,
+  SALES_TYPE,
+  CURRENT_PA_VERSION_ID,
+  CREATED_BY,
+  CREATED_AT,
+  CHANGED_BY,
+  CHANGED_AT
+)
+values (
+  2,
+  '2019-0002',
+  'Test action #2',
+  19,
+  41,
+  null,
+  null,
+  null,
+  1,
+  to_date('2019-08-01 10:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  1,
+  to_date('2019-08-01 10:00:00', 'yyyy-mm-dd hh24:mi:ss')
+);
+
+insert into DPA_PROMOTE_ACTION_VERSION (
+  PROMOTE_ACTION_VERSION_ID,
+  PROMOTE_ACTION_ID,
+  VERSION_NUMBER,
+  VALID_SINCE,
+  VALID_UNTIL,
+  VOLUME_BASIS_VERSION_ID,
+  PROMOTE_ACTION_VERSION_STATE,
+  STATE_CHANGED_BY,
+  STATE_CHANGED_AT,
+  PUBLISHED_BY,
+  PUBLISHED_AT
+)
+values (
+  21,
+  2,
+  1,
+  to_date('2019-08-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2019-12-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  'N',
+  1,
+  to_date('2019-08-01 10:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null
+);
+
+update DPA_PROMOTE_ACTION
+set CURRENT_PA_VERSION_ID = 21
+where PROMOTE_ACTION_ID = 2;
+
+insert into DPA_PROMOTE_ACTION_SECTION (
+  PROMOTE_ACTION_SECTION_ID,
+  PROMOTE_ACTION_VERSION_ID,
+  PROMOTE_ACTION_SECTION_TYPE,
+  PROMOTE_ACTION_SECTION_STATE,
+  STATE_CHANGED_BY,
+  STATE_CHANGED_AT,
+  PLANNED_BUDGET,
+  PLANNED_VOLUME_VALUE
+)
+values (
+  211,
+  21,
+  'B',
+  'P',
+  1,
+  to_date('2019-08-01 10:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  50000,
+  1500
+);
+
+insert into DPA_PROMOTE_ACTION_SECTION (
+  PROMOTE_ACTION_SECTION_ID,
+  PROMOTE_ACTION_VERSION_ID,
+  PROMOTE_ACTION_SECTION_TYPE,
+  PROMOTE_ACTION_SECTION_STATE,
+  STATE_CHANGED_BY,
+  STATE_CHANGED_AT,
+  PLANNED_BUDGET,
+  PLANNED_VOLUME_VALUE
+)
+values (
+  212,
+  21,
+  'T',
+  'P',
+  1,
+  to_date('2019-08-01 10:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null
+);
+
+
+insert into DPA_PA_SECTION_APPROVAL (
+  PA_SECTION_APPROVAL_ID,
+  PROMOTE_ACTION_SECTION_ID,
+  USER_ROLE_DEF_ID,
+  APPROVAL_STATE,
+  SORT_ORDER
+)
+select 
+  211*100 + MOD(PAP_APPROVAL_USER_ROLE_ID, 100),
+  211,
+  USER_ROLE_DEF_ID,
+  'P',
+  SORT_ORDER
+from LPA_PAP_APPROVAL_USER_ROLE
+where PROMOTE_ACTION_PARAMETER_ID = 1;
+
+
+insert into DPA_PA_SECTION_APPROVAL (
+  PA_SECTION_APPROVAL_ID,
+  PROMOTE_ACTION_SECTION_ID,
+  USER_ROLE_DEF_ID,
+  APPROVAL_STATE,
+  SORT_ORDER
+)
+select 
+  212*100 + MOD(PAP_APPROVAL_USER_ROLE_ID, 100),
+  212,
+  USER_ROLE_DEF_ID,
+  'P',
+  SORT_ORDER
+from LPA_PAP_APPROVAL_USER_ROLE
+where PROMOTE_ACTION_PARAMETER_ID = 2;
+
+
+
+insert into DPA_PROMOTE_ACTION (
+  PROMOTE_ACTION_ID,
+  PROMOTE_ACTION_CODE,
+  PROMOTE_ACTION_NAME,
+  PLANNING_YEAR_ID,
+  PROMOTE_ACTION_TYPE_ID,
+  DATA_SOURCE_TYPE,
+  SALES_TYPE,
+  CURRENT_PA_VERSION_ID,
+  CREATED_BY,
+  CREATED_AT,
+  CHANGED_BY,
+  CHANGED_AT
+)
+values (
+  3,
+  '2019-0003',
+  'Test action #3',
+  19,
+  51,
+  null,
+  null,
+  null,
+  1,
+  to_date('2019-08-01 10:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  1,
+  to_date('2019-08-01 10:00:00', 'yyyy-mm-dd hh24:mi:ss')
+);
+
+insert into DPA_PROMOTE_ACTION_VERSION (
+  PROMOTE_ACTION_VERSION_ID,
+  PROMOTE_ACTION_ID,
+  VERSION_NUMBER,
+  VALID_SINCE,
+  VALID_UNTIL,
+  VOLUME_BASIS_VERSION_ID,
+  PROMOTE_ACTION_VERSION_STATE,
+  STATE_CHANGED_BY,
+  STATE_CHANGED_AT,
+  PUBLISHED_BY,
+  PUBLISHED_AT
+)
+values (
+  31,
+  3,
+  1,
+  to_date('2019-08-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2019-12-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  'N',
+  1,
+  to_date('2019-08-01 10:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null
+);
+
+update DPA_PROMOTE_ACTION
+set CURRENT_PA_VERSION_ID = 31
+where PROMOTE_ACTION_ID = 3;
+
+
+insert into DPA_PROMOTE_ACTION_SECTION (
+  PROMOTE_ACTION_SECTION_ID,
+  PROMOTE_ACTION_VERSION_ID,
+  PROMOTE_ACTION_SECTION_TYPE,
+  PROMOTE_ACTION_SECTION_STATE,
+  STATE_CHANGED_BY,
+  STATE_CHANGED_AT,
+  PLANNED_BUDGET,
+  PLANNED_VOLUME_VALUE
+)
+values (
+  311,
+  31,
+  'T',
+  'P',
+  1,
+  to_date('2019-08-01 10:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null
+);
+
+insert into DPA_PA_SECTION_APPROVAL (
+  PA_SECTION_APPROVAL_ID,
+  PROMOTE_ACTION_SECTION_ID,
+  USER_ROLE_DEF_ID,
+  APPROVAL_STATE,
+  SORT_ORDER
+)
+select 
+  311*100 + MOD(PAP_APPROVAL_USER_ROLE_ID, 100),
+  311,
+  USER_ROLE_DEF_ID,
+  'P',
+  SORT_ORDER
+from LPA_PAP_APPROVAL_USER_ROLE
+where PROMOTE_ACTION_PARAMETER_ID = 2;
+
+
+
+
+insert into DPA_PROMOTE_ACTION (
+  PROMOTE_ACTION_ID,
+  PROMOTE_ACTION_CODE,
+  PROMOTE_ACTION_NAME,
+  PLANNING_YEAR_ID,
+  PROMOTE_ACTION_TYPE_ID,
+  DATA_SOURCE_TYPE,
+  SALES_TYPE,
+  CURRENT_PA_VERSION_ID,
+  CREATED_BY,
+  CREATED_AT,
+  CHANGED_BY,
+  CHANGED_AT
+)
+values (
+  4,
+  '2019-0004',
+  'Test action #4',
+  19,
+  41,
+  null,
+  null,
+  null,
+  1,
+  to_date('2019-08-01 10:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  1,
+  to_date('2019-08-05 10:00:00', 'yyyy-mm-dd hh24:mi:ss')
+);
+
+insert into DPA_PROMOTE_ACTION_VERSION (
+  PROMOTE_ACTION_VERSION_ID,
+  PROMOTE_ACTION_ID,
+  VERSION_NUMBER,
+  VALID_SINCE,
+  VALID_UNTIL,
+  VOLUME_BASIS_VERSION_ID,
+  PROMOTE_ACTION_VERSION_STATE,
+  STATE_CHANGED_BY,
+  STATE_CHANGED_AT,
+  PUBLISHED_BY,
+  PUBLISHED_AT
+)
+values (
+  41,
+  4,
+  1,
+  to_date('2019-08-01 00:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  to_date('2019-12-31 23:59:59', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  'P',
+  1,
+  to_date('2019-08-05 10:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  1,
+  to_date('2019-08-05 10:00:00', 'yyyy-mm-dd hh24:mi:ss')
+);
+
+update DPA_PROMOTE_ACTION
+set CURRENT_PA_VERSION_ID = 41
+where PROMOTE_ACTION_ID = 4;
+
+insert into DPA_PROMOTE_ACTION_SECTION (
+  PROMOTE_ACTION_SECTION_ID,
+  PROMOTE_ACTION_VERSION_ID,
+  PROMOTE_ACTION_SECTION_TYPE,
+  PROMOTE_ACTION_SECTION_STATE,
+  STATE_CHANGED_BY,
+  STATE_CHANGED_AT,
+  PLANNED_BUDGET,
+  PLANNED_VOLUME_VALUE
+)
+values (
+  411,
+  41,
+  'B',
+  'R',
+  1,
+  to_date('2019-08-05 10:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  40000,
+  1200
+);
+
+insert into DPA_PROMOTE_ACTION_SECTION (
+  PROMOTE_ACTION_SECTION_ID,
+  PROMOTE_ACTION_VERSION_ID,
+  PROMOTE_ACTION_SECTION_TYPE,
+  PROMOTE_ACTION_SECTION_STATE,
+  STATE_CHANGED_BY,
+  STATE_CHANGED_AT,
+  PLANNED_BUDGET,
+  PLANNED_VOLUME_VALUE
+)
+values (
+  412,
+  41,
+  'T',
+  'R',
+  1,
+  to_date('2019-08-05 10:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  null,
+  null
+);
+
+
+insert into DPA_PA_SECTION_APPROVAL (
+  PA_SECTION_APPROVAL_ID,
+  PROMOTE_ACTION_SECTION_ID,
+  USER_ROLE_DEF_ID,
+  APPROVAL_STATE,
+  CHANGED_BY,
+  CHANGED_AT,
+  APPROVED_IN_VERSION_ID,
+  SORT_ORDER
+)
+select 
+  411*100 + MOD(PAP_APPROVAL_USER_ROLE_ID, 100),
+  411,
+  USER_ROLE_DEF_ID,
+  'A',
+  1,
+  to_date('2019-08-05 10:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  41,
+  SORT_ORDER
+from LPA_PAP_APPROVAL_USER_ROLE
+where PROMOTE_ACTION_PARAMETER_ID = 1;
+
+
+insert into DPA_PA_SECTION_APPROVAL (
+  PA_SECTION_APPROVAL_ID,
+  PROMOTE_ACTION_SECTION_ID,
+  USER_ROLE_DEF_ID,
+  APPROVAL_STATE,
+  CHANGED_BY,
+  CHANGED_AT,
+  APPROVED_IN_VERSION_ID,
+  SORT_ORDER
+)
+select 
+  412*100 + MOD(PAP_APPROVAL_USER_ROLE_ID, 100),
+  412,
+  USER_ROLE_DEF_ID,
+  'A',
+  1,
+  to_date('2019-08-05 10:00:00', 'yyyy-mm-dd hh24:mi:ss'),
+  41,
+  SORT_ORDER
+from LPA_PAP_APPROVAL_USER_ROLE
+where PROMOTE_ACTION_PARAMETER_ID = 2;
+
+
+insert into DRE_RESOURCE_DATA (
+  RESOURCE_DATA_ID,
+  BIN_RESOURCE_DATA,
+  TEXT_RESOURCE_DATA,
+  RESOURCE_DATA_FORMAT_TYPE,
+  DATA_SIZE,
+  STORED_DATA_SIZE
+)
+values (
+  1,
+  utl_raw.cast_to_raw('test'),
+  null,
+  'A_BIN',
+  4,
+  4
+);
+
+insert into DRE_DOCUMENT (
+  DOCUMENT_ID,
+  NAME,
+  FILE_NAME,
+  RESOURCE_DATA_ID,
+  TEMPORAL
+)
+values (
+  1,
+  'Promote action #4 doc',
+  'pdf',
+  1,
+  0
+);
+
+
+insert into DRE_RESOURCE_DATA (
+  RESOURCE_DATA_ID,
+  BIN_RESOURCE_DATA,
+  TEXT_RESOURCE_DATA,
+  RESOURCE_DATA_FORMAT_TYPE,
+  DATA_SIZE,
+  STORED_DATA_SIZE
+)
+values (
+  2,
+  utl_raw.cast_to_raw('test'),
+  null,
+  'A_BIN',
+  4,
+  4
+);
+
+insert into DRE_DOCUMENT (
+  DOCUMENT_ID,
+  NAME,
+  FILE_NAME,
+  RESOURCE_DATA_ID,
+  TEMPORAL
+)
+values (
+  2,
+  'Promote action #4 internal',
+  'pdf',
+  2,
+  0
+);
+
+
+insert into DPA_PA_SECTION_DOCUMENT (
+  PA_SECTION_DOCUMENT_ID,
+  PROMOTE_ACTION_SECTION_ID,
+  DOCUMENT_ID,
+  DOCUMENT_TYPE,
+  CHANGED_BY,
+  CHANGED_AT
+)
+values (
+  4121,
+  412,
+  1,
+  'D',
+  1,
+  to_date('2019-08-04 10:00:00', 'yyyy-mm-dd hh24:mi:ss')
+);
+
+insert into DPA_PA_SECTION_DOCUMENT (
+  PA_SECTION_DOCUMENT_ID,
+  PROMOTE_ACTION_SECTION_ID,
+  DOCUMENT_ID,
+  DOCUMENT_TYPE,
+  CHANGED_BY,
+  CHANGED_AT
+)
+values (
+  4122,
+  412,
+  2,
+  'I',
+  1,
+  to_date('2019-08-04 10:00:00', 'yyyy-mm-dd hh24:mi:ss')
+);
+
+
+commit;
+

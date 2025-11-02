@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<import
+		resource="classpath:/com/bcpraha/common/spring/web/default-application-persistable-job-config.xml"/>
+
+	<!-- JOB DEFINITIONS -->
+
+	<!-- DB clean -->
+
+	<bean id="cleanDatabaseJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="cleanDatabaseJob"/>
+		<property name="description" value="${job.cleanDatabaseJob.jobDescription}"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.cleanDatabaseJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.sdbp.bl.common.system.BCnUserRole).${job.cleanDatabaseJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.sdbp.bl.common.system.BCnMandant).${job.cleanDatabaseJob.jobMandant}}"/>
+
+				<entry key="temporaryDataMaxAge" value="${job.cleanDatabaseJob.tempDataMaxAge}"/>
+				<entry key="innerJobClassName" value="com.bcpraha.prj.sdbp.bl.facade.system.BCcCleanDatabaseJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="cleanDatabaseJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="cleanDatabaseJobTrigger"/>
+		<property name="jobDetail" ref="cleanDatabaseJobDetail"/>
+		<property name="cronExpression" value="${job.cleanDatabaseJob.cronExpression}"/>
+	</bean>
+
+
+	<!-- External system job -->
+
+	<bean id="externalSystemImportJobDetail"
+		  class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="externalSystemImportJob"/>
+		<property name="description" value="${job.externalSystemImportJob.jobDescription}"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.externalSystemImportJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.sdbp.bl.common.system.BCnUserRole).${job.externalSystemImportJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.sdbp.bl.common.system.BCnMandant).${job.externalSystemImportJob.jobMandant}}"/>
+				<entry key="innerJobClassName" value="com.bcpraha.prj.sdbp.bl.facade.extsys.job.BCcExternalSystemImportJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="externalSystemImportJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="externalSystemImportJobTrigger"/>
+		<property name="jobDetail" ref="externalSystemImportJobDetail"/>
+		<property name="cronExpression" value="${job.externalSystemImportJob.cronExpression}"/>
+	</bean>
+
+
+	<!-- External DWH job -->
+
+	<bean id="externalDwhImportJobDetail"
+		  class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="externalDwhImportJob"/>
+		<property name="description" value="${job.externalDwhImportJob.jobDescription}"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.externalDwhImportJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.sdbp.bl.common.system.BCnUserRole).${job.externalDwhImportJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.sdbp.bl.common.system.BCnMandant).${job.externalDwhImportJob.jobMandant}}"/>
+				<entry key="innerJobClassName" value="com.bcpraha.prj.sdbp.bl.facade.extsys.job.BCcExternalDwhImportJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="externalDwhImportJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="externalDwhImportJobTrigger"/>
+		<property name="jobDetail" ref="externalDwhImportJobDetail"/>
+		<property name="cronExpression" value="${job.externalDwhImportJob.cronExpression}"/>
+	</bean>
+
+
+	<!-- promote action budget plan recalculation job -->
+
+	<bean id="promoteActionBudgetPlanRecalculationJobDetail"
+		  class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="promoteActionBudgetPlanRecalculationJob"/>
+		<property name="description" value="${job.promoteActionBudgetPlanRecalculationJob.jobDescription}"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.promoteActionBudgetPlanRecalculationJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.sdbp.bl.common.system.BCnUserRole).${job.promoteActionBudgetPlanRecalculationJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.sdbp.bl.common.system.BCnMandant).${job.promoteActionBudgetPlanRecalculationJob.jobMandant}}"/>
+				<entry key="innerJobClassName"
+					   value="com.bcpraha.prj.sdbp.bl.facade.planning.monetary.action.job.BCcPromoteActionBudgetPlanRecalculationJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="promoteActionBudgetPlanRecalculationJobTrigger"
+		  class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="promoteActionBudgetPlanRecalculationJobTrigger"/>
+		<property name="jobDetail" ref="promoteActionBudgetPlanRecalculationJobDetail"/>
+		<property name="cronExpression" value="${job.promoteActionBudgetPlanRecalculationJob.cronExpression}"/>
+	</bean>
+
+
+	<!-- JOB FACTORY BEAN -->
+
+	<bean id="quartzProperties" class="com.bcpraha.common.spring.common.config.BCcFilteredPropertiesFactoryBean">
+		<property name="propertiesPrefix" value="org.quartz"/>
+		<property name="propertySourcesPlaceholderConfigurer" ref="propertyFileLocations"/>
+	</bean>
+
+	<bean id="schedulerFactoryBean" parent="abstractSchedulerFactoryBean"
+		  class="org.springframework.scheduling.quartz.SchedulerFactoryBean">
+
+		<property name="quartzProperties" ref="quartzProperties"/>
+		<property name="configLocation" value=""/>
+		<property name="dataSource" ref="dataSource"/>
+		<property name="transactionManager" ref="transactionManager"/>
+		<property name="schedulerName" value="budgetPlannerScheduler2"/>
+
+		<!-- REGISTER ALL JOB DETAILS TO BE SCHEDULED ACCORDING TO JOB.PROPERTIES 
+			CONFIGURATION -->
+		<property name="jobDetails">
+			<list merge="true">
+				<ref bean="cleanDatabaseJobDetail"/>
+				<ref bean="externalSystemImportJobDetail"/>
+				<ref bean="externalDwhImportJobDetail"/>
+				<ref bean="promoteActionBudgetPlanRecalculationJobDetail"/>
+			</list>
+		</property>
+
+		<!-- REGISTER ALL TRIGGERS TO BE SCHEDULED ACCORDING TO JOB.PROPERTIES
+			CONFIGURATION -->
+		<property name="triggers">
+			<list merge="true">
+				<ref bean="cleanDatabaseJobTrigger"/>
+				<ref bean="externalSystemImportJobTrigger"/>
+				<ref bean="externalDwhImportJobTrigger"/>
+				<ref bean="promoteActionBudgetPlanRecalculationJobTrigger"/>
+			</list>
+		</property>
+	</bean>
+
+</beans>

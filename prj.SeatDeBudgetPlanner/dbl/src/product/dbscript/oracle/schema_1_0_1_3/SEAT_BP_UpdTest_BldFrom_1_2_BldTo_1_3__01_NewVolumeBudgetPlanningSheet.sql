@@ -1,0 +1,30 @@
+/*
+  Volume budget planning sheet
+
+  (c) 2009 Baader Computer, Roman Kunovsky
+*/
+
+delete from DPL_PS_VOLUME_VALUE where PLANNING_SHEET_ID = 101;
+delete from DPL_PLANNING_SHEET where PLANNING_SHEET_ID = 101;
+
+insert into DPL_PLANNING_SHEET (
+  PLANNING_SHEET_ID,
+  PI_VERSION_ID,
+  STATE,
+  DATA_SOURCE_TYPE
+)
+values (
+  101,
+  220001,
+  'I',
+  'AK'
+);
+
+insert into DPL_PS_VOLUME_VALUE (PS_VOLUME_VALUE_ID, PLANNING_SHEET_ID, VALUE_CONTEXT_ID, VALUE, MONTH, YEAR)
+select (100000 + PS_VOLUME_VALUE_ID), 101, VALUE_CONTEXT_ID, VALUE, MONTH, YEAR
+from DPL_PS_VOLUME_VALUE
+where PLANNING_SHEET_ID = 11;
+
+commit;
+
+

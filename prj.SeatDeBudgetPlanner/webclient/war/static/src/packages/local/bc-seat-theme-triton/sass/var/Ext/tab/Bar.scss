@@ -1,0 +1,7 @@
+$tabbar-base-color: dynamic($color);
+$tabbar-base-color: $tab-toolbar-bg-color;
+$ui-tab-plain-background-color: $tab-toolbar-bg-color;
+$ui-tab-plain-background-color-focus: $tab-bg-color;
+$ui-tab-plain-background-color-over: $tab-bg-color;
+$ui-tab-plain-background-color-active: $tab-bg-color;
+//$tabbar-strip-background-color: $tab-toolbar-bg-color;

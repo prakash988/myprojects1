@@ -1,0 +1,31 @@
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_7_BldTo_14_8__A_CheckCurrentSchemaVersion.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_7_BldTo_14_8__A_CheckCurrentSchemaVersion.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_7_BldTo_14_8__B_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_7_BldTo_14_8__B_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_7_BldTo_14_8__C_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_7_BldTo_14_8__C_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_7_BldTo_14_8__D_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_7_BldTo_14_8__D_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_7_BldTo_14_8__E_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_7_BldTo_14_8__E_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_7_BldTo_14_8__F_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_7_BldTo_14_8__F_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_7_BldTo_14_8__G_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_7_BldTo_14_8__G_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_7_BldTo_14_8__Z_CurrentVersion.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_7_BldTo_14_8__Z_CurrentVersion.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+
+</databaseChangeLog>

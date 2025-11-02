@@ -1,0 +1,68 @@
+# Configuration for application 928_VKFBVD
+# These values depend on the target environment (stage)
+# values to be used to substitute place-holders in templates
+# stage=T&I
+
+# ***************************************************************************************
+# Liquibase
+cip_liquibase.connectionString=jdbc:oracle:thin:@ldap://oidpre.sec-da-pro.web.audi.vwg:389/CE_VKF,cn=OracleContext,dc=web,dc=audi,dc=vwg ldap://oid.sec-da-pro.web.audi.vwg:389/CE_VKF,cn=OracleContext,dc=web,dc=audi,dc=vwg
+cip_liquibase.a4user=A4VKFVD
+cip_liquibase.a4password=DjtLfrELlG_9uGTjMW_BGy6r7QvGvh
+
+# ***************************************************************************************
+# jdbc.properties
+cip_db.jdbcUrl=jdbc:oracle:thin:@ldap://oid.sec-da-pro.web.audi.vwg:389/CE_VKF,cn=OracleContext,dc=web,dc=audi,dc=vwg
+cip_db.user=U4VKFVD4VKFBVD
+cip_db.password=OAk25A_g6l1_rQfMyE9e5BFHUQFQRx
+cip_db.schema=A4VKFVD
+cip_db.initialPoolSize=3
+cip_db.minPoolSize=3
+cip_db.maxPoolSize=25
+cip_db.maxStatements=100
+cip_db.maxIdleTime=300
+cip_db.idleConnectionTestPeriod=300
+
+# ***************************************************************************************
+# jdbc-extended.properties
+cip_db.cryptoSeedClient=8c9ece6d06636c87c9873388b599cf475a33078d
+
+# ***************************************************************************************
+# oidc.properties
+
+# 1. CLIENT REGISTRATION PROPERTIES
+
+# clientId ... ID of the App-CLient from OIDC point of view.
+cip_oidc.clientId=tui-928_vkfbvd
+
+# clientSecret ... password used for app authentication at the OIDC provider.
+cip_oidc.clientSecret=QWyz4NJkpxbJBbgVcQh7
+
+# 2. PROVIDER PROPERTIES
+
+# The following 4 URIs are end point addresses of OIDC WebService.
+cip_oidc.tokenUri=https://tui-sso-api.web.audi.vwg/mga/sps/oauth/oauth20/token
+cip_oidc.authorizationUri=https://tui-sso-api.web.audi.vwg/mga/sps/oauth/oauth20/authorize
+cip_oidc.jwkSetUri=https://tui-sso-api.web.audi.vwg/mga/sps/oauth/oauth20/jwks/tui-vwg-audiOIDC
+cip_oidc.userInfoUri=https://tui-sso-api.web.audi.vwg/mga/sps/oauth/oauth20/userinfo
+
+# ***************************************************************************************
+# quartz.properties
+cip_org.quartz.jobStore.tablePrefix=A4VKFVD.QRZ_
+
+# ***************************************************************************************
+# icap.properties
+cip_icap.offline=false
+cip_icap.url=icaps://test-icap-service1.web.audi.vwg:11344/
+cip_icap.serverTrustStoreLocation=file:///var/apphome/webctrust/latest/jks/cacerts-webc.jks
+cip_icap.serverTrustStorePassword=changeit
+
+# ***************************************************************************************
+# application.properties
+cip_application.environment=VW PWK TUI
+cip_application.defaultMandant=VW_PKW
+cip_application.defaultLocale=en_GB
+cip_application.theme=VW
+
+cip_application.splunkName=A-VKFBVD
+cip_application.id=928
+cip_application.code=928_vkfbvd

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.sdbp</groupId>
+		<artifactId>prj.SeatDeBudgetPlanner.environments.webclient.parentpom</artifactId>
+		<version>2.0.1-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.SeatDeBudgetPlanner.webclient-sdbp-bcdemo-auidi</artifactId>
+	<packaging>war</packaging>
+	<name>prj.SeatDeBudgetPlanner.webclient-sdbp-bcdemo-auidi</name>
+
+	<description>!!!TODO, add project description of prj.SeatDeBudgetPlanner.webclient-sdbp-bcdemo-auidi!!!</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.SeatDeBudgetPlanner.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.SeatDeBudgetPlanner.git</url>
+	  <tag>HEAD</tag>
+  </scm>
+
+	<build>
+		<finalName>audibp2</finalName>
+	</build>
+
+</project>

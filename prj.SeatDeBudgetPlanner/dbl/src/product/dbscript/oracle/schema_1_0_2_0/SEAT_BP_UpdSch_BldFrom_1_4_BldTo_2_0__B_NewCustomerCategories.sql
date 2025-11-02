@@ -1,0 +1,60 @@
+/**
+ * New customer categroies
+ * (c) 2010 Baader Computer, Roman Kunovsky
+ */
+ 
+/* Corporate Sales */
+
+insert into LCU_CUSTOMER_CATEGORY 
+(CUSTOMER_CATEGORY_ID,
+ PARENT_CUSTOMER_CATEGORY_ID,
+ CUSTOMER_CATEGORY_NAME,
+ CUSTOMER_CATEGORY_CODE,
+ ACTIVE,
+ SORT_ORDER)
+values (
+  51,
+  5,
+  'Corporate Sales',
+  'CC2050',
+  1,
+  5500
+);
+
+update LCU_CUSTOMER_CATEGORY
+set PARENT_CUSTOMER_CATEGORY_ID = 51
+where CUSTOMER_CATEGORY_ID in (6, 10);
+
+
+/* Andere Lizenznehmer */
+
+insert into LCU_CUSTOMER_CATEGORY 
+(CUSTOMER_CATEGORY_ID,
+ PARENT_CUSTOMER_CATEGORY_ID,
+ CUSTOMER_CATEGORY_NAME,
+ CUSTOMER_CATEGORY_CODE,
+ ACTIVE,
+ SORT_ORDER)
+values (
+  52,
+  23,
+  'Andere Lizenznehmer',
+  'CC2310',
+  1,
+  23300
+);
+
+update LCU_CUSTOMER_CATEGORY
+set SORT_ORDER = 23100
+where CUSTOMER_CATEGORY_ID = 24;
+
+update LCU_CUSTOMER_CATEGORY
+set SORT_ORDER = 23200
+where CUSTOMER_CATEGORY_ID = 28;
+
+update LCU_CUSTOMER_CATEGORY
+set PARENT_CUSTOMER_CATEGORY_ID = 52
+where CUSTOMER_CATEGORY_ID in (25, 26, 27, 29, 30, 31, 32, 33);
+ 
+commit;
+

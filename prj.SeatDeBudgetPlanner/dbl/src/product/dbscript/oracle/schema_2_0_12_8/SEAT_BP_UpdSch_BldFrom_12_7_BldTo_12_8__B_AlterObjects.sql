@@ -1,0 +1,355 @@
+/*
+  Alter objects
+
+  (c) 2021 Baader Computer, Roman Kunovsky
+*/
+
+ALTER TABLE DPA_PROMOTE_ACTION_VERSION ADD CREATED_BY Number(38,0)
+/
+ALTER TABLE DPA_PROMOTE_ACTION_VERSION ADD CREATED_AT Date
+/
+ALTER TABLE DPA_PROMOTE_ACTION_VERSION ADD CHANGED_BY Number(38,0)
+/
+ALTER TABLE DPA_PROMOTE_ACTION_VERSION ADD CHANGED_AT Date
+/
+
+CREATE INDEX IDX_DPA_PA_VERSION_5 ON DPA_PROMOTE_ACTION_VERSION (CREATED_BY)
+/
+
+CREATE INDEX IDX_DPA_PA_VERSION_6 ON DPA_PROMOTE_ACTION_VERSION (CHANGED_BY)
+/
+
+update DPA_PROMOTE_ACTION_VERSION
+set CREATED_BY = coalesce(CREATE_USER_ID, (select pa.CREATED_BY from DPA_PROMOTE_ACTION pa where pa.PROMOTE_ACTION_ID = DPA_PROMOTE_ACTION_VERSION.PROMOTE_ACTION_ID)),
+    CREATED_AT = coalesce(CREATE_DATE, (select pa.CREATED_AT from DPA_PROMOTE_ACTION pa where pa.PROMOTE_ACTION_ID = DPA_PROMOTE_ACTION_VERSION.PROMOTE_ACTION_ID)),
+    CHANGED_BY = coalesce(CHANGE_USER_ID, STATE_CHANGED_BY),
+    CHANGED_AT = coalesce(CHANGE_DATE, STATE_CHANGED_AT);
+
+commit;
+
+ALTER TABLE DPA_PROMOTE_ACTION_VERSION MODIFY CREATED_BY Number(38,0) NOT NULL
+/
+ALTER TABLE DPA_PROMOTE_ACTION_VERSION MODIFY CREATED_AT Date NOT NULL
+/
+ALTER TABLE DPA_PROMOTE_ACTION_VERSION MODIFY CHANGED_BY Number(38,0) NOT NULL
+/
+ALTER TABLE DPA_PROMOTE_ACTION_VERSION MODIFY CHANGED_AT Date NOT NULL
+/
+
+
+
+
+CREATE SEQUENCE S_DBU_BA_CAR_MODEL
+ INCREMENT BY 1
+ START WITH 1000000
+ NOMAXVALUE
+ NOMINVALUE
+ CACHE 20
+/
+CREATE SEQUENCE S_DBU_BA_CC
+ INCREMENT BY 1
+ START WITH 1000000
+ NOMAXVALUE
+ NOMINVALUE
+ CACHE 20
+/
+
+
+
+CREATE TABLE DBU_BA_CAR_MODEL(
+  BUDGET_ANALYSIS_CAR_MODEL_ID Number(38,0) NOT NULL,
+  BUDGET_ANALYSIS_ID Number(38,0) NOT NULL,
+  CAR_MODEL_ID Number(38,0) NOT NULL,
+  CREATE_DATE Timestamp(3),
+  CREATE_USER_ID Number(38,0),
+  CHANGE_DATE Timestamp(3),
+  CHANGE_USER_ID Number(38,0)
+)
+/
+
+CREATE UNIQUE INDEX UIDX_DBU_BA_CAR_MODEL_1 ON DBU_BA_CAR_MODEL (BUDGET_ANALYSIS_CAR_MODEL_ID)
+/
+
+CREATE INDEX IDX_DBU_BA_CAR_MODEL_1 ON DBU_BA_CAR_MODEL (BUDGET_ANALYSIS_ID)
+/
+
+CREATE INDEX IDX_DBU_BA_CAR_MODEL_2 ON DBU_BA_CAR_MODEL (CAR_MODEL_ID)
+/
+
+ALTER TABLE DBU_BA_CAR_MODEL ADD CONSTRAINT PK_DBU_BA_CAR_MODEL PRIMARY KEY (BUDGET_ANALYSIS_CAR_MODEL_ID)
+   USING INDEX UIDX_DBU_BA_CAR_MODEL_1
+/
+
+ALTER TABLE DBU_BA_CAR_MODEL ADD CONSTRAINT AK_DBU_BA_CAR_MODEL_1 UNIQUE (BUDGET_ANALYSIS_ID,CAR_MODEL_ID)
+/
+
+CREATE TRIGGER TI_DBU_BA_CAR_MODEL
+  BEFORE INSERT
+  ON DBU_BA_CAR_MODEL
+ FOR EACH ROW
+  declare 
+  locMs int; 
+  loc_current_timestamp TIMESTAMP(3); 
+begin 
+  loc_current_timestamp := current_timestamp; 
+  if ( (:new.CREATE_DATE is null) or (:new.CREATE_DATE > loc_current_timestamp) ) then 
+    :new.CREATE_DATE := loc_current_timestamp; 
+  end if; 
+ 
+  locMs := mod(extract(second from :new.CREATE_DATE) * 1000, 1000); 
+  if (locMs = 0) then 
+    :new.CREATE_DATE := :new.CREATE_DATE + numtodsinterval(0.001, 'SECOND'); 
+  end if; 
+ 
+  :new.CHANGE_DATE := :new.CREATE_DATE; 
+  :new.CHANGE_USER_ID := :new.CREATE_USER_ID; 
+  
+end;
+/
+
+CREATE TRIGGER TU_DBU_BA_CAR_MODEL
+  BEFORE UPDATE
+  ON DBU_BA_CAR_MODEL
+ FOR EACH ROW
+  declare  
+  locMs int;  
+  loc_current_timestamp TIMESTAMP(3);  
+  locCount int;  
+  locNewVarchar VARCHAR2(255);  
+  locOldVarchar VARCHAR2(255);  
+begin 
+  loc_current_timestamp := current_timestamp;  
+  :new.CHANGE_DATE := loc_current_timestamp;  
+  
+  locMs := mod(extract(second from :new.CHANGE_DATE) * 1000, 1000);  
+  if (locMs = 0) then  
+    :new.CHANGE_DATE := :new.CHANGE_DATE + numtodsinterval(0.001, 'SECOND');  
+  end if;  
+  
+  :new.CREATE_DATE := :old.CREATE_DATE;  
+  
+  if ( (  
+        ( (:old.CREATE_USER_ID is not null) and (:new.CREATE_USER_ID = :old.CREATE_USER_ID) )  
+        or ( (:old.CREATE_USER_ID is null) and (:new.CREATE_USER_ID is null) )  
+      ) ) then  
+    :new.CREATE_USER_ID := :old.CREATE_USER_ID;  
+  else  
+    if ((:old.CREATE_USER_ID is not null) and ((:new.CREATE_USER_ID is null) or (:new.CREATE_USER_ID <> :old.CREATE_USER_ID))) then  
+      begin 
+        select 1  
+        into locCount  
+        from dual  
+        where exists (select * from DSY_USER where USER_ID = :old.CREATE_USER_ID);  
+      exception 
+        when NO_DATA_FOUND then locCount := 0; 
+      end; 
+  
+      if (locCount > 0) then  
+        raise_application_error(-20005, 'Unable change value of field CREATE_USER_ID from '||:old.CREATE_USER_ID||' to '||:new.CREATE_USER_ID||'!', TRUE);  
+      end if;  
+  
+    else  
+      raise_application_error(-20005, 'Unable change value of field CREATE_USER_ID from '||:old.CREATE_USER_ID||' to '||:new.CREATE_USER_ID||'!', TRUE);  
+    end if;  
+  end if;  
+  
+end;
+/
+
+
+
+CREATE TABLE DBU_BA_CC(
+  BA_CUSTOMER_CATEGORY_ID Number(38,0) NOT NULL,
+  BUDGET_ANALYSIS_ID Number(38,0) NOT NULL,
+  CUSTOMER_CATEGORY_ID Number(38,0) NOT NULL,
+  CREATE_DATE Timestamp(3),
+  CREATE_USER_ID Number(38,0),
+  CHANGE_DATE Timestamp(3),
+  CHANGE_USER_ID Number(38,0)
+)
+/
+
+CREATE UNIQUE INDEX UIDX_DBU_BA_CC_1 ON DBU_BA_CC (BA_CUSTOMER_CATEGORY_ID)
+/
+
+CREATE INDEX IDX_DBU_BA_CC_1 ON DBU_BA_CC (BUDGET_ANALYSIS_ID)
+/
+
+CREATE INDEX IDX_DBU_BA_CC_2 ON DBU_BA_CC (CUSTOMER_CATEGORY_ID)
+/
+
+ALTER TABLE DBU_BA_CC ADD CONSTRAINT PK_DBU_BA_CC PRIMARY KEY (BA_CUSTOMER_CATEGORY_ID)
+   USING INDEX UIDX_DBU_BA_CC_1
+/
+
+ALTER TABLE DBU_BA_CC ADD CONSTRAINT AK_DBU_BA_CC_1 UNIQUE (BUDGET_ANALYSIS_ID,CUSTOMER_CATEGORY_ID)
+/
+
+CREATE TRIGGER TI_DBU_BA_CC
+  BEFORE INSERT
+  ON DBU_BA_CC
+ FOR EACH ROW
+  declare 
+  locMs int; 
+  loc_current_timestamp TIMESTAMP(3); 
+begin 
+  loc_current_timestamp := current_timestamp; 
+  if ( (:new.CREATE_DATE is null) or (:new.CREATE_DATE > loc_current_timestamp) ) then 
+    :new.CREATE_DATE := loc_current_timestamp; 
+  end if; 
+ 
+  locMs := mod(extract(second from :new.CREATE_DATE) * 1000, 1000); 
+  if (locMs = 0) then 
+    :new.CREATE_DATE := :new.CREATE_DATE + numtodsinterval(0.001, 'SECOND'); 
+  end if; 
+ 
+  :new.CHANGE_DATE := :new.CREATE_DATE; 
+  :new.CHANGE_USER_ID := :new.CREATE_USER_ID; 
+  
+end;
+/
+
+CREATE TRIGGER TU_DBU_BA_CC
+  BEFORE UPDATE
+  ON DBU_BA_CC
+ FOR EACH ROW
+  declare  
+  locMs int;  
+  loc_current_timestamp TIMESTAMP(3);  
+  locCount int;  
+  locNewVarchar VARCHAR2(255);  
+  locOldVarchar VARCHAR2(255);  
+begin 
+  loc_current_timestamp := current_timestamp;  
+  :new.CHANGE_DATE := loc_current_timestamp;  
+  
+  locMs := mod(extract(second from :new.CHANGE_DATE) * 1000, 1000);  
+  if (locMs = 0) then  
+    :new.CHANGE_DATE := :new.CHANGE_DATE + numtodsinterval(0.001, 'SECOND');  
+  end if;  
+  
+  :new.CREATE_DATE := :old.CREATE_DATE;  
+  
+  if ( (  
+        ( (:old.CREATE_USER_ID is not null) and (:new.CREATE_USER_ID = :old.CREATE_USER_ID) )  
+        or ( (:old.CREATE_USER_ID is null) and (:new.CREATE_USER_ID is null) )  
+      ) ) then  
+    :new.CREATE_USER_ID := :old.CREATE_USER_ID;  
+  else  
+    if ((:old.CREATE_USER_ID is not null) and ((:new.CREATE_USER_ID is null) or (:new.CREATE_USER_ID <> :old.CREATE_USER_ID))) then  
+      begin 
+        select 1  
+        into locCount  
+        from dual  
+        where exists (select * from DSY_USER where USER_ID = :old.CREATE_USER_ID);  
+      exception 
+        when NO_DATA_FOUND then locCount := 0; 
+      end; 
+  
+      if (locCount > 0) then  
+        raise_application_error(-20005, 'Unable change value of field CREATE_USER_ID from '||:old.CREATE_USER_ID||' to '||:new.CREATE_USER_ID||'!', TRUE);  
+      end if;  
+  
+    else  
+      raise_application_error(-20005, 'Unable change value of field CREATE_USER_ID from '||:old.CREATE_USER_ID||' to '||:new.CREATE_USER_ID||'!', TRUE);  
+    end if;  
+  end if;  
+  
+end;
+/
+
+
+CREATE OR REPLACE VIEW V_PA_VERSION_FOR_GRID
+  (PROMOTE_ACTION_VERSION_ID,
+PROMOTE_ACTION_ID,
+PROMOTE_ACTION_CODE,
+PROMOTE_ACTION_NAME,
+YEAR,
+PROMOTE_ACTION_TYPE_ID,
+PA_TYPE_GROUP_NAME,
+PROMOTE_ACTION_TYPE_NAME,
+DATA_SOURCE_TYPE,
+SALES_TYPE,
+VERSION_NUMBER,
+VALID_SINCE,
+VALID_UNTIL,
+PROMOTE_ACTION_VERSION_STATE,
+CAR_MODEL_CODES,
+CUSTOMER_CATEGORY_CODES,
+EXTERNAL_ACTION_NAMES,
+PLANNED_AMOUNT,
+PLANNED_BUDGET,
+BUDGET_SECTION_STATE,  
+BUDGET_APPROVED_BY_USER_ROLES,
+BA_PENDING_BY_USER_ROLES,
+TOC_SECTION_STATE,  
+TOC_APPROVED_BY_USER_ROLES,
+TA_PENDING_BY_USER_ROLES,
+CREATED_BY_USER_NAME,
+CREATED_AT,
+CHANGED_BY_USER_NAME,
+CHANGED_AT)
+
+ AS
+  select 
+  pav.PROMOTE_ACTION_VERSION_ID as PROMOTE_ACTION_VERSION_ID,
+  pa.PROMOTE_ACTION_ID as PROMOTE_ACTION_ID,
+  pa.PROMOTE_ACTION_CODE as PROMOTE_ACTION_CODE,
+  pa.PROMOTE_ACTION_NAME as PROMOTE_ACTION_NAME,
+  py.YEAR as YEAR,
+  pat.PROMOTE_ACTION_TYPE_ID as PROMOTE_ACTION_TYPE_ID,
+  patg.PA_TYPE_GROUP_NAME as PA_TYPE_GROUP_NAME,
+  pat.PROMOTE_ACTION_TYPE_NAME as PROMOTE_ACTION_TYPE_NAME,
+  pa.DATA_SOURCE_TYPE as DATA_SOURCE_TYPE,
+  pa.SALES_TYPE as SALES_TYPE,
+ 
+  pav.VERSION_NUMBER as VERSION_NUMBER,
+  pav.VALID_SINCE as VALID_SINCE,
+  pav.VALID_UNTIL as VALID_UNTIL,
+  pav.PROMOTE_ACTION_VERSION_STATE as PROMOTE_ACTION_VERSION_STATE,   
+  (select listagg(cm.CAR_BRAND || '_' || cm.CAR_MODEL_CODE, ', ') within group (order by cm.CAR_BRAND, cm.CAR_MODEL_CODE) from DPA_PA_CAR_MODEL pacm join LCA_CAR_MODEL cm on (cm.CAR_MODEL_ID = pacm.CAR_MODEL_ID) where pacm.PROMOTE_ACTION_VERSION_ID = pav.PROMOTE_ACTION_VERSION_ID) as CAR_MODEL_CODES,
+  (select listagg(ccs.CUSTOMER_CATEGORY_NAME, ', ') within group (order by ccs.SORT_ORDER) from DPA_PA_CUSTOMER_CATEGORY pacc join V_CUSTOMER_CATEGORY_STRUCTURE ccs on (ccs.CUSTOMER_CATEGORY_ID = pacc.CUSTOMER_CATEGORY_ID) where pacc.PROMOTE_ACTION_VERSION_ID = pav.PROMOTE_ACTION_VERSION_ID and ccs.CC_STRUCTURE_ID = ps.CC_STRUCTURE_ID) as CUSTOMER_CATEGORY_CODES,
+  (select listagg(nad.NADIN_ACTION_CODE, ', ') within group (order by nad.NADIN_ACTION_CODE) from DPA_PA_EXTERNAL_ACTION paea join ESR_NADIN_ACTION_DEF nad on (nad.NADIN_ACTION_DEF_ID = paea.NADIN_ACTION_DEF_ID) where paea.PROMOTE_ACTION_VERSION_ID = pav.PROMOTE_ACTION_VERSION_ID) as EXTERNAL_ACTION_NAMES,
+  coalesce(bpabpi.PLANNED_VOLUME_VALUE, bpas.PLANNED_VOLUME_VALUE) as PLANNED_AMOUNT,
+  coalesce(bpabpi.PLANNED_BUDGET, bpas.PLANNED_BUDGET) as PLANNED_BUDGET,
+  bpas.PROMOTE_ACTION_SECTION_STATE as BUDGET_SECTION_STATE,  
+  (select listagg(urd.USER_ROLE_NAME, ', ') within group (order by pasa.SORT_ORDER) from DPA_PA_SECTION_APPROVAL pasa join LSY_USER_ROLE_DEF urd on (urd.USER_ROLE_DEF_ID = pasa.USER_ROLE_DEF_ID) where pasa.PROMOTE_ACTION_SECTION_ID = bpas.PROMOTE_ACTION_SECTION_ID and pasa.APPROVAL_STATE = 'A') as BUDGET_APPROVED_BY_USER_ROLES,
+  (select listagg(urd.USER_ROLE_NAME, ', ') within group (order by pasa.SORT_ORDER) from DPA_PA_SECTION_APPROVAL pasa join LSY_USER_ROLE_DEF urd on (urd.USER_ROLE_DEF_ID = pasa.USER_ROLE_DEF_ID) where pasa.PROMOTE_ACTION_SECTION_ID = bpas.PROMOTE_ACTION_SECTION_ID and pasa.APPROVAL_STATE = 'P') as BA_PENDING_BY_USER_ROLES,
+  
+  tpas.PROMOTE_ACTION_SECTION_STATE as TOC_SECTION_STATE,  
+  (select listagg(urd.USER_ROLE_NAME, ', ') within group (order by pasa.SORT_ORDER) from DPA_PA_SECTION_APPROVAL pasa join LSY_USER_ROLE_DEF urd on (urd.USER_ROLE_DEF_ID = pasa.USER_ROLE_DEF_ID) where pasa.PROMOTE_ACTION_SECTION_ID = tpas.PROMOTE_ACTION_SECTION_ID and pasa.APPROVAL_STATE = 'A') as TOC_APPROVED_BY_USER_ROLES,
+  (select listagg(urd.USER_ROLE_NAME, ', ') within group (order by pasa.SORT_ORDER) from DPA_PA_SECTION_APPROVAL pasa join LSY_USER_ROLE_DEF urd on (urd.USER_ROLE_DEF_ID = pasa.USER_ROLE_DEF_ID) where pasa.PROMOTE_ACTION_SECTION_ID = tpas.PROMOTE_ACTION_SECTION_ID and pasa.APPROVAL_STATE = 'P') as TA_PENDING_BY_USER_ROLES,
+  
+  resolveDisplayName(cru.FIRST_NAME, cru.LAST_NAME) as CREATED_BY_USER_NAME,
+  pav.CREATED_AT as CREATED_AT,
+  resolveDisplayName(chu.FIRST_NAME, chu.LAST_NAME) as CHANGED_BY_USER_NAME,
+  pav.CHANGED_AT as CHANGED_AT
+
+from DPA_PROMOTE_ACTION pa
+     join DPL_PLANNING_YEAR py on (py.PLANNING_YEAR_ID = pa.PLANNING_YEAR_ID)
+     join LPA_PROMOTE_ACTION_TYPE pat on (pat.PROMOTE_ACTION_TYPE_ID = pa.PROMOTE_ACTION_TYPE_ID)
+     join LPA_PA_TYPE_GROUP patg on (patg.PROMOTE_ACTION_TYPE_GROUP_ID = pat.PROMOTE_ACTION_TYPE_GROUP_ID)
+     join DPA_PROMOTE_ACTION_VERSION pav on (pav.PROMOTE_ACTION_ID = pa.PROMOTE_ACTION_ID)
+     left outer join DPL_PLANNING_SHEET ps on (ps.PLANNING_SHEET_ID = pav.VOLUME_PLANNING_SHEET_ID)
+     left outer join DPA_PROMOTE_ACTION_SECTION bpas on (bpas.PROMOTE_ACTION_VERSION_ID = pav.PROMOTE_ACTION_VERSION_ID and bpas.PROMOTE_ACTION_SECTION_TYPE = 'B')
+     left outer join DPA_PA_BUDGET_PLAN_ITEM bpabpi on (bpabpi.PROMOTE_ACTION_SECTION_ID = bpas.PROMOTE_ACTION_SECTION_ID and bpabpi.VALUE_LEVEL_ID in (select VALUE_LEVEL_ID from LPL_VALUE_LEVEL where CAR_MODEL_ID is null and CUSTOMER_CATEGORY_ID is null))
+     left outer join DPA_PROMOTE_ACTION_SECTION tpas on (tpas.PROMOTE_ACTION_VERSION_ID = pav.PROMOTE_ACTION_VERSION_ID and tpas.PROMOTE_ACTION_SECTION_TYPE = 'T')
+     join DSY_USER cru on (cru.USER_ID = pav.CREATED_BY)
+     join DSY_USER chu on (chu.USER_ID = pav.CHANGED_BY)
+
+/
+
+
+
+ALTER TABLE DPA_PROMOTE_ACTION_VERSION ADD CONSTRAINT REL_DPA_PA_VERSION_5 FOREIGN KEY (CREATED_BY) REFERENCES DSY_USER (USER_ID)
+/
+ALTER TABLE DPA_PROMOTE_ACTION_VERSION ADD CONSTRAINT REL_DPA_PA_VERSION_6 FOREIGN KEY (CHANGED_BY) REFERENCES DSY_USER (USER_ID)
+/
+ALTER TABLE DBU_BA_CAR_MODEL ADD CONSTRAINT REL_DBU_BA_CAR_MODEL_1 FOREIGN KEY (BUDGET_ANALYSIS_ID) REFERENCES DBU_BUDGET_ANALYSIS (BUDGET_ANALYSIS_ID)
+/
+ALTER TABLE DBU_BA_CAR_MODEL ADD CONSTRAINT REL_DBU_BA_CAR_MODEL_2 FOREIGN KEY (CAR_MODEL_ID) REFERENCES LCA_CAR_MODEL (CAR_MODEL_ID)
+/
+ALTER TABLE DBU_BA_CC ADD CONSTRAINT REL_DBU_BA_CC_1 FOREIGN KEY (BUDGET_ANALYSIS_ID) REFERENCES DBU_BUDGET_ANALYSIS (BUDGET_ANALYSIS_ID)
+/
+ALTER TABLE DBU_BA_CC ADD CONSTRAINT REL_DBU_BA_CC_2 FOREIGN KEY (CUSTOMER_CATEGORY_ID) REFERENCES LCU_CUSTOMER_CATEGORY (CUSTOMER_CATEGORY_ID)
+/

@@ -1,0 +1,42 @@
+.icon-applyfilter {
+	@extend .fa;
+	@extend .fa-filter;
+	@extend .fa-lg;
+	//color: $glyph-green;
+	//color: #919191;
+	font-size: $fa-font-size;
+}
+
+//.icon-resetfilter {
+//	@extend .fa;
+//	@extend .fa-filter;
+//	@extend .fa-lg;
+//	color: $glyph-green;
+//	font-size: $fa-font-size;
+//}
+
+.icon-resetfilter::after {
+	//font-size: $fa-font-size;
+	//color: #919191;
+	font: normal normal normal 16px/1 'Font Awesome 5 Pro Solid';
+	//content: "\f0b0";
+	content: "\f0b0";
+	display: inline-block;
+	left: -1px;
+	top: -2px;
+	position: absolute;
+}
+
+.icon-resetfilter::before {
+	//font-size: $fa-font-size;
+	//color: #919191;
+	font: normal normal normal 14px/1 'Font Awesome 5 Pro Solid';
+	//content: "\f00d";
+	content: "\f00d";
+	display: inline-block;
+	left: 8px;
+	top: 4px;
+	position: absolute;
+}
+
+

@@ -1,0 +1,36 @@
+.x-fieldset {
+	background: white;
+	padding-bottom: 5px !important;
+	padding-right: 14px !important;
+	padding-left: 14px !important;
+	padding-top: 24px !important;
+	border: none !important;
+}
+
+.x-fieldset-with-legend {
+	.x-fieldset-header {
+		padding-bottom: 0;
+		padding-top: 0;
+		font-size: 16px;
+	}
+}
+
+.x-fieldset-header-default > .x-fieldset-header-text {
+	font: 14px/20px seatBcn-Medium, arial, tahoma, helvetica, sans-serif;
+	color: #2c2a29;
+	//padding: 1px 0;
+}
+
+.x-fieldset-header-text {
+	color: #2c2a29;
+	top: 16px;
+	left: -4px;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+}
+
+.x-fieldset-body {
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+}
+

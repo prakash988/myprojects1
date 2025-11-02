@@ -1,0 +1,325 @@
+/*
+  Alter objects
+
+  (c) 2021 Baader Computer, Roman Kunovsky
+*/
+
+
+ALTER TABLE DPL_PLANNING_INSTRUMENT DROP CONSTRAINT AK_DPL_PLANNING_INSTRUMENT_1;
+DROP INDEX UIDX_DPL_PLANNING_INSTRUMENT_2;
+
+ALTER TABLE DPL_PLANNING_INSTRUMENT RENAME COLUMN PLANNING_INSTRUMENT_TYPE TO PLANNING_INSTRUMENT_TYPE_2
+/
+
+ALTER TABLE DPL_PLANNING_INSTRUMENT ADD PLANNING_INSTRUMENT_TYPE Varchar2(10 ) 
+        CONSTRAINT PLANNING_INSTRUMENT_TYPE_CHECK CHECK (PLANNING_INSTRUMENT_TYPE in ('VPR', 'TRIPR', 'VB', 'TRIB', 'FS', 'VFC', 'TRIFC', 'PBV'))
+/
+
+update DPL_PLANNING_INSTRUMENT
+set PLANNING_INSTRUMENT_TYPE = PLANNING_INSTRUMENT_TYPE_2;
+
+commit;
+
+ALTER TABLE DPL_PLANNING_INSTRUMENT DROP COLUMN PLANNING_INSTRUMENT_TYPE_2
+/
+
+ALTER TABLE DPL_PLANNING_INSTRUMENT MODIFY PLANNING_INSTRUMENT_TYPE Varchar2(10 ) NOT NULL 
+/
+
+ALTER TABLE DPL_PLANNING_INSTRUMENT ADD CONSTRAINT AK_DPL_PLANNING_INSTRUMENT_1 UNIQUE (PLANNING_YEAR_ID, PLANNING_INSTRUMENT_TYPE)
+/
+
+
+
+ALTER TABLE LCU_CC_CONTEXT RENAME COLUMN PLANNING_INSTRUMENT_TYPE TO PLANNING_INSTRUMENT_TYPE_2
+/
+
+ALTER TABLE LCU_CC_CONTEXT ADD PLANNING_INSTRUMENT_TYPE Varchar2(10 ) 
+        CONSTRAINT PI_TYPE_CHECK_2 CHECK (PLANNING_INSTRUMENT_TYPE in ('VPR', 'TRIPR', 'VB', 'TRIB', 'FS', 'VFC', 'TRIFC', 'PBV'))
+/
+
+update LCU_CC_CONTEXT
+set PLANNING_INSTRUMENT_TYPE = PLANNING_INSTRUMENT_TYPE_2;
+
+commit;
+
+ALTER TABLE LCU_CC_CONTEXT DROP COLUMN PLANNING_INSTRUMENT_TYPE_2
+/
+
+
+
+ALTER TABLE LPL_UPE DROP CONSTRAINT AK_LPL_UPE_1;
+
+ALTER TABLE LPL_UPE RENAME COLUMN PLANNING_INSTRUMENT_TYPE TO PLANNING_INSTRUMENT_TYPE_2
+/
+
+ALTER TABLE LPL_UPE ADD PLANNING_INSTRUMENT_TYPE Varchar2(10 ) 
+        CONSTRAINT PI_TYPE_CHECK_3 CHECK (PLANNING_INSTRUMENT_TYPE in ('VPR', 'TRIPR', 'VB', 'TRIB', 'FS', 'VFC', 'TRIFC', 'PBV'))
+/
+
+update LPL_UPE
+set PLANNING_INSTRUMENT_TYPE = PLANNING_INSTRUMENT_TYPE_2;
+
+commit;
+
+ALTER TABLE LPL_UPE DROP COLUMN PLANNING_INSTRUMENT_TYPE_2
+/
+
+ALTER TABLE LPL_UPE MODIFY PLANNING_INSTRUMENT_TYPE Varchar2(10 ) NOT NULL 
+/
+
+ALTER TABLE LPL_UPE ADD CONSTRAINT AK_LPL_UPE_1 UNIQUE (YEAR, PLANNING_INSTRUMENT_TYPE, UPE_CC_CONTEXT_ID)
+/
+
+
+
+ALTER TABLE LPL_SPECIAL_CAR_MODEL_RATIO DROP CONSTRAINT AK_LPL_SPECIAL_CM_RATIO_1;
+
+ALTER TABLE LPL_SPECIAL_CAR_MODEL_RATIO RENAME COLUMN PLANNING_INSTRUMENT_TYPE TO PLANNING_INSTRUMENT_TYPE_2
+/
+
+ALTER TABLE LPL_SPECIAL_CAR_MODEL_RATIO ADD PLANNING_INSTRUMENT_TYPE Varchar2(10 ) 
+        CONSTRAINT PI_TYPE_CHECK_4 CHECK (PLANNING_INSTRUMENT_TYPE in ('VPR', 'TRIPR', 'VB', 'TRIB', 'FS', 'VFC', 'TRIFC', 'PBV'))
+/
+
+update LPL_SPECIAL_CAR_MODEL_RATIO
+set PLANNING_INSTRUMENT_TYPE = PLANNING_INSTRUMENT_TYPE_2;
+
+commit;
+
+ALTER TABLE LPL_SPECIAL_CAR_MODEL_RATIO DROP COLUMN PLANNING_INSTRUMENT_TYPE_2
+/
+
+ALTER TABLE LPL_SPECIAL_CAR_MODEL_RATIO MODIFY PLANNING_INSTRUMENT_TYPE Varchar2(10 ) NOT NULL 
+/
+
+ALTER TABLE LPL_SPECIAL_CAR_MODEL_RATIO ADD CONSTRAINT AK_LPL_SPECIAL_CM_RATIO_1 UNIQUE (YEAR, PLANNING_INSTRUMENT_TYPE, SPECIAL_CMR_CC_CONTEXT_ID)
+/
+
+
+
+ALTER TABLE LCA_CAR_MODEL_SET RENAME COLUMN PLANNING_INSTRUMENT_TYPE TO PLANNING_INSTRUMENT_TYPE_2
+/
+
+ALTER TABLE LCA_CAR_MODEL_SET ADD PLANNING_INSTRUMENT_TYPE Varchar2(10 ) 
+        CONSTRAINT PI_TYPE_CHECK_5 CHECK (PLANNING_INSTRUMENT_TYPE in ('VPR', 'TRIPR', 'VB', 'TRIB', 'FS', 'VFC', 'TRIFC', 'PBV'))
+/
+
+update LCA_CAR_MODEL_SET
+set PLANNING_INSTRUMENT_TYPE = PLANNING_INSTRUMENT_TYPE_2;
+
+commit;
+
+ALTER TABLE LCA_CAR_MODEL_SET DROP COLUMN PLANNING_INSTRUMENT_TYPE_2
+/
+
+
+
+CREATE SEQUENCE S_DPL_MONTHLY_PI
+ INCREMENT BY 1
+ START WITH 1000000
+ NOMAXVALUE
+ NOMINVALUE
+ CACHE 20
+/
+
+
+CREATE TABLE DPL_MONTHLY_PI(
+  MONTHLY_PI_ID Number(38,0) NOT NULL,
+  PLANNING_INSTRUMENT_ID Number(38,0) NOT NULL,
+  MONTH Char(2 ) NOT NULL
+        CONSTRAINT MONTH_CHECK_10 CHECK (MONTH in ('01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12')),
+  CREATE_DATE Timestamp(3),
+  CREATE_USER_ID Number(38,0),
+  CHANGE_DATE Timestamp(3),
+  CHANGE_USER_ID Number(38,0)
+)
+/
+
+CREATE UNIQUE INDEX UIDX_DPL_MONTHLY_PI_1 ON DPL_MONTHLY_PI (MONTHLY_PI_ID)
+/
+
+CREATE INDEX IDX_DPL_MONTHLY_PI_1 ON DPL_MONTHLY_PI (PLANNING_INSTRUMENT_ID)
+/
+
+ALTER TABLE DPL_MONTHLY_PI ADD CONSTRAINT PK_DPL_MONTHLY_PI PRIMARY KEY (MONTHLY_PI_ID)
+   USING INDEX UIDX_DPL_MONTHLY_PI_1
+/
+
+ALTER TABLE DPL_MONTHLY_PI ADD CONSTRAINT AK_DPL_MONTHLY_PI_1 UNIQUE (PLANNING_INSTRUMENT_ID,MONTH)
+/
+
+CREATE TRIGGER TI_DPL_MONTHLY_PI
+  BEFORE INSERT
+  ON DPL_MONTHLY_PI
+ FOR EACH ROW
+  declare 
+  locMs int; 
+  loc_current_timestamp TIMESTAMP(3); 
+begin 
+  loc_current_timestamp := current_timestamp; 
+  if ( (:new.CREATE_DATE is null) or (:new.CREATE_DATE > loc_current_timestamp) ) then 
+    :new.CREATE_DATE := loc_current_timestamp; 
+  end if; 
+ 
+  locMs := mod(extract(second from :new.CREATE_DATE) * 1000, 1000); 
+  if (locMs = 0) then 
+    :new.CREATE_DATE := :new.CREATE_DATE + numtodsinterval(0.001, 'SECOND'); 
+  end if; 
+ 
+  :new.CHANGE_DATE := :new.CREATE_DATE; 
+  :new.CHANGE_USER_ID := :new.CREATE_USER_ID; 
+  
+end;
+/
+
+CREATE TRIGGER TU_DPL_MONTHLY_PI
+  BEFORE UPDATE
+  ON DPL_MONTHLY_PI
+ FOR EACH ROW
+  declare  
+  locMs int;  
+  loc_current_timestamp TIMESTAMP(3);  
+  locCount int;  
+  locNewVarchar VARCHAR2(255);  
+  locOldVarchar VARCHAR2(255);  
+begin 
+  loc_current_timestamp := current_timestamp;  
+  :new.CHANGE_DATE := loc_current_timestamp;  
+  
+  locMs := mod(extract(second from :new.CHANGE_DATE) * 1000, 1000);  
+  if (locMs = 0) then  
+    :new.CHANGE_DATE := :new.CHANGE_DATE + numtodsinterval(0.001, 'SECOND');  
+  end if;  
+  
+  :new.CREATE_DATE := :old.CREATE_DATE;  
+  
+  if ( (  
+        ( (:old.CREATE_USER_ID is not null) and (:new.CREATE_USER_ID = :old.CREATE_USER_ID) )  
+        or ( (:old.CREATE_USER_ID is null) and (:new.CREATE_USER_ID is null) )  
+      ) ) then  
+    :new.CREATE_USER_ID := :old.CREATE_USER_ID;  
+  else  
+    if ((:old.CREATE_USER_ID is not null) and ((:new.CREATE_USER_ID is null) or (:new.CREATE_USER_ID <> :old.CREATE_USER_ID))) then  
+      begin 
+        select 1  
+        into locCount  
+        from dual  
+        where exists (select * from DSY_USER where USER_ID = :old.CREATE_USER_ID);  
+      exception 
+        when NO_DATA_FOUND then locCount := 0; 
+      end; 
+  
+      if (locCount > 0) then  
+        raise_application_error(-20005, 'Unable change value of field CREATE_USER_ID from '||:old.CREATE_USER_ID||' to '||:new.CREATE_USER_ID||'!', TRUE);  
+      end if;  
+  
+    else  
+      raise_application_error(-20005, 'Unable change value of field CREATE_USER_ID from '||:old.CREATE_USER_ID||' to '||:new.CREATE_USER_ID||'!', TRUE);  
+    end if;  
+  end if;  
+  
+end;
+/
+
+
+
+CREATE TABLE DPL_MONTHLY_PI_INPUT(
+  PI_INPUT_ID Number(38,0) NOT NULL,
+  MONTHLY_PI_ID Number(38,0),
+  CREATE_DATE Timestamp(3),
+  CREATE_USER_ID Number(38,0),
+  CHANGE_DATE Timestamp(3),
+  CHANGE_USER_ID Number(38,0)
+)
+/
+
+CREATE UNIQUE INDEX UIDX_DPL_MONTHLY_PI_INPUT_1 ON DPL_MONTHLY_PI_INPUT (PI_INPUT_ID)
+/
+
+CREATE INDEX IDX_DPL_MONTHLY_PI_INPUT_1 ON DPL_MONTHLY_PI_INPUT (MONTHLY_PI_ID)
+/
+
+ALTER TABLE DPL_MONTHLY_PI_INPUT ADD CONSTRAINT PK_DPL_MONTHLY_PI_INPUT PRIMARY KEY (PI_INPUT_ID)
+   USING INDEX UIDX_DPL_MONTHLY_PI_INPUT_1
+/
+
+CREATE TRIGGER TI_DPL_MONTHLY_PI_INPUT
+  BEFORE INSERT
+  ON DPL_MONTHLY_PI_INPUT
+ FOR EACH ROW
+  declare 
+  locMs int; 
+  loc_current_timestamp TIMESTAMP(3); 
+begin 
+  loc_current_timestamp := current_timestamp; 
+  if ( (:new.CREATE_DATE is null) or (:new.CREATE_DATE > loc_current_timestamp) ) then 
+    :new.CREATE_DATE := loc_current_timestamp; 
+  end if; 
+ 
+  locMs := mod(extract(second from :new.CREATE_DATE) * 1000, 1000); 
+  if (locMs = 0) then 
+    :new.CREATE_DATE := :new.CREATE_DATE + numtodsinterval(0.001, 'SECOND'); 
+  end if; 
+ 
+  :new.CHANGE_DATE := :new.CREATE_DATE; 
+  :new.CHANGE_USER_ID := :new.CREATE_USER_ID; 
+  
+end;
+/
+
+CREATE TRIGGER TU_DPL_MONTHLY_PI_INPUT
+  BEFORE UPDATE
+  ON DPL_MONTHLY_PI_INPUT
+ FOR EACH ROW
+  declare  
+  locMs int;  
+  loc_current_timestamp TIMESTAMP(3);  
+  locCount int;  
+  locNewVarchar VARCHAR2(255);  
+  locOldVarchar VARCHAR2(255);  
+begin 
+  loc_current_timestamp := current_timestamp;  
+  :new.CHANGE_DATE := loc_current_timestamp;  
+  
+  locMs := mod(extract(second from :new.CHANGE_DATE) * 1000, 1000);  
+  if (locMs = 0) then  
+    :new.CHANGE_DATE := :new.CHANGE_DATE + numtodsinterval(0.001, 'SECOND');  
+  end if;  
+  
+  :new.CREATE_DATE := :old.CREATE_DATE;  
+  
+  if ( (  
+        ( (:old.CREATE_USER_ID is not null) and (:new.CREATE_USER_ID = :old.CREATE_USER_ID) )  
+        or ( (:old.CREATE_USER_ID is null) and (:new.CREATE_USER_ID is null) )  
+      ) ) then  
+    :new.CREATE_USER_ID := :old.CREATE_USER_ID;  
+  else  
+    if ((:old.CREATE_USER_ID is not null) and ((:new.CREATE_USER_ID is null) or (:new.CREATE_USER_ID <> :old.CREATE_USER_ID))) then  
+      begin 
+        select 1  
+        into locCount  
+        from dual  
+        where exists (select * from DSY_USER where USER_ID = :old.CREATE_USER_ID);  
+      exception 
+        when NO_DATA_FOUND then locCount := 0; 
+      end; 
+  
+      if (locCount > 0) then  
+        raise_application_error(-20005, 'Unable change value of field CREATE_USER_ID from '||:old.CREATE_USER_ID||' to '||:new.CREATE_USER_ID||'!', TRUE);  
+      end if;  
+  
+    else  
+      raise_application_error(-20005, 'Unable change value of field CREATE_USER_ID from '||:old.CREATE_USER_ID||' to '||:new.CREATE_USER_ID||'!', TRUE);  
+    end if;  
+  end if;  
+  
+end;
+/
+
+ALTER TABLE DPL_MONTHLY_PI ADD CONSTRAINT REL_DPL_MONTHLY_PI_1 FOREIGN KEY (PLANNING_INSTRUMENT_ID) REFERENCES DPL_PLANNING_INSTRUMENT (PLANNING_INSTRUMENT_ID)
+/
+ALTER TABLE DPL_MONTHLY_PI_INPUT ADD CONSTRAINT REL_DPL_MONTHLY_PI_INPUT_1 FOREIGN KEY (PI_INPUT_ID) REFERENCES DPL_PI_INPUT (PI_INPUT_ID)
+/
+ALTER TABLE DPL_MONTHLY_PI_INPUT ADD CONSTRAINT REL_DPL_MONTHLY_PI_INPUT_2 FOREIGN KEY (MONTHLY_PI_ID) REFERENCES DPL_MONTHLY_PI (MONTHLY_PI_ID)
+/

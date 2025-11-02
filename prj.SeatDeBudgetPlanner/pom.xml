@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.tool.maven.pom</groupId>
+		<artifactId>tool.Maven.bcpombasic</artifactId>
+		<version>4.0.1</version>
+	</parent>
+
+	<groupId>com.bcpraha.prj.sdbp</groupId>
+	<artifactId>prj.SeatDeBudgetPlanner.aggregator</artifactId>
+	<packaging>pom</packaging>
+	<name>prj.SeatDeBudgetPlanner.aggregator</name>
+	<version>2.0.1-SNAPSHOT</version>
+
+
+	<description>SEAT Budget Planner: Aggregator</description>
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.SeatDeBudgetPlanner.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.SeatDeBudgetPlanner.git</url>
+	  <tag>HEAD</tag>
+  </scm>
+	<modules>
+		<module>parentpom</module>
+		<module>blcommon</module>
+		<module>blcommonto</module>
+		<module>blcoreimpl</module>
+		<module>blcoreintf</module>
+		<module>blfacadeimpl</module>
+		<module>blfacadeintf</module>
+		<module>blfacadeto</module>
+		<module>dal</module>
+		<module>webclient</module>
+		<module>webclientto</module>
+	</modules>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-release-plugin</artifactId>
+			</plugin>
+			<!-- no need to deploy, its dummy aggregator only -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-deploy-plugin</artifactId>
+				<configuration>
+					<skip>true</skip>
+				</configuration>
+			</plugin>
+			<plugin>
+				<artifactId>maven-site-plugin</artifactId>
+				<configuration>
+					<skipDeploy>true</skipDeploy>
+					<skip>true</skip>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+	<profiles>
+		<profile>
+			<id>build-all</id>
+			<modules>
+				<module>environments/webclient/parentpom</module>
+				<module>environments/webclient/webclient-sdbp-bcdevelop</module>
+				<module>environments/webclient/webclient-sdbp-bctest</module>
+				<module>environments/webclient/webclient-sdbp-seatdevel</module>
+				<module>environments/webclient/webclient-sdbp-seatprod</module>
+				<module>environments/webclient/webclient-sdbp-seattest</module>
+				<module>environments/webclient/webclient-sdbp-bcdemo-audi</module>
+				<module>environments/webclient/webclient-sdbp-audi</module>
+			</modules>
+		</profile>
+
+		<profile>
+			<id>build-bcdevelop</id>
+			<modules>
+				<module>environments/webclient/parentpom</module>
+				<module>environments/webclient/webclient-sdbp-bcdevelop</module>
+			</modules>
+		</profile>
+		<profile>
+			<id>build-bctest</id>
+			<modules>
+				<module>environments/webclient/parentpom</module>
+				<module>environments/webclient/webclient-sdbp-bctest</module>
+			</modules>
+		</profile>
+		<profile>
+			<id>build-bcdemo-audi</id>
+			<modules>
+				<module>environments/webclient/parentpom</module>
+				<module>environments/webclient/webclient-sdbp-bcdemo-audi</module>
+			</modules>
+		</profile>
+		<profile>
+			<id>build-bcredesign</id>
+			<modules>
+				<module>environments/webclient/parentpom</module>
+				<module>environments/webclient/webclient-sdbp-bcredesign</module>
+			</modules>
+		</profile>
+	</profiles>
+
+</project>

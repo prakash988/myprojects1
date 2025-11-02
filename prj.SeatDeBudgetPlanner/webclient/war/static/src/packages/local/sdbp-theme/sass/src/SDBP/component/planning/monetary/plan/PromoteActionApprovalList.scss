@@ -1,0 +1,22 @@
+$imgResourcePath: get_resource_path('images');
+
+.bc-cell-editing .bc-mode-view .x-grid-item .myEditCls .x-grid-cell-inner {
+	background: url($imgResourcePath + '/component/planning/monetary/plan/edit.png') no-repeat center center !important;
+	height: 12px;
+}
+
+
+.icon-pending {
+	background: url($imgResourcePath + '/common/yellow-question12.png') no-repeat no-repeat center center !important;
+	height: 12px;
+}
+
+.icon-approved {
+	background: url($imgResourcePath + '/common/ok12.png') no-repeat center center !important;
+	height: 12px;
+}
+
+.icon-not-approved {
+	background: url($imgResourcePath + '/common/cancel12.png') no-repeat center center !important;
+	height: 12px;
+}

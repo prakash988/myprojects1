@@ -1,0 +1,35 @@
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_6_BldTo_14_7__A_CheckCurrentSchemaVersion.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_6_BldTo_14_7__A_CheckCurrentSchemaVersion.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_6_BldTo_14_7__B_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_6_BldTo_14_7__B_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_6_BldTo_14_7__C_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_6_BldTo_14_7__C_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_6_BldTo_14_7__D_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_6_BldTo_14_7__D_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_6_BldTo_14_7__Z_CurrentVersion.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_6_BldTo_14_7__Z_CurrentVersion.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_14_6_BldTo_14_7__01_UpdateCarModels.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_14_6_BldTo_14_7__01_UpdateCarModels.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_14_6_BldTo_14_7__02_UpdateCustomerCategoryStructure.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_14_6_BldTo_14_7__02_UpdateCustomerCategoryStructure.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_14_6_BldTo_14_7__03_GenerateValueLevels.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_14_6_BldTo_14_7__03_GenerateValueLevels.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_14_6_BldTo_14_7__04_RegenerateValueContexts.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_14_6_BldTo_14_7__04_RegenerateValueContexts.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+
+</databaseChangeLog>

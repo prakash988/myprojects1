@@ -1,0 +1,19 @@
+.x-grid-cell-special-left {
+	border-left: 1px solid #848484;
+}
+
+.x-grid-cell-special {
+	border-right: 1px solid #848484;
+}
+
+.x-column-header:after {
+	background: #848484;
+}
+
+.x-grid-row-summary .x-grid-cell.x-grid-cell-special {
+	border-right: 1px solid #848484;
+}
+
+.x-grid-row-summary .x-grid-cell.x-grid-cell-special-left {
+	border-left: 1px solid #848484;
+}

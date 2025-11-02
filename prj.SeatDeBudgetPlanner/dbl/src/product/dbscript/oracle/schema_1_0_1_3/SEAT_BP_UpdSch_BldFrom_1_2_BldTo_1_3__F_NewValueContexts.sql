@@ -1,0 +1,27 @@
+/**
+ * Alter data objects
+ * (c) 2009 Baader Computer, Roman Kunovsky
+ */
+
+/* TOTAL_YEAR_PLANNED_DATA */
+
+delete from LPL_VALUE_CONTEXT where VALUE_CONTEXT_TYPE = 'Y';
+
+insert into LPL_VALUE_CONTEXT (VALUE_CONTEXT_ID, VALUE_LEVEL_ID, VALUE_CONTEXT_TYPE)
+select 30000+vc.VALUE_CONTEXT_ID, vc.VALUE_LEVEL_ID, 'Y'
+from LPL_VALUE_CONTEXT vc
+where vc.VALUE_CONTEXT_TYPE = 'P';
+
+
+/* TOTAL_YEAR_DEFAULT_DATA */
+
+delete from LPL_VALUE_CONTEXT where VALUE_CONTEXT_TYPE = 'Z';
+
+insert into LPL_VALUE_CONTEXT (VALUE_CONTEXT_ID, VALUE_LEVEL_ID, VALUE_CONTEXT_TYPE)
+select 500+vc.VALUE_CONTEXT_ID, vc.VALUE_LEVEL_ID, 'Z'
+from LPL_VALUE_CONTEXT vc
+where vc.VALUE_CONTEXT_TYPE = 'D';
+
+
+commit;
+

@@ -1,0 +1,595 @@
+/*
+  Inserts AUDI customer categories
+
+  (c) 2022 Baader Computer, Roman Kunovsky
+*/
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  1,
+  'CC1000',
+  'Neuwagen'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  2,
+  'CC1100',
+  'Einzelkunden'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  3,
+  'EINZELKUNDE',
+  'Privat- bzw. Einzelkunde'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  4,
+  'BUSINESS_KUNDE',
+  'Small Commercial'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  5,
+  'CC1110',
+  'Sonderabnehmer'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  6,
+  'MENSCHEN_M_BEH',
+  'Menschen mit Behinderung'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  7,
+  'CC1111',
+  'Fahrschulen'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  8,
+  'FAHRSCHULE',
+  'Fahrschulfahrzeug'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  9,
+  'FAHRSCHULE_FL',
+  'Fahrschule: angestellter Fahrlehrer'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  10,
+  'FAHRSCHULE_INH',
+  'Fahrschule: Inhaber, Meinungsbildner'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  11,
+  'FAHRSCHULE_V',
+  'Fahrschulfahrzeug Vorführwagen'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  12,
+  'CC1112',
+  'Mietwagen und Taxi'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  13,
+  'MIETWAGEN',
+  'Mietwagen'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  14,
+  'TAXI_MIETW_INH',
+  'Inhaber von Mietwagen- und Taxiunternehmen'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  15,
+  'JOURNALIST_HDL',
+  'Journalisten'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  16,
+  'DIPLOMAT_HDL',
+  'Diplomaten'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  17,
+  'BERUFSST_VERB',
+  'Berufsständische Verbände'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  18,
+  'C1200',
+  'Großkunden'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  19,
+  'GROSSKUNDE',
+  'Firmengrosskunde'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  20,
+  'EURO-LEASING',
+  'Euro-Leasing, 413550 oder 574450'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  21,
+  'AV_DEZENTRAL',
+  'Autovermieter Dezentral'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  22,
+  'VORFUEHRWAGEN',
+  'Vorführwagen'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  23,
+  'HLP',
+  'Bestellung für Händlerlocatingpool'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  24,
+  'LAGERWAGEN',
+  'Lager- und Showroomfahrzeug'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  25,
+  'CC2000',
+  'Gebrauchtwagen'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  26,
+  'Mietfahrzeug AUDI',
+  'Mietfahrzeug AUDI'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  27,
+  'Werksdienstwagen Audi',
+  'Werksdienstwagen Audi'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  28,
+  'Gebrauchtwagen',
+  'Gebrauchtwagen'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  29,
+  'Direktkunde',
+  'Direktkunde'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  30,
+  'Flottenrückläufer',
+  'Flottenrückläufer'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  31,
+  'Rückkauf',
+  'Rückkauf'
+);
+
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  98,
+  'CC_GENERAL',
+  'Allgemein'
+);
+
+insert into LCU_CUSTOMER_CATEGORY (
+  CUSTOMER_CATEGORY_ID,
+  CUSTOMER_CATEGORY_CODE,
+  CUSTOMER_CATEGORY_NAME
+)
+values (
+  99,
+  'CC_UNKNOWN',
+  'Unbekant'
+);
+
+
+
+insert into LCU_PROCESSING_TYPE (
+  PROCESSING_TYPE_ID,
+  PROCESSING_TYPE_CODE,
+  PROCESSING_TYPE_NAME,
+  SORT_ORDER
+)
+values (
+  1,
+  'HE',
+  'Händler-Eigengeschäft',
+  10
+);
+
+insert into LCU_PROCESSING_TYPE (
+  PROCESSING_TYPE_ID,
+  PROCESSING_TYPE_CODE,
+  PROCESSING_TYPE_NAME,
+  SORT_ORDER
+)
+values (
+  2,
+  'EKA',
+  'Agentur Privat (EKA)',
+  20
+);
+
+insert into LCU_PROCESSING_TYPE (
+  PROCESSING_TYPE_ID,
+  PROCESSING_TYPE_CODE,
+  PROCESSING_TYPE_NAME,
+  SORT_ORDER
+)
+values (
+  3,
+  'GKA',
+  'GKA',
+  30
+);
+
+insert into LCU_PROCESSING_TYPE (
+  PROCESSING_TYPE_ID,
+  PROCESSING_TYPE_CODE,
+  PROCESSING_TYPE_NAME,
+  SORT_ORDER
+)
+values (
+  4,
+  'D',
+  'Direkte',
+  40
+);
+
+
+
+insert into LCU_CUSTOMER_CLUSTER (
+  CUSTOMER_CLUSTER_ID,
+  CUSTOMER_CLUSTER_CODE,
+  CUSTOMER_CLUSTER_NAME,
+  SORT_ORDER,
+  PROCESSING_TYPE_ID)
+values (
+  1,
+  'PE',
+  'Private Einzelkunden',
+  10,
+  1
+);
+
+insert into LCU_CUSTOMER_CLUSTER (
+  CUSTOMER_CLUSTER_ID,
+  CUSTOMER_CLUSTER_CODE,
+  CUSTOMER_CLUSTER_NAME,
+  SORT_ORDER,
+  PROCESSING_TYPE_ID)
+values (
+  2,
+  'GE',
+  'Gewerbliche Einzelkunden',
+  20,
+  1
+);
+
+insert into LCU_CUSTOMER_CLUSTER (
+  CUSTOMER_CLUSTER_ID,
+  CUSTOMER_CLUSTER_CODE,
+  CUSTOMER_CLUSTER_NAME,
+  SORT_ORDER,
+  PROCESSING_TYPE_ID)
+values (
+  3,
+  'VFWR',
+  'VFW Richtlinie',
+  30,
+  1
+);
+
+insert into LCU_CUSTOMER_CLUSTER (
+  CUSTOMER_CLUSTER_ID,
+  CUSTOMER_CLUSTER_CODE,
+  CUSTOMER_CLUSTER_NAME,
+  SORT_ORDER,
+  PROCESSING_TYPE_ID)
+values (
+  4,
+  'VFWT',
+  'VFW Taktisch',
+  40,
+  1
+);
+
+insert into LCU_CUSTOMER_CLUSTER (
+  CUSTOMER_CLUSTER_ID,
+  CUSTOMER_CLUSTER_CODE,
+  CUSTOMER_CLUSTER_NAME,
+  SORT_ORDER,
+  PROCESSING_TYPE_ID)
+values (
+  11,
+  'PE_EKA',
+  'Private Einzelkunden - EKA',
+  50,
+  2
+);
+
+insert into LCU_CUSTOMER_CLUSTER (
+  CUSTOMER_CLUSTER_ID,
+  CUSTOMER_CLUSTER_CODE,
+  CUSTOMER_CLUSTER_NAME,
+  SORT_ORDER,
+  PROCESSING_TYPE_ID)
+values (
+  12,
+  'GE_EKA',
+  'Gewerbliche Einzelkunden - EKA',
+  60,
+  2
+);
+
+insert into LCU_CUSTOMER_CLUSTER (
+  CUSTOMER_CLUSTER_ID,
+  CUSTOMER_CLUSTER_CODE,
+  CUSTOMER_CLUSTER_NAME,
+  SORT_ORDER,
+  PROCESSING_TYPE_ID)
+values (
+  13,
+  'VFWR_EKA',
+  'VFW Richtlinie - EKA',
+  70,
+  2
+);
+
+insert into LCU_CUSTOMER_CLUSTER (
+  CUSTOMER_CLUSTER_ID,
+  CUSTOMER_CLUSTER_CODE,
+  CUSTOMER_CLUSTER_NAME,
+  SORT_ORDER,
+  PROCESSING_TYPE_ID)
+values (
+  14,
+  'VFWT_EKA',
+  'VFW Taktisch - EKA',
+  80,
+  2
+);
+
+insert into LCU_CUSTOMER_CLUSTER (
+  CUSTOMER_CLUSTER_ID,
+  CUSTOMER_CLUSTER_CODE,
+  CUSTOMER_CLUSTER_NAME,
+  SORT_ORDER,
+  PROCESSING_TYPE_ID)
+values (
+  21,
+  'GKA',
+  'Großkunden - GKA',
+  90,
+  3
+);
+
+insert into LCU_CUSTOMER_CLUSTER (
+  CUSTOMER_CLUSTER_ID,
+  CUSTOMER_CLUSTER_CODE,
+  CUSTOMER_CLUSTER_NAME,
+  SORT_ORDER,
+  PROCESSING_TYPE_ID)
+values (
+  22,
+  'VFWR_GKA',
+  'VFW Richtlinie - GKA',
+  100,
+  3
+);
+
+insert into LCU_CUSTOMER_CLUSTER (
+  CUSTOMER_CLUSTER_ID,
+  CUSTOMER_CLUSTER_CODE,
+  CUSTOMER_CLUSTER_NAME,
+  SORT_ORDER,
+  PROCESSING_TYPE_ID)
+values (
+  31,
+  'DIR',
+  'Direkte',
+  110,
+  4
+);
+
+insert into LCU_CUSTOMER_CLUSTER (
+  CUSTOMER_CLUSTER_ID,
+  CUSTOMER_CLUSTER_CODE,
+  CUSTOMER_CLUSTER_NAME,
+  SORT_ORDER,
+  PROCESSING_TYPE_ID)
+values (
+  32,
+  'INT',
+  'Interne',
+  120,
+  4
+);
+
+commit;

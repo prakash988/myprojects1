@@ -1,0 +1,74 @@
+
+
+/* -------------------------------------------------------------- */
+.x-grid.bc-mode-edit.bc-cell-editing .#{$prefix}grid-item .bc-editable-cell .#{$prefix}grid-cell-inner {
+	@extend .fa-pencil;
+	background-position: left center !important;
+	cursor: pointer;
+	padding-left: 20px;
+	width: 100%;
+	color: #333;
+
+	&::before {
+		padding-top: 3px;
+		position: absolute;
+		right: 5px;
+		color: $cell-edit-color;
+		font-size: 14px;
+		width: 14px;
+		font: normal normal normal 11px/1 FontAwesome !important;
+	}
+}
+
+.x-grid.bc-mode-create.bc-cell-editing .#{$prefix}grid-item .bc-editable-cell .#{$prefix}grid-cell-inner {
+	@extend .fa-pencil;
+	background-position: left center !important;
+	cursor: pointer;
+	padding-left: 20px;
+	width: 100%;
+	color: #333;
+	top: 2px;
+
+	&::before {
+		position: absolute;
+		font: normal normal normal 11px/1 FontAwesome !important;
+		right: 5px;
+		color: $cell-edit-color;
+		font-size: 14px;
+		width: 14px;
+		height: 14px;
+	}
+}
+
+.x-grid.x-masked-relative.x-masked .x-mask {
+	background: transparent;
+}
+
+/* -------------------------------------------------------------- */
+//.cell-edit-JLR :not(x-btn) {
+//	.x-grid-cell {
+//		:before {
+//			color: $trigger-color-JLR !important;
+//		}
+//	}
+//}
+//
+//.grid-panel-JLR {
+//	.x-grid-checkcolumn {
+//		&::after {
+//			color: $trigger-color-JLR !important;
+//		}
+//	}
+//
+//	.x-grid-header-ct {
+//		background-color: $JLR-header !important;
+//	}
+//
+//	.grid-header-citroen {
+//		background-color: $JLR-header;
+//	}
+//
+//	.x-column-header {
+//		background-color: $JLR-header !important;
+//	}
+//}

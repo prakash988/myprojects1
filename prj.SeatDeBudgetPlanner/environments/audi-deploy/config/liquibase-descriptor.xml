@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<liquibaseDescriptor  liquibaseVersion="4.6.1">
+	<execution name="For A4 user">
+		<driver>oracle</driver>
+		<changelogFile>changelog_a4vkf.xml</changelogFile>
+		<dburl>${cip_liquibase.connectionString}</dburl>
+		<dbuser>${cip_liquibase.a4user}</dbuser>
+		<dbpassword>${cip_liquibase.a4password}</dbpassword>
+		<command>update</command>
+	</execution>
+</liquibaseDescriptor>

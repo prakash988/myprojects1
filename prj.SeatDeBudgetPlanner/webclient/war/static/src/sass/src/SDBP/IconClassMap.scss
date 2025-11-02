@@ -1,0 +1,27 @@
+.gold {
+	color: #ffd700 !important;
+}
+
+
+.vwg-icon-question::after {
+	//font-size: $fa-font-size;
+	color: #ffd700;
+	font: normal normal normal 16px/1 'Font Awesome 5 Pro Solid';
+	//content: "\f0b0";
+	content: "\f059";
+	display: inline-block;
+	left: 67px;
+	position: absolute;
+}
+
+.vwg-icon-question::before {
+	//font-size: $fa-font-size;
+	color: #2c2a29;
+	font: normal normal normal 14px/1 'Font Awesome 5 Pro Solid';
+	//content: "\f00d";
+	content: "\f111";
+	//display: inline-block;
+	//left: 8px;
+	//top: 4px;
+	//position: absolute;
+}

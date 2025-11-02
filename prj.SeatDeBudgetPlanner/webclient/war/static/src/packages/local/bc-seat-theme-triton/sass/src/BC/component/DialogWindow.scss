@@ -1,0 +1,52 @@
+//.form-dialog-default-padding {
+//	.x-panel-body-bcFormPanel {
+//		padding: 14px !important;
+//	}
+//}
+
+/* --------------------------------------------------------------- */
+@include extjs-window-ui(
+	$ui: 'dialog-window-ui-JLR',
+	$ui-header-font-size: 13px,
+	$ui-header-line-height: 12px,
+	$ui-header-background-color: $dialog-color,
+	$ui-body-border-color: $dialog-color,
+	$ui-border-color: $dialog-color,
+	$ui-inner-border-color: $dialog-color,
+	$ui-wrap-border-color: $dialog-color
+);
+
+.x-window-dialog-window-ui-JLR.x-message-box {
+	.x-container.x-box-item.x-container-default.x-box-layout-ct {
+		.x-box-inner {
+			//height: 70px !important;
+			.x-component.x-window-text.x-box-item.x-component-default {
+				//top: 12px !important;
+			}
+		}
+	}
+}
+
+/* --------------------------------------------------------------- */
+@include extjs-window-ui(
+	$ui: 'dialog-window-ui-neutral',
+	$ui-header-font-size: 13px,
+	$ui-header-line-height: 17px,
+	$ui-header-color: white,
+	$ui-header-background-color: $dialog-color,
+	$ui-body-border-color: $dialog-color,
+	$ui-border-color: $dialog-color,
+	$ui-inner-border-color: $dialog-color,
+	$ui-wrap-border-color: $dialog-color
+);
+
+.x-window-dialog-window-ui-neutral.x-message-box {
+	.x-container.x-box-item.x-container-default.x-box-layout-ct {
+		.x-box-inner {
+			//height: 70px !important;
+			.x-component.x-window-text.x-box-item.x-component-default {
+				//top: 12px !important;
+			}
+		}
+	}
+}

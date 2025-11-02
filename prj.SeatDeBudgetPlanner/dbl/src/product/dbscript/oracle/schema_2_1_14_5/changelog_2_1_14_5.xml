@@ -1,0 +1,32 @@
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_4_BldTo_14_5__A_CheckCurrentSchemaVersion.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_4_BldTo_14_5__A_CheckCurrentSchemaVersion.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_4_BldTo_14_4__5_AlterObjects.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_4_BldTo_14_5__B_AlterObjects.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_4_BldTo_14_5__C_UpdateTocCategories.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_4_BldTo_14_5__C_UpdateTocCategories.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_4_BldTo_14_5__Z_CurrentVersion.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_4_BldTo_14_5__Z_CurrentVersion.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_14_4_BldTo_14_5__01_UpdateModelSet2023.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_14_4_BldTo_14_5__01_UpdateModelSet2023.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_4_BldTo_14_5__E_GenerateValueLevels.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_4_BldTo_14_5__E_GenerateValueLevels.sql" relativeToChangelogFile="true" endDelimiter="\n/"/>
+	</changeSet>
+	<changeSet id="SEAT_BP_UpdSch_BldFrom_14_4_BldTo_14_5__F_RegenerateValueContexts.sql" author="KDS-BP">
+		<sqlFile path="SEAT_BP_UpdSch_BldFrom_14_4_BldTo_14_5__F_RegenerateValueContexts.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+	<changeSet id="AUDI_BP_UpdSch_BldFrom_14_4_BldTo_14_5__02_UpdateCustomerCategory.sql" author="KDS-BP">
+		<sqlFile path="AUDI_BP_UpdSch_BldFrom_14_4_BldTo_14_5__02_UpdateCustomerCategory.sql" relativeToChangelogFile="true"/>
+	</changeSet>
+
+</databaseChangeLog>

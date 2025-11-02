@@ -1,0 +1,58 @@
+//.ldsc-portlet {
+//	font-size: 13px !important;
+//}
+//
+///* --------------------------------------------------------------- */
+//.ldsc-portlet-JLR {
+//	.ldsc-field-JLR {
+//		.x-form-trigger-wrap-default {
+//			border-width: 1px;
+//			border-style: solid;
+//			border-color: lighten($form-field-editable-border-color, 25);
+//			border-bottom-color: $form-text-field-border-color;
+//		}
+//	}
+//
+//	.ldsc-field-JLR:not(.x-item-disabled) {
+//		.x-form-trigger-wrap-default {
+//			border-bottom-color: $form-field-editable-border-color;
+//		}
+//	}
+//
+//	.ldsc-field-JLR:not(.x-item-disabled) {
+//		.x-form-trigger-wrap-focus {
+//			border: 1px solid $form-field-editable-border-color;
+//		}
+//	}
+//
+//	.x-panel-body-bcFormPanel {
+//		padding-left: 5px !important;
+//	}
+//}
+//
+//.portlet-header-JLR {
+//	background-color: $portlet-color-JLR;
+//	border-color: $portlet-color-JLR;
+//
+//	.x-title-text {
+//		color: white;
+//	}
+//
+//	.x-tool-tool-el {
+//		color: white !important;
+//	}
+//}
+//
+//.psafs-portlet-JLR {
+//	margin-top: 7px;
+//	border-color: $portlet-color-JLR;
+//}
+
+//--------------------------------------------------------
+.x-panel-default-framed-outer-border-trbl{
+	border-color: $dashboard-header-bg-color !important;
+}
+
+.x-panel-header-default-framed{
+	border-color: $dashboard-panel-header-border-color;
+}

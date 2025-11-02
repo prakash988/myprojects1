@@ -1,0 +1,42 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.sdbp</groupId>
+		<artifactId>prj.SeatDeBudgetPlanner.parentpom</artifactId>
+		<version>2.0.1-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.SeatDeBudgetPlanner.blfacadeintf</artifactId>
+	<packaging>jar</packaging>
+	<name>prj.SeatDeBudgetPlanner.blfacadeintf</name>
+	<url>${sdbpSiteProjectUrl}</url>
+
+	<description>SEAT Budget Planner: BL facade interface library</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.SeatDeBudgetPlanner.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.SeatDeBudgetPlanner.git</url>
+	  <tag>HEAD</tag>
+  </scm>
+
+	<dependencies>
+		<!-- Quartz BC libraries: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.lib.customer.common</groupId>
+			<artifactId>lib.Customers.common.quartz.blfacadeto</artifactId>
+		</dependency>
+
+		<!-- Project modules: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.prj.sdbp</groupId>
+			<artifactId>prj.SeatDeBudgetPlanner.blfacadeto</artifactId>
+			<version>2.0.1-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+	</dependencies>
+
+</project>
+

@@ -1,0 +1,33 @@
+/*
+  Alter objects
+
+  (c) 2011 Baader Computer, Roman Kunovsky
+*/
+
+
+ALTER TABLE "DPL_PS_SS_ACTION" add (
+  "VALUE_CONTEXT_TYPE" Char(1 ),
+  "SORT_ORDER" Number(20,0) NOT NULL
+)
+/
+
+ALTER TABLE "DPL_PS_SS_ACTION" MODIFY ("VALUE_CONTEXT_TYPE" CHECK (VALUE_CONTEXT_TYPE in ('P', 'D', 'M', 'Y', 'Z', 'S', 'B')))
+/
+
+ALTER TABLE "DPL_PS_SS_ACTION" ADD CONSTRAINT "AK_DPL_PS_SS_ACTION_1" UNIQUE ("PLANNING_SHEET_ID","SORT_ORDER")
+/
+
+ALTER TABLE "DPL_PS_SS_ACTION" add CONSTRAINT "DPL_PS_SS_ACTION_CHECK_1" CHECK (((GS_ACTION_DEF_ID is null) and (ACTION_NAME is not null) and (ACTION_START_DATE is not null) and (ACTION_END_DATE is not null) and (VALUE_CONTEXT_TYPE is not null)) 
+or
+((GS_ACTION_DEF_ID is not null) and (ACTION_NAME is null) and (ACTION_START_DATE is null) and (ACTION_END_DATE is null) and (VALUE_CONTEXT_TYPE is null)))
+/
+
+
+
+
+ALTER TABLE "DPL_SS_ASSISTANT_TOTAL_ITEM" add (
+  "PLANNED_VOLUME_VALUE" Number(10,0)
+)
+/
+
+

@@ -1,0 +1,208 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.tool.maven.pom</groupId>
+		<artifactId>tool.Maven.bcpomjava</artifactId>
+		<version>4.0.5</version>
+		<relativePath/>
+	</parent>
+
+	<groupId>com.bcpraha.prj.sdbp</groupId>
+	<artifactId>prj.SeatDeBudgetPlanner.parentpom</artifactId>
+	<packaging>pom</packaging>
+	<name>prj.SeatDeBudgetPlanner.parentpom</name>
+	<url>${sdbpSiteProjectParentUrl}</url>
+	<version>2.0.1-SNAPSHOT</version>
+
+	<description>Parent POM</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.SeatDeBudgetPlanner.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.SeatDeBudgetPlanner.git</url>
+		<tag>HEAD</tag>
+	</scm>
+
+	<properties>
+
+		<groupIdAsUrlPart>com/bcpraha/prj/sdbp</groupIdAsUrlPart>
+		<sdbpSiteProjectParentUrl>${bcpomjavaSiteProjectUrl}/prj.SeatDeBudgetPlanner.parentpom</sdbpSiteProjectParentUrl>
+		<sdbpSiteProjectUrl>${sdbpSiteProjectParentUrl}/${project.artifactId}</sdbpSiteProjectUrl>
+
+		<bc-lib-customers-vwg-version>11.106.1</bc-lib-customers-vwg-version>
+		<!-- WARNING: This version has to always correspond to the version of lib.Java
+		     libraries used in lib.Customers.vwg from the above line: -->
+		<bclib-qdsl-version>11.109.2</bclib-qdsl-version>
+		<qdsl-version>5.0.0</qdsl-version>
+
+		<bctool-entity-metadata-plugin-version>3.0.6</bctool-entity-metadata-plugin-version>
+		<bctool-enum-metadata-plugin-version>3.0.2</bctool-enum-metadata-plugin-version>
+		<bctool-localization-plugin-version>4.0.9-SNAPSHOT</bctool-localization-plugin-version>
+		<bctool-to-metadata-plugin-version>3.0.8</bctool-to-metadata-plugin-version>
+		<bctool-transferobject-packaging-plugin-version>3.0.6</bctool-transferobject-packaging-plugin-version>
+
+		<exec-maven-plugin-version>1.4.0</exec-maven-plugin-version>
+
+		<!-- Default values for src/develop/config/jdbc.properties You can redefine -->
+		<prj.SeatDeBudgetPlanner.testdb.hibernateDialect>org.hibernate.dialect.Oracle10gDialect
+		</prj.SeatDeBudgetPlanner.testdb.hibernateDialect>
+		<prj.SeatDeBudgetPlanner.testdb.driverClass>oracle.jdbc.OracleDriver
+		</prj.SeatDeBudgetPlanner.testdb.driverClass>
+		<prj.SeatDeBudgetPlanner.testdb.logDriverClass>net.sf.log4jdbc.DriverSpy
+		</prj.SeatDeBudgetPlanner.testdb.logDriverClass>
+		<prj.SeatDeBudgetPlanner.testdb.jdbcUrl>jdbc:oracle:thin:@bcph-oracle-lp1.secure.sharp.bcpraha.com:1521:ORACLE01
+		</prj.SeatDeBudgetPlanner.testdb.jdbcUrl>
+		<prj.SeatDeBudgetPlanner.testdb.logJdbcUrl>jdbc:log4jdbc:oracle:thin:@bcph-oracle-lp1.secure.sharp.bcpraha.com:1521:ORACLE01
+		</prj.SeatDeBudgetPlanner.testdb.logJdbcUrl>
+		<prj.SeatDeBudgetPlanner.testdb.user>SEAT_BP_TEST_SCHEMA</prj.SeatDeBudgetPlanner.testdb.user>
+		<prj.SeatDeBudgetPlanner.testdb.password>SEAT_BP_TEST_SCHEMA</prj.SeatDeBudgetPlanner.testdb.password>
+
+		<prj.SeatDeBudgetPlanner.devdb.hibernateDialect>org.hibernate.dialect.Oracle10gDialect
+		</prj.SeatDeBudgetPlanner.devdb.hibernateDialect>
+		<prj.SeatDeBudgetPlanner.devdb.driverClass>oracle.jdbc.OracleDriver
+		</prj.SeatDeBudgetPlanner.devdb.driverClass>
+		<prj.SeatDeBudgetPlanner.devdb.logDriverClass>net.sf.log4jdbc.DriverSpy
+		</prj.SeatDeBudgetPlanner.devdb.logDriverClass>
+		<prj.SeatDeBudgetPlanner.devdb.jdbcUrl>jdbc:oracle:thin:@bcph-oracle-lp1.secure.sharp.bcpraha.com:1521:ORACLE01
+		</prj.SeatDeBudgetPlanner.devdb.jdbcUrl>
+		<prj.SeatDeBudgetPlanner.devdb.logJdbcUrl>jdbc:log4jdbc:oracle:thin:@bcph-oracle-lp1.secure.sharp.bcpraha.com:1521:ORACLE01
+		</prj.SeatDeBudgetPlanner.devdb.logJdbcUrl>
+		<prj.SeatDeBudgetPlanner.devdb.user>SEAT_BP_SCHEMA</prj.SeatDeBudgetPlanner.devdb.user>
+		<prj.SeatDeBudgetPlanner.devdb.password>SEAT_BP_SCHEMA</prj.SeatDeBudgetPlanner.devdb.password>
+
+		<!-- Default values for /WEB-INF/config/quartz.properties used for local
+			development -->
+		<prj.SeatDeBudgetPlanner.devdb.quartz.driverClass>com.bcpraha.common.spring.common.scheduling.jobstore.BCcQuartzOracleDelegate
+		</prj.SeatDeBudgetPlanner.devdb.quartz.driverClass>
+
+		<java_compiler_path>${java_11_compiler_path}</java_compiler_path>
+		<java_version>11</java_version>
+
+
+		<!-- Javadoc validation -->
+		<additionalJOption>-Xdoclint:none</additionalJOption>
+
+	</properties>
+
+	<build>
+		<resources>
+			<resource>
+				<directory>src/product/config</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+		</resources>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<source>${java_version}</source>
+					<target>${java_version}</target>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-source-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-checkstyle-plugin</artifactId>
+			</plugin>
+		</plugins>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>com.bcpraha.tool.maven.plugin</groupId>
+					<artifactId>tool.Maven.transferobject-plugin</artifactId>
+					<executions>
+						<execution>
+							<id>default-generate</id>
+							<phase>process-sources</phase>
+							<goals>
+								<goal>generate</goal>
+							</goals>
+						</execution>
+					</executions>
+					<configuration>
+						<useJavaStandardFieldNameConvention>true</useJavaStandardFieldNameConvention>
+						<jreVersion>${java_version}</jreVersion>
+					</configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+
+	<dependencyManagement>
+		<dependencies>
+
+			<!-- Common BC libraries: compile scope -->
+			<dependency>
+				<groupId>com.bcpraha.lib.customer.vwg</groupId>
+				<artifactId>lib.Customers.vwg.parentbom</artifactId>
+				<version>${bc-lib-customers-vwg-version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+
+			<!-- Common libraries: compile scope-->
+
+			<dependency>
+				<groupId>net.sf.log4jdbc</groupId>
+				<artifactId>log4jdbc</artifactId>
+				<version>1.2beta2</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>net.minidev</groupId>
+				<artifactId>json-smart</artifactId>
+				<version>2.4.8</version>
+			</dependency>
+			<dependency>
+				<groupId>com.sun.mail</groupId>
+				<artifactId>javax.mail</artifactId>
+				<version>1.6.2</version>
+			</dependency>
+			<dependency>
+				<groupId>oracle</groupId>
+				<artifactId>jdbc</artifactId>
+				<version>12.1.0.2.0</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+
+
+			<!-- org.* -->
+			<dependency>
+				<groupId>org.apache.xmlbeans</groupId>
+				<artifactId>xmlbeans</artifactId>
+				<version>3.1.0</version>
+			</dependency>
+			<dependency>
+				<groupId>com.querydsl</groupId>
+				<artifactId>querydsl-codegen</artifactId>
+				<version>${qdsl-version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.jsoup</groupId>
+				<artifactId>jsoup</artifactId>
+				<version>1.15.2</version>
+			</dependency>
+			<dependency>
+				<groupId>org.xhtmlrenderer</groupId>
+				<artifactId>flying-saucer-pdf-openpdf</artifactId>
+				<version>9.1.22</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.bouncycastle</groupId>
+						<artifactId>bctsp-jdk14</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+
+		</dependencies>
+	</dependencyManagement>
+</project>

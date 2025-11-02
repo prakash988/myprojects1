@@ -1,0 +1,75 @@
+//It's for general using (For example outside of panel for container background in cases where container has to have background same as panel)
+.bc-form-panel-background-color {
+	background-color: white !important;
+}
+
+
+.bc-mark-editable-fields .#{$prefix}field:not(.#{$prefix}item-disabled):not(.#{$prefix}form-readonly) {
+	.x-form-trigger-wrap.x-form-trigger-wrap-invalid:not(.x-editor):not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border-width: 0px;
+		//border-style: solid;
+		//border-color: lighten($invalid-form-field-border-color, 30);
+		//border-bottom-color: $invalid-form-field-border-color;
+		border-bottom: 3px solid red;
+		//.x-form-field.x-form-required-field.x-form-text{
+		//	background: $invalid-bg-color;
+		//}
+	}
+
+	.x-form-trigger-wrap-focus.x-form-trigger-wrap-invalid:not(.x-editor):not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border: 1px solid #cf4c35;
+		border-bottom-width: 2px;
+	}
+
+	.x-form-trigger-wrap:not(.x-editor):not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border-width: 1px;
+		border-style: solid;
+		//PDA 8.9.2021 border-color: lighten($form-field-editable-border-color, 30);
+		border-color: transparent;
+
+		border-bottom-color: $form-field-editable-border-color;
+	}
+
+	.x-form-trigger-wrap-focus:not(.x-editor):not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border: 1px solid $form-field-editable-border-color;
+	}
+
+	.x-form-trigger {
+			color: $form-field-editable-trigger-color;
+	}
+}
+
+.bc-mark-editable-fields .#{$prefix}field.#{$prefix}item-disabled,
+.bc-mark-editable-fields .#{$prefix}field.#{$prefix}form-readonly {
+	.x-form-trigger-wrap {
+		border-top-color: transparent;
+		border-left-color: transparent;
+		border-right-color: transparent;
+		border-width: 1px;
+	}
+}
+
+.bc-mark-editable-fields .#{$prefix}field-date.#{$prefix}item-disabled,
+.bc-mark-editable-fields .#{$prefix}field-date.#{$prefix}form-readonly {
+	.x-form-trigger {
+		display: none;
+	}
+}
+
+// grid inside form-panel: do not highlight editable form-fields (like paging toolbar, column-filter-fields)
+.bc-mark-editable-fields {
+	.x-grid {
+		.x-form-trigger-wrap {
+			border: 1px solid #d0d0d0 !important;
+		}
+	}
+}
+
+.x-form-trigger-default:before {
+	content: '\f107';
+}
+
+.x-item-disabled .x-form-trigger::before, .x-form-readonly .x-form-trigger::before {
+	visibility: hidden;
+}
+

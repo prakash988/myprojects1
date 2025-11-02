@@ -1,0 +1,190 @@
+/*
+  Updates car models
+
+  (c) 2011 Baader Computer, Roman Kunovsky
+*/
+
+update LCA_CAR_MODEL
+set CAR_MODEL_NAME = 'Mii SE120 3D'
+where CAR_MODEL_ID = 15;
+
+update LCA_CAR_MODEL
+set SORT_ORDER = 25
+where CAR_MODEL_ID = 13;
+
+update LCA_CAR_MODEL
+set SORT_ORDER = 51
+where CAR_MODEL_ID = 5;
+
+update LCA_CAR_MODEL
+set SORT_ORDER = 50
+where CAR_MODEL_ID = 19;
+
+insert into LCA_CAR_MODEL (
+  CAR_MODEL_ID,
+  CAR_MODEL_NAME,
+  CAR_MODEL_CODE,
+  ACTIVE,
+  SORT_ORDER
+)
+values (
+  25,
+  'Toledo NF SE251',
+  'X25',
+  0,
+  92
+);
+
+update LCA_CAR_MODEL
+set CAR_MODEL_NAME = 'Leon SE370.1 3D' 
+where CAR_MODEL_ID = 19;
+
+update LCA_CAR_MODEL
+set CAR_MODEL_NAME = 'Leon SE350'
+where CAR_MODEL_ID = 5;
+
+update LCA_CAR_MODEL
+set CAR_MODEL_NAME = 'Leon SE370 5D'
+where CAR_MODEL_ID = 20;
+
+update LCA_CAR_MODEL
+set CAR_MODEL_NAME = 'Leon ST SE373'
+where CAR_MODEL_ID = 21;
+
+update LCA_CAR_MODEL
+set CAR_MODEL_NAME = 'Altea SE359'
+where CAR_MODEL_ID = 6;
+
+update LCA_CAR_MODEL
+set CAR_MODEL_NAME = 'Altea XL SE352'
+where CAR_MODEL_ID = 8;
+
+update LCA_CAR_MODEL
+set CAR_MODEL_NAME = 'Altea Freetrack SE357'
+where CAR_MODEL_ID = 9;
+
+update LCA_CAR_MODEL
+set CAR_MODEL_NAME = 'Exeo SE411'
+where CAR_MODEL_ID = 10;
+
+update LCA_CAR_MODEL
+set CAR_MODEL_NAME = 'Exeo ST SE412'
+where CAR_MODEL_ID = 11;
+
+update LCA_CAR_MODEL
+set CAR_MODEL_NAME = 'Exeo NF SE481'
+where CAR_MODEL_ID = 23;
+
+update LCA_CAR_MODEL
+set CAR_MODEL_NAME = 'Exeo ST NF SE482'
+where CAR_MODEL_ID = 24;
+
+
+insert into LCA_CAR_MODEL_CONTEXT (
+  CAR_MODEL_CONTEXT_ID,
+  CAR_MODEL_ID,
+  YEAR,
+  PLANNING_INSTRUMENT_TYPE,
+  DATA_SOURCE_TYPE,
+  ACTIVE,
+  SORT_ORDER
+)
+select CAR_MODEL_ID*100 + 3, 
+  CAR_MODEL_ID, 
+  2012, 
+  PLANNING_INSTRUMENT_TYPE,
+  DATA_SOURCE_TYPE,
+  ACTIVE,
+  SORT_ORDER
+from LCA_CAR_MODEL_CONTEXT
+where YEAR = 2011;
+
+update LCA_CAR_MODEL_CONTEXT
+set SORT_ORDER = 48
+where CAR_MODEL_CONTEXT_ID = 703;
+
+insert into LCA_CAR_MODEL_CONTEXT (
+  CAR_MODEL_CONTEXT_ID,
+  CAR_MODEL_ID,
+  YEAR,
+  PLANNING_INSTRUMENT_TYPE,
+  DATA_SOURCE_TYPE,
+  ACTIVE,
+  SORT_ORDER
+)
+values (
+  2502,
+  25,
+  2012,
+  null,
+  null,
+  null,
+  49
+);
+
+insert into LCA_CAR_MODEL_CONTEXT (
+  CAR_MODEL_CONTEXT_ID,
+  CAR_MODEL_ID,
+  YEAR,
+  PLANNING_INSTRUMENT_TYPE,
+  DATA_SOURCE_TYPE,
+  ACTIVE,
+  SORT_ORDER
+)
+values (
+  2503,
+  25,
+  2012,
+  'VPR',
+  null,
+  1,
+  49
+);
+
+update LCA_CAR_MODEL_CONTEXT
+set ACTIVE = 0
+where CAR_MODEL_CONTEXT_ID = 1603;
+
+update LCA_CAR_MODEL_CONTEXT
+set ACTIVE = 0
+where CAR_MODEL_CONTEXT_ID = 1803;
+
+update LCA_CAR_MODEL_CONTEXT
+set ACTIVE = 0
+where CAR_MODEL_CONTEXT_ID = 2203;
+
+insert into LCA_CAR_MODEL_CONTEXT (
+  CAR_MODEL_CONTEXT_ID,
+  CAR_MODEL_ID,
+  YEAR,
+  PLANNING_INSTRUMENT_TYPE,
+  DATA_SOURCE_TYPE,
+  ACTIVE,
+  SORT_ORDER
+)
+values (
+  1203,
+  12,
+  2012,
+  null,
+  null,
+  0,
+  null
+);
+
+/*
+select cmc.CAR_MODEL_CONTEXT_ID,
+  cmc2.CAR_MODEL_CONTEXT_ID,
+  cm.CAR_MODEL_ID,
+  cm.CAR_MODEL_NAME,
+  coalesce(cmc2.YEAR, cmc.YEAR),
+  coalesce(cmc2.ACTIVE, cmc.ACTIVE, cm.ACTIVE),
+  coalesce(cmc2.SORT_ORDER, cmc.SORT_ORDER, cm.SORT_ORDER)
+from LCA_CAR_MODEL cm
+     left outer join LCA_CAR_MODEL_CONTEXT cmc on (cm.CAR_MODEL_ID = cmc.CAR_MODEL_ID and cmc.YEAR = 2012 and cmc.PLANNING_INSTRUMENT_TYPE is null)
+     left outer join LCA_CAR_MODEL_CONTEXT cmc2 on (cm.CAR_MODEL_ID = cmc2.CAR_MODEL_ID and cmc2.YEAR = 2012 and cmc2.PLANNING_INSTRUMENT_TYPE = 'VPR')
+where coalesce(cmc2.ACTIVE, cmc.ACTIVE, cm.ACTIVE) = 1     
+order by 7;
+*/
+
+commit;

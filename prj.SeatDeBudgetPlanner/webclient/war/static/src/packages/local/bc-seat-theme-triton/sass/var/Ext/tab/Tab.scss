@@ -1,0 +1,75 @@
+/*Tab variables*/
+$tab-inner-border: false !default;
+
+//$tab-base-color: #FFFFFF !default;
+//$tab-base-color: transparent !default;
+
+$tab-base-color-active: $tab-toolbar-bg-color-active !default;
+//$tab-base-color-over: darken(#9F948E, 20%) !default;//TEST IF NEEDED
+//$tab-base-color-active-over: darken(#9F948E, 20%) !default;
+//$tab-base-color-over-active: darken(#9F948E, 50%) !default;
+//$tab-base-color-disabled: lighten($tab-base-color,15%);//TEST IF NEEDED
+
+
+$tab-color: $color;
+$tab-color-active: $dashboard-header-bg-color;
+$tab-color-over: $tab-color !default;
+
+$tab-background-color: $tab-toolbar-bg-color;
+$tab-background-color-focus: $tab-toolbar-bg-color-active;
+$tab-background-color-over: $tab-toolbar-bg-color-active;
+$tab-background-color-active: $tab-toolbar-bg-color-active;
+
+$tab-base-color: $tab-toolbar-bg-color;
+$tab-base-color-active: $tab-toolbar-bg-color-active;
+$tab-base-color-over: $tab-toolbar-bg-color-active;
+$tab-base-color-focus: $tab-toolbar-bg-color-active;
+
+//$tab-plain-background-color: $tab-toolbar-bg-color;
+//$tab-plain-background-color-focus: $tab-bg-color;
+//$tab-plain-background-color-over: $tab-bg-color;
+//$tab-plain-background-color-active: $tab-bg-color;
+
+//$tab-inner-border-color-focus-active: red !default;//TEST FUNCTIONALITY
+//$tab-color-focus-active: transparent !default;
+
+
+//$tab-background-gradient: $tab-toolbar-bg-color !default;//TEST IF NEEDED
+//$tab-background-gradient-over: $tab-bg-color !default;
+//$tab-background-gradient-active: $tab-bg-color !default;
+//$tab-background-gradient-disabled: $tab-base-color-disabled !default;
+//$tab-border-color:black;
+$tab-outline-width-focus: null;
+
+
+//$tabbar-strip-background-color:#eaeaea !default;
+//$tabbar-base-color: transparent !default;
+//$tabbar-background-gradient: null !default;
+
+$tabbar-padding: 0 4px 0 8px;
+
+$tab-color-disabled: $tab-color;
+//
+//
+//$ldsc-tab-closable-icon-top: 4px !default;
+//$ldsc-tab-closable-icon-right: 4px !default;
+//$ldsc-tab-closable-icon-spacing: 0px !default;
+//
+//$tab-closable-icon-top: $ldsc-tab-closable-icon-top;
+//$tab-closable-icon-right: $ldsc-tab-closable-icon-right;
+//$tab-closable-icon-spacing: $ldsc-tab-closable-icon-spacing;
+
+$ui-background-color: $tab-background-color;
+$ui-background-color-focus: $tab-toolbar-bg-color-active;
+$ui-background-color-over: $tab-toolbar-bg-color-active;
+$ui-background-color-active: $tab-toolbar-bg-color-active;
+$ui-background-color-focus-over: $tab-toolbar-bg-color-active;
+$ui-background-color-focus-active: $tab-toolbar-bg-color-active;
+
+//$tab-inner-border: false;
+$tab-closable-icon-glyph-color: $tab-toolbar-bg-color;
+$tab-closable-icon-glyph-color-active: $button-color-active;
+$tab-closable-icon-glyph-color-over: $main-toolbar-bg-color;
+
+
+
