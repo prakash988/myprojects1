@@ -1,0 +1,13 @@
+drop table ARC_VB_BONUS_DEFINITION
+drop table ARC_VB_JVZ_STUFE
+drop table ARC_VB_ERREICHUNG_STUFE
+drop table ARC_VB_PERIODE
+drop table ARC_VB_JAHR
+drop table ARC_HAENDLER_JVZ_VORSCHLAG
+
+drop table VB_BONUS_DEFINITION
+drop table VB_JVZ_STUFE
+drop table VB_ERREICHUNG_STUFE
+drop table VB_PERIODE
+drop table VB_JAHR
+drop table HAENDLER_JVZ_VORSCHLAG

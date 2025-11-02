@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<!--<import	resource="classpath:/com/bcpraha/common/spring/web/default-application-job-config.xml" />-->
+	<import resource="classpath:/com/bcpraha/common/spring/web/default-application-persistable-job-config.xml" />
+
+	<!-- Overriding parent configuration in order to avoid default locale setting -->
+	<bean id="abstractJob"
+		class="com.bcpraha.common.spring.common.scheduling.job.BCcAbstractScheduledJob"
+		abstract="true">
+	</bean>
+
+	<!-- JOB DEFINITIONS -->
+
+	<!-- DB clean-->
+	<bean id="cleanDatabaseJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"  parent="abstractJobDetail">
+		<property name="name" value="cleanDatabaseJob" />
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="durability" value="true"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.cleanDatabaseJob.jobLoginName}" />
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.hdsm.bl.common.system.BCnBenutzerRolle).${job.cleanDatabaseJob.jobUserRole}}" />
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.hdsm.bl.common.system.BCnMandant).${job.cleanDatabaseJob.jobMandant}}" />
+				<entry key="temporaryDataMaxAge" value="${job.cleanDatabaseJob.tempDataMaxAge}" />
+
+				<entry key="innerJobClassName" value="com.bcpraha.prj.hdsm.bl.facade.system.BCcCleanDatabaseJob"/>
+			</map>
+		</property>
+	</bean>
+	<bean id="cleanDatabaseJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="cleanDatabaseJobTrigger"/>
+		<property name="jobDetail" ref="cleanDatabaseJobDetail"/>
+		<property name="cronExpression" value="${job.cleanDatabaseJob.cronExpression}"/>
+		<!--<property name="misfireInstruction" value="#{T(org.quartz.CronTrigger).MISFIRE_INSTRUCTION_DO_NOTHING}"/>-->
+	</bean>
+
+	<!-- Source Data Import-->
+	<bean id="sourceDataImportJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"  parent="abstractJobDetail">
+		<property name="name" value="sourceDataImportJob" />
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="durability" value="true"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.sourceDataImportJob.jobLoginName}" />
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.hdsm.bl.common.system.BCnBenutzerRolle).${job.sourceDataImportJob.jobUserRole}}" />
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.hdsm.bl.common.system.BCnMandant).${job.sourceDataImportJob.jobMandant}}" />
+				<entry key="innerJobClassName" value="com.bcpraha.prj.hdsm.bl.facade.system.BCcSourceDataImportJob"/>
+			</map>
+		</property>
+	</bean>
+	<bean id="sourceDataImportJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="sourceDataImportJobTrigger"/>
+		<property name="jobDetail" ref="sourceDataImportJobDetail"/>
+		<property name="cronExpression" value="${job.sourceDataImportJob.cronExpression}"/>
+		<property name="misfireInstruction" value="#{T(org.quartz.CronTrigger).MISFIRE_INSTRUCTION_DO_NOTHING}"/>
+	</bean>
+
+
+	<!-- LW Planer Aktuelles Ergebnis -->
+	<!--<bean id="lwPlanerAktuellesErgebnisBerechnungJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"  parent="abstractJobDetail">
+		<property name="name" value="lwPlanerAktuellesErgebnisBerechnungJob" />
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="durability" value="true"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.lwPlanerAktuellesErgebnisBerechnungJob.jobLoginName}" />
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.hdsm.bl.common.system.BCnBenutzerRolle).${job.lwPlanerAktuellesErgebnisBerechnungJob.jobUserRole}}" />
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.hdsm.bl.common.system.BCnMandant).${job.lwPlanerAktuellesErgebnisBerechnungJob.jobMandant}}" />
+				<entry key="innerJobClassName" value="com.bcpraha.prj.hdsm.bl.facade.planer.lwplaner.job.BCcLwPlanerAktuelleErgebnisJob"/>
+			</map>
+		</property>
+	</bean>
+	<bean id="lwPlanerAktuellesErgebnisBerechnungJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="lwPlanerAktuellesErgebnisBerechnungJobTrigger"/>
+		<property name="jobDetail" ref="lwPlanerAktuellesErgebnisBerechnungJobDetail"/>
+		<property name="cronExpression" value="${job.lwPlanerAktuellesErgebnisBerechnungJob.cronExpression}"/>
+		<property name="misfireInstruction" value="#{T(org.quartz.CronTrigger).MISFIRE_INSTRUCTION_DO_NOTHING}"/>
+	</bean>-->
+
+	<!-- VFW Planer Aktuelles Ergebnis -->
+	<!--
+	<bean id="vfwPlanerAktuellesErgebnisBerechnungJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"  parent="abstractJobDetail">
+		<property name="name" value="vfwPlanerAktuellesErgebnisBerechnungJob" />
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="durability" value="true"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.vfwPlanerAktuellesErgebnisBerechnungJob.jobLoginName}" />
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.hdsm.bl.common.system.BCnBenutzerRolle).${job.vfwPlanerAktuellesErgebnisBerechnungJob.jobUserRole}}" />
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.hdsm.bl.common.system.BCnMandant).${job.vfwPlanerAktuellesErgebnisBerechnungJob.jobMandant}}" />
+				<entry key="innerJobClassName" value="com.bcpraha.prj.hdsm.bl.facade.planer.vfwplaner.job.BCcVfwPlanerAktuelleErgebnisJob"/>
+			</map>
+		</property>
+	</bean>
+	<bean id="vfwPlanerAktuellesErgebnisBerechnungJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="vfwPlanerAktuellesErgebnisBerechnungJobTrigger"/>
+		<property name="jobDetail" ref="vfwPlanerAktuellesErgebnisBerechnungJobDetail"/>
+		<property name="cronExpression" value="${job.vfwPlanerAktuellesErgebnisBerechnungJob.cronExpression}"/>
+		<property name="misfireInstruction" value="#{T(org.quartz.CronTrigger).MISFIRE_INSTRUCTION_DO_NOTHING}"/>
+	</bean>-->
+
+	<!-- LW Planer Stichtag period Ergebnis -->
+	<bean id="lwPlanerStichtagPeriodErgebnisBerechnungJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"  parent="abstractJobDetail">
+		<property name="name" value="lwPlanerStichtagPeriodErgebnisBerechnungJob" />
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="durability" value="true"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.lwPlanerStichtagPeriodErgebnisBerechnungJob.jobLoginName}" />
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.hdsm.bl.common.system.BCnBenutzerRolle).${job.lwPlanerStichtagPeriodErgebnisBerechnungJob.jobUserRole}}" />
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.hdsm.bl.common.system.BCnMandant).${job.lwPlanerStichtagPeriodErgebnisBerechnungJob.jobMandant}}" />
+				<entry key="innerJobClassName" value="com.bcpraha.prj.hdsm.bl.facade.planer.lwplaner.job.BCcLwPlanerStichtagPeriodeErgebnisJob"/>
+			</map>
+		</property>
+	</bean>
+	<bean id="lwPlanerStichtagPeriodErgebnisBerechnungJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="lwPlanerStichtagPeriodErgebnisBerechnungJobTrigger"/>
+		<property name="jobDetail" ref="lwPlanerStichtagPeriodErgebnisBerechnungJobDetail"/>
+		<property name="cronExpression" value="${job.lwPlanerStichtagPeriodErgebnisBerechnungJob.cronExpression}"/>
+		<property name="misfireInstruction" value="#{T(org.quartz.CronTrigger).MISFIRE_INSTRUCTION_DO_NOTHING}"/>
+	</bean>
+
+
+	<!-- VFW Planer Stichtag period Ergebnis -->
+	<bean id="vfwPlanerStichtagPeriodErgebnisBerechnungJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"  parent="abstractJobDetail">
+		<property name="name" value="vfwPlanerStichtagPeriodErgebnisBerechnungJob" />
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="durability" value="true"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.vfwPlanerStichtagPeriodErgebnisBerechnungJob.jobLoginName}" />
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.hdsm.bl.common.system.BCnBenutzerRolle).${job.vfwPlanerStichtagPeriodErgebnisBerechnungJob.jobUserRole}}" />
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.hdsm.bl.common.system.BCnMandant).${job.vfwPlanerStichtagPeriodErgebnisBerechnungJob.jobMandant}}" />
+				<entry key="innerJobClassName" value="com.bcpraha.prj.hdsm.bl.facade.planer.vfwplaner.job.BCcVfwPlanerStichtagPeriodeErgebnisJob"/>
+			</map>
+		</property>
+	</bean>
+	<bean id="vfwPlanerStichtagPeriodErgebnisBerechnungJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="vfwPlanerStichtagPeriodErgebnisBerechnungJobTrigger"/>
+		<property name="jobDetail" ref="vfwPlanerStichtagPeriodErgebnisBerechnungJobDetail"/>
+		<property name="cronExpression" value="${job.vfwPlanerStichtagPeriodErgebnisBerechnungJob.cronExpression}"/>
+		<property name="misfireInstruction" value="#{T(org.quartz.CronTrigger).MISFIRE_INSTRUCTION_DO_NOTHING}"/>
+	</bean>
+
+	<!-- free size limit notifier jobs   -->
+
+	<bean id="healthCheckJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="healthCheckJob" />
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="durability" value="true"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.healthCheckJob.jobLoginName}" />
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.hdsm.bl.common.system.BCnBenutzerRolle).${job.healthCheckJob.jobUserRole}}" />
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.hdsm.bl.common.system.BCnMandant).${job.healthCheckJob.jobMandant}}" />
+				<entry key="innerJobClassName" value="com.bcpraha.prj.hdsm.bl.facade.system.BCcHealthCheckJob"/>
+				<entry key="partitions" value="${job.healthCheckJob.partitions}" />
+				<entry key="minSizeLimit" value="${job.healthCheckJob.minSizeLimit}" />
+			</map>
+		</property>
+	</bean>
+	<bean id="healthCheckJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="healthCheckJobTrigger"/>
+		<property name="jobDetail" ref="healthCheckJobDetail"/>
+		<property name="cronExpression" value="${job.healthCheckJob.cronExpression}"/>
+		<property name="misfireInstruction" value="#{T(org.quartz.CronTrigger).MISFIRE_INSTRUCTION_DO_NOTHING}"/>
+	</bean>
+
+
+	<bean id="reportArchivJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="reportArchivJob" />
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="durability" value="true"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.reportArchivJob.jobLoginName}" />
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.hdsm.bl.common.system.BCnBenutzerRolle).${job.reportArchivJob.jobUserRole}}" />
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.hdsm.bl.common.system.BCnMandant).${job.reportArchivJob.jobMandant}}" />
+				<entry key="innerJobClassName" value="com.bcpraha.prj.hdsm.bl.facade.reportarchiv.BCcReportArchivJob"/>
+			</map>
+		</property>
+	</bean>
+	<bean id="reportArchivJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="reportArchivJobTrigger"/>
+		<property name="jobDetail" ref="reportArchivJobDetail"/>
+		<property name="cronExpression" value="${job.reportArchivJob.cronExpression}"/>
+		<property name="misfireInstruction" value="#{T(org.quartz.CronTrigger).MISFIRE_INSTRUCTION_DO_NOTHING}"/>
+	</bean>
+
+
+	<!--Kundenauftragsbank Fahrzeuge Job-->
+	<bean id="kundenauftragsbankFahrzeugeJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="kundenauftragsbankFahrzeugeJob" />
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="durability" value="true"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.kundenauftragsbankFahrzeugeJob.jobLoginName}" />
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.hdsm.bl.common.system.BCnBenutzerRolle).${job.kundenauftragsbankFahrzeugeJob.jobUserRole}}" />
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.hdsm.bl.common.system.BCnMandant).${job.kundenauftragsbankFahrzeugeJob.jobMandant}}" />
+				<entry key="innerJobClassName" value="com.bcpraha.prj.hdsm.bl.facade.kundenauftragsbank.job.BCcKundenauftragbankJob"/>
+			</map>
+		</property>
+	</bean>
+	<bean id="kundenauftragsbankFahrzeugeJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="kundenauftragsbankFahrzeugeJobTrigger"/>
+		<property name="jobDetail" ref="kundenauftragsbankFahrzeugeJobDetail"/>
+		<property name="cronExpression" value="${job.kundenauftragsbankFahrzeugeJob.cronExpression}"/>
+		<property name="misfireInstruction" value="#{T(org.quartz.CronTrigger).MISFIRE_INSTRUCTION_DO_NOTHING}"/>
+	</bean>
+
+	<!-- JOB FACTORY BEAN -->
+	<bean id="schedulerFactoryBean" parent="abstractSchedulerFactoryBean"
+		  class="org.springframework.scheduling.quartz.SchedulerFactoryBean">
+
+		<property name="dataSource" ref="dataSource"/>
+		<property name="transactionManager" ref="transactionManager"/>
+
+		<!-- REGISTER ALL JOB DETAILS TO BE SCHEDULED ACCORDING TO JOB.PROPERTIES CONFIGURATION -->
+		<property name="jobDetails">
+			<list merge="true">
+				<ref bean="cleanDatabaseJobDetail" />
+				<ref bean="sourceDataImportJobDetail"/>
+				<!--<ref bean="lwPlanerAktuellesErgebnisBerechnungJobDetail"/>-->
+				<!--<ref bean="vfwPlanerAktuellesErgebnisBerechnungJobDetail"/>-->
+				<ref bean="lwPlanerStichtagPeriodErgebnisBerechnungJobDetail"/>
+				<ref bean="vfwPlanerStichtagPeriodErgebnisBerechnungJobDetail"/>
+				<ref bean="healthCheckJobDetail"/>
+				<ref bean="reportArchivJobDetail"/>
+				<ref bean="kundenauftragsbankFahrzeugeJobDetail"/>
+			</list>
+		</property>
+
+		<!-- REGISTER ALL TRIGGERS TO BE SCHEDULED ACCORDING TO JOB.PROPERTIES CONFIGURATION -->
+		<property name="triggers">
+			<list merge="true">
+				<ref bean="cleanDatabaseJobTrigger" />
+				<ref bean="sourceDataImportJobTrigger" />
+				<!--<ref bean="lwPlanerAktuellesErgebnisBerechnungJobTrigger" />-->
+				<!--<ref bean="vfwPlanerAktuellesErgebnisBerechnungJobTrigger" />-->
+				<ref bean="lwPlanerStichtagPeriodErgebnisBerechnungJobTrigger"/>
+				<ref bean="vfwPlanerStichtagPeriodErgebnisBerechnungJobTrigger"/>
+				<ref bean="healthCheckJobTrigger"/>
+				<ref bean="reportArchivJobTrigger"/>
+				<ref bean="kundenauftragsbankFahrzeugeJobTrigger"/>
+			</list>
+		</property>
+	</bean>
+</beans>

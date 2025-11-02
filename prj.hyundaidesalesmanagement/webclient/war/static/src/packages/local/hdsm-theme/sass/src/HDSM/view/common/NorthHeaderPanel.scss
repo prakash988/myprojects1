@@ -1,0 +1,106 @@
+$imgResourcePath: get_resource_path('images');
+
+.header-logo-hyundai {
+	background: url($imgResourcePath + '/component/main/Hyundai_Logo_Vertical_FullColour_CMYK.png') no-repeat left top;
+	background-size: contain;
+}
+
+.header-image-hyundai {
+	background: url($imgResourcePath + '/component/main/HyundaiHeaderImage.png') no-repeat left top;
+	background-size: contain;
+}
+
+.main-header-hyundai {
+	background-color: $background-color;
+	height: 90px;
+}
+
+@include extjs-button-small-ui(
+	$ui: 'header-text-button-hyundai',
+	$border-color: $background-color,
+	$border-color-over: $background-color,
+	$border-color-pressed: $background-color,
+	$background-color: $background-color,
+	$background-color-over: $background-color,
+	$background-color-pressed: $background-color,
+	$font-family: hyundaiTextBold !important,
+	$font-size: 30px
+);
+
+.header-text-button-hyundai {
+	padding-left: 15px !important;
+
+	.x-btn-button {
+
+		.x-btn-inner {
+			overflow: visible;
+		}
+	}
+}
+
+.header-menu-toolbar {
+
+	background-color: $background-color;
+
+	.x-btn-default-toolbar-small {
+		background-color: $background-color;
+	}
+
+	.x-btn-over {
+		.x-btn-inner.x-btn-inner-default-toolbar-small, .x-btn-icon-el.x-btn-icon-el-default-toolbar-small {
+			color: $active-blue-text-color !important;
+		}
+	}
+
+	.x-toolbar-default {
+		background-color: $background-color;
+		border-color: $background-color;
+	}
+}
+
+.header-menu-datenstand {
+	.x-form-display-field {
+		font-size: 12px !important;
+	}
+}
+
+.header-menu-datenstand-red {
+	.x-form-display-field {
+		font-size: 12px !important;
+		color: red !important;
+	}
+}
+
+.header-menu-datenstand-button {
+	.x-btn-inner {
+		color: white !important;
+		font-weight: bold;
+	}
+}
+
+@include extjs-button-small-ui(
+	$ui: 'hdsmTopControlToolbarBtn',
+	$background-color: white,
+	$font-family: hyundaiHeadRegular !important,
+	$icon-size: 16px,
+	$font-size: 16px,
+	$border-width: 0,
+	$background-color-over: $background-color !important,
+	$color-over: $active-blue-text-color !important
+);
+
+
+.x-btn-inner-hdsmTopControlToolbarBtn-small {
+	padding: 0;
+	font-size: 16px;
+	font-weight: 400;
+}
+
+.container-overflow {
+	margin-left: 15px;
+}
+
+.main-menu-item {
+	background-color: $background-color !important;
+	border-color: $background-color !important;
+}

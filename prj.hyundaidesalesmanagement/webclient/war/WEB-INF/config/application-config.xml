@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean parent="propertyFileLocations">
+		<!-- This system property should be defined on the server. Otherwise no encryption is used-->
+		<property name="locations">
+			<list merge="true">
+				<value>WEB-INF/config/application.properties</value>
+				<value>WEB-INF/config/version.properties</value>
+				<value>WEB-INF/config/job.properties</value>
+				<value>WEB-INF/config/email.properties</value>
+				<value>WEB-INF/config/hyundaiSso.properties</value>
+			</list>
+		</property>
+	</bean>
+
+	<import
+		resource="classpath:/com/bcpraha/prj/hdsm/bl/facade/application-facade-config.xml"/>
+	<import resource="application-job-config.xml"/>
+	<import
+		resource="classpath:/com/bcpraha/prj/hdsm/bl/core/application-email-config.xml"/>
+
+
+	<!-- i18n -->
+	<bean name="resourceBundleProvider" parent="abstractResourceBundleProvider">
+		<property name="resourceBundles">
+			<list value-type="java.lang.Class" merge="true">
+				<value>com.bcpraha.prj.hdsm.bl.common.i18n.BCrgHDSMBundle</value>
+				<value>com.bcpraha.lib.customers.common.quartz.bl.common.i18n.BCrgQUARTZBundle</value>
+			</list>
+		</property>
+	</bean>
+
+	<!-- application configuration -->
+	<bean id="dateFormatHelper" class="com.bcpraha.prj.hdsm.pl.format.BCcDateFormatHelper">
+		<constructor-arg>
+			<bean class="java.text.SimpleDateFormat">
+				<constructor-arg value="yyyyMMdd-HHmm(Z)"/>
+			</bean>
+		</constructor-arg>
+	</bean>
+
+	<bean
+		class="com.bcpraha.prj.hdsm.bl.common.BCcApplicationConfigurationProvider">
+		<property name="developMode" value="${application.developMode}"/>
+		<property name="testEnvironment" value="${application.testEnvironment}"/>
+		<property name="debugSource" value="${application.debugSource}"/>
+		<property name="mergeSource" value="${application.mergeSource}"/>
+		<property name="defaultUserName" value="${application.defaultUserName}"/>
+		<property name="defaultUserPswd" value="${application.defaultUserPswd}"/>
+		<property name="applicationVersion" value="${version.applicationVersion}"/>
+		<property name="buildVersion" value="${version.buildVersion}"/>
+		<property name="buildDate">
+			<bean factory-bean="dateFormatHelper" factory-method="parse">
+				<constructor-arg value="${version.buildDate}"/>
+			</bean>
+		</property>
+	</bean>
+
+</beans>

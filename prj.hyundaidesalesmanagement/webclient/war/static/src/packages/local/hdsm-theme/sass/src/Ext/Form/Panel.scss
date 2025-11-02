@@ -1,0 +1,22 @@
+.bc-mark-editable-fields { //.#{$prefix}field:not(.#{$prefix}item-disabled):not(.#{$prefix}form-readonly) {
+
+	.x-form-trigger-wrap.x-form-trigger-wrap-invalid:not(.x-editor) { //:not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border-width: 1px;
+		border-style: solid;
+		border-color: $editable-fields-border-color;
+	}
+
+	.x-form-trigger-wrap-focus.x-form-trigger-wrap-invalid { // :not(.x-editor):not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border: 1px solid $editable-fields-border-focus-color;
+	}
+
+	.x-form-trigger-wrap { // :not(.x-editor):not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border-width: 1px;
+		border-style: solid;
+		border-color: $editable-fields-border-color;
+	}
+
+	.x-form-trigger-wrap-focus { // :not(.x-editor):not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border: 1px solid $editable-fields-border-focus-color;
+	}
+}

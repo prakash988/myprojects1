@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+
+		http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd">
+
+	<!-- DEFAULT CONFIGS -->
+	<import
+		resource="classpath:/com/bcpraha/common/spring/orm/default-database-config.xml" />
+
+	<context:component-scan base-package="com.bcpraha.prj.hdsm.dal" />
+
+	<bean id="hdsmCommonInterceptorId"
+		class="com.bcpraha.prj.hdsm.dal.common.BCcCommonInterceptor" />
+
+	<bean name="sessionFactoryBeanId"
+		class="org.springframework.orm.hibernate5.LocalSessionFactoryBean"
+		parent="defaultSessionFactoryBeanId">
+		<property name="packagesToScan">
+			<list merge="true">
+				<value>com.bcpraha.prj.hdsm.dal.eo</value>
+			</list>
+		</property>
+		<property name="mappingResources">
+			<list merge="true">
+			</list>
+		</property>
+		<property name="hibernateProperties">
+			<props merge="true">
+				<prop key="hibernate.show_sql">false</prop>
+				<prop key="hibernate.format_sql">true</prop>
+				<prop key="hibernate.hql.bulk_id_strategy">org.hibernate.hql.spi.id.inline.InlineIdsInClauseBulkIdStrategy</prop>
+			</props>
+		</property>
+		<property name="entityInterceptor">
+			<ref bean="hdsmCommonInterceptorId" />
+		</property>
+	</bean>
+
+	<bean id="transactionManager"
+		  class="com.bcpraha.prj.hdsm.dal.common.orm.BCcHibernateTransactionManager">
+		<property name="sessionFactory" ref="sessionFactoryBeanId" />
+	</bean>
+
+</beans>

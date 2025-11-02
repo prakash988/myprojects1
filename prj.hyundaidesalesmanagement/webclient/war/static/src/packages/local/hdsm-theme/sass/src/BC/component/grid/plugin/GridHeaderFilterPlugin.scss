@@ -1,0 +1,26 @@
+.icon-applyfilter {
+	@extend .fa;
+	@extend .fa-filter;
+	@extend .fa-lg;
+	//color: $glyph-green;
+	//font-size: $fa-font-size;
+}
+.icon-resetfilter::after {
+	//font-size: $fa-font-size;
+	font: normal normal normal 16px/1 FontAwesome;
+	content: "\f0b0";
+	display: inline-block;
+	left: -1px;
+	top: -2px;
+	position: absolute;
+}
+
+.icon-resetfilter::before {
+	//font-size: $fa-font-size;
+	font: normal normal normal 14px/1 FontAwesome;
+	content: "\f00d";
+	display: inline-block;
+	left: 8px;
+	top: 4px;
+	position: absolute;
+}

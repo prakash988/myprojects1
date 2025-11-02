@@ -1,0 +1,74 @@
+.header-menu-detail {
+	.x-form-item-label-default {
+		padding-top: 0
+	}
+
+	.x-btn-default-small {
+		background-color: $white-background-color !important;
+		border-color: $white-background-color;
+		padding: 0;
+	}
+
+	.x-btn-over {
+		.x-btn-inner.x-btn-inner-default-small, .x-btn-icon-el {
+			color: $active-blue-text-color !important;
+			background-color: $white-background-color !important;
+		}
+	}
+
+	.x-form-item-body-default {
+		min-height: 20px;
+	}
+}
+
+.header-menu-detail-combo-box {
+
+	.x-form-trigger-wrap-combobox-hyundai {
+		margin-top: 1px;
+	}
+
+	.x-form-item-label {
+		font-size: 13px;
+	}
+
+	.x-form-trigger-combobox-hyundai {
+		font: 13px/17px FontAwesome;
+	}
+
+	.x-form-text-combobox-hyundai {
+		padding: 0 2px 0 !important;
+		min-height: 17px !important;
+		line-height: 17px;
+	}
+}
+
+.icon-jvz {
+	.x-btn-icon-el-default-small {
+		color: $icon-color !important;
+	}
+}
+
+.planer-fa-icons {
+	.x-form-display-field-body .fa {
+		width: 18px;
+		text-align: center;
+	}
+}
+
+.header-not-last-row {
+	margin-bottom: 10px;
+}
+
+$imgResourcePath: get_resource_path('images');
+
+.elektro-positive {
+	background: url($imgResourcePath + '/component/planer/detail/18_Elektro-Icon_positiv.jpg') no-repeat center center;
+	width: 18px;
+	height: 18px;
+}
+
+.elektro-negative {
+	background: url($imgResourcePath + '/component/planer/detail/18_Elektro-Icon_negativ.jpg') no-repeat center center;
+	width: 18px;
+	height: 18px;
+}

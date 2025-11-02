@@ -1,0 +1,1 @@
+select * from HAENDLER_JVZ where JAHR = 2020

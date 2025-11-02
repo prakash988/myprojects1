@@ -1,0 +1,1 @@
+mvn clean install -P env-dev -DskipTests=true -Dcheckstyle.skip=true -U

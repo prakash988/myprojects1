@@ -1,0 +1,32 @@
+.multi-selector {
+	.x-panel-header {
+		background-color: $headers-background-color !important;
+	}
+
+	.x-grid-header-ct {
+		background-color: $headers-background-color !important;
+	}
+
+	.x-column-header {
+		background-color:  $headers-background-color !important;
+	}
+
+	.x-grid-item-container {
+		background-color:  $headers-background-color !important;
+	}
+
+	.hdsmMultiselectorBtn {
+		border: 0;
+		background-color:  $button-bg-color !important;
+		.x-btn-inner-default-small {
+			color: $active-color !important;
+		}
+	}
+	.hdsmMultiselectorBtn.x-btn-over {
+		border: 0;
+		background-color:  $active-button-color !important;
+		.x-btn-inner-default-small {
+			color: $active-color !important;
+		}
+	}
+}

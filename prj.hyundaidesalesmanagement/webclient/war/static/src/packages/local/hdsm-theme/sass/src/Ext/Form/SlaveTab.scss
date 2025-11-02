@@ -1,0 +1,17 @@
+.tab-bar {
+	.field:not(.x-item-disabled) {
+		.x-form-trigger-wrap-default {
+			border-top-color: white !important;
+			border-bottom-color: $editable-fields-border-color !important;
+			border-width: 0px 0px 1px 0px !important;
+		}
+	}
+
+	.hdsm-field {
+		.x-form-trigger-wrap-default {
+			border-top-color: white !important;
+			border-width: 0px 0px 1px 0px !important;
+		}
+	}
+}
+

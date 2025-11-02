@@ -1,0 +1,17 @@
+ALTER TABLE [imp].[BESTELLUNGEN_TOTAL]
+	ADD	[Planned Reg. Date VIN] [date] NULL,
+		[Planned Reg. Type VIN] [nvarchar](2) NULL,
+		[Planned Reg ASAP Flag VIN] [nvarchar](1) NULL,
+		[Planned Reg. Date Order] [datetime] NULL,
+		[Planned Reg. Type Order] [nvarchar](2) NULL,
+		[Planned Reg ASAP Flag Order] [nvarchar](1) NULL,
+		[Requested Delivery Date] [datetime] NULL,
+		[Vehicle Location Description] [nvarchar](255) NULL,
+		[Primary Status] [nvarchar](4) NULL,
+		[Primary Status Description] [nvarchar](255) NULL,
+		[Secondary Status] [nvarchar](4) NULL,
+		[Secondary Status Description] [nvarchar](255) NULL,
+		[ETA Date] [date] NULL,
+		[Production Status] [nvarchar](50) NULL,
+		[Ext. Color Code] [nvarchar](5) NULL,
+		[Int. Color Code] [nvarchar](5) NULL

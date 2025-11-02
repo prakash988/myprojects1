@@ -1,0 +1,13 @@
+begin tran
+
+ALTER TABLE BESTELLUNG
+add FAKTURA_DATUM Date NULL;
+
+ALTER TABLE ARC_BESTELLUNG
+add FAKTURA_DATUM Date NULL;
+go
+
+commit
+-- rollback
+
+-- sp_help BESTELLUNG

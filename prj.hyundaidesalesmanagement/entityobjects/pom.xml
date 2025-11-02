@@ -1,0 +1,156 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.hdsm</groupId>
+		<artifactId>prj.HyundaiDeSalesManagement.parentpom</artifactId>
+		<version>1.0.0-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.HyundaiDeSalesManagement.entityobjects</artifactId>
+	<packaging>jar</packaging>
+	<name>prj.HyundaiDeSalesManagement.entityobjects</name>
+	<url>${hdsmSiteProjectUrl}</url>
+
+	<description>This module contains all entityobjects, the corresponding EnumUserTypes (for enum persistence) and the generated DB-metadata.</description>
+
+	<properties>
+		<product.javaqdslgen.dir>src/product/javaqdslgen</product.javaqdslgen.dir>
+	</properties>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-clean-plugin</artifactId>
+				<configuration>
+					<filesets combine.children="append">
+						<fileset>
+							<directory>${product.javaqdslgen.dir}</directory>
+							<includes>
+								<include>**/*</include>
+							</includes>
+							<excludes>
+								<exclude>.svn/**/*</exclude>
+								<exclude>.git/**/*</exclude>
+								<exclude>.keep</exclude>
+							</excludes>
+						</fileset>
+					</filesets>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.entitymetadata-plugin</artifactId>
+				<version>${bctool-entity-metadata-plugin-version}</version>
+				<executions>
+					<execution>
+						<id>generate-entity-metadata</id>
+						<goals>
+							<goal>generate</goal>
+						</goals>
+						<phase>generate-sources</phase>
+					</execution>
+				</executions>
+				<configuration>
+					<sourceFolder>${project.basedir}/src/product/java/com/bcpraha/prj/hdsm/dal/eo</sourceFolder>
+					<destinationPackage>com.bcpraha.prj.hdsm.dal.metadata</destinationPackage>
+					<destinationFileName>BCcgEOMetadata.java</destinationFileName>
+					<!-- <ignoreFieldPrefixValues> <ignoreFieldPrefixValue>f</ignoreFieldPrefixValue>
+						</ignoreFieldPrefixValues> -->
+					<ignoreEntityPrefixValues>
+						<ignoreEntityPrefixValue>BCc</ignoreEntityPrefixValue>
+					</ignoreEntityPrefixValues>
+					<ignoreFields>
+						<ignoreField>serialVersionUID</ignoreField>
+						<ignoreField>classRevisionID</ignoreField>
+					</ignoreFields>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>build-helper-maven-plugin</artifactId>
+				<version>${build-helper-maven-plugin-version}</version>
+				<executions>
+					<execution>
+						<id>add-product-javaqdslgen</id>
+						<phase>validate</phase>
+						<goals>
+							<goal>add-source</goal>
+						</goals>
+						<configuration>
+							<sources>
+								<source>${product.javaqdslgen.dir}</source>
+							</sources>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>com.mysema.maven</groupId>
+				<artifactId>apt-maven-plugin</artifactId>
+				<version>1.1.3</version>
+				<executions>
+					<execution>
+						<id>query-dsl-metadata-generation</id>
+						<goals>
+							<goal>process</goal>
+						</goals>
+						<phase>generate-sources</phase>
+						<configuration>
+							<outputDirectory>${product.javaqdslgen.dir}</outputDirectory>
+							<processor>com.bcpraha.common.hibernate.querydsl.apt.BCcHibernateAnnotationProcessor</processor>
+							<options>
+								<querydsl.prefix/>
+								<querydsl.suffix>Metadata</querydsl.suffix>
+								<querydsl.variableNameFunctionClass>
+									com.bcpraha.common.hibernate.querydsl.apt.BCcDefaultVariableNameFunction
+								</querydsl.variableNameFunctionClass>
+							</options>
+						</configuration>
+					</execution>
+				</executions>
+				<dependencies>
+					<dependency>
+						<groupId>com.bcpraha.lib.java.hibernate</groupId>
+						<artifactId>lib.Java.hibernate.querydsl</artifactId>
+						<version>${bclib-java-common-version}</version>
+					</dependency>
+					<dependency>
+						<groupId>com.querydsl</groupId>
+						<artifactId>querydsl-apt</artifactId>
+						<version>${qdsl-version}</version>
+					</dependency>
+				</dependencies>
+			</plugin>
+		</plugins>
+	</build>
+	<dependencies>
+		<!-- Common BC libraries: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.lib.java.spring</groupId>
+			<artifactId>lib.Java.spring.common</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.java.spring</groupId>
+			<artifactId>lib.Java.spring.orm</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>com.bcpraha.lib.java.hibernate</groupId>
+			<artifactId>lib.Java.hibernate.querydsl</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>com.bcpraha.prj.hdsm</groupId>
+			<artifactId>prj.HyundaiDeSalesManagement.common</artifactId>
+			<version>${project.version}</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+
+	</dependencies>
+
+</project>
+

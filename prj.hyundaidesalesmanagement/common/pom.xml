@@ -1,0 +1,79 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.hdsm</groupId>
+		<artifactId>prj.HyundaiDeSalesManagement.parentpom</artifactId>
+		<version>1.0.0-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.HyundaiDeSalesManagement.common</artifactId>
+	<packaging>jar</packaging>
+	<name>prj.HyundaiDeSalesManagement.common</name>
+	<url>${hdsmSiteProjectUrl}</url>
+
+	<description>prj.HyundaiDeSalesManagement.common contains functionality that has to be available for all Java tiers !!!</description>
+
+	<properties>
+		<!-- Localization plugin enabling & setup (see parent.pom for definition) -->
+		<localizationPluginSkipped>false</localizationPluginSkipped>
+		<localizationPropertyFilePath>${project.basedir}\src\develop\config\com\bcpraha\prj\hdsm\bl\common\i18n\hdsm_Common_i18n.properties</localizationPropertyFilePath>
+	</properties>
+
+	<build>
+		<resources>
+			<resource>
+				<directory>src/develop/resources</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+			<resource>
+				<directory>src/product/config</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+		</resources>
+	</build>
+
+	<dependencies>
+		<!-- Common BC libraries: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.lib.java.common</groupId>
+			<artifactId>lib.Java.common.resmng</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.java.common</groupId>
+			<artifactId>lib.Java.common.util</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.java.common</groupId>
+			<artifactId>lib.Java.common.commonto</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.java.spring</groupId>
+			<artifactId>lib.Java.spring.common</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>com.bcpraha.lib.customers.hyundaide</groupId>
+			<artifactId>lib.Customers.hyundaidesso.blcore</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>com.bcpraha.lib.customers.hyundaide</groupId>
+			<artifactId>lib.Customers.hyundaidesso.wsclifacadeimpl</artifactId>
+			<exclusions>
+				<exclusion>
+					<groupId>org.apache.geronimo.specs</groupId>
+					<artifactId>geronimo-javamail_1.4_spec</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+
+	</dependencies>
+
+</project>
+

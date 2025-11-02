@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.tool.maven.pom</groupId>
+		<artifactId>tool.Maven.bcpomjava</artifactId>
+		<version>4.0.2</version>
+	</parent>
+
+	<groupId>com.bcpraha.prj.hdsm</groupId>
+	<artifactId>prj.HyundaiDeSalesManagement.environments.webclient</artifactId>
+	<version>1.0.0-SNAPSHOT</version>
+	<packaging>pom</packaging>
+	<name>prj.HyundaiDeSalesManagement.environments.webclient</name>
+	<description>Parent for environment specific war projects.</description>
+
+	<modules>
+		<!-- list of all supported environments -->
+		<module>webclient-hdsm-bctest</module>
+		<module>webclient-hmdsms-hmdstage</module>
+		<module>webclient-hmdsms-hmdprod</module>
+	</modules>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.hyundaidesalesmanagement.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.hyundaidesalesmanagement.git</url>
+	</scm>
+
+	<properties>
+		<!-- competition core application version -->
+		<CURRENT_PROJECT_VERSION>1.0.0-SNAPSHOT</CURRENT_PROJECT_VERSION>
+
+		<warDirectory>${project.basedir}/war</warDirectory>
+		<cfg.dir>${warDirectory}/WEB-INF/config</cfg.dir>
+		<cfgtpl.dir>${warDirectory}/WEB-INF/config/tpl</cfgtpl.dir>
+		<java_version>11</java_version>
+		<java_compiler_path>${java_11_compiler_path}</java_compiler_path>
+		<war-plugin-version>3.3.1</war-plugin-version>
+	</properties>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-war-plugin</artifactId>
+				<configuration>
+					<overlays>
+						<overlay>
+							<groupId>com.bcpraha.prj.hdsm</groupId>
+							<artifactId>prj.HyundaiDeSalesManagement.webclient</artifactId>
+						</overlay>
+					</overlays>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+	<dependencies>
+		<dependency>
+			<groupId>com.bcpraha.prj.hdsm</groupId>
+			<artifactId>prj.HyundaiDeSalesManagement.webclient</artifactId>
+			<version>${CURRENT_PROJECT_VERSION}</version>
+			<type>war</type>
+		</dependency>
+	</dependencies>
+
+</project>

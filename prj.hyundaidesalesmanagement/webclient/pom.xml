@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.hdsm</groupId>
+		<artifactId>prj.HyundaiDeSalesManagement.parentpom</artifactId>
+		<version>1.0.0-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+	<artifactId>prj.HyundaiDeSalesManagement.webclient</artifactId>
+	<packaging>war</packaging>
+	<name>prj.HyundaiDeSalesManagement.webclient</name>
+	<url>${hdsmSiteProjectUrl}</url>
+
+	<description>!!!TODO, add project description of prj.HyundaiDeSalesManagement.webclient!!!</description>
+
+	<properties>
+		<bclib-javascript-common-version>3.1.7</bclib-javascript-common-version>
+		<!-- 3.0.7 -> 4.0.1 -->
+		<bc.javascript-jslib-plugin-version>4.0.1</bc.javascript-jslib-plugin-version>
+		<bc.jsbuilder-plugin-version>3.0.2</bc.jsbuilder-plugin-version>
+		<bc.senchapkgArchiverVersion>3.0.1</bc.senchapkgArchiverVersion>
+
+		<bc.lib-sencha-common-version>6.5.6</bc.lib-sencha-common-version>
+		<!-- We use different themes in BC projects.
+		     bc.lib-sencha-theme-version is based on Sencha grey theme. Classic buttons with rounded corners.
+		     bc.lib-sencha-theme-triton-version is based on Sencha triton theme with light flat buttons.
+		     We use bc.lib-sencha-theme-triton-version on this project and not the bc.lib-sencha-theme-version or any other. -->
+		<bc.lib-sencha-theme-triton-version>6.5.1</bc.lib-sencha-theme-triton-version>
+		<bc.scheduler-senchapkg-version>5.1.12</bc.scheduler-senchapkg-version>
+		<bc.scheduler-theme-triton-senchapkg-version>5.1.11</bc.scheduler-theme-triton-senchapkg-version>
+		<sencha.command.path>${sencha_command_6.7.0_path}</sencha.command.path>
+		<!-- sencha.command.path>${sencha_command_6.5.2_path}</sencha.command.path -->
+
+		<!-- svnRevision>${svn.revision}</svnRevision -->
+		<warDirectory>${project.basedir}/war</warDirectory>
+		<static.local.dir>${warDirectory}/static</static.local.dir>
+
+		<!-- ExtJs 6 -->		
+		<static.local.dir.src>${warDirectory}/static/src</static.local.dir.src>
+		<jsmetadata.dir>${static.local.dir.src}/app/metadata</jsmetadata.dir>
+		<jsptpl.dir>${warDirectory}/WEB-INF/jsp/include/jsptpl</jsptpl.dir>
+		<jspgen.dir>${warDirectory}/WEB-INF/jsp/include/jspgen</jspgen.dir>
+		<cfg.dir>${warDirectory}/WEB-INF/config</cfg.dir>
+		<cfgtpl.dir>${warDirectory}/WEB-INF/config/tpl</cfgtpl.dir>
+		<senchapkgReleaseOutputDirectory>${static.local.dir.src}/packages/release</senchapkgReleaseOutputDirectory>
+		<senchapkgSnapshotOutputDirectory>${static.local.dir.src}/packages/snapshot</senchapkgSnapshotOutputDirectory>
+
+
+		<!-- Localization plugin enabling & setup (see parent.pom for definition) -->
+		<localizationPluginSkipped>false</localizationPluginSkipped>
+		<!-- for ExtJs 6 -->
+		<localizationPropertyFilePath.extJs6>${project.basedir}\src\develop\config\HDSM_js_extJs_6_i18n.properties</localizationPropertyFilePath.extJs6>
+
+	</properties>
+
+	<build>
+		<finalName>hdsm</finalName>
+		<resources>
+			<resource>
+				<directory>src/product/config</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+			<resource>
+				<directory>src/develop/config</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+			<resource>
+				<directory>src/develop/resources</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+		</resources>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-clean-plugin</artifactId>
+				<configuration>
+					<filesets>
+						<fileset>
+							<directory>${static.local.dir}/run/production</directory>
+						</fileset>
+						<fileset>
+							<directory>${static.local.dir}/run/testing</directory>
+						</fileset>
+						<fileset>
+							<directory>${jspgen.dir}</directory>
+							<includes>
+								<include>**/*.jsp</include>
+							</includes>
+						</fileset>
+					</filesets>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-war-plugin</artifactId>
+				<configuration>
+					<warSourceExcludes>static/src/,static/run/development/,static/run/temp/,*.jsb2,index.html,WEB-INF/config/tpl/,WEB-INF/jsp/include/jsptpl/,static/.idea/</warSourceExcludes>
+					<packagingExcludes>**/rebel.xml,WEB-INF/classes/*i18n.properties,WEB-INF/classes/i18n/</packagingExcludes>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>filter-constants</id>
+						<goals>
+							<goal>copy-resources</goal>
+						</goals>
+						<phase>generate-sources</phase>
+						<configuration>
+							<!-- outputDirectory is overridden by targetPath in resource definition -->
+							<outputDirectory>${project.basedir}</outputDirectory>
+							<resources>
+								<resource>
+									<directory>${jsptpl.dir}</directory>
+									<targetPath>${jspgen.dir}</targetPath>
+									<includes>
+										<include>**/*.jsp</include>
+									</includes>
+									<filtering>true</filtering>
+								</resource>
+								<resource>
+									<directory>${cfgtpl.dir}</directory>
+									<targetPath>${cfg.dir}</targetPath>
+									<filtering>true</filtering>
+								</resource>
+							</resources>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>exec-maven-plugin</artifactId>
+				<version>${exec-maven-plugin-version}</version>
+				<executions>
+					<execution>
+						<id>sencha-compile-production</id>
+						<phase>compile</phase>
+						<goals>
+							<goal>exec</goal>
+						</goals>
+						<configuration>
+							<executable>${sencha.command.path}</executable>
+							<workingDirectory>${static.local.dir.src}</workingDirectory>
+							<arguments>
+								<!-- argument>-d</argument -->
+								<argument>app</argument>
+								<argument>build</argument>
+								<argument>-c</argument>
+							</arguments>
+						</configuration>
+					</execution>
+					<execution>
+						<id>sencha-compile-testing</id>
+						<phase>compile</phase>
+						<goals>
+							<goal>exec</goal>
+						</goals>
+						<configuration>
+							<executable>${sencha.command.path}</executable>
+							<workingDirectory>${static.local.dir.src}</workingDirectory>
+							<arguments>
+								<!-- argument>-d</argument -->
+								<argument>app</argument>
+								<argument>build</argument>
+								<argument>-c</argument>
+								<argument>testing</argument>
+							</arguments>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+			<plugin>
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.transferobjectmetadata-plugin</artifactId>
+				<version>${bctool-to-metadata-plugin-version}</version>
+				<executions>
+					<execution> <!-- For ExtJs 6 -->
+						<id>generate-hdsm-tomodels</id>
+						<goals>
+							<goal>generate-ext-to-models</goal>
+						</goals>
+						<phase>generate-sources</phase>
+						<configuration>
+							<packageToScan>com.bcpraha.prj.hdsm</packageToScan>
+							<outputFolder>${static.local.dir.src}/app/modelGen</outputFolder>
+							<extDefineNamespace>HDSM.modelGen</extDefineNamespace>
+							<clearOutputFolder>true</clearOutputFolder>
+							<ignorePackagePrefixes>
+								<ignorePackagePrefix>com.bcpraha.prj.hdsm.common.to</ignorePackagePrefix>
+							</ignorePackagePrefixes>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.enummetadata-plugin</artifactId>
+				<version>${bctool-enum-metadata-plugin-version}</version>
+				<executions>
+					<execution> <!-- For ExtJs 6 -->
+						<id>generate-hdsm-enummetadata-6</id>
+						<goals>
+							<goal>generate</goal>
+						</goals>
+						<phase>generate-sources</phase>
+						<configuration>
+							<destinationFile>${jsmetadata.dir}/HDSM-enumMetadata.js</destinationFile>
+							<jsNamespace>HDSM.EnumMetadata</jsNamespace>
+							<extDefineNamespace>HDSM.EnumMetadata</extDefineNamespace>
+							<packageToScan>com.bcpraha.prj.hdsm</packageToScan>
+							<generatePackage>true</generatePackage>
+							<preserveSimpleName>false</preserveSimpleName>
+							<supportLocalizableValue>false</supportLocalizableValue>
+							<ignorePackagePrefixes>
+								<ignorePackagePrefix>com.bcpraha.prj.hdsm.common.to</ignorePackagePrefix>
+								<ignorePackagePrefixe>com.bcpraha.prj.hdsm.bl.common</ignorePackagePrefixe>
+								<ignorePackagePrefixe>com.bcpraha.prj.hdsm.pl</ignorePackagePrefixe>
+							</ignorePackagePrefixes>
+						</configuration>
+					</execution>
+
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.javascript-jslib-plugin</artifactId>
+				<version>${bc.javascript-jslib-plugin-version}</version>
+				<executions>
+					<execution>
+						<id>resolve-senchapkg</id>
+						<goals>
+							<goal>resolve-senchapkg</goal>
+						</goals>
+						<phase>generate-sources</phase>
+						<configuration>
+							<releaseOutputDirectory>${senchapkgReleaseOutputDirectory}</releaseOutputDirectory>
+							<snapshotOutputDirectory>${senchapkgSnapshotOutputDirectory}</snapshotOutputDirectory>
+							<archiverDependencyVersion>${bc.senchapkgArchiverVersion}</archiverDependencyVersion>
+							<useExternalsForSnapshots>false</useExternalsForSnapshots>
+							<checkPomVcsStatus>false</checkPomVcsStatus>
+							<ignoreFolderList>
+								<ignoreFolder>.svn</ignoreFolder>
+								<ignoreFolder>.git</ignoreFolder>
+								<ignoreFolder>.keep</ignoreFolder>
+							</ignoreFolderList>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+	<profiles>
+		<profile>
+			<!-- for ExtJs 6 -->
+			<id>i18n-modify-sources-extJs-6</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>com.bcpraha.tool.maven.plugin</groupId>
+						<artifactId>tool.Maven.localization-plugin</artifactId>
+						<version>${bctool-localization-plugin-version}</version>
+						<executions>
+							<execution>
+								<phase>validate</phase>
+								<goals>
+									<goal>modify-sources</goal>
+								</goals>
+								<configuration>
+									<propertyFilePath>${localizationPropertyFilePath.extJs6}</propertyFilePath>
+								</configuration>
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+
+		<profile>
+			<!-- for ExtJs 6 -->
+			<id>i18n-create-resource-files-extJs-6</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>com.bcpraha.tool.maven.plugin</groupId>
+						<artifactId>tool.Maven.localization-plugin</artifactId>
+						<version>${bctool-localization-plugin-version}</version>
+						<executions>
+							<execution>
+								<phase>validate</phase>
+								<goals>
+									<goal>create-resource-files</goal>
+								</goals>
+								<configuration>
+									<propertyFilePath>${localizationPropertyFilePath.extJs6}</propertyFilePath>
+								</configuration>
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
+
+
+	<dependencies>
+		<!-- Common libraries -->
+		<dependency>
+			<groupId>com.bcpraha.lib.java.spring</groupId>
+			<artifactId>lib.Java.spring.orm</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.java.spring</groupId>
+			<artifactId>lib.Java.spring.web</artifactId>
+		</dependency>
+
+		<!-- Other libraries -->
+		<dependency>
+			<groupId>javax.servlet</groupId>
+			<artifactId>javax.servlet-api</artifactId>
+			<version>3.0.1</version>
+			<type>jar</type>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-web</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-webmvc</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>javax.servlet</groupId>
+			<artifactId>jstl</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>javax.xml.bind</groupId>
+			<artifactId>jaxb-api</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>cglib</groupId>
+			<artifactId>cglib</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.javassist</groupId>
+			<artifactId>javassist</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>taglibs</groupId>
+			<artifactId>standard</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>commons-fileupload</groupId>
+			<artifactId>commons-fileupload</artifactId>
+		</dependency>
+
+		<!-- DB -->
+
+		<dependency>
+			<groupId>com.microsoft.sqlserver</groupId>
+			<artifactId>mssql-jdbc</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>net.sf.log4jdbc</groupId>
+			<artifactId>log4jdbc</artifactId>
+		</dependency>
+
+
+		<!-- Project modules: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.prj.hdsm</groupId>
+			<artifactId>prj.HyundaiDeSalesManagement.common</artifactId>
+			<version>1.0.0-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.hdsm</groupId>
+			<artifactId>prj.HyundaiDeSalesManagement.dal</artifactId>
+			<version>1.0.0-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.hdsm</groupId>
+			<artifactId>prj.HyundaiDeSalesManagement.blcoreintf</artifactId>
+			<version>1.0.0-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.hdsm</groupId>
+			<artifactId>prj.HyundaiDeSalesManagement.blcoreimpl</artifactId>
+			<version>1.0.0-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.hdsm</groupId>
+			<artifactId>prj.HyundaiDeSalesManagement.transferobjects</artifactId>
+			<version>1.0.0-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.hdsm</groupId>
+			<artifactId>prj.HyundaiDeSalesManagement.blfacadeintf</artifactId>
+			<version>1.0.0-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.hdsm</groupId>
+			<artifactId>prj.HyundaiDeSalesManagement.blfacadeimpl</artifactId>
+			<version>1.0.0-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.customers.hyundaide</groupId>
+			<artifactId>lib.Customers.hyundaidesso.blcore</artifactId>
+			<version>${bclib-customers-hyundaidesso-version}</version>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.customers.hyundaide</groupId>
+			<artifactId>lib.Customers.hyundaidesso.wsclifacadeimpl</artifactId>
+			<version>${bclib-customers-hyundaidesso-version}</version>
+			<exclusions>
+				<exclusion>
+					<groupId>org.apache.geronimo.specs</groupId>
+					<artifactId>geronimo-javamail_1.4_spec</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+		<!-- SENCHAPKG for ExtJs 6 -->
+		<dependency>
+			<groupId>com.bcpraha.lib.sencha</groupId>
+			<artifactId>lib.Sencha.bc.common</artifactId>
+			<version>${bc.lib-sencha-common-version}</version>
+			<type>senchapkg</type>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.sencha</groupId>
+			<artifactId>lib.Sencha.bc.theme-triton</artifactId>
+			<version>${bc.lib-sencha-theme-triton-version}</version>
+			<type>senchapkg</type>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.sencha</groupId>
+			<artifactId>lib.Sencha.bc.scheduler</artifactId>
+			<version>${bc.scheduler-senchapkg-version}</version>
+			<type>senchapkg</type>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.sencha</groupId>
+			<artifactId>lib.Sencha.bryntum.scheduler-theme-triton</artifactId>
+			<version>${bc.scheduler-theme-triton-senchapkg-version}</version>
+			<type>senchapkg</type>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.customers.quartz</groupId>
+			<artifactId>lib.Customers.quartz.extjsclient</artifactId>
+			<version>${bclib-customers-quartz-version}</version>
+			<type>senchapkg</type>
+		</dependency>
+	</dependencies>
+</project>

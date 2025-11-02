@@ -1,0 +1,51 @@
+.gesamt-line[aria-selected=true] {
+	td {
+		background-color: transparent;
+	}
+}
+
+.distrikt-line:not([aria-selected=true]) {
+	background-color: #e2efda;
+}
+
+.dealer-line {
+	background-color: #ddebf7;
+}
+
+.even-line {
+	background-color: #ededed;
+}
+
+.forecasting-editor .x-form-text-default {
+	min-height: 20px;
+	height: 20px;
+}
+
+.forecasting-editor .x-form-item-body-default { // because of IE
+	min-height: 20px;
+}
+
+.forecasting-inactive-cell:not(.#{$prefix}grid-cell-selected) {
+	background-color: #f6f3f2;
+}
+
+.forecasting-red-cell:not(.#{$prefix}grid-cell-selected) {
+	background-color: #EC6B5F;
+}
+
+.forecasting-yellow-cell:not(.#{$prefix}grid-cell-selected) {
+	background-color: #FFEFBB !important;
+}
+
+.x-grid.bc-mode-edit.bc-cell-editing .#{$prefix}grid-item .rf-erfassung-editable-cell .#{$prefix}grid-cell-inner {
+	@extend .fa-pencil;
+	cursor: pointer;
+	width: 100%;
+
+	&::before {
+		position: absolute;
+		color: #8ce9ff;
+		right: 75%;
+		font: normal normal normal 11px/1 FontAwesome !important;
+	}
+}

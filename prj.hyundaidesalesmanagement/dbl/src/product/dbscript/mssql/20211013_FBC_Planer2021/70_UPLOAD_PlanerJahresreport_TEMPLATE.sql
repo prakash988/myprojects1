@@ -1,0 +1,2 @@
+-- Upload manually PlanerJahresreport.xlsx
+-- select * from DOKUMENT where NAME like 'PlanerJahresreport';

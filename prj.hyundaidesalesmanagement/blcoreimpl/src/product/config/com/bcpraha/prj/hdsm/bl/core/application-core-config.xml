@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	   xmlns:aop="http://www.springframework.org/schema/aop"
+	   xmlns:task="http://www.springframework.org/schema/task"
+	   xsi:schemaLocation="http://www.springframework.org/schema/aop https://www.springframework.org/schema/aop/spring-aop.xsd
+
+	http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+	http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd
+	http://www.springframework.org/schema/task https://www.springframework.org/schema/task/spring-task.xsd">
+
+	<!-- DEFAULT CONFIGS -->
+
+	<import
+		resource="classpath:/com/bcpraha/common/spring/common/default-global-config.xml"/>
+	<import
+		resource="classpath:/com/bcpraha/common/spring/common/default-application-config.xml"/>
+	<import resource="classpath:/com/bcpraha/prj/hdsm/dal/database-config.xml"/>
+
+	<context:component-scan base-package="com.bcpraha.prj.hdsm.bl.common"/>
+	<context:component-scan base-package="com.bcpraha.prj.hdsm.bl.core"/>
+	<context:component-scan base-package="com.bcpraha.lib.customers.hyundaide.sso"/>
+
+	<!-- Session object -->
+
+	<bean name="hdsmSession" class="com.bcpraha.prj.hdsm.bl.core.session.BCcSession"
+		  scope="session">
+		<aop:scoped-proxy proxy-target-class="false"/>
+	</bean>
+
+	<bean name="fleetSalesProxySession" primary="true"
+		  class="com.bcpraha.prj.hdsm.bl.core.session.BCcProxySession"/>
+
+
+	<!-- cache -->
+
+	<bean id="globalStateCache" scope="singleton"
+		  class="com.bcpraha.common.util.cache.state.BCcGlobalStateCache"/>
+	<bean id="processCache" scope="singleton"
+		  class="com.bcpraha.common.util.cache.process.BCcProcessCache">
+		<property name="globalStateCache" ref="globalStateCache"/>
+	</bean>
+
+	<!-- support for scheduled/asynchronous processes -->
+
+	<task:scheduler id="myScheduler" pool-size="10"/>
+
+	<bean id="myExecutor" class="org.springframework.core.task.SimpleAsyncTaskExecutor">
+		<property name="concurrencyLimit" value="100"/>
+	</bean>
+
+	<task:annotation-driven executor="myExecutor"
+							scheduler="myScheduler"/>
+
+	<!-- support for export -->
+	<!--<bean id="xslTransformator" scope="singleton"
+		  class="com.bcpraha.common.util.xslt.BCcXslTransformator">
+		-this reference is defined in Spring default XML configuration -
+		<property name="resourceLoader" ref="resourceLoader"/>
+	</bean>
+
+	<bean id="xlsExportService" scope="singleton"
+		  class="com.bcpraha.prj.hdsm.bl.core.common.export.BCcHdsmXlsDataExportService">
+		<property name="xslTransformator" ref="xslTransformator"/>
+	</bean>-->
+
+	<bean id="xlsExportService"
+		  class="com.bcpraha.prj.hdsm.bl.core.common.export.BCcHdsmSxssfDataExportService">
+	</bean>
+
+	<!-- single sign-on -->
+	<bean name="hyundaiSsoService"
+		class="${hyundaideSsoService.class:com.bcpraha.prj.hdsm.bl.common.sso.BCcSsoBenutzerSoapServiceResolver}">
+		<property name="serviceInitializationFileName" value="${hyundaideSsoService.userDatabaseFileName:}"/>
+		<property name="urlLoginPage" value="${hyundaideSsoService.urlLoginPage:}"/>
+	</bean>
+
+	<!-- Bean validation -->
+	<bean
+		class="org.springframework.validation.beanvalidation.MethodValidationPostProcessor"/>
+
+	<!-- grid management -->
+	<bean class="com.bcpraha.common.util.grid.config.BCcGridConfigurationManager">
+		<constructor-arg>
+			<bean class="com.bcpraha.prj.hdsm.bl.core.grid.BCcGridConfigurationService" />
+		</constructor-arg>
+	</bean>
+
+</beans>

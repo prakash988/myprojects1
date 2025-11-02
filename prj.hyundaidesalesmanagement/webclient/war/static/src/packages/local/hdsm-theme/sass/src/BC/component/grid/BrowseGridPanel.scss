@@ -1,0 +1,11 @@
+
+.x-menu-item.x-menu-item-default.x-menu-item-active {
+	.x-menu-item-text-default {
+		color: $active-blue-text-color;
+	}
+	.x-menu-item-icon-default {
+		color: $active-blue-text-color;
+	}
+	background-color: initial;
+}
+

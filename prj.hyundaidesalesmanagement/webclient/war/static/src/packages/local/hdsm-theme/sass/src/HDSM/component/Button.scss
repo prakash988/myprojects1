@@ -1,0 +1,13 @@
+$imgResourcePath: get_resource_path('images');
+
+.hdsm-icon-detailGrid-down {
+	background: url($imgResourcePath + '/component/button/detailGrid-down.png') no-repeat center center !important;
+}
+
+.hdsm-icon-detailGrid-up {
+	background: url($imgResourcePath + '/component/button/detailGrid-up.png') no-repeat center center !important;
+}
+
+.hdsm-icon-kfz-anfrage {
+	background: url($imgResourcePath + '/component/button/kfz-kulanz.png') no-repeat center center !important;
+}

@@ -1,0 +1,57 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.hdsm</groupId>
+		<artifactId>prj.HyundaiDeSalesManagement.parentpom</artifactId>
+		<version>1.0.0-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.HyundaiDeSalesManagement.dal</artifactId>
+	<packaging>jar</packaging>
+	<name>prj.HyundaiDeSalesManagement.dal</name>
+	<url>${hdsmSiteProjectUrl}</url>
+
+	<description>!!!TODO missing description prj.HyundaiDeSalesManagement.dal!!!</description>
+
+	<dependencies>
+		<!-- Common BC libraries: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.lib.java.spring</groupId>
+			<artifactId>lib.Java.spring.common</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.java.spring</groupId>
+			<artifactId>lib.Java.spring.orm</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.java.hibernate</groupId>
+			<artifactId>lib.Java.hibernate.querydsl</artifactId>
+		</dependency>
+
+		<!-- Project modules: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.prj.hdsm</groupId>
+			<artifactId>prj.HyundaiDeSalesManagement.transferobjects</artifactId>
+			<version>${project.version}</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.hdsm</groupId>
+			<artifactId>prj.HyundaiDeSalesManagement.entityobjects</artifactId>
+			<version>${project.version}</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>com.bcpraha.lib.customers.hyundaide</groupId>
+			<artifactId>lib.Customers.hyundaidesso.blcore</artifactId>
+		</dependency>
+
+	</dependencies>
+
+</project>
+

@@ -1,0 +1,36 @@
+{
+    /**
+     * The name of the package.
+     */
+    "name": "hdsm-theme",
+    "sencha": {
+        "namespace": "",
+        "type": "theme",
+        "extend": "bc-theme-triton",
+        "toolkit": "classic",
+        "creator": "Petr Darbujan",
+        "summary": "A theme for the HDSM project",
+        "detailedDescription": "A theme for the HDSM projectproject",
+        "version": "6.5.2",
+        "compatVersion": "6.5",
+        "format": "1",
+        "slicer": {
+            "js": [
+                {
+                    "path": "${package.dir}/sass/example/custom.js",
+                    "isWidgetManifest": true
+                }
+            ]
+        },
+        "output": "${package.dir}/build",
+        "local": true,
+        "sass": {
+            "namespace": "",
+            "etc": "${package.dir}/sass/etc/all.scss,${package.dir}/${toolkit.name}/sass/etc/all.scss",
+            "var": "${package.dir}/sass/var,${package.dir}/${toolkit.name}/sass/var",
+            "src": "${package.dir}/sass/src,${package.dir}/${toolkit.name}/sass/src"
+        },
+        "overrides": "${package.dir}/overrides,${package.dir}/${toolkit.name}/overrides",
+        "requires": []
+    }
+}

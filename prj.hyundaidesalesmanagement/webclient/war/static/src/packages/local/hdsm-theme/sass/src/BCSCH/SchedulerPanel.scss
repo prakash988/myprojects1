@@ -1,0 +1,54 @@
+$imgResourcePath: get_resource_path('images');
+
+.planer-event-red, .stichtag-event-cross, .stichtag-event-check {
+	padding: 0;
+	overflow: visible;
+	z-index: 1001;
+}
+
+.planer-event-red .sch-event-inner, .stichtag-event-cross .sch-event-inner, .stichtag-event-check .sch-event-inner {
+	overflow: visible;
+	position: relative;
+	margin: 0;
+	z-index: 1002;
+	padding: 0;
+}
+
+.planer-event-red .body-template {
+	background: url($imgResourcePath + '/icons/warning.png') no-repeat center center !important;
+	position: relative;
+	width: 20px;
+	height: 100%;
+	margin: -1px 0px 0px;
+	z-index: 1005;
+}
+
+.stichtag-event-cross .body-template, .stichtag-event-check .body-template {
+	@extend .fa;
+	@extend .fa-2x;
+	@extend .fa-fw;
+	color: #000000;
+	position: relative;
+	width: 24px;
+	height: 100%;
+	margin: 0 0 0;
+	z-index: 1005;
+}
+
+.stichtag-event-cross .body-template {
+	@extend .fa-times;
+}
+
+.stichtag-event-check .body-template {
+	@extend .fa-check;
+}
+
+.aktuelle-messung-resource, .lw-richtlinie-resource {
+	background-color: #bbb;
+	border: 2px solid #000;
+	font-weight: bold;
+}
+
+.stichtag-messung-resource {
+	font-weight: bold;
+}

@@ -1,0 +1,121 @@
+$fontsResourcePath: get_resource_path('fonts');
+
+$font-color-hyundai: #3c3947;
+
+// hyundai fonts
+@font-face {
+	font-family: 'hyundaiHeadMedium';
+	src: url($fontsResourcePath + '/HyundaiSansHead-Medium.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'hyundaiHeadRegular';
+	src: url($fontsResourcePath + '/HyundaiSansHead-Regular.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'hyundaiTextBold';
+	src: url($fontsResourcePath + '/HyundaiSansText-Bold.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'hyundaiTextRegular';
+	src: url($fontsResourcePath + '/HyundaiSansText-Regular.woff2') format('woff2');
+}
+
+// <<<<<<<<<----------------------- fonts for hyundai start --------------------------------->>>>>>>>>>> ///
+.white-background-hyundai {
+
+   font-family: hyundaiTextRegular, arial, tahoma, helvetica;
+   color: $font-color-hyundai;
+   background: #f6f3f2 !important;
+
+   .x-fieldset-header-default > .x-fieldset-header-text {
+      font-family: hyundaiTextRegular, arial, tahoma, helvetica !important;
+      font-size:14px !important;
+   }
+
+   .x-title-text-default {
+      font-family: hyundaiTextRegular, arial, tahoma, helvetica !important;
+      color: $font-color-hyundai;
+   }
+
+   .x-form-item-label-text {
+      font-family: hyundaiTextRegular, arial, tahoma, helvetica;
+      color: $font-color-hyundai;
+   }
+
+   .x-form-required-field.x-form-text, .x-form-text-default{
+      font-family: hyundaiTextRegular, arial, tahoma, helvetica;
+      color: $font-color-hyundai;
+   }
+
+   .x-btn-inner, .x-tab-inner, .x-tab-inner-default {
+      font-family: hyundaiTextRegular, arial, tahoma, helvetica;
+      color: $font-color-hyundai;
+   }
+
+   .x-column-header, .x-grid-cell-inner {
+     font-family: hyundaiTextRegular, arial, tahoma, helvetica !important;
+     color: $font-color-hyundai;
+    }
+
+    .x-toolbar {
+		.detailTab-action-button {
+		  .x-btn-inner {
+		     font-family: hyundaiHeadRegular, arial, tahoma, helvetica !important;
+		   }
+		}
+    }
+
+    //added because of IE (font style exist in mixin)
+    .container-overflow {
+		.x-btn-inner-hdsmTopControlToolbarBtn-small {
+			 font-family: hyundaiHeadRegular, arial, tahoma, helvetica !important;
+		}
+    }
+
+    .header-menu-toolbar {
+       .x-toolbar-item {
+        .x-btn-inner {
+            font-family: hyundaiTextRegular, arial, tahoma, helvetica !important;
+            color: $font-color-hyundai !important;
+            }
+       }
+    }
+
+    .header-menu-toolbar {
+         .x-toolbar-item {
+            .x-btn-icon-el {
+                color: $font-color-hyundai !important;
+                }
+         }
+    }
+	.x-form-display-field-default{
+		font-family: hyundaiTextRegular, arial, tahoma, helvetica !important;
+		color: $font-color-hyundai !important;
+		font-size: 13px !important;
+	}
+	.x-form-text-combobox-hyundai{
+		font-family: hyundaiTextRegular, arial, tahoma, helvetica !important;
+		color: $font-color-hyundai !important;
+		font-size: 13px !important;
+	}
+	.x-form-item-label-default{
+		font-family: hyundaiTextRegular, arial, tahoma, helvetica !important;
+		color: $font-color-hyundai !important;
+		font-size: 13px !important;
+	}
+	.x-panel-body-default{
+		font-family: hyundaiTextRegular, arial, tahoma, helvetica !important;
+		font-size: 13px !important;
+	}
+	.x-panel-body-default-framed{
+		font-family: hyundaiTextRegular, arial, tahoma, helvetica !important;
+		font-size: 13px !important;
+	}
+	.x-form-cb-label-default{
+		font-family: hyundaiTextRegular, arial, tahoma, helvetica !important;
+		font-size: 13px !important;
+	}
+}

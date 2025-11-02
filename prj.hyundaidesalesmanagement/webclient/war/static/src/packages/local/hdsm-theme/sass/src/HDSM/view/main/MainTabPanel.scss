@@ -1,0 +1,39 @@
+@include extjs-tab-panel-ui(
+	$ui: 'navigation-hyundai',
+	$ui-tab-margin: 0,
+	$ui-tab-color-active: $active-color,
+	$ui-tab-color-focus: $active-color,
+	$ui-tab-color-over: $active-color,
+	$ui-tab-closable-icon-glyph-color: transparent,
+	$ui-tab-closable-icon-glyph-color-active: white,
+	$ui-tab-closable-icon-glyph-color-focus: white,
+	$ui-tab-closable-icon-glyph-color-over: white,
+		//$ui-tab-line-height: 17px,
+	$ui-tab-background-color: $headers-background-color,
+	$ui-tab-background-color-active: $tab-bg-color-over,
+	$ui-tab-background-color-focus: $tab-bg-color-over,
+	$ui-tab-background-color-over: $tab-bg-color-over,
+	$ui-bar-background-color: $headers-background-color
+);
+
+.x-container-navigation-hyundai {
+	top: 85px !important;
+}
+
+.x-tab-over.x-tab-navigation-hyundai {
+	background-color: $tab-bg-color-over !important;
+}
+
+/* make smaller space above main tab bar buttons */
+.x-tab-bar-body.x-tab-bar-body-navigation-hyundai {
+	padding-top: 0px !important;
+	padding-left: 8px !important;
+	border-bottom: 2px solid $tab-bg-color !important;
+	height: 35px !important;
+	min-height: auto;
+}
+
+.navigation.x-panel-navigation-hyundai {
+	border: 0;
+	border-bottom: 1px solid $body-border-color;
+}

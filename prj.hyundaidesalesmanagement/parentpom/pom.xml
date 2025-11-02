@@ -1,0 +1,523 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.tool.maven.pom</groupId>
+		<artifactId>tool.Maven.bcpomjava</artifactId>
+		<version>4.0.2</version>
+		<relativePath/>
+	</parent>
+
+	<groupId>com.bcpraha.prj.hdsm</groupId>
+	<artifactId>prj.HyundaiDeSalesManagement.parentpom</artifactId>
+	<packaging>pom</packaging>
+	<name>prj.HyundaiDeSalesManagement.parentpom</name>
+	<version>1.0.0-SNAPSHOT</version>
+	<url>${hdsmSiteProjectParentUrl}</url>
+
+	<description>!!!TODO missing description prj.HyundaiDeSalesManagement.parentpom!!!</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.hyundaidesalesmanagement.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.hyundaidesalesmanagement.git</url>
+		<tag>HEAD</tag>
+	</scm>
+
+	<properties>
+		<groupIdAsUrlPart>com/bcpraha/prj/hdsm</groupIdAsUrlPart>
+		<hdsmSiteProjectParentUrl>${bcpomjavaSiteProjectUrl}/prj.HyundaiDeSalesManagement.parentpom</hdsmSiteProjectParentUrl>
+		<hdsmSiteProjectUrl>${hdsmSiteProjectParentUrl}/${project.artifactId}</hdsmSiteProjectUrl>
+
+		<springframework-version>5.2.6.RELEASE</springframework-version>
+		<springframework-security-version>5.3.3.RELEASE</springframework-security-version>
+
+		<bclib-javaspring-version>4.5.3</bclib-javaspring-version>
+		<bclib-java-common-version>4.5.3</bclib-java-common-version>
+
+		<bctool-transferobject-packaging-plugin-version>3.0.7</bctool-transferobject-packaging-plugin-version>
+		<bctool-entity-metadata-plugin-version>3.0.6</bctool-entity-metadata-plugin-version>
+		<bctool-to-metadata-plugin-version>3.0.7</bctool-to-metadata-plugin-version>
+		<bctool-enum-metadata-plugin-version>3.0.2</bctool-enum-metadata-plugin-version>
+		<bctool-localization-plugin-version>4.0.5</bctool-localization-plugin-version>
+
+		<bclib-customers-hyundaidesso-version>4.5.3-SNAPSHOT</bclib-customers-hyundaidesso-version>
+
+		<qdsl-version>4.3.1</qdsl-version>
+
+		<exec-maven-plugin-version>1.4.0</exec-maven-plugin-version>
+		<war-plugin-version>3.3.1</war-plugin-version>
+		
+		<java_version>11</java_version>
+		<java_compiler_path>${java_11_compiler_path}</java_compiler_path>
+
+		<!-- Javadoc validation -->
+		<additionalparam>-Xdoclint:none</additionalparam>
+
+		<!-- Default values for src/develop/config/jdbc.properties used by tests -->
+		<prj.HyundaiDeSalesManagement.testdb.hibernateDialect>org.hibernate.dialect.SQLServer2008Dialect</prj.HyundaiDeSalesManagement.testdb.hibernateDialect>
+		<prj.HyundaiDeSalesManagement.testdb.driverClass>com.microsoft.sqlserver.jdbc.SQLServerDriver</prj.HyundaiDeSalesManagement.testdb.driverClass>
+<!--		<prj.HyundaiDeSalesManagement.testdb.driverClass>net.sf.log4jdbc.DriverSpy</prj.HyundaiDeSalesManagement.testdb.driverClass>-->
+		<prj.HyundaiDeSalesManagement.testdb.jdbcUrl>jdbc:sqlserver://192.168.87.232:28660;databaseName=HMD_SMS_TEST;</prj.HyundaiDeSalesManagement.testdb.jdbcUrl>
+<!--		<prj.HyundaiDeSalesManagement.testdb.jdbcUrl>jdbc:log4jdbc:sqlserver://192.168.87.232:28660;databaseName=HMD_SMS_DEV;</prj.HyundaiDeSalesManagement.testdb.jdbcUrl>-->
+		<prj.HyundaiDeSalesManagement.testdb.user>hmdsmsuser</prj.HyundaiDeSalesManagement.testdb.user>
+		<prj.HyundaiDeSalesManagement.testdb.password>X.hmdsmsuser.X</prj.HyundaiDeSalesManagement.testdb.password>
+
+		<!-- Default values for /WEB-INF/config/jdbc.properties used for local development -->
+		<prj.HyundaiDeSalesManagement.devdb.hibernateDialect>org.hibernate.dialect.SQLServer2008Dialect</prj.HyundaiDeSalesManagement.devdb.hibernateDialect>
+		<prj.HyundaiDeSalesManagement.devdb.driverClass>com.microsoft.sqlserver.jdbc.SQLServerDriver</prj.HyundaiDeSalesManagement.devdb.driverClass>
+<!--		<prj.HyundaiDeSalesManagement.devdb.driverClass>net.sf.log4jdbc.DriverSpy</prj.HyundaiDeSalesManagement.devdb.driverClass>-->
+		<prj.HyundaiDeSalesManagement.devdb.jdbcUrl>jdbc:sqlserver://192.168.87.232:28660;databaseName=HMD_SMS_DEV;</prj.HyundaiDeSalesManagement.devdb.jdbcUrl>
+<!--		<prj.HyundaiDeSalesManagement.devdb.jdbcUrl>jdbc:log4jdbc:sqlserver://192.168.87.232:28660;databaseName=HMD_SMS_DEV;</prj.HyundaiDeSalesManagement.devdb.jdbcUrl>-->
+		<prj.HyundaiDeSalesManagement.devdb.user>hmdsmsuser</prj.HyundaiDeSalesManagement.devdb.user>
+		<prj.HyundaiDeSalesManagement.devdb.password>X.hmdsmsuser.X</prj.HyundaiDeSalesManagement.devdb.password>
+
+		<!-- 4.5.0 -> 4.0.6-SNAPSHOT -> 4.5.3 -->
+		<bclib-customers-quartz-version>4.5.5</bclib-customers-quartz-version>
+	</properties>
+
+	<build>
+
+		<resources>
+			<resource>
+				<directory>src/product/config</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+		</resources>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<source>${java_version}</source>
+					<target>${java_version}</target>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-source-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-checkstyle-plugin</artifactId>
+			</plugin>
+		</plugins>
+		<pluginManagement>
+
+			<plugins>
+				<plugin>
+					<groupId>com.bcpraha.tool.maven.plugin</groupId>
+					<artifactId>tool.Maven.transferobject-plugin</artifactId>
+					<executions>
+						<execution>
+							<id>default-generate</id>
+							<phase>process-sources</phase>
+							<goals>
+								<goal>generate</goal>
+							</goals>
+						</execution>
+					</executions>
+					<configuration>
+						<useJavaStandardFieldNameConvention>true</useJavaStandardFieldNameConvention>
+						<jreVersion>${java_version}</jreVersion>
+						<generateClassConstructor>true</generateClassConstructor>
+					</configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+
+	<dependencyManagement>
+		<dependencies>
+			<!-- Common libraries: compile scope -->
+			<dependency>
+				<groupId>commons-logging</groupId>
+				<artifactId>commons-logging</artifactId>
+				<version>1.2</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>ch.qos.logback</groupId>
+				<artifactId>logback-classic</artifactId>
+				<version>1.1.2</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>net.sf.log4jdbc</groupId>
+				<artifactId>log4jdbc</artifactId>
+				<version>1.2beta2</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.slf4j</groupId>
+				<artifactId>jcl-over-slf4j</artifactId>
+				<version>1.7.7</version>
+			</dependency>
+			<dependency>
+				<groupId>org.slf4j</groupId>
+				<artifactId>log4j-over-slf4j</artifactId>
+				<version>1.7.7</version>
+			</dependency>
+			<dependency>
+				<groupId>org.slf4j</groupId>
+				<artifactId>slf4j-api</artifactId>
+				<version>1.7.7</version>
+			</dependency>
+			<dependency>
+				<groupId>org.aspectj</groupId>
+				<artifactId>aspectjweaver</artifactId>
+				<version>1.9.1</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+
+			<dependency>
+				<groupId>cglib</groupId>
+				<artifactId>cglib</artifactId>
+				<version>3.0</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+
+			<dependency>
+				<groupId>org.codehaus.groovy</groupId>
+				<artifactId>groovy</artifactId>
+				<version>3.0.0</version>
+			</dependency>
+
+			<dependency>
+				<groupId>org.javassist</groupId>
+				<artifactId>javassist</artifactId>
+				<version>3.18.1-GA</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-tx</artifactId>
+				<version>${springframework-version}</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-web</artifactId>
+				<version>${springframework-version}</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-webmvc</artifactId>
+				<version>${springframework-version}</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-expression</artifactId>
+				<version>${springframework-version}</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-oxm</artifactId>
+				<version>${springframework-version}</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+
+			<dependency>
+				<groupId>taglibs</groupId>
+				<artifactId>standard</artifactId>
+				<version>1.1.2</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>javax.servlet</groupId>
+				<artifactId>jstl</artifactId>
+				<version>1.2</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>commons-fileupload</groupId>
+				<artifactId>commons-fileupload</artifactId>
+				<version>1.3.1</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+
+			<dependency>
+				<groupId>javax.xml.bind</groupId>
+				<artifactId>jaxb-api</artifactId>
+				<version>2.2.7</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+
+			<dependency>
+				<groupId>com.microsoft.sqlserver</groupId>
+				<artifactId>mssql-jdbc</artifactId>
+				<version>7.4.1.jre11</version>
+				<scope>compile</scope>
+			</dependency>
+
+			<dependency>
+				<groupId>org.apache.poi</groupId>
+				<artifactId>poi-ooxml</artifactId>
+				<version>4.1.1</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+			<!--
+			 **Jasper reports**
+
+			<dependency>
+				<groupId>net.sf.jasperreports</groupId>
+				<artifactId>jasperreports</artifactId>
+				<version>6.12.2</version>
+				<exclusions>
+					<exclusion>
+						<groupId>log4j</groupId>
+						<artifactId>log4j</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>commons-beanutils</groupId>
+						<artifactId>commons-beanutils</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>com.fasterxml.jackson.core</groupId>
+						<artifactId>jackson-annotations</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>com.fasterxml.jackson.core</groupId>
+						<artifactId>jackson-core</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>com.fasterxml.jackson.core</groupId>
+						<artifactId>jackson-databind</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>bouncycastle</groupId>
+						<artifactId>bcmail-jdk14</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>bouncycastle</groupId>
+						<artifactId>bcprov-jdk14</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>bouncycastle</groupId>
+						<artifactId>bctsp-jdk14</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>xml-apis</groupId>
+						<artifactId>xml-apis</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+            -->
+
+			<dependency>
+				<groupId>com.healthmarketscience.jackcess</groupId>
+				<artifactId>jackcess</artifactId>
+				<version>2.0.2</version>
+				<type>jar</type>
+				<scope>compile</scope>
+				<exclusions>
+					<exclusion>
+						<groupId>commons-lang</groupId>
+						<artifactId>commons-lang</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+
+			<dependency>
+				<groupId>com.sun.mail</groupId>
+				<artifactId>javax.mail</artifactId>
+				<version>1.6.2</version>
+			</dependency>
+
+			<!-- Common BC libraries: compile scope -->
+			<dependency>
+				<groupId>com.bcpraha.lib.java.common</groupId>
+				<artifactId>lib.Java.common.commonto</artifactId>
+				<version>${bclib-java-common-version}</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>com.bcpraha.lib.java.common</groupId>
+				<artifactId>lib.Java.common.resmng</artifactId>
+				<version>${bclib-java-common-version}</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>com.bcpraha.lib.java.common</groupId>
+				<artifactId>lib.Java.common.util</artifactId>
+				<version>${bclib-java-common-version}</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>com.bcpraha.lib.java.spring</groupId>
+				<artifactId>lib.Java.spring.common</artifactId>
+				<version>${bclib-javaspring-version}</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>com.bcpraha.lib.java.hibernate</groupId>
+				<artifactId>lib.Java.hibernate.querydsl</artifactId>
+				<version>${bclib-javaspring-version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.bcpraha.lib.java.spring</groupId>
+				<artifactId>lib.Java.spring.orm</artifactId>
+				<version>${bclib-javaspring-version}</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>com.bcpraha.lib.java.spring</groupId>
+				<artifactId>lib.Java.spring.security</artifactId>
+				<version>${bclib-javaspring-version}</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>com.bcpraha.lib.java.spring</groupId>
+				<artifactId>lib.Java.spring.web</artifactId>
+				<version>${bclib-javaspring-version}</version>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>com.bcpraha.lib.customers.hyundaide</groupId>
+				<artifactId>lib.Customers.hyundaidesso.blcore</artifactId>
+				<version>${bclib-customers-hyundaidesso-version}</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+
+			<dependency>
+				<groupId>com.bcpraha.lib.customers.hyundaide</groupId>
+				<artifactId>lib.Customers.hyundaidesso.wsclifacadeimpl</artifactId>
+				<version>${bclib-customers-hyundaidesso-version}</version>
+				<type>jar</type>
+				<scope>compile</scope>
+				<exclusions>
+					<exclusion>
+						<groupId>org.apache.geronimo.specs</groupId>
+						<artifactId>geronimo-javamail_1.4_spec</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+
+			<!-- Common libraries: test scope -->
+			<dependency>
+				<groupId>org.testng</groupId>
+				<artifactId>testng</artifactId>
+				<version>7.0.0</version>
+				<type>jar</type>
+				<scope>test</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-test</artifactId>
+				<version>${springframework-version}</version>
+				<type>jar</type>
+				<scope>test</scope>
+			</dependency>
+
+			<dependency>
+				<groupId>javax.el</groupId>
+				<artifactId>javax.el-api</artifactId>
+				<version>3.0.0</version>
+				<scope>test</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.glassfish.web</groupId>
+				<artifactId>javax.el</artifactId>
+				<version>2.2.4</version>
+				<scope>test</scope>
+			</dependency>
+
+			<!-- Common BC libraries: test scope -->
+			<dependency>
+				<groupId>com.bcpraha.lib.java.spring</groupId>
+				<artifactId>lib.Java.spring.common</artifactId>
+				<version>${bclib-javaspring-version}</version>
+				<type>jar</type>
+				<classifier>tests</classifier>
+				<scope>test</scope>
+			</dependency>
+			<dependency>
+				<groupId>com.bcpraha.lib.java.common</groupId>
+				<artifactId>lib.Java.common.test</artifactId>
+				<version>${bclib-java-common-version}</version>
+				<type>jar</type>
+				<scope>test</scope>
+			</dependency>
+
+			<dependency>
+				<groupId>com.bcpraha.lib.customers.hyundaide</groupId>
+				<artifactId>lib.Customers.hyundaidesso.blcore</artifactId>
+				<version>${bclib-customers-hyundaidesso-version}</version>
+				<classifier>tests</classifier>
+				<type>jar</type>
+				<scope>test</scope>
+			</dependency>
+			<dependency>
+				<groupId>com.bcpraha.lib.customers.hyundaide</groupId>
+				<artifactId>lib.Customers.hyundaidesso.wscommon</artifactId>
+				<version>${bclib-customers-hyundaidesso-version}</version>
+				<classifier>tests</classifier>
+				<type>jar</type>
+				<scope>test</scope>
+			</dependency>
+			<dependency>
+				<groupId>com.bcpraha.lib.customers.hyundaide</groupId>
+				<artifactId>lib.Customers.hyundaidesso.wsclifacadeimpl</artifactId>
+				<version>${bclib-customers-hyundaidesso-version}</version>
+				<classifier>tests</classifier>
+				<type>jar</type>
+				<scope>test</scope>
+				<exclusions>
+					<exclusion>
+						<groupId>org.apache.geronimo.specs</groupId>
+						<artifactId>geronimo-javamail_1.4_spec</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+
+			<!-- Quartz BC libraries: compile scope -->
+			<dependency>
+				<groupId>com.bcpraha.lib.customers.quartz</groupId>
+				<artifactId>lib.Customers.quartz.blcommon</artifactId>
+				<version>${bclib-customers-quartz-version}</version>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>com.bcpraha.lib.customers.quartz</groupId>
+				<artifactId>lib.Customers.quartz.blfacadeto</artifactId>
+				<version>${bclib-customers-quartz-version}</version>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>com.bcpraha.lib.customers.quartz</groupId>
+				<artifactId>lib.Customers.quartz.blfacadeimpl</artifactId>
+				<version>${bclib-customers-quartz-version}</version>
+				<scope>compile</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+</project>
+

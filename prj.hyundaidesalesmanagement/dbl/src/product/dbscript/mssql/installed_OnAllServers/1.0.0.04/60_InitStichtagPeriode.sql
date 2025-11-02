@@ -1,0 +1,71 @@
+-- This script initializes Stichtag-periods.
+-- 01.03.2019, Ladislav Nagy
+
+-- select * from PLANER_STICHTAG_PERIODE
+
+begin tran
+-- rollback
+
+declare @ID_MODELL_SET_GRUPPE_LW2019 int
+select @ID_MODELL_SET_GRUPPE_LW2019 = ID_MODELL_SET_GRUPPE 
+from MODELL_SET_GRUPPE
+where NUTZUNG_TYP = 'LW'
+  and JAHR = 2019
+
+insert into PLANER_STICHTAG_PERIODE (ID_MODELL_SET_GRUPPE, DATUM_VON, DATUM_BIS, STICHTAG_DATUM)
+values (@ID_MODELL_SET_GRUPPE_LW2019, convert(date, '2019-01-01'), convert(date, '2019-01-31'), convert(date, '2019-01-15'))
+
+insert into PLANER_STICHTAG_PERIODE (ID_MODELL_SET_GRUPPE, DATUM_VON, DATUM_BIS, STICHTAG_DATUM)
+values (@ID_MODELL_SET_GRUPPE_LW2019, convert(date, '2019-02-01'), convert(date, '2019-02-28'), convert(date, '2019-02-15'))
+
+insert into PLANER_STICHTAG_PERIODE (ID_MODELL_SET_GRUPPE, DATUM_VON, DATUM_BIS, STICHTAG_DATUM)
+values (@ID_MODELL_SET_GRUPPE_LW2019, convert(date, '2019-03-01'), convert(date, '2019-03-31'), convert(date, '2019-03-15'))
+
+insert into PLANER_STICHTAG_PERIODE (ID_MODELL_SET_GRUPPE, DATUM_VON, DATUM_BIS, STICHTAG_DATUM)
+values (@ID_MODELL_SET_GRUPPE_LW2019, convert(date, '2019-04-01'), convert(date, '2019-04-30'), convert(date, '2019-04-15'))
+
+insert into PLANER_STICHTAG_PERIODE (ID_MODELL_SET_GRUPPE, DATUM_VON, DATUM_BIS, STICHTAG_DATUM)
+values (@ID_MODELL_SET_GRUPPE_LW2019, convert(date, '2019-05-01'), convert(date, '2019-05-31'), convert(date, '2019-05-15'))
+
+insert into PLANER_STICHTAG_PERIODE (ID_MODELL_SET_GRUPPE, DATUM_VON, DATUM_BIS, STICHTAG_DATUM)
+values (@ID_MODELL_SET_GRUPPE_LW2019, convert(date, '2019-06-01'), convert(date, '2019-06-30'), convert(date, '2019-06-17'))
+
+insert into PLANER_STICHTAG_PERIODE (ID_MODELL_SET_GRUPPE, DATUM_VON, DATUM_BIS, STICHTAG_DATUM)
+values (@ID_MODELL_SET_GRUPPE_LW2019, convert(date, '2019-07-01'), convert(date, '2019-07-31'), convert(date, '2019-07-15'))
+
+insert into PLANER_STICHTAG_PERIODE (ID_MODELL_SET_GRUPPE, DATUM_VON, DATUM_BIS, STICHTAG_DATUM)
+values (@ID_MODELL_SET_GRUPPE_LW2019, convert(date, '2019-08-01'), convert(date, '2019-08-31'), convert(date, '2019-08-15'))
+
+insert into PLANER_STICHTAG_PERIODE (ID_MODELL_SET_GRUPPE, DATUM_VON, DATUM_BIS, STICHTAG_DATUM)
+values (@ID_MODELL_SET_GRUPPE_LW2019, convert(date, '2019-09-01'), convert(date, '2019-09-30'), convert(date, '2019-09-16'))
+
+insert into PLANER_STICHTAG_PERIODE (ID_MODELL_SET_GRUPPE, DATUM_VON, DATUM_BIS, STICHTAG_DATUM)
+values (@ID_MODELL_SET_GRUPPE_LW2019, convert(date, '2019-10-01'), convert(date, '2019-10-31'), convert(date, '2019-10-15'))
+
+insert into PLANER_STICHTAG_PERIODE (ID_MODELL_SET_GRUPPE, DATUM_VON, DATUM_BIS, STICHTAG_DATUM)
+values (@ID_MODELL_SET_GRUPPE_LW2019, convert(date, '2019-11-01'), convert(date, '2019-11-30'), convert(date, '2019-11-15'))
+
+insert into PLANER_STICHTAG_PERIODE (ID_MODELL_SET_GRUPPE, DATUM_VON, DATUM_BIS, STICHTAG_DATUM)
+values (@ID_MODELL_SET_GRUPPE_LW2019, convert(date, '2019-12-01'), convert(date, '2019-12-31'), convert(date, '2019-12-16'))
+
+
+
+declare @ID_MODELL_SET_GRUPPE_VFW2019 int
+select @ID_MODELL_SET_GRUPPE_VFW2019 = ID_MODELL_SET_GRUPPE 
+from MODELL_SET_GRUPPE
+where NUTZUNG_TYP = 'VFW'
+  and JAHR = 2019
+
+insert into PLANER_STICHTAG_PERIODE (ID_MODELL_SET_GRUPPE, DATUM_VON, DATUM_BIS, STICHTAG_DATUM)
+values (@ID_MODELL_SET_GRUPPE_VFW2019, convert(date, '2019-01-01'), convert(date, '2019-03-31'), convert(date, '2019-01-11'))
+
+insert into PLANER_STICHTAG_PERIODE (ID_MODELL_SET_GRUPPE, DATUM_VON, DATUM_BIS, STICHTAG_DATUM)
+values (@ID_MODELL_SET_GRUPPE_VFW2019, convert(date, '2019-04-01'), convert(date, '2019-06-30'), convert(date, '2019-04-12'))
+
+insert into PLANER_STICHTAG_PERIODE (ID_MODELL_SET_GRUPPE, DATUM_VON, DATUM_BIS, STICHTAG_DATUM)
+values (@ID_MODELL_SET_GRUPPE_VFW2019, convert(date, '2019-07-01'), convert(date, '2019-09-30'), convert(date, '2019-07-12'))
+
+insert into PLANER_STICHTAG_PERIODE (ID_MODELL_SET_GRUPPE, DATUM_VON, DATUM_BIS, STICHTAG_DATUM)
+values (@ID_MODELL_SET_GRUPPE_VFW2019, convert(date, '2019-10-01'), convert(date, '2019-12-31'), convert(date, '2019-10-11'))
+
+commit

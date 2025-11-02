@@ -1,0 +1,40 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.hdsm</groupId>
+		<artifactId>prj.HyundaiDeSalesManagement.parentpom</artifactId>
+		<version>1.0.0-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.HyundaiDeSalesManagement.blfacadeintf</artifactId>
+	<packaging>jar</packaging>
+	<name>prj.HyundaiDeSalesManagement.blfacadeintf</name>
+	<url>${hdsmSiteProjectUrl}</url>
+
+	<description>!!!TODO missing description prj.HyundaiDeSalesManagement.blfacadeintf!!!</description>
+
+	<dependencies>
+		<dependency>
+			<groupId>com.bcpraha.prj.hdsm</groupId>
+			<artifactId>prj.HyundaiDeSalesManagement.transferobjects</artifactId>
+			<version>${project.version}</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.hdsm</groupId>
+			<artifactId>prj.HyundaiDeSalesManagement.entityobjects</artifactId>
+			<version>${project.version}</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+		<!-- Quartz BC libraries: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.lib.customers.quartz</groupId>
+			<artifactId>lib.Customers.quartz.blfacadeto</artifactId>
+		</dependency>
+	</dependencies>
+</project>
+

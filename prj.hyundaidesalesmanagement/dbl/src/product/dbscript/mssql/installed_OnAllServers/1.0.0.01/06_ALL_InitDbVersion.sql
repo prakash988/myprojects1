@@ -1,0 +1,9 @@
+CREATE FUNCTION currentSchemaVersion () 
+  RETURNS VarChar(15)
+  WITH EXECUTE AS CALLER
+AS
+BEGIN
+  RETURN '1.0.0.0';
+END;
+
+GO

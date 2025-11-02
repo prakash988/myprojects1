@@ -1,0 +1,51 @@
+.x-grid.bc-mode-edit.bc-cell-editing .#{$prefix}grid-item .bc-editable-cell .#{$prefix}grid-cell-inner {
+	@extend .fa-pencil;
+	cursor: pointer;
+	width: 100%;
+
+	&::before {
+		position: absolute;
+		color: #00aad2;
+		right: 75%;
+		font: normal normal normal 14px/1 FontAwesome !important;
+	}
+}
+
+.x-grid.bc-mode-create.bc-cell-editing .#{$prefix}grid-item .bc-editable-cell .#{$prefix}grid-cell-inner {
+	@extend .fa-pencil;
+	cursor: pointer;
+	width: 100%;
+
+	&::before {
+		position: absolute;
+		color: #00aad2;
+		right: 75%;
+		font: normal normal normal 14px/1 FontAwesome !important;
+	}
+}
+
+//$grid-header-background-color: $headers-background-color;
+
+.hdm-grid-rowHeight .x-grid-cell-inner {
+	padding: 2px;
+}
+
+.grid-panel {
+	.x-grid-checkcolumn {
+		&::after {
+			color:  $headers-background-color !important;
+		}
+	}
+
+	.x-grid-header-ct {
+		background-color:  $headers-background-color !important;
+	}
+
+	.grid-header {
+		background-color: $headers-background-color !important;
+	}
+
+	.x-column-header {
+		background-color:  $headers-background-color !important;
+	}
+}

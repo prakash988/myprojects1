@@ -1,0 +1,21 @@
+.icon-mapper-icon-text {
+	height: 30px;
+	i.bc-icon-combo-icon.icon-boolean-column-checked {
+		top: 8px !important;
+	}
+}
+
+.icon-boolean-true {
+	@extend .fa;
+	@extend .fa-check;
+}
+
+.icon-boolean-false {
+	@extend .fa;
+	@extend .fa-times;
+}
+
+.icon-boolean-null {
+	@extend .fa;
+	@extend .fa-question;
+}

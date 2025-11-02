@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- For assistance related to logback-translator or configuration -->
+<!-- files in general, please contact the logback user mailing list -->
+<!-- at http://www.qos.ch/mailman/listinfo/logback-user -->
+<!-- -->
+<!-- For professional support please see -->
+<!-- http://www.qos.ch/shop/products/professionalSupport -->
+<!-- -->
+<configuration>
+
+	<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>%d{HH:mm:ss,SSS} %-5p [%c{1}] %m%n</pattern>
+		</encoder>
+	</appender>
+
+	<!-- LOGGERS -->
+
+	<!-- IMPORTANT!!! Note, this configuration is global for all appenders (incl. 
+		DB appender). If you want to configure any logger thresholds for DB appender 
+		separately, use a Spring bean "dbLoggingConfigurationProvider" in application-config.xml. -->
+
+	<!-- Level of loggers in de.seat.praemien package -->
+	<logger name="com.bcpraha.prj.hdsm" level="ALL" />
+    <!--	<logger name="com.bcpraha.prj.hdsm.dal.common.orm.BCcHibernateTransactionManager" level="ERROR" />    &lt;!&ndash; ERROR, ALL, ... &ndash;&gt;-->
+
+	<!-- View beans to get information about user response. -->
+	<logger name="com.bcpraha.common.spring.web.view" level="ALL" />
+	<!-- Limiting the response logging in order to reduce log verboseness -->
+	<logger name="com.bcpraha.common.spring.web.view.BCcMappingJacksonJsonView"
+		level="INFO" />
+
+	<!-- Logs the SQL, post-execution, including timing statistics on how long
+		the SQL took to execute -->
+	<logger name="jdbc.sqltiming" level="ALL" />  <!-- default: OFF -->
+
+	<!-- Logs connection open and close events as well as dumping all open connection
+		numbers. This is very useful for hunting down connection leak problems -->
+	<logger name="jdbc.connection" level="OFF" />
+
+	<!-- Logs ALL JDBC calls except for ResultSets. This is a very voluminous
+		output, and is not normally needed unless tracking down a specific JDBC problem -->
+	<logger name="jdbc.audit" level="OFF" />
+
+	<!-- Logs only SQL. SQL executed within a prepared statement is automatically
+		shown with it's bind arguments replaced with the data bound at that position,
+		for greatly increased readability -->
+	<logger name="jdbc.sqlonly" level="ALL" />  <!-- default: OFF -->
+
+	<!-- Even more voluminous than jdbc.audit, because all calls to ResultSet
+		objects are logged -->
+	<logger name="jdbc.resultset" level="OFF" />
+
+	<!-- Logs all errors regarding JSON data (serialization process) -->
+	<logger name="net.sf.json.JSONObject" level="ERROR" />
+
+	<!-- Logging level for other loggers than the previous once -->
+	<root level="INFO">
+		<appender-ref ref="CONSOLE" />
+	</root>
+
+</configuration>

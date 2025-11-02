@@ -1,0 +1,41 @@
+package com.bcpraha.prj.hdsm.common.to.penetrationsRate;
+
+import com.bcpraha.common.common.datamng.BCiOutputDataObject;
+import com.bcpraha.common.common.datamng.annotation.BlTO;
+import com.bcpraha.common.common.datamng.annotation.PlTO;
+import com.bcpraha.prj.hdsm.bl.common.bluelinkaktivierungsrate.BCnBluelinkAktivierungsrateColumnTyp;
+import com.bcpraha.prj.hdsm.bl.common.penetrationsRate.BCnPenetrationsRateColumnTyp;
+
+/**
+ * <p>
+ * Title: {@link BCiPenetrationsRatePortletDataItemOTO}
+ * </p>
+ * <p>
+ * Description: TODO: Add description
+ * </p>
+ * <p>
+ * Copyright: Copyright (c) 2022 Baader Computer
+ * </p>
+ * <p>
+ * Company: Baader Computer
+ * </p>
+ *
+ * @author radka.kolembusova
+ * @date 22.06.2023
+ */
+@PlTO
+@BlTO
+public interface BCiPenetrationsRatePortletDataItemOTO extends BCiOutputDataObject {
+
+	/**
+	 * @return value for sensitive link
+	 */
+	String getValue();
+
+	/**
+	 * @return column type (for sensitive link to fahrzeuge browse)
+	 */
+	BCnPenetrationsRateColumnTyp getColumnType();
+
+	String getBackgroundColor();
+}

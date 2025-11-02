@@ -1,0 +1,16 @@
+.hdsm-forecastingColumn {
+
+	.#{$prefix}column-header-inner {
+		padding: 0 0 0 2px !important;
+	}
+
+	.#{$prefix}group-sub-header .#{$prefix}column-header-inner {
+		padding: 0 !important;
+	}
+}
+
+.hdsm-dynamicColumn {
+	.#{$prefix}column-header-inner .#{$prefix}column-header-text {
+		white-space: normal;
+	}
+}

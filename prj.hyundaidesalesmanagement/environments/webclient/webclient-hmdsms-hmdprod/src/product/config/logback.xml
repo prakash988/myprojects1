@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- For assistance related to logback-translator or configuration -->
+<!-- files in general, please contact the logback user mailing list -->
+<!-- at http://www.qos.ch/mailman/listinfo/logback-user -->
+<!-- -->
+<!-- For professional support please see -->
+<!-- http://www.qos.ch/shop/products/professionalSupport -->
+<!-- -->
+<configuration>
+
+	<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>%d{HH:mm:ss.SSS,CET} %-5p [%c{1}] %m%n</pattern>
+		</encoder>
+	</appender>
+
+	<appender name="LOGFILE"
+		class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<!--See http://logback.qos.ch/manual/appenders.html#RollingFileAppender -->
+		<!--and http://logback.qos.ch/manual/appenders.html#TimeBasedRollingPolicy -->
+		<!--for further documentation -->
+		<File>D:/Programm/Tomcat/logs/hmdsms/application.log</File>
+		<Encoding>UTF-8</Encoding>
+		<encoder>
+			<!--<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS, CET} %-5p [%c{1}] %m%n</pattern>-->
+			<pattern>%d{HH:mm:ss,${db.timezone}} %-5p [%c{1}] %msg
+				[%thread][%mdc{system.httpSessionId}]%n</pattern>
+		</encoder>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- delete all archived logs older than 7 days -->
+			<maxHistory>14</maxHistory>
+			<!-- daily rollover -->
+			<fileNamePattern>D:/Programm/Tomcat/logs/hmdsms/application%d{yyyy-MM-dd}.log.zip</fileNamePattern>
+		</rollingPolicy>
+	</appender>
+
+	<appender name="PERFORMANCEMONITORLOGBL"
+			  class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<!--See http://logback.qos.ch/manual/appenders.html#RollingFileAppender -->
+		<!--and http://logback.qos.ch/manual/appenders.html#TimeBasedRollingPolicy -->
+		<!--for further documentation -->
+		<File>D:/Programm/Tomcat/logs/hmdsms/performanceMonitor_bl.log</File>
+		<Encoding>UTF-8</Encoding>
+		<encoder>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS, CET} %-5p [%c{1}] %m%n</pattern>
+		</encoder>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- daily rollover -->
+			<fileNamePattern>D:/Programm/Tomcat/logs/hmdsms/performanceMonitor_bl_%d{yyyy-MM-dd}.log</fileNamePattern>
+		</rollingPolicy>
+	</appender>
+
+
+	<!-- Level of loggers in package -->
+	<logger name="com.bcpraha.prj.hdsm" level="ALL" />
+
+	<!-- Level of jobs in com.bcpraha.prj.hdsm.job package -->
+	<logger name="com.bcpraha.prj.hdsm.job" level="INFO" />
+
+	<!-- View beans to get information about user response. -->
+	<logger name="com.bcpraha.common.spring.web.view" level="ALL" />
+
+	<!-- Logs the SQL, post-execution, including timing statistics on how long
+		the SQL took to execute -->
+	<logger name="jdbc.sqltiming" level="WARN" />
+
+	<!-- Logs connection open and close events as well as dumping all open connection
+		numbers. This is very useful for hunting down connection leak problems -->
+	<logger name="jdbc.connection" level="ALL" />
+
+	<!-- Logs ALL JDBC calls except for ResultSets. This is a very voluminous
+		output, and is not normally needed unless tracking down a specific JDBC problem -->
+	<logger name="jdbc.audit" level="OFF" />
+
+	<!-- Logs only SQL. SQL executed within a prepared statement is automatically
+		shown with it's bind arguments replaced with the data bound at that position,
+		for greatly increased readability -->
+	<logger name="jdbc.sqlonly" level="OFF" />
+
+	<!-- Even more voluminous than jdbc.audit, because all calls to ResultSet
+		objects are logged -->
+	<logger name="jdbc.resultset" level="OFF" />
+
+	<!-- Logs all warnings and errors regarding JSON data (serialization process) -->
+	<logger name="net.sf.json.JSONObject" level="WARN" />
+
+	<!-- Logs all JDBC Connection msgs -->
+	<logger name="org.hibernate.transaction.JDBCTransaction" level="ALL" />
+	<logger name="org.hibernate.jdbc.ConnectionManager" level="ALL" />
+	<logger name="com.mchange.v2.resourcepool.BasicResourcePool"
+			level="ALL" />
+
+	<!-- View beans to get information about user response. -->
+	<logger name="com.bcpraha.common.spring.web.view" level="ALL" />
+	<!-- Limiting the response logging in order to reduce log verboseness -->
+	<logger name="com.bcpraha.common.spring.web.view.BCcMappingJacksonJsonView"
+			level="INFO" />
+
+	<logger name="PERFORMANCE_MONITOR_BL_LOGGER" level="OFF" additivity="false">
+		<appender-ref ref="PERFORMANCEMONITORLOGBL" />
+	</logger>
+
+	<!-- Logging level for other loggers than the previous once -->
+	<root level="INFO">
+		<appender-ref ref="LOGFILE" />
+		<!--<appender-ref ref="DB" />-->
+	</root>
+
+
+</configuration>

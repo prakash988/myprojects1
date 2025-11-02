@@ -1,0 +1,66 @@
+-- select * from MODELL_SET_TEST_PERIODE order by change_date desc
+
+/*
+select s.SORTIERUNG_INDEX, s.NAME, p.DATUM_VON, p.DATUM_BIS	
+from MODELL_SET s 	
+     join MODELL_SET_GRUPPE msg on (msg.ID_MODELL_SET_GRUPPE = s.ID_MODELL_SET_GRUPPE)	
+	 join MODELL_SET_TEST_PERIODE p on (p.ID_MODELL_SET = s.ID_MODELL_SET)
+where msg.NUTZUNG_TYP = 'LW'	
+      and msg.JAHR = 2021	
+order by s.SORTIERUNG_INDEX, p.DATUM_VON
+*/
+
+begin tran
+
+--LW
+
+insert into MODELL_SET_TEST_PERIODE (ID_MODELL_SET, DATUM_VON, DATUM_BIS)
+select ID_MODELL_SET, '2021-04-01', '2021-12-31'
+from MODELL_SET ms
+where ID_MODELL_SET_GRUPPE = (select ID_MODELL_SET_GRUPPE from MODELL_SET_GRUPPE where NUTZUNG_TYP = 'LW' and JAHR = 2021)
+     and NAME in ('BAYON')
+
+/*
+update mt
+set DATUM_VON='2021-04-01', DATUM_BIS='2021-12-31'
+from MODELL_SET ms
+inner join MODELL_SET_TEST_PERIODE mt on mt.ID_MODELL_SET=ms.ID_MODELL_SET
+where ID_MODELL_SET_GRUPPE = (select ID_MODELL_SET_GRUPPE from MODELL_SET_GRUPPE where NUTZUNG_TYP = 'LW' and JAHR = 2021)
+      and NAME in ('BAYON')
+*/
+
+--VFW
+
+-- exec up_INFO_MODELL_SET_VFW_DEFINITION 2021
+
+/*
+select s.SORTIERUNG_INDEX, s.NAME, p.DATUM_VON, p.DATUM_BIS	
+from MODELL_SET s 	
+     join MODELL_SET_GRUPPE msg on (msg.ID_MODELL_SET_GRUPPE = s.ID_MODELL_SET_GRUPPE)	
+	 join MODELL_SET_TEST_PERIODE p on (p.ID_MODELL_SET = s.ID_MODELL_SET)
+where msg.NUTZUNG_TYP = 'VFW'	
+      and msg.JAHR = 2021	
+order by s.SORTIERUNG_INDEX, p.DATUM_VON
+*/
+
+/*
+update mt
+set DATUM_VON='2021-04-15', DATUM_BIS='2021-12-31'
+from MODELL_SET ms
+inner join MODELL_SET_TEST_PERIODE mt on mt.ID_MODELL_SET=ms.ID_MODELL_SET
+where ID_MODELL_SET_GRUPPE = (select ID_MODELL_SET_GRUPPE from MODELL_SET_GRUPPE where NUTZUNG_TYP = 'VFW' and JAHR = 2021)
+      and NAME in ('TUCSON PHEV','BAYON','SANTA FE PHEV')
+*/
+
+insert into MODELL_SET_TEST_PERIODE (ID_MODELL_SET, DATUM_VON, DATUM_BIS)
+select ID_MODELL_SET, '2021-04-15', '2021-12-31'
+from MODELL_SET ms
+where ID_MODELL_SET_GRUPPE = (select ID_MODELL_SET_GRUPPE from MODELL_SET_GRUPPE where NUTZUNG_TYP = 'VFW' and JAHR = 2021)
+     and NAME in ('TUCSON PHEV','BAYON','SANTA FE PHEV')
+and not exists (select * from MODELL_SET_TEST_PERIODE mt 
+where /*ID_MODELL_SET_GRUPPE = (select ID_MODELL_SET_GRUPPE from MODELL_SET_GRUPPE where NUTZUNG_TYP = 'VFW' and JAHR = 2021)
+      and*/ ms.ID_MODELL_SET=mt.ID_MODELL_SET)
+
+/*
+commit
+*/

@@ -1,0 +1,24 @@
+alter table MODELL_SET_GRUPPE
+add KARENZZEIT_IN_TAGEN Numeric(10,0) NULL;
+go
+
+update MODELL_SET_GRUPPE
+set KARENZZEIT_IN_TAGEN = 7
+where NUTZUNG_TYP = 'LW' and JAHR = 2019;
+go
+
+update MODELL_SET_GRUPPE
+set KARENZZEIT_IN_TAGEN = 14
+where NUTZUNG_TYP = 'VFW' and JAHR = 2019;
+go
+
+alter table MODELL_SET_GRUPPE
+alter column KARENZZEIT_IN_TAGEN Numeric(10,0) NOT NULL;
+go
+
+alter table ARC_MODELL_SET_GRUPPE
+add KARENZZEIT_IN_TAGEN Numeric(10,0) NULL;
+go
+
+
+-- select * from MODELL_SET_GRUPPE

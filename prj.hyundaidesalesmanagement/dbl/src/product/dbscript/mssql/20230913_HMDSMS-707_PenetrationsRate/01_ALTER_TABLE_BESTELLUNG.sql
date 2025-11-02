@@ -1,0 +1,3 @@
+
+  ALTER TABLE [BESTELLUNG]
+    ADD BANKNAME nvarchar(20) NULL

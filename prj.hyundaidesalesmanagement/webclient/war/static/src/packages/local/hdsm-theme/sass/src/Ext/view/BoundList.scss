@@ -1,0 +1,14 @@
+@include extjs-text-field-ui (
+	$ui: 'combobox-hyundai',
+	$ui-focus-border-color: $active-button-color
+)
+
+$boundlist-background-color: white;
+$boundlist-item-text-color: $font-color-hyundai;
+$boundlist-item-over-background-color: white;
+$boundlist-item-over-text-color: $active-blue-text-color;
+$boundlist-item-selected-background-color : white;
+$boundlist-item-selected-text-color : $active-blue-text-color;
+
+
+

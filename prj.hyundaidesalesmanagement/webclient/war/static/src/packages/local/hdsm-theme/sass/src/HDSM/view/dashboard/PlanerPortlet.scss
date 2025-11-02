@@ -1,0 +1,50 @@
+$imgResourcePath: get_resource_path('images');
+
+.positive-results-item {
+	background-color: #008000 !important;
+
+	.x-form-item-body-default {
+		min-height: 16px !important;
+	}
+}
+
+.exception-results-item {
+	background-color: #FFA500 !important;
+
+	.x-form-item-body-default {
+		min-height: 16px !important;
+	}
+}
+
+.negative-results-item {
+	background-color: #ff0000 !important;
+
+	.x-form-item-body-default {
+		min-height: 16px !important;
+	}
+}
+
+.fields-center-and-color {
+	text-align: center !important;
+	color: #ffffff !important;
+}
+
+.portlet-toolTip {
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+
+.item-inKarenzzeit-toolTip {
+	font-weight: bold;
+	color: yellow;
+}
+
+.item-inKarenzzeit {
+	background: url($imgResourcePath + '/icons/warning.png') no-repeat center center !important;
+	position: relative;
+	width: 20px;
+	height: 100%;
+	margin: -1px 0px 0px;
+	z-index: 1005;
+}

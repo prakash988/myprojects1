@@ -1,0 +1,132 @@
+.hdsm-portlet {
+
+	font-size: 13px !important;
+	margin-top: 7px;
+	border-color: $dialog-color;
+
+	.hdsm-field {
+		.x-form-trigger-wrap-default {
+			border-width: 1px;
+			border-style: solid;
+			border-color: $dialog-color;
+			//border-bottom-color: $dialog-color;
+		}
+	}
+
+	.hdsm-field:not(.x-item-disabled) {
+		.x-form-trigger-wrap-default {
+			border-bottom-color: $dialog-color;
+		}
+	}
+
+	.hdsm-field:not(.x-item-disabled) {
+		.x-form-trigger-wrap-focus {
+			border: 1px solid $dialog-color;
+		}
+	}
+
+	.x-panel-body-bcFormPanel {
+		padding-left: 5px !important;
+	}
+
+	.x-btn-icon-el-hdsm-dashboard-portlet-button.hdsm-dashboard-lw-portlet-button-icon {
+		background: url(get_resource_path('images') + '/component/dashboard/lw-planer.png') no-repeat center center;
+		width: 130px;
+		height: 130px;
+	}
+
+	.x-btn-icon-el-hdsm-dashboard-portlet-button.hdsm-dashboard-vfw-portlet-button-icon {
+		background: url(get_resource_path('images') + '/component/dashboard/vfw-planer.png') no-repeat center center;
+		width: 130px;
+		height: 130px;
+	}
+
+	.x-btn-icon-el-hdsm-dashboard-portlet-button.hdsm-dashboard-vfw-filial-portlet-button-icon {
+		background: url(get_resource_path('images') + '/component/dashboard/smp.jpg') no-repeat center center;
+		background-size: cover;
+		width: 130px;
+		height: 130px;
+	}
+
+	.x-btn-icon-el-hdsm-dashboard-portlet-button.hdsm-dashboard-fbcvfw-portlet-button-icon {
+		background: url(get_resource_path('images') + '/component/dashboard/fbcvfw-planer.png') no-repeat center center;
+		width: 130px;
+		height: 130px;
+	}
+
+	.x-btn-icon-el-hdsm-dashboard-portlet-button.hdsm-dashboard-report-archiv-portlet-button-icon {
+		background: url(get_resource_path('images') + '/component/dashboard/report-archiv.jpg') no-repeat center center;
+		width: 130px;
+		height: 130px;
+	}
+
+	.x-btn-icon-el-hdsm-dashboard-portlet-button.hdsm-dashboard-retail-forecasting-portlet-button-icon {
+		background: url(get_resource_path('images') + '/component/dashboard/retail-forecasting.png') no-repeat center center;
+		width: 130px;
+		height: 130px;
+	}
+
+	.x-btn-icon-el-hdsm-dashboard-portlet-button.hdsm-dashboard-meine-fzg-portlet-button-icon {
+		background: url(get_resource_path('images') + '/component/dashboard/meine-fzg.png') no-repeat center center;
+		width: 130px;
+		height: 130px;
+	}
+
+	.x-btn-icon-el-hdsm-dashboard-portlet-button.hdsm-dashboard-meine-anfragen-portlet-button-icon {
+		background: url(get_resource_path('images') + '/component/dashboard/meine-anfragen.png') no-repeat center center;
+		width: 130px;
+		height: 130px;
+	}
+
+	.x-btn-icon-el-hdsm-dashboard-portlet-button.hdsm-dashboard-kundenauftragsbank-portlet-button-icon {
+		background: url(get_resource_path('images') + '/component/dashboard/kundenauftragsbank.png') no-repeat center center;
+		width: 130px;
+		height: 130px;
+	}
+
+	.x-btn-icon-el-hdsm-dashboard-portlet-button.hdsm-dashboard-blue-link-portlet-button-icon {
+		background: url(get_resource_path('images') + '/component/dashboard/blue-link.png') no-repeat center center;
+		width: 130px;
+		height: 130px;
+	}
+
+	.x-btn-default-small.hdsm-report-archiv-portlet {
+		background-color: $white-background-color !important;
+		border-style: none !important;
+
+		.x-btn-icon-el-default-small {
+			color: $active-button-color !important;
+		}
+	}
+
+	.hdsm-report-archiv-portlet-table {
+		.x-grid-item-alt {
+			background-color: $white-background-color !important;
+		}
+	}
+
+	.hdsm-report-archiv-portlet-title {
+		.x-form-item-label-default {
+			font-size: 20px !important;
+		}
+	}
+}
+
+.portlet-header {
+	background-color: $dialog-color;
+	border-color: $dialog-color;
+}
+
+@include extjs-button-small-ui(
+	$ui: 'hdsm-dashboard-portlet-button',
+	$color: white !important,
+	$color-over: white,
+	$color-pressed: white,
+	$background-color: white,
+	$border-color: white,
+	$background-color-over: $active-button-color,
+	$border-color-over: $active-button-color,
+	$background-color-pressed: $active-button-color,
+	$border-color-pressed: $active-button-color,
+	$font-family: hyundaiHeadRegular !important
+);

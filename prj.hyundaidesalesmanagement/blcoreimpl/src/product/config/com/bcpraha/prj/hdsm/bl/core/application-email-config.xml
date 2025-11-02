@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<!-- INITIALIZE MAIL SERVICE -->
+
+	<!-- We do not want to use directly BCcMailService, but we have an own safe MailService that ensures we can send emails only to bcpraha.com addresses from all types of test environments. -->
+	<!-- bean class="com.bcpraha.common.util.mail.BCcMailService" /-->
+
+	<!-- INITIALIZE SPECIFIC MAIL SERVICE CONFIGURATIONS -->
+
+	<bean id="primaryMailServerConfiguration"
+		  class="com.bcpraha.common.common.mail.BCcgdEmailServerConfigurationITO">
+		<property name="enabled">
+			<value>${email.primaryServer.enabled}</value>
+		</property>
+		<property name="smtp">
+			<value>${email.primaryServer.smtp}</value>
+		</property>
+		<property name="port">
+			<value>${email.primaryServer.port}</value>
+		</property>
+		<property name="auth">
+			<value>${email.primaryServer.auth}</value>
+		</property>
+		<property name="username">
+			<value>${email.primaryServer.username}</value>
+		</property>
+		<property name="password">
+			<value>${email.primaryServer.password}</value>
+		</property>
+	</bean>
+
+	<bean id="abstractEmailConfigurationTemplate"
+		  class="com.bcpraha.prj.hdsm.common.to.common.BCcgdHmdSmsEmailConfigurationTemplateITO"
+		  abstract="true">
+		<property name="emailServerConfigurationList">
+			<list value-type="com.bcpraha.common.common.mail.BCiEmailServerConfigurationITO">
+				<ref bean="primaryMailServerConfiguration"/>
+			</list>
+		</property>
+	</bean>
+
+	<!-- EMAIL-BENACHRICHTIGUNG email configuration template -->
+	<bean id="emailBenachrichtigungEmailConfigurationTemplate"
+		  class="com.bcpraha.prj.hdsm.common.to.common.BCcgdHmdSmsEmailConfigurationTemplateITO"
+		  parent="abstractEmailConfigurationTemplate">
+		<property name="enabled">
+			<value>${email.EB.enabled}</value>
+		</property>
+		<property name="contentType">
+			<value>${email.EB.contentType}</value>
+		</property>
+		<property name="fromField">
+			<value>${email.EB.from}</value>
+		</property>
+		<property name="toField">
+			<value>${email.EB.to}</value>
+		</property>
+		<property name="ccField">
+			<value>${email.EB.cc}</value>
+		</property>
+		<property name="bccField">
+			<value>${email.EB.bcc}</value>
+		</property>
+		<property name="subject">
+			<value>${email.EB.subject}</value>
+		</property>
+		<property name="subjectPostfix">
+			<value>${email.EB.subjectPostfix}</value>
+		</property>
+		<property name="developAddress">
+			<value>${email.developAddress}</value>
+		</property>
+		<property name="highPriority">
+			<value>${email.highPriority}</value>
+		</property>
+	</bean>
+
+	<bean id="emailHealthCheckEmailConfigurationTemplate"
+		  class="com.bcpraha.prj.hdsm.common.to.common.BCcgdHealthCheckEmailConfigurationTemplateITO"
+		  parent="abstractEmailConfigurationTemplate">
+		<property name="enabled">
+			<value>${email.healthCheck.enabled}</value>
+		</property>
+		<property name="contentType">
+			<value>${email.healthCheck.contentType}</value>
+		</property>
+		<property name="fromField">
+			<value>${email.healthCheck.from}</value>
+		</property>
+		<property name="toField">
+			<value>${email.healthCheck.to}</value>
+		</property>
+		<property name="ccField">
+			<value>${email.healthCheck.cc}</value>
+		</property>
+		<property name="bccField">
+			<value>${email.healthCheck.bcc}</value>
+		</property>
+		<property name="subject">
+			<value>${email.healthCheck.subject}</value>
+		</property>
+		<property name="subjectPostfix">
+			<value>${email.healthCheck.subjectPostfix}</value>
+		</property>
+		<property name="developAddress">
+			<value>${email.developAddress}</value>
+		</property>
+		<property name="highPriority">
+			<value>${email.highPriority}</value>
+		</property>
+	</bean>
+
+	<bean id="extsysNotificationEmailConfigurationTemplate"
+		  class="com.bcpraha.prj.hdsm.common.to.extsys.BCcgdExternalSystemNotificationEmailConfigurationTemplateITO"
+		  parent="abstractEmailConfigurationTemplate">
+		<property name="enabled">
+			<value>${email.extsysNotification.enabled}</value>
+		</property>
+		<property name="contentType">
+			<value>${email.extsysNotification.contentType}</value>
+		</property>
+		<property name="fromField">
+			<value>${email.extsysNotification.from}</value>
+		</property>
+		<property name="toField">
+			<value>${email.extsysNotification.to}</value>
+		</property>
+		<property name="ccField">
+			<value>${email.extsysNotification.cc}</value>
+		</property>
+		<property name="bccField">
+			<value>${email.extsysNotification.bcc}</value>
+		</property>
+		<property name="subject">
+			<value>${email.extsysNotification.subject}</value>
+		</property>
+		<property name="subjectPostfix">
+			<value>${email.extsysNotification.subjectPostfix}</value>
+		</property>
+		<property name="body">
+			<value>${email.extsysNotification.body}</value>
+		</property>
+	</bean>
+
+</beans>

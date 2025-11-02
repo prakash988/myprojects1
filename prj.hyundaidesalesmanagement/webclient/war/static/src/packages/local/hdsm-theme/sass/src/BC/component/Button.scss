@@ -1,0 +1,81 @@
+//button in dialogs
+@include extjs-button-small-ui(
+	$ui: 'detailTab-action-button',
+	$color: white !important,
+	$color-over: white,
+	$color-pressed: white,
+	$background-color: $button-bg-color,
+	$border-color: $button-bg-color,
+	$background-color-over: $active-button-color,
+	$border-color-over: $active-button-color,
+	$background-color-pressed: $active-button-color,
+	$border-color-pressed: $active-button-color,
+	$background-color-focus: $active-button-color,
+	$border-color-focus: $active-button-color,
+    $font-family: hyundaiHeadRegular !important,
+    $font-size: 13px
+);
+
+//buttons in grid toolbar
+@include extjs-button-small-ui(
+	$ui: 'browse-grid-header-toolbar-button',
+	$color: white !important,
+	$color-over: white,
+	$color-pressed: white,
+	$background-color: $button-bg-color,
+	$border-color: $button-bg-color,
+	$background-color-over: $active-button-color,
+	$border-color-over: $active-button-color,
+	$background-color-pressed: $active-button-color,
+	$background-color-focus: $active-button-color,
+	$border-color-focus: $active-button-color,
+	$border-color-pressed: $active-button-color
+);
+
+//buttons in retail forecasting
+@include extjs-button-small-ui(
+	$ui: 'rfButton',
+	$color: white !important,
+	$color-over: white,
+	$color-pressed: white,
+	$background-color: $button-bg-color,
+	$border-color: $button-bg-color,
+	$background-color-over: $active-button-color,
+	$border-color-over: $active-button-color,
+	$background-color-pressed: $active-button-color,
+	$background-color-focus: $active-button-color,
+	$border-color-focus: $active-button-color,
+	$border-color-pressed: $active-button-color
+);
+
+.browse-grid-header-toolbar-button {
+	.x-btn-icon-el {
+		color: white !important;
+	}
+}
+
+//button in panel (refresh, close)
+$button-toolbar-border-color: $button-bg-color;
+$button-toolbar-background-color: $button-bg-color;
+$button-toolbar-color: $active-color !important;
+$button-toolbar-background-color-over: $active-button-color;
+$button-toolbar-border-color-over: $active-button-color;
+$button-toolbar-background-color-focus: $active-button-color;
+$button-toolbar-border-color-focus: $active-button-color;
+
+
+//submenu
+@include extjs-button-small-ui(
+	$ui: 'main-submenu-item',
+	$color: $font-color-hyundai,
+	$color-over: $active-blue-text-color,
+	$color-pressed: $active-blue-text-color,
+	$background-color: $white-background-color,
+	$border-color: $white-border-color,
+	$background-color-over: $white-background-color,
+	$border-color-over: $white-border-color,
+	$background-color-focus: $white-background-color,
+	$border-color-focus: $white-border-color,
+	$background-color-pressed: $white-background-color,
+	$border-color-pressed: $white-border-color
+);

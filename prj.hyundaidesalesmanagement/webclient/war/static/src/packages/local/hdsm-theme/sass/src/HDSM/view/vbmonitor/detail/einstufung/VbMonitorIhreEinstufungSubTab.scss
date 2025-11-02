@@ -1,0 +1,250 @@
+$imgResourcePath: get_resource_path('images');
+
+.field-set-background {
+	background-color: #ffffff !important;
+	border: 0 !important;
+}
+
+.dark-blue-field-bold-border-right-bottom {
+	background-color: #1f497d;
+	color: #FFFFFF;
+	font-weight: bold;
+	border-right: 1px solid #FFFFFF;
+	border-bottom: 1px solid #FFFFFF;
+	text-align: center;
+	vertical-align: center;
+
+	.x-form-display-field-body {
+		vertical-align: middle;
+	}
+
+	.x-form-item-body-default {
+		min-height: 18px;
+	}
+}
+
+.headers-field-white-bold {
+	color: white !important;
+	font-weight: bold;
+}
+
+.jvz-field {
+	background-color: #c3d69b;
+	text-align: center;
+	border-bottom: 1px solid #FFFFFF;
+
+	.x-form-item-body-default {
+		min-height: 18px;
+	}
+}
+
+.jvz-field-bold {
+	font-weight: bold;
+}
+
+.bgwhite-arrow-right {
+	background-image: url($imgResourcePath + '/component/vbmonitor/detail/bgwhite-arrow-right.png') !important;
+	background-position: right;
+	background-repeat: no-repeat;
+}
+
+.arrow-down {
+	width: 0;
+	height: 0;
+	border-left: 60px solid transparent;
+	border-right: 60px solid transparent;
+	border-top: 20px solid #c3d69b;
+}
+
+.istBonusValue .x-form-display-field-default {
+	font-weight: bold;
+	text-decoration: underline;
+}
+
+.nextBonusValue .x-form-display-field-default {
+	font-weight: bold;
+}
+
+.green-grid-field {
+	background-color: #b6d7a8 !important;
+	border-top: 1px solid #b6d7a8 !important;
+	border-bottom: 1px solid #b6d7a8 !important;
+	border-right: 1px solid #b6d7a8 !important;
+	border-left: 1px solid #b6d7a8 !important;
+}
+
+@mixin activeRow {
+	border-top: 1px solid #b6d7a8;
+	border-bottom: 1px solid #b6d7a8;
+	border-right: 1px solid #FFFFFF;
+	border-left: 1px solid #FFFFFF;
+}
+
+@mixin activeCol {
+	//border-left: 3px solid #b6d7a8;
+	//border-right: 3px solid #b6d7a8;
+	//border-top: 1px solid #FFFFFF;
+	//border-bottom: 1px solid #FFFFFF;
+
+	border-left-width:0;
+	border-right-width:0;
+	&:before {
+		content: "";
+		border: 3px solid #b6d7a8;
+		border-right-width:0;
+	}
+	&:after {
+		content: "";
+		border: 3px solid #b6d7a8;
+		border-left-width:0;
+		float: right;
+		height: 100%;
+	}
+}
+
+.blue-grid-field-odd {
+	background-color: #dce6f1;
+	border: 1px solid #FFFFFF;
+
+	&-activeRow {
+		background-color: #d2e2df;
+		@include activeRow;
+	}
+
+	&-activeCol {
+		background-color: #d2e2df;
+		@include activeCol;
+	}
+}
+
+.blue-grid-field-even {
+	background-color: #c5d9f1;
+	border: 1px solid #FFFFFF;
+
+	&-activeRow {
+		background-color: #c1d8df;
+		@include activeRow;
+	}
+
+	&-activeCol {
+		background-color: #c1d8df;
+		@include activeCol;
+	}
+}
+
+.orange-grid-field-odd {
+	background-color: #fde9d9;
+	border: 1px solid #FFFFFF;
+
+	&-activeRow {
+		background-color: #ebe4cd;
+		@include activeRow;
+	}
+
+	&-activeCol {
+		background-color: #ebe4cd;
+		@include activeCol;
+	}
+}
+
+.grid-field-first-column-cell .orange-grid-field-even-activeCol, .grid-field-first-column-cell .blue-grid-field-even-activeCol {
+	border-top: 3px solid #b6d7a8;
+}
+
+.orange-grid-field-even {
+	background-color: #fcd5b4;
+	border: 1px solid #FFFFFF;
+
+	&-activeRow {
+		background-color: #e5d4b0;
+		@include activeRow;
+	}
+
+	&-activeCol {
+		background-color: #e5d4b0;
+		@include activeCol;
+	}
+}
+
+.einstufung-field-active {
+	text-align: center;
+	font-weight: bold !important;
+}
+
+.einstufung-field-hidden {
+	text-align: center;
+}
+
+.field-active-index {
+	background-color: #edf5ea;
+}
+
+.field-active-index-not-last-left {
+	border-left: 3px solid #b6d7a8;
+
+	.x-form-item-body-default {
+		min-height: 20px;
+	}
+}
+
+.field-active-index-not-last-right {
+	border-right: 3px solid #b6d7a8;
+
+	.x-form-item-body-default {
+		min-height: 20px;
+	}
+}
+
+.field-active-index-last-left {
+	border-left: 3px solid #b6d7a8;
+	border-bottom: 3px solid #b6d7a8;
+}
+
+.field-active-index-last-right {
+	border-right: 3px solid #b6d7a8;
+	border-bottom: 3px solid #b6d7a8;
+}
+
+.field-above-header-one-field {
+	background-color: #c3d69b;
+	text-align: center;
+
+	.x-form-item-body-default {
+		min-height: 18px;
+	}
+}
+
+.field-above-header-one-field-last {
+	background-color: #c3d69b;
+	text-align: center;
+	border-bottom: 1px solid #FFFFFF;
+
+	.x-form-item-body-default {
+		min-height: 18px;
+	}
+}
+
+.green-status, .red-status {
+	@extend .fa;
+	@extend .fa-fw;
+	padding-top: 1px;
+	border: 1px solid #000000;
+	text-align: center;
+	color: #ffffff;
+}
+
+.green-status {
+	@extend .fa-check;
+	background-color: #008000;
+}
+
+.red-status {
+	@extend .fa-times;
+	background-color: #ff0000;
+}
+
+.menu-of-jvz {
+	.x-panel-body{
+		padding: 0 !important;
+	}
+}

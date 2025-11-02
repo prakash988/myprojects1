@@ -1,0 +1,44 @@
+package com.bcpraha.prj.hdsm.pl.system;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+
+/**
+ * <p>
+ * Title: {@link BCcPerformanceMonitorLogManager}
+ * </p>
+ * <p>
+ * Description: Performance monitor PL logger
+ * </p>
+ * <p>
+ * Copyright: Copyright (c) 2017 Baader Computer
+ * </p>
+ * <p>
+ * Company: Baader Computer
+ * </p>
+ *
+ * @author simon.kohout
+ * @version $Rev$
+ * @date 12. 1. 2017 11:20:38
+ */
+@Component
+public class BCcPerformanceMonitorLogManager {
+
+	private final Logger blLog = LoggerFactory.getLogger("PERFORMANCE_MONITOR_BL_LOGGER");
+
+	/**
+	 * @return is bl logging enabled
+	 */
+	public boolean isBlLoggingEnabled() {
+		return blLog.isDebugEnabled();
+	}
+
+	/**
+	 * @return the blLog
+	 */
+	public Logger getBlLog() {
+		return blLog;
+	}
+
+}

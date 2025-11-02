@@ -1,0 +1,78 @@
+CREATE VIEW V_BD_MONITOR_VOLUMENBONUS
+ AS
+  select 
+  h./*F*/ID_HAENDLER/*/F*/,
+  h.IST_AKTIV/*F*/AKTIV/*/F*/,             
+  ha.IST_NEUWAGEN as /*F*/IST_NEUWAGEN_HAENDLER_ART/*/F*/,
+  h./*F*/SALES_EROEFFNUNG_DATUM/*/F*/, 
+  h./*F*/SALES_KUENDIGUNG_DATUM/*/F*/,
+  r.NAME/*F*/REGION_NAME/*/F*/, 
+  d.CODE/*F*/DISTRIKT_CODE/*/F*/, 
+  (select case when b.ID_BENUTZER is null 
+               then null 
+               else b.VORNAME + ' ' + b.NACHNAME -- both fieds are NOT NULL
+          end
+   from BENUTZER_VERANTWORTLICH_FUER_DISTRIKT bvfd
+        join BENUTZER b on (bvfd.ID_BENUTZER = b.ID_BENUTZER)
+   where bvfd.ID_DISTRIKT = h.ID_DISTRIKT) as /*F*/DISTRIKT_LEITER_NAME/*/F*/,
+  convert(bit,
+          case when h.IST_AKTIV = 1 
+                    and (jvze.JVZ_EINSTUFUNG_VB is not null or jvz.JVZ is not null)
+                    and ha.IST_NEUWAGEN = 1
+                    and (h.ID_HAENDLER=hihg.ID_HAENDLER_ALS_HAUPT_STATISTIK or hihg.ID_HAENDLER_ALS_HAUPT_STATISTIK is null)
+               then 1
+               else 0
+          end) as /*F*/IST_VB_MESSUNG/*/F*/,
+  ha.BEZEICHNUNG as /*F*/HAENDLER_ART_BEZEICHNUNG/*/F*/,
+  h.NUMMER as /*F*/HAENDLER_NUMMER/*/F*/,              
+  h.NAME_1 as /*F*/HAENDLER_NAME/*/F*/,
+  h.ORT as /*F*/HAENDLER_ORT/*/F*/,
+  hh.NUMMER as /*F*/HAUPT_HAENDLER_NUMMER/*/F*/,
+  hh.NAME_1 as /*F*/HAUPT_HAENDLER_NAME/*/F*/,
+  jvz./*F*/JVZ/*/F*/,
+  jvz_vorjahr.JVZ as /*F*/JVZ_VORJAHR/*/F*/,
+  jvze./*F*/JVZ_EINSTUFUNG_VB/*/F*/,
+  (select count(*) 
+   from HAENDLER h2
+        left outer join HAENDLER_IN_HAENDLER_GRUPPE hihg2 on (h2.ID_HAENDLER = hihg2.ID_HAENDLER and hihg2.JAHR = YEAR(GETDATE()))
+		join BESTELLUNG b2 on (h2.ID_HAENDLER = b2.ID_HAENDLER_ALS_ZULASSUNG)
+   where (hihg2.ID_HAENDLER_ALS_HAUPT_STATISTIK = hihg.ID_HAENDLER_ALS_HAUPT_STATISTIK)
+
+   -- TODO IS THE CONDITION CORRECT + 3x TODOS LAST THREE FIELDS
+
+         and b2.ZULASSUNG_DATUM >= DATEADD(yy, DATEDIFF(yy, 0, GETDATE()), 0)  -- begin of the current year
+   ) /*F*/ANZAHL_ZULASSUNGEN_IM_AKT_JAHR/*/F*/,
+--  (select count(*) 
+--   from HAENDLER h2
+--        left outer join HAENDLER_IN_HAENDLER_GRUPPE hihg2 on (h2.ID_HAENDLER = hihg2.ID_HAENDLER and hihg2.JAHR = YEAR(GETDATE()))
+--		join BESTELLUNG b2 on (h2.ID_HAENDLER = b2.ID_HAENDLER_ALS_ZULASSUNG)
+--   where coalesce(hihg2.ID_HAENDLER_ALS_HAUPT_STATISTIK, h2.ID_HAENDLER) = coalesce(hihg.ID_HAENDLER_ALS_HAUPT_STATISTIK, h.ID_HAENDLER)
+--         and b2.ZULASSUNG_DATUM >= DATEADD(yy, DATEDIFF(yy, 0, GETDATE()), 0)  -- begin of the current year
+--   ) /*F*/ANZAHL_ZULASSUNGEN_IM_AKT_JAHR/*/F*/,
+   case when h.NUMMER like '%0' or h.NUMMER like '%2' or h.NUMMER like '%4' or h.NUMMER like '%6' or h.NUMMER like '%8' 
+        then convert(bit, 1)
+		else convert(bit, 0)
+   end /*F*/IST_80_PROZENT_ZIELERREICHUNG/*/F*/,
+   case when h.NUMMER like '%0' or h.NUMMER like '%3' or h.NUMMER like '%6' or h.NUMMER like '%9' 
+        then convert(bit, 1)
+		else convert(bit, 0)
+   end /*F*/IST_LW_HALTUNG/*/F*/,
+   case when h.NUMMER like '%0' or h.NUMMER like '%4' or h.NUMMER like '%8' 
+        then convert(bit, 1)
+		else convert(bit, 0)
+   end /*F*/IST_HGSI_VORJAHR/*/F*/
+from
+  HAENDLER h  
+  left outer join DISTRIKT d on (h.ID_DISTRIKT = d.ID_DISTRIKT) 
+  left outer join REGION r on (d.ID_REGION = r.ID_REGION) 
+  left outer join HAENDLER_ART ha on (h.ID_HAENDLER_ART = ha.ID_HAENDLER_ART) 
+  left outer join HAENDLER_IN_HAENDLER_GRUPPE hihg on (h.ID_HAENDLER = hihg.ID_HAENDLER and hihg.JAHR = YEAR(GETDATE()))
+  left outer join HAENDLER hh on (hihg.ID_HAENDLER_ALS_HAUPT_LEGAL = hh.ID_HAENDLER) 
+  left outer join HAENDLER_JVZ jvz on (jvz.ID_HAENDLER = h.ID_HAENDLER and jvz.JAHR = YEAR(GETDATE())) 
+  left outer join HAENDLER_JVZ jvz_vorjahr on (jvz_vorjahr.ID_HAENDLER = h.ID_HAENDLER and jvz_vorjahr.JAHR = YEAR(GETDATE())-1) 
+  left outer join HAENDLER_JVZ_EINSTUFUNG jvze on (jvze.ID_HAENDLER = h.ID_HAENDLER and jvze.JAHR = YEAR(GETDATE()) ) 
+
+go
+
+
+-- select * from V_BD_MONITOR_VOLUMENBONUS

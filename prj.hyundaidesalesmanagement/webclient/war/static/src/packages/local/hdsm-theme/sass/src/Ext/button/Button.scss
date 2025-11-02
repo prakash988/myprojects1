@@ -1,0 +1,16 @@
+.x-btn-icon-el-default-toolbar-small {
+	color: $active-color;
+}
+
+.icon-button-refresh {
+	color: $active-color !important;
+}
+
+.icon-button-close {
+	color: $active-color !important;
+}
+
+.icon-button-report {
+	@extend .fa;
+	@extend .fa-file-excel-o;
+}

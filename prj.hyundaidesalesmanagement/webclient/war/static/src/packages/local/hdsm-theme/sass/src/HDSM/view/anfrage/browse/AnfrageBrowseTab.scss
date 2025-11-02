@@ -1,0 +1,45 @@
+.anfrageStatus {
+	position: relative;
+
+	&:before {
+		content: ' ';
+		position: absolute;
+		height: 100%;
+	}
+}
+
+.statusId-IN_BEARBEITUNG {
+	&:before {
+		background-color: lightgreen;
+		width: 25%;
+	}
+}
+
+.statusId-FERTIG_ZUR_FREIGABE {
+	&:before {
+		background-color: lightgreen;
+		width: 50%;
+	}
+}
+
+.statusId-FREIGEGEBEN {
+	&:before {
+		background-color: lightgreen;
+		width: 75%;
+	}
+}
+
+.statusId-UMGESETZT {
+	&:before {
+		background-color: lightgreen;
+		width: 100%;
+	}
+}
+
+.statusId-ABGELEHNT,
+.statusId-GELOESCHT{
+	&:before {
+		background-color: #F99;
+		width: 100%;
+	}
+}

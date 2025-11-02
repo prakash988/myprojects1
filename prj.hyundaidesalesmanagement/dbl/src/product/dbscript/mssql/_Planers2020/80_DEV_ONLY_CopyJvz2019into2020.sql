@@ -1,0 +1,8 @@
+select * from HAENDLER_JVZ where JAHR = 2020
+
+insert into HAENDLER_JVZ (ID_HAENDLER, JAHR, JVZ)
+select ID_HAENDLER, JAHR, JVZ
+from HAENDLER_JVZ
+where JAHR = 2019
+
+

@@ -1,0 +1,102 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.hdsm</groupId>
+		<artifactId>prj.HyundaiDeSalesManagement.parentpom</artifactId>
+		<version>1.0.0-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.HyundaiDeSalesManagement.transferobjects</artifactId>
+	<packaging>jarto</packaging>
+	<name>prj.HyundaiDeSalesManagement.transferobjects</name>
+	<url>${hdsmSiteProjectUrl}</url>
+
+	<description>This module contains all transferobjects used within the project Hyundai DE Sales Management System.</description>
+
+	<build>
+		<resources>
+			<resource>
+				<directory>src/develop/resources</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+			<resource>
+				<directory>src/product/config</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+		</resources>
+		<extensions>
+			<extension>
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.transferobject-packaging-plugin</artifactId>
+				<version>${bctool-transferobject-packaging-plugin-version}</version>
+			</extension>
+		</extensions>
+		<plugins>
+			<plugin>
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.transferobjectmetadata-plugin</artifactId>
+				<version>${bctool-to-metadata-plugin-version}</version>
+				<executions>
+					<execution>
+						<id>generate-hdsm-tometadata</id>
+						<goals>
+							<goal>generate-java-to-metadata</goal>
+						</goals>
+						<phase>process-resources</phase>
+						<configuration>
+							<destinationPackage>com.bcpraha.prj.hdsm.common.to.common.metadata</destinationPackage>
+							<packageToScan>com.bcpraha.prj.hdsm.common.to</packageToScan>
+							<annotationDriven>true</annotationDriven>
+							<generatePackage>true</generatePackage>
+							<ignorePackagePrefixes>
+								<ignorePackagePrefix>com.bcpraha.prj.hdsm.common.to</ignorePackagePrefix>
+							</ignorePackagePrefixes>
+							<destinationFileName>BCcgTOMetadata.java</destinationFileName>
+						</configuration>
+					</execution>
+				</executions>
+				<configuration>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+	<dependencies>
+
+		<!-- Common BC libraries: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.lib.java.common</groupId>
+			<artifactId>lib.Java.common.resmng</artifactId>
+		</dependency>
+
+		<!-- Project modules: compile scope -->
+		<dependency> <!-- To be able to reference enums -->
+			<groupId>com.bcpraha.prj.hdsm</groupId>
+			<artifactId>prj.HyundaiDeSalesManagement.common</artifactId>
+			<version>${project.version}</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+		<dependency> <!-- To be able to reference EOs from the TOs documentation -->
+			<groupId>com.bcpraha.prj.hdsm</groupId>
+			<artifactId>prj.HyundaiDeSalesManagement.entityobjects</artifactId>
+			<version>${project.version}</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-web</artifactId>
+		</dependency>
+
+
+	</dependencies>
+	
+</project>
+

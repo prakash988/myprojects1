@@ -1,0 +1,3 @@
+-- Upload manually the VFW-report template.
+-- You can use the following query in the UniversalDbTool.
+-- select * from DOKUMENT where ID_DOKUMENT = (select ID_DOKUMENT_ALS_REPORT_SCHABLONE from MODELL_SET_GRUPPE where JAHR = 2019 and NUTZUNG_TYP = 'VFW')

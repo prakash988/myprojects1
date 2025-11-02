@@ -1,0 +1,1 @@
+-- No sql. Just execute job importing the data (configure a time for a start of the job and redeploy). 

@@ -1,0 +1,12 @@
+.x-grid.bc-mode-edit.bc-cell-editing .#{$prefix}grid-item .rf-kanale-editable-cell .#{$prefix}grid-cell-inner {
+	@extend .fa-pencil;
+	cursor: pointer;
+	width: 100%;
+
+	&::before {
+		position: absolute;
+		color: #00aad2;
+		right: 0;
+		font: normal normal normal 14px/1 FontAwesome !important;
+	}
+}

@@ -1,0 +1,3 @@
+insert into [REPORT_TYP] ([BEZEICHNUNG],[PROGRAM_CODE])
+values (N'VFW-FILLIALEN-Report',N'VFW_FILLIALEN');
+

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- For assistance related to logback-translator or configuration -->
+<!-- files in general, please contact the logback user mailing list -->
+<!-- at http://www.qos.ch/mailman/listinfo/logback-user -->
+<!-- -->
+<!-- For professional support please see -->
+<!-- http://www.qos.ch/shop/products/professionalSupport -->
+<!-- -->
+<configuration>
+
+	<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>%d{HH:mm:ss.SSS,CET} %-5p [%c{1}] %m%n</pattern>
+		</encoder>
+	</appender>
+
+	<logger name="com.bcpraha.prj.hdsm" level="ERROR" />
+	<logger name="org.springframework" level="ERROR" />
+	<logger name="org.hibernate.engine.StatefulPersistenceContext.ProxyWarnLog" level="ERROR" />
+	<logger name="com.bcpraha.prj.hdsm.bl.core.extsys.sso" level="INFO" />
+	<logger name="org.hibernate.id.enhanced.TableGenerator" level="OFF" />
+	<logger name="com.bcpraha.prj.hdsm.bl.facade.common.BCcAccessFacadeAroundAspect" level="INFO" />
+	<logger name="com.bcpraha.prj.hdsm.bl.facade.common.BCtcFacadeDataIntegrityTest" level="INFO" />
+	<logger name="com.bcpraha.common.spring.orm.util.BCsConcurrencyUtils" level="INFO" />
+
+	<!-- Logs the SQL, post-execution, including timing statistics on how long 
+		the SQL took to execute -->
+	<logger name="jdbc.sqltiming" level="OFF" />
+
+	<!-- Logs connection open and close events as well as dumping all open connection 
+		numbers. This is very useful for hunting down connection leak problems -->
+	<logger name="jdbc.connection" level="OFF" />
+
+	<!-- Logs ALL JDBC calls except for ResultSets. This is a very voluminous 
+		output, and is not normally needed unless tracking down a specific JDBC problem -->
+	<logger name="jdbc.audit" level="OFF" />
+
+	<!-- Logs only SQL. SQL executed within a prepared statement is automatically 
+		shown with it's bind arguments replaced with the data bound at that position, 
+		for greatly increased readability -->
+	<logger name="jdbc.sqlonly" level="OFF" />
+
+	<!-- Even more voluminous than jdbc.audit, because all calls to ResultSet 
+		objects are logged -->
+	<logger name="jdbc.resultset" level="OFF" />
+	
+	<root level="ERROR">
+		<appender-ref ref="CONSOLE" />
+	</root>
+
+</configuration>

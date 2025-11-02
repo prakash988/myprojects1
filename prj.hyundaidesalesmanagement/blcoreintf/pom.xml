@@ -1,0 +1,80 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.hdsm</groupId>
+		<artifactId>prj.HyundaiDeSalesManagement.parentpom</artifactId>
+		<version>1.0.0-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.HyundaiDeSalesManagement.blcoreintf</artifactId>
+	<packaging>jar</packaging>
+	<name>prj.HyundaiDeSalesManagement.blcoreintf</name>
+	<url>${hdsmSiteProjectUrl}</url>
+
+	<description>!!!TODO missing description prj.HyundaiDeSalesManagement.blcoreintf!!!</description>
+
+	<properties>
+		<bctool-securitaction-metadata-plugin-version>2.0.3</bctool-securitaction-metadata-plugin-version>
+	</properties>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.securityactionmetadata-plugin</artifactId>
+				<version>${bctool-securitaction-metadata-plugin-version}</version>
+				<executions>
+					<execution>
+						<phase>compile</phase>
+						<goals>
+							<goal>generate</goal>
+						</goals>
+					</execution>
+				</executions>
+				<configuration>
+					<markClassInterfaceClassName>com.bcpraha.common.spring.common.security.BCiSecurityAction</markClassInterfaceClassName>
+					<packageToScan>com.bcpraha.prj.hdsm.bl.core</packageToScan>
+					<destinationPackage>com.bcpraha.prj.hdsm.bl.core.metadata</destinationPackage>
+				</configuration>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<executions>
+					<execution>
+						<phase>compile</phase>
+						<goals>
+							<goal>compile</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+	<dependencies>
+		<!-- Common BC libraries: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.lib.java.spring</groupId>
+			<artifactId>lib.Java.spring.orm</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.hdsm</groupId>
+			<artifactId>prj.HyundaiDeSalesManagement.transferobjects</artifactId>
+			<version>${project.version}</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+
+		<!-- Quartz BC libraries: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.lib.customers.quartz</groupId>
+			<artifactId>lib.Customers.quartz.blcommon</artifactId>
+		</dependency>
+	</dependencies>
+
+</project>
+

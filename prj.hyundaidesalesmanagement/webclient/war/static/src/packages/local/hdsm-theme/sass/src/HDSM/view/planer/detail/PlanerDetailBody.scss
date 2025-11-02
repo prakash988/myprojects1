@@ -1,0 +1,15 @@
+.x-group-sub-header {
+	.x-column-header-inner {
+		padding: 6px 6px 6px 6px !important;
+	}
+}
+
+.arrows-fix {
+	// it is just quick fix, it would be good to do it better
+	// there is probably some problem with variables somewhere
+	// (arrows are white and margin is -8px and it is not aligned well)
+	.x-box-scroller-tab-bar-navigation-hyundai {
+		color: black;
+		margin-top: -12px !important;
+	}
+}
