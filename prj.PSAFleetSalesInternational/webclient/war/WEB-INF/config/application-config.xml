@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xmlns:security="http://www.springframework.org/schema/security"
+	   xmlns:aop="http://www.springframework.org/schema/aop"
+	   xmlns:util="http://www.springframework.org/schema/util"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+	   http://www.springframework.org/schema/security http://www.springframework.org/schema/security/spring-security-5.8.xsd
+	   http://www.springframework.org/schema/aop https://www.springframework.org/schema/aop/spring-aop.xsd
+	   http://www.springframework.org/schema/util https://www.springframework.org/schema/util/spring-util.xsd">
+
+	<bean parent="propertyFileLocations">
+		<property name="locations">
+			<list merge="true">
+				<value>WEB-INF/config/application.properties</value>
+				<value>WEB-INF/config/quartz.properties</value>
+				<value>WEB-INF/config/job.properties</value>
+				<value>WEB-INF/config/oidc.properties</value>
+				<value>WEB-INF/config/saml.properties</value>
+				<value>WEB-INF/config/hazelcast.properties</value>
+				<value>WEB-INF/config/psaSso.properties</value>
+				<value>WEB-INF/config/psaIncidMgmt.properties</value>
+				<value>WEB-INF/config/email.properties</value>
+				<value>WEB-INF/config/version.properties</value>
+				<value>WEB-INF/config/arcad.properties</value>
+				<value>WEB-INF/config/geos.properties</value>
+				<value>WEB-INF/config/fpc.properties</value>
+				<value>WEB-INF/config/contrib.properties</value>
+				<value>WEB-INF/config/dialog.properties</value>
+				<value>WEB-INF/config/c1st.properties</value>
+				<value>WEB-INF/config/ldap.properties</value>
+				<value>WEB-INF/config/reclid.properties</value>
+				<value>WEB-INF/config/ifdb.properties</value>
+				<value>WEB-INF/config/ft.properties</value>
+				<value>WEB-INF/config/fad.properties</value>
+				<value>WEB-INF/config/sdh.properties</value>
+				<value>WEB-INF/config/profleets.properties</value>
+				<value>WEB-INF/config/boDistri.properties</value>
+				<value>WEB-INF/config/cronos.properties</value>
+				<value>WEB-INF/config/isis.properties</value>
+				<value>WEB-INF/config/applicationLink.properties</value>
+				<value>WEB-INF/config/task.properties</value>
+				<value>WEB-INF/config/sirweb.properties</value>
+			</list>
+		</property>
+	</bean>
+
+	<import resource="classpath:/com/bcpraha/prj/psafs/bl/facade/application-facade-config.xml"/>
+
+	<import resource="classpath:/com/bcpraha/prj/psafs/bl/core/application-email-config.xml"/>
+	<import resource="application-job-config.xml"/>
+
+	<!-- C1st extsys-->
+	<bean id="c1stCustomerFacade" class="com.bcpraha.lib.customer.psa.ws.c1st.customer.BCcC1StCustomerClientBusinessFacade"/>
+	<bean id="c1stCommunicationProvider" class="${c1st.c1stCommunicationProviderClass}"/>
+
+	<!-- Contrib extsys -->
+
+	<import resource="classpath:/contrib-client.xml"/>
+	<import resource="classpath:/ppas-client.xml"/>
+
+	<bean id="contribCommunicationProvider" class="${contrib.contribCommunicationProviderClass}"/>
+
+	<!-- i18n -->
+	<bean name="defaultResourceBundleProvider" parent="abstractResourceBundleProvider">
+		<property name="resourceBundles">
+			<list value-type="java.lang.Class" merge="true">
+				<value>com.bcpraha.prj.psafs.bl.common.i18n.BCrgPSAFSBundle</value>
+				<value>com.bcpraha.lib.quartz.bl.common.i18n.BCrgQUARTZBundle</value>
+			</list>
+		</property>
+	</bean>
+
+
+	<!-- application configuration -->
+	<bean id="dateFormatHelper" class="com.bcpraha.prj.psafs.pl.format.BCcDateFormatHelper">
+		<constructor-arg>
+			<bean class="java.text.SimpleDateFormat">
+				<constructor-arg value="yyyyMMdd-HHmm(Z)"/>
+			</bean>
+		</constructor-arg>
+	</bean>
+
+	<bean
+		class="com.bcpraha.prj.psafs.pl.common.BCcApplicationConfigurationProvider">
+		<property name="locale" value="${application.locale}"/>
+		<property name="timeZone" value="${application.timeZone}"/>
+		<property name="buildType" value="${application.buildType}"/>
+		<property name="buildProfile" value="${application.buildProfile}"/>
+		<property name="developMode" value="${application.developMode}"/>
+		<property name="customerPortalEnabled" value="${application.customerPortalEnabled}"/>
+		<property name="maxSessionInactiveInterval" value="${application.maxSessionInactiveInterval}"/>
+		<property name="versionInfo">
+			<bean class="com.bcpraha.prj.psafs.pl.to.system.BCcgdSystemInfoOTO">
+				<property name="applicationVersion" value="${version.applicationVersion}"/>
+				<property name="buildVersion" value="${version.buildVersion}"/>
+				<property name="vcsInfo" value="${version.vcsInfo}"/>
+				<property name="buildDate">
+					<bean factory-bean="dateFormatHelper" factory-method="parse">
+						<constructor-arg value="${version.buildDate}"/>
+					</bean>
+				</property>
+				<property name="environment" value="${application.environment}"/>
+			</bean>
+		</property>
+	</bean>
+
+
+	<!-- client session -->
+	<bean class="com.bcpraha.common.spring.web.session.BCcClientSession"
+		  scope="session">
+		<aop:scoped-proxy proxy-target-class="false"/>
+	</bean>
+
+	<!-- AUTHENTICATION -->
+
+	<bean id="authenticationExceptionHandler" class="com.bcpraha.prj.psafs.pl.exception.handler.BCcAuthenticationExceptionHandler"/>
+
+	<bean id="samlEntryPointRequestMatcher" class="com.bcpraha.prj.psafs.pl.authentication.saml.BCcSamlRequestMatcher">
+		<constructor-arg name="aIsEnabled" value="${saml.enabled}"/>
+		<constructor-arg name="aIsSamlDefault" value="${saml.isDefault}"/>
+	</bean>
+
+	<bean id="samlEntryPoint" class="com.bcpraha.prj.psafs.pl.authentication.BCcLoginUrlTemplateAuthenticationEntryPoint">
+		<constructor-arg name="aLoginFormUrlTemplate" value="{baseUrl}/saml2/authenticate/{registrationId}"/>
+		<constructor-arg name="aExceptionUrl" value="{baseUrl}/error.view"/>
+		<constructor-arg name="aExceptionHandler" ref="authenticationExceptionHandler"/>
+		<constructor-arg name="aRegistrationId" value="${saml.registrationId}"/>
+	</bean>
+
+	<bean id="oidcEntryPoint" class="com.bcpraha.prj.psafs.pl.authentication.BCcLoginUrlTemplateAuthenticationEntryPoint">
+		<constructor-arg name="aLoginFormUrlTemplate" value="${oidc.baseUrl:{baseUrl}}/oauth2/authorization/{registrationId}"/>
+		<constructor-arg name="aExceptionUrl" value="${oidc.baseUrl:{baseUrl}}/error.view"/>
+		<constructor-arg name="aExceptionHandler" ref="authenticationExceptionHandler"/>
+		<constructor-arg name="aRegistrationId" value="${oidc.registrationId}"/>
+	</bean>
+
+	<bean id="delegatingEntryPoint" class="org.springframework.security.web.authentication.DelegatingAuthenticationEntryPoint">
+		<constructor-arg>
+			<util:map map-class="java.util.LinkedHashMap">
+				<entry key-ref="samlEntryPointRequestMatcher" value-ref="samlEntryPoint"/>
+			</util:map>
+		</constructor-arg>
+
+		<property name="defaultEntryPoint" ref="oidcEntryPoint"/>
+	</bean>
+
+	<bean id="authenticationSuccessHandler" class="com.bcpraha.prj.psafs.pl.authentication.BCcSessionLoginAuthenticationSuccessHandler"/>
+
+	<bean id="authenticationFailureHandler" class="org.springframework.security.web.authentication.AuthenticationEntryPointFailureHandler">
+		<constructor-arg name="authenticationEntryPoint" ref="delegatingEntryPoint"/>
+	</bean>
+
+	<!-- OIDC AUTHENTICATION -->
+
+	<bean id="clientRegistration" class="com.bcpraha.prj.psafs.pl.authentication.oidc.BCcClientRegistration">
+		<constructor-arg name="aRegistrationId" value="${oidc.registrationId}"/>
+		<constructor-arg name="aClientId" value="${oidc.clientId}"/>
+		<constructor-arg name="aClientSecret" value="${oidc.clientSecret}"/>
+		<constructor-arg name="aClientName" value="${oidc.clientName}"/>
+		<constructor-arg name="aScopes" value="${oidc.scope}"/>
+		<constructor-arg name="aRedirectUriTemplate" value="${oidc.baseUrl:{baseUrl}}/{action}/oauth2/code/{registrationId}"/>
+		<constructor-arg name="aClientAuthenticationMethod" value="${oidc.clientAuthenticationMethod}"/>
+		<constructor-arg name="aAuthorizationGrantType" value="${oidc.authorizationGrantType}"/>
+		<constructor-arg name="aUserInfoAuthenticationMethod" value="${oidc.userInfoAuthenticationMethod}"/>
+		<constructor-arg name="aAuthorizationUri" value="${oidc.authorizationUri}"/>
+		<constructor-arg name="aTokenUri" value="${oidc.tokenUri}"/>
+		<constructor-arg name="aJwkSetUri" value="${oidc.jwkSetUri}"/>
+		<constructor-arg name="aUserInfoUri" value="${oidc.userInfoUri}"/>
+		<constructor-arg name="aUserNameAttributeName" value="${oidc.userInfoUserNameAttributeName}"/>
+	</bean>
+
+	<bean id="clientRegistrationRepository" class="com.bcpraha.prj.psafs.pl.authentication.oidc.BCcClientRegistrationRepository">
+		<constructor-arg ref="clientRegistration"/>
+	</bean>
+
+
+	<bean id="hazelcastInstance" class="com.hazelcast.core.Hazelcast" factory-method="newHazelcastInstance"
+		  destroy-method="shutdown">
+		<constructor-arg>
+			<bean class="com.bcpraha.prj.psafs.pl.session.BCcHazelcastSessionConfig">
+				<constructor-arg name="aConfigPreparer" ref="hazelcastConfigPreparer"/>
+				<property name="clusterName">
+					<bean factory-bean="hazelcastClusterResolver" factory-method="resolveHazelcastClusterFullName">
+						<constructor-arg value="psafsHazelcastCluster"/>
+					</bean>
+				</property>
+			</bean>
+		</constructor-arg>
+		<qualifier type="org.springframework.session.hazelcast.config.annotation.SpringSessionHazelcastInstance"/>
+	</bean>
+
+	<bean name="cookieSerializer" class="org.springframework.session.web.http.DefaultCookieSerializer">
+		<property name="cookieName" value="PSAFS_SESSION"/>
+		<!-- Temporary solution until the ADFS configuration is changed - FROM HHTP-POST -> HTTP-Redirect -->
+		<property name="sameSite" value="${application.cookieSameSite:Lax}"/>
+	</bean>
+	<bean class="org.springframework.session.hazelcast.config.annotation.web.http.HazelcastHttpSessionConfiguration">
+		<property name="cookieSerializer" ref="cookieSerializer"/>
+		<property name="maxInactiveIntervalInSeconds" value="${application.maxSessionInactiveInterval}"/>
+	</bean>
+
+	<bean id="authorizedClientService" class="com.bcpraha.prj.psafs.pl.session.BCcHazelcastOAuth2AuthorizedClientService">
+		<constructor-arg name="aClientRegistrationRepository" ref="clientRegistrationRepository"/>
+		<constructor-arg name="aHazelcastInstance" ref="hazelcastInstance"/>
+	</bean>
+
+	<bean id="userService" class="org.springframework.security.oauth2.client.oidc.userinfo.OidcUserService"/>
+
+	<bean id="accessTokenResponseClient"
+		  class="org.springframework.security.oauth2.client.endpoint.DefaultRefreshTokenTokenResponseClient"/>
+
+	<bean id="refreshAuthenticationProvider" class="com.bcpraha.prj.psafs.pl.authentication.oidc.BCcOidcRefreshAuthenticationProvider">
+		<property name="userService" ref="userService"/>
+		<property name="accessTokenResponseClient" ref="accessTokenResponseClient"/>
+		<property name="authorizedClientService" ref="authorizedClientService"/>
+	</bean>
+
+	<bean id="authorizationRequestCustomizer" class="com.bcpraha.prj.psafs.pl.authentication.oidc.BCcAuthorizationRequestCustomizer">
+		<property name="publicBaseUrl" value="${oidc.publicBaseUrl}"/>
+		<property name="publicHttpHeaders" value="${oidc.publicHttpHeaders}"/>
+	</bean>
+
+	<bean id="authorizationRequestResolver"
+		  class="org.springframework.security.oauth2.client.web.DefaultOAuth2AuthorizationRequestResolver">
+		<constructor-arg name="clientRegistrationRepository" ref="clientRegistrationRepository"/>
+		<constructor-arg name="authorizationRequestBaseUri" value="/oauth2/authorization"/>
+		<property name="authorizationRequestCustomizer" ref="authorizationRequestCustomizer"/>
+	</bean>
+
+	<!-- SAML AUTHENTICATION -->
+
+	<bean id="relyingPartyRegistration" class="com.bcpraha.prj.psafs.pl.authentication.saml.BCcRelyingPartyRegistration">
+		<constructor-arg name="aIsSamlEnabled" value="${saml.enabled}"/>
+		<constructor-arg name="aRegistrationId" value="${saml.registrationId}"/>
+		<constructor-arg name="aEntityId" value="${saml.entityId}"/>
+		<constructor-arg name="aConsumerServiceLocation" value="{baseUrl}/login/saml/{registrationId}"/>
+		<constructor-arg name="aIdpEntityId" value="${saml.idpEntityId}"/>
+		<constructor-arg name="aIdpUrl" value="${saml.idpUrl}"/>
+		<constructor-arg name="aCertPath" value="${saml.certPath}"/>
+		<constructor-arg name="aMetadataPath" value="${saml.metadataPath}"/>
+		<constructor-arg name="aIsHttpRedirectBinding" value="${saml.isHttpRedirectBinding}"/>
+	</bean>
+
+	<bean id="relyingPartyRegistrationRepository"
+		  class="com.bcpraha.prj.psafs.pl.authentication.saml.BCcRelyingPartyRegistrationRepository">
+		<constructor-arg ref="relyingPartyRegistration"/>
+	</bean>
+
+	<bean id="samlLoginFilter" class="org.springframework.security.saml2.provider.service.servlet.filter.Saml2WebSsoAuthenticationFilter">
+		<constructor-arg name="relyingPartyRegistrationRepository" ref="relyingPartyRegistrationRepository"/>
+		<constructor-arg name="filterProcessesUrl" value="/login/saml/{registrationId}"/>
+		<property name="authenticationManager" ref="authenticationManager"/>
+		<property name="authenticationSuccessHandler" ref="samlAuthenticationSuccessHandler"/>
+		<property name="authenticationFailureHandler" ref="authenticationFailureHandler"/>
+	</bean>
+
+	<bean id="samlRedirectUrlConverter" class="com.bcpraha.prj.psafs.pl.authentication.BCcRedirectUrlConverter">
+		<constructor-arg name="aPublicBaseUrl" value="${saml.publicBaseUrl}"/>
+		<constructor-arg name="aPublicHttpHeaders" value="${saml.publicHttpHeaders}"/>
+	</bean>
+
+	<bean id="samlAuthenticationRequestConverter" class="com.bcpraha.prj.psafs.pl.authentication.saml.BCcAuthenticationRequestConverter">
+		<constructor-arg name="aAssertionConsumerServiceUrlConverter" ref="samlRedirectUrlConverter"/>
+		<constructor-arg name="aIsHttpRedirectBinding" value="${saml.isHttpRedirectBinding}"/>
+	</bean>
+
+	<bean id="relyingPartyRegistrationResolver"
+		  class="org.springframework.security.saml2.provider.service.web.DefaultRelyingPartyRegistrationResolver">
+		<constructor-arg name="relyingPartyRegistrationRepository" ref="relyingPartyRegistrationRepository"/>
+	</bean>
+
+	<bean id="samlAuthenticationRequestContextResolver"
+		  class="org.springframework.security.saml2.provider.service.web.DefaultSaml2AuthenticationRequestContextResolver">
+		<constructor-arg name="relyingPartyRegistrationResolver" ref="relyingPartyRegistrationResolver"/>
+	</bean>
+
+	<bean id="samlAuthenticationRequestFactory"
+		  class="org.springframework.security.saml2.provider.service.authentication.OpenSamlAuthenticationRequestFactory">
+		<property name="authenticationRequestContextConverter" ref="samlAuthenticationRequestConverter"/>
+	</bean>
+
+	<bean id="samlRedirectFilter"
+		  class="org.springframework.security.saml2.provider.service.servlet.filter.Saml2WebSsoAuthenticationRequestFilter">
+		<constructor-arg name="authenticationRequestContextResolver" ref="samlAuthenticationRequestContextResolver"/>
+		<constructor-arg name="authenticationRequestFactory" ref="samlAuthenticationRequestFactory"/>
+	</bean>
+
+	<bean id="myPeopleAuthenticator" class="com.bcpraha.prj.psafs.pl.authentication.saml.mypeople.BCcMyPeopleAuthenticator">
+		<constructor-arg name="aMyPeopleUrl" value="${saml.myPeopleUrl}"/>
+		<constructor-arg name="aApplicationIdentifier" value="${saml.applicationIdentifier}"/>
+		<constructor-arg name="aClientCertStoreLocation" value="${saml.clientCertStoreLocation}"/>
+		<constructor-arg name="aClientCertStorePassword" value="${saml.clientCertStorePassword}"/>
+		<constructor-arg name="aServerTrustStoreLocation" value="${saml.serverTrustStoreLocation}"/>
+		<constructor-arg name="aServerTrustStorePassword" value="${saml.serverTrustStorePassword}"/>
+		<constructor-arg name="aProxyEnabled" value="${saml.proxyEnabled}"/>
+		<constructor-arg name="aProxyHostName" value="${saml.proxyHost}"/>
+		<constructor-arg name="aProxyPort" value="${saml.proxyPort}"/>
+		<constructor-arg name="aProxyAuthenticationEnabled" value="${saml.proxyAuthenticationEnabled}"/>
+		<constructor-arg name="aProxyUsername" value="${saml.proxyUsername}"/>
+		<constructor-arg name="aProxyPassword" value="${saml.proxyPassword}"/>
+	</bean>
+
+
+	<bean id="ldapContextSource" class="org.springframework.ldap.core.support.LdapContextSource">
+		<property name="url" value="${ldap.url}"/>
+		<property name="base" value="${ldap.base}"/>
+		<property name="userDn" value="${ldap.userdn}"/>
+		<property name="password" value="${ldap.psw}"/>
+	</bean>
+
+	<bean id="pingFederateAuthenticator" class="com.bcpraha.prj.psafs.pl.authentication.saml.pingfederate.BCcPingFederateAuthenticator">
+		<constructor-arg name="aSearchBase" value="${ldap.userSearchBase}"/>
+		<constructor-arg name="aSearchFilter" value="${ldap.userSearchFilter}"/>
+		<constructor-arg name="aExternalSearchFilter" value="${ldap.externalUserSearchFilter}"/>
+		<constructor-arg name="aContextSource" ref="ldapContextSource"/>
+		<constructor-arg name="aDomainAttributeName" value="${ldap.domainAttributeName}"/>
+		<constructor-arg name="aInternalDomainName" value="${ldap.internalDomainName}"/>
+		<constructor-arg name="aInternalUserIdentAttributeName" value="${ldap.internalUserIdentAttributeName}"/>
+		<constructor-arg name="aExternalUserIdentAttributeName" value="${ldap.externalUserIdentAttributeName}"/>
+		<constructor-arg name="aRoleAttributeNameList" value="#{'${ldap.roleAttributeNames}'.split(',')}"/>
+		<constructor-arg name="aRoleAttributePrefix" value="${ldap.rolePrefix}"/>
+	</bean>
+
+	<bean id="samlAuthenticationSuccessHandler" class="com.bcpraha.prj.psafs.pl.authentication.saml.BCcSamlAuthenticationSuccessHandler">
+		<constructor-arg name="aMyPeopleAuthenticator" ref="myPeopleAuthenticator"/>
+		<constructor-arg name="aPingFederateAuthenticator" ref="pingFederateAuthenticator"/>
+		<constructor-arg name="aMyPeopleDiscriminatorPropertyName" value="${saml.myPeopleDiscriminatorPropertyName}"/>
+	</bean>
+
+	<bean id="samlAuthenticationProvider" class="com.bcpraha.prj.psafs.pl.authentication.saml.BCcOpenSamlAuthenticationProvider"/>
+
+	<security:http pattern="/isalive.html" create-session="stateless" security="none"/>
+
+	<bean id="csrfRequestMatcher" class="com.bcpraha.prj.psafs.pl.authentication.BCcCsrfRequestMatcher"/>
+
+	<security:http entry-point-ref="delegatingEntryPoint">
+		<security:intercept-url pattern="/error.view" access="permitAll()"/>
+		<security:intercept-url pattern="/favicon.ico" access="permitAll()"/>
+		<security:intercept-url pattern="/**" access="isAuthenticated()"/>
+		<security:custom-filter ref="samlLoginFilter" before="BASIC_AUTH_FILTER"/>
+		<security:custom-filter ref="samlRedirectFilter" after="BASIC_AUTH_FILTER"/>
+		<security:oauth2-login authentication-success-handler-ref="authenticationSuccessHandler"
+							   authentication-failure-handler-ref="authenticationFailureHandler"
+							   client-registration-repository-ref="clientRegistrationRepository"
+							   authorized-client-service-ref="authorizedClientService"
+							   oidc-user-service-ref="userService"
+							   authorization-request-resolver-ref="authorizationRequestResolver"/>
+		<security:headers>
+			<security:frame-options policy="SAMEORIGIN"/>
+			<security:cache-control disabled="true"/>
+		</security:headers>
+		<security:csrf request-matcher-ref="csrfRequestMatcher"/>
+	</security:http>
+
+
+	<security:authentication-manager id="authenticationManager">
+		<security:authentication-provider ref="refreshAuthenticationProvider"/>
+		<security:authentication-provider ref="samlAuthenticationProvider"/>
+	</security:authentication-manager>
+
+</beans>

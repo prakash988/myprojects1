@@ -1,0 +1,30 @@
+
+.combobox-psa {
+	.x-form-trigger {
+		&::before {
+			color: $psa-action-color;
+		}
+	}
+}
+
+.combobox-psa.x-item-disabled, .combobox-psa.x-form-readonly {
+	.x-form-trigger {
+		&::before {
+			visibility: hidden;
+		}
+	}
+}
+
+.combobox-picker-psa {
+	.x-boundlist-selected {
+		color: black !important;
+		background-color: $psa-combobox-picker-bg-color !important;
+		border-color: #eeeeec !important;
+	}
+
+	.x-boundlist-item-over {
+		color: black !important;
+		background-color: $psa-combobox-picker-bg-color !important;
+		border-color: #eeeeec !important;
+	}
+}

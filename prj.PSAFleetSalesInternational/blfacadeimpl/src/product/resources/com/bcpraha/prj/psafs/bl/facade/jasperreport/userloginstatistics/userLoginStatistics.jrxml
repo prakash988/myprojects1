@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="userLoginStatistics" pageWidth="940" pageHeight="400" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="940" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" whenResourceMissingType="Empty" isIgnorePagination="true" uuid="df911b16-c75d-4092-80e9-51a527cd07fc">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSales\\trunk\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\userloginstatistics\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="userData_subreportExpression" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA[$P{SUBREPORT_DIR} + "userData.jasper"]]></defaultValueExpression>
+	</parameter>
+	<field name="currentDate" class="java.util.Date"/>
+	<field name="userRoleGroup" class="java.lang.String"/>
+	<field name="dateFrom" class="java.util.Date"/>
+	<field name="dateTo" class="java.util.Date"/>
+	<field name="activeUsersOnly" class="java.lang.Boolean"/>
+	<field name="atLeastOneAction" class="java.lang.Boolean"/>
+	<field name="userLoginStatisticsItemList" class="java.util.List"/>
+	<title>
+		<band height="135" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="ad43576a-4a84-485b-862c-b8e1b1c44b30" x="0" y="33" width="130" height="16"/>
+				<textElement>
+					<font fontName="Arial" size="11"/>
+				</textElement>
+				<text><![CDATA[Benutzer:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="22f52231-e19c-4f54-8a42-e93ba99dc5d6" x="0" y="49" width="130" height="16"/>
+				<textElement>
+					<font fontName="Arial" size="11"/>
+				</textElement>
+				<text><![CDATA[Zugriffsdatum von:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="53bf7498-9ec4-49ff-9d87-bab6dda3cffb" x="0" y="81" width="130" height="16"/>
+				<textElement>
+					<font fontName="Arial" size="11"/>
+				</textElement>
+				<text><![CDATA[Nur aktive Benutzer:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="da71fc08-b23e-41f0-8a28-0fe0d308e7e9" x="0" y="97" width="130" height="16"/>
+				<textElement>
+					<font fontName="Arial" size="11"/>
+				</textElement>
+				<text><![CDATA[Mindstens 1 Zugriff:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="3305d189-6dc5-4482-a3ee-02133ed985c8" x="0" y="65" width="130" height="16"/>
+				<textElement>
+					<font fontName="Arial" size="11"/>
+				</textElement>
+				<text><![CDATA[Zugriffsdatum bis:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="c447b801-e3ac-4aa9-9002-74d2fd999839" x="130" y="33" width="215" height="16"/>
+				<textElement>
+					<font fontName="Arial" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{userRoleGroup} == null ? "(alle)" : $F{userRoleGroup}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="5982bc1e-4033-4cdb-9795-bf4308719df3" x="130" y="49" width="215" height="16"/>
+				<textElement>
+					<font fontName="Arial" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{dateFrom})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="23e299fb-3a24-4268-80d0-350c0efa30c0" x="130" y="81" width="215" height="16"/>
+				<textElement>
+					<font fontName="Arial" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[Boolean.TRUE.equals($F{activeUsersOnly}) ? "Ja" : "Nein"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="808c95ca-449c-4559-ac7e-cc38623b2ca8" x="130" y="97" width="215" height="16"/>
+				<textElement>
+					<font fontName="Arial" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[Boolean.TRUE.equals($F{atLeastOneAction}) ? "Ja" : "Nein"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="039f70ee-684f-4e40-afaa-0dd20bf22863" x="130" y="65" width="215" height="16"/>
+				<textElement>
+					<font fontName="Arial" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd.MM.yyyy").format($F{dateTo})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement uuid="521674f6-c8f5-4151-9b32-f781ef4a175a" mode="Opaque" x="0" y="0" width="345" height="16" backcolor="#CCCCCC"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="11" isBold="true"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Zugriffsstatistik vom " + new SimpleDateFormat("dd.MM.yyyy").format($F{currentDate})]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<detail>
+		<band height="36" splitType="Stretch">
+			<subreport>
+				<reportElement uuid="0ebe8807-5c88-485d-ab72-0213f616df69" x="0" y="0" width="940" height="36"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{userLoginStatisticsItemList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{userData_subreportExpression}]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

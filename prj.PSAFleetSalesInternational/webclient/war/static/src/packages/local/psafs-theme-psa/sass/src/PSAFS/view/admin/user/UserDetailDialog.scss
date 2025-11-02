@@ -1,0 +1,9 @@
+.x-boundlist-item.assignedKamDistrict {
+	background-color: yellow !important;
+	color: black;
+}
+
+.x-boundlist-item.assignedKamDistrict:hover, .x-boundlist-item.x-tagfield-item-selected.assignedKamDistrict, .x-boundlist-item.assignedKamDistrict.x-boundlist-selected  {
+	background-color: #808000 !important;
+	color: white !important;
+}

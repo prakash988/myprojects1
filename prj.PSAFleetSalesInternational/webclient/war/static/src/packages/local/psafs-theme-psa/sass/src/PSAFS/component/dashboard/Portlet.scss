@@ -1,0 +1,67 @@
+.psafs-portlet {
+	font-size: 13px !important;
+}
+
+/* --------------------------------------------------------------- */
+
+.portlet-header-psa {
+	background-color: $psa-portlet-bg-color;
+	border-color: $psa-portlet-bg-color;
+
+	.x-title-text {
+		color: $psa-portlet-header-color;
+	}
+
+	.x-tool-tool-el {
+		color: $psa-portlet-header-color !important;
+	}
+}
+
+.psafs-portlet-psa {
+	margin-top: 7px;
+	border-color: $psa-portlet-bg-color;
+
+	.psafs-field-psa {
+		.x-form-trigger-wrap-default {
+			border-width: 1px;
+			border-style: solid;
+			border-color: lighten($psa-form-border-color-active, 50);
+			border-bottom-color: $psa-form-border-color-active;
+		}
+	}
+
+	.psafs-field-psa:not(.x-item-disabled), .psafs-field-psa:not(.x-form-readonly) {
+		.x-form-trigger-wrap-default {
+			border-bottom-color: $psa-form-border-color-active;
+		}
+	}
+
+	.psafs-field-psa:not(.x-item-disabled), .psafs-field-psa:not(.x-form-readonly) {
+		.x-form-trigger-wrap-focus {
+			border: 1px solid $psa-form-border-color-active;
+		}
+	}
+
+	.x-panel-body-bcFormPanel {
+		padding-left: 5px !important;
+	}
+
+	//.x-form-item-label-default {
+	//	padding: 0 !important;
+	//	font-size: 11px;
+	//	line-height: 14px;
+	//}
+
+	.x-form-fieldcontainer {
+		margin: 0 !important;
+	}
+
+	.x-panel-body-bcFormPanel {
+		padding-left: 0px !important;
+	}
+
+	.x-panel-body-default-framed {
+		margin-right: 14px;
+	}
+}
+

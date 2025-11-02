@@ -1,0 +1,76 @@
+$imgResourcePath: get_resource_path('images');
+
+// Flags
+
+.psafs-flag-icon-DE-large {
+	background: url($imgResourcePath + '/psafs/common/flags/de.svg') no-repeat center center !important;
+}
+
+.psafs-flag-icon-GB-large {
+	background: url($imgResourcePath + '/psafs/common/flags/en.svg') no-repeat center center !important;
+}
+
+.psafs-flag-icon-IT-large {
+	background: url($imgResourcePath + '/psafs/common/flags/it.svg') no-repeat center center !important;
+}
+
+.psafs-flag-icon-FR-large {
+	background: url($imgResourcePath + '/psafs/common/flags/fr.svg') no-repeat center center !important;
+}
+
+.psafs-flag-icon-ES-large {
+	background: url($imgResourcePath + '/psafs/common/flags/es.svg') no-repeat center center !important;
+}
+
+.psafs-flag-icon-PT-large {
+	background: url($imgResourcePath + '/psafs/common/flags/pt.svg') no-repeat center center !important;
+}
+
+.psafs-flag-icon-BE-large {
+	background: url($imgResourcePath + '/psafs/common/flags/be.svg') no-repeat center center !important;
+}
+
+.psafs-flag-icon-NL-large {
+	background: url($imgResourcePath + '/psafs/common/flags/nl.svg') no-repeat center center !important;
+}
+
+.psafs-flag-icon-PL-large {
+	background: url($imgResourcePath + '/psafs/common/flags/pl.svg') no-repeat center center !important;
+}
+
+.psafs-flag-icon-AT-large {
+	background: url($imgResourcePath + '/psafs/common/flags/at.svg') no-repeat center center !important;
+}
+
+.psafs-flag-icon-UA-large {
+	background: url($imgResourcePath + '/psafs/common/flags/ua.svg') no-repeat center center !important;
+}
+
+
+
+// brands
+
+.psafs-logo-icon-C {
+	background: url($imgResourcePath + '/psafs/common/logos/citroen.png') no-repeat center center !important;
+	background-size: contain !important;
+}
+
+.psafs-logo-icon-O {
+	background: url($imgResourcePath + '/psafs/common/logos/opel.png') no-repeat center center !important;
+	background-size: contain!important;
+}
+
+.psafs-logo-icon-P {
+	background: url($imgResourcePath + '/psafs/common/logos/peugeot.png') no-repeat center center !important;
+	background-size: contain !important;
+}
+
+.psafs-logo-icon-V {
+	background: url($imgResourcePath + '/psafs/common/logos/vauxhall.png') no-repeat center center !important;
+	background-size: contain !important;
+}
+
+.psafs-logo-icon-D {
+	background: url($imgResourcePath + '/psafs/common/logos/DS.png') no-repeat center center !important;
+	background-size: contain !important;
+}

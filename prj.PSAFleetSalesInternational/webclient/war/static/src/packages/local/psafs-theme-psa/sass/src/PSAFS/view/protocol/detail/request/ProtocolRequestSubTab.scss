@@ -1,0 +1,147 @@
+.requestStatusNoneCls .x-grid-cell-inner {
+	padding-left: 0 !important;
+	margin-left: 5px;
+	margin-right: 5px;
+	border: 1px solid #d0d0d0;
+	background-color: #a4a4a4;
+	text-align: center !important;
+	color: white;
+}
+
+.requestStatusApprovedCls .x-grid-cell-inner {
+	padding-left: 0 !important;
+	margin-left: 5px;
+	margin-right: 5px;
+	border: 1px solid #d0d0d0;
+	background-color: #06af93;
+	text-align: center !important;
+	color: white;
+	width: unset !important;
+}
+
+.requestStatusPendingCls .x-grid-cell-inner {
+	padding-left: 0 !important;
+	margin-left: 5px;
+	margin-right: 5px;
+	border: 1px solid #d0d0d0;
+	background-color: #efbb81;
+	text-align: center !important;
+	color: white;
+	width: unset !important;
+}
+
+.requestStatusRejectedCls .x-grid-cell-inner {
+	padding-left: 0 !important;
+	margin-left: 5px;
+	margin-right: 5px;
+	border: 1px solid #d0d0d0;
+	background-color: #fc4242;
+	text-align: center !important;
+	color: white;
+	width: unset !important;
+}
+
+.contribStatusErrorCls .x-grid-cell-inner {
+	padding-left: 0 !important;
+	margin-left: 5px;
+	margin-right: 5px;
+	border: 1px solid #d0d0d0;
+	background-color: #a4a4a4;
+	text-align: center !important;
+	color: white;
+	width: unset !important;
+}
+
+.contribStatusValidatedCls .x-grid-cell-inner {
+	padding-left: 0 !important;
+	margin-left: 5px;
+	margin-right: 5px;
+	border: 1px solid #d0d0d0;
+	background-color: #06af93;
+	text-align: center !important;
+	color: white;
+	width: unset !important;
+}
+
+.contribStatusInProcessCls .x-grid-cell-inner {
+	padding-left: 0 !important;
+	margin-left: 5px;
+	margin-right: 5px;
+	border: 1px solid #d0d0d0;
+	background-color: #f7ac08;
+	text-align: center !important;
+	color: white;
+	width: unset !important;
+}
+
+.contribStatusNotStartedCls .x-grid-cell-inner {
+	padding-left: 0 !important;
+	margin-left: 5px;
+	margin-right: 5px;
+	border: 1px solid #d0d0d0;
+	background-color: #fc4242;
+	text-align: center !important;
+	color: white;
+	width: unset !important;
+}
+
+.requestStatusRejectedRowCls {
+	background-color: #fc4242;
+}
+
+.requestGridTableCls {
+	border: 1px solid #d0d0d0;
+}
+
+.requestGridTableCls th {
+	color: #878787;
+	font: 400 14px/20px PSAGroupeHMISansCS_Regular, Helvetica, Arial, sans-serif;
+	padding: 7px;
+	border: 1px solid #d0d0d0;
+	background-color: #f6f6f6;
+	text-align: center;
+}
+
+.requestGridTableCls td {
+	height: 27px;
+	border: none;
+	text-align: center;
+}
+
+.requestGridTableCls tr:nth-child(odd) {
+	background-color: #f6f6f6;
+}
+
+.protocolRequestStateOrangeCls {
+	background-color: #f7ac08
+}
+
+.panel-with-notification-tabs .x-tab .x-tab-glyph {
+	color: #FF7200
+}
+
+.panel-with-notification-tabs .x-tab.x-tab-active .x-tab-glyph {
+	color: #FF7200
+}
+
+.confidentialCls .x-grid-cell-inner {
+	padding-left: 0 !important;
+	margin-left: 5px;
+	margin-right: 5px;
+	border: 1px solid #d0d0d0;
+	background-color: #fc4242;
+	text-align: center !important;
+	color: white;
+	width: unset !important;
+}
+
+.nonConfidentialCls .x-grid-cell-inner {
+	padding-left: 0 !important;
+	margin-left: 5px;
+	margin-right: 5px;
+	border: 1px solid #d0d0d0;
+	background-color: #797979;
+	text-align: center !important;
+	color: white;
+	width: unset !important;
+}

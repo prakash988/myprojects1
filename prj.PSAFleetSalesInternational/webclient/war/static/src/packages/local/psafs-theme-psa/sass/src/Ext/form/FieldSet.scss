@@ -1,0 +1,33 @@
+.x-fieldset {
+	background: white;
+	padding-bottom: 5px;
+	padding-right: 14px;
+	padding-left: 14px;
+}
+
+.x-fieldset-with-legend {
+	.x-fieldset-header {
+		padding-bottom: 0;
+		padding-top: 0;
+	}
+}
+
+.removeFieldsWrapHeight {
+	.x-form-text-heighted .x-form-trigger-wrap {
+		height: 0;
+	}
+
+	.x-form-cb-wrap {
+		padding-top: 7px;
+	}
+}
+
+.x-fieldset-header-text {
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+}
+
+.x-fieldset-body {
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+}

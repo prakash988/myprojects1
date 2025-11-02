@@ -1,0 +1,41 @@
+.x-fieldset {
+	background: white;
+	padding-bottom: 5px !important;
+	padding-right: 14px !important;
+	padding-left: 14px !important;
+}
+
+.x-fieldset-with-legend {
+	.x-fieldset-header {
+		padding-bottom: 0;
+		padding-top: 0;
+	}
+}
+
+.x-fieldset-header-text {
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+}
+
+.x-fieldset-body {
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+}
+
+.fieldset-peugeot {
+	.x-fieldset-header-text {
+		font-family: peugeotNormal;
+	}
+}
+
+.fieldset-citroen {
+	.x-fieldset-header-text {
+		font-family: ubuntu;
+	}
+}
+
+.fieldset-ds {
+	.x-fieldset-header-text {
+		font-family: ds_roboto;
+	}
+}

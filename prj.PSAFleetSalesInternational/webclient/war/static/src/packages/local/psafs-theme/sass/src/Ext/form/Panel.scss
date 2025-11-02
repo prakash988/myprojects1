@@ -1,0 +1,120 @@
+//It's for general using (For example outside of panel for container background in cases where container has to have background same as panel)
+.bc-form-panel-background-color {
+	background-color: white !important;
+}
+
+.bc-mark-editable-fields-peugeot .#{$prefix}field:not(.#{$prefix}item-disabled):not(.#{$prefix}form-readonly) {
+
+	.x-form-trigger-wrap.x-form-trigger-wrap-invalid:not(.x-editor):not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border-width: 1px;
+		border-style: solid;
+		border-color: lighten(#cf4c35, 30);
+		border-bottom-color: #cf4c35;
+	}
+
+	.x-form-trigger-wrap-focus.x-form-trigger-wrap-invalid:not(.x-editor):not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border: 1px solid #cf4c35;
+	}
+
+	.x-form-trigger-wrap:not(.x-editor):not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border-width: 1px;
+		border-style: solid;
+		border-color: lighten($editable-form-field-border-color-peugeot, 40);
+		border-bottom-color: $editable-form-field-border-color-peugeot;
+	}
+
+	.x-form-trigger-wrap-focus:not(.x-editor):not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border: 1px solid $editable-form-field-border-color-peugeot;
+	}
+}
+
+.bc-mark-editable-fields-peugeot .#{$prefix}field.#{$prefix}item-disabled,
+.bc-mark-editable-fields-peugeot .#{$prefix}field.#{$prefix}form-readonly {
+	.x-form-trigger-wrap {
+		border-top-color: transparent;
+		border-left-color: transparent;
+		border-right-color: transparent;
+		border-width: 1px;
+	}
+}
+
+.bc-mark-editable-fields-citroen .#{$prefix}field:not(.#{$prefix}item-disabled):not(.#{$prefix}form-readonly) {
+
+	.x-form-trigger-wrap.x-form-trigger-wrap-invalid:not(.x-editor):not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border-width: 1px;
+		border-style: solid;
+		border-color: lighten(red, 30);
+		border-bottom-color: red;
+	}
+
+	.x-form-trigger-wrap-focus.x-form-trigger-wrap-invalid:not(.x-editor):not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border: 1px solid #cf4c35;
+	}
+
+	.x-form-trigger-wrap:not(.x-editor):not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border-width: 1px;
+		border-style: solid;
+		border-color: lighten($editable-form-field-border-color-citroen, 50);
+		border-bottom-color: $editable-form-field-border-color-citroen;
+	}
+
+	.x-form-trigger-wrap-focus:not(.x-editor):not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border: 1px solid $editable-form-field-border-color-citroen;
+	}
+}
+
+.bc-mark-editable-fields-citroen .#{$prefix}field.#{$prefix}item-disabled,
+.bc-mark-editable-fields-citroen .#{$prefix}field.#{$prefix}form-readonly {
+	.x-form-trigger-wrap {
+		border-top-color: transparent;
+		border-left-color: transparent;
+		border-right-color: transparent;
+		border-width: 1px;
+	}
+}
+
+.bc-mark-editable-fields-ds .#{$prefix}field:not(.#{$prefix}item-disabled):not(.#{$prefix}form-readonly) {
+	.x-form-trigger-wrap.x-form-trigger-wrap-invalid:not(.x-editor):not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border-width: 1px;
+		border-style: solid;
+		border-color: lighten($invalid-form-field-border-color-ds, 30);
+		border-bottom-color: $invalid-form-field-border-color-ds;
+	}
+
+	.x-form-trigger-wrap-focus.x-form-trigger-wrap-invalid:not(.x-editor):not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border: 1px solid #cf4c35;
+	}
+
+	.x-form-trigger-wrap:not(.x-editor):not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border-width: 1px;
+		border-style: solid;
+		border-color: lighten($editable-form-field-border-color-ds, 25);
+		border-bottom-color: $editable-form-field-border-color-ds;
+	}
+
+	.x-form-trigger-wrap-focus:not(.x-editor):not(.bc-editable-cell):not(.x-grid-cell):not(.x-grid-cell-inner):not(.x-grid-editor) {
+		border: 1px solid $editable-form-field-border-color-ds;
+	}
+}
+
+.bc-mark-editable-fields-ds .#{$prefix}field.#{$prefix}item-disabled,
+.bc-mark-editable-fields-ds .#{$prefix}field.#{$prefix}form-readonly {
+	.x-form-trigger-wrap {
+		border-top-color: transparent;
+		border-left-color: transparent;
+		border-right-color: transparent;
+		border-width: 1px;
+	}
+}
+
+// grid inside form-panel: do not highlight editable form-fields (like paging toolbar, column-filter-fields)
+.bc-mark-editable-fields-peugeot,
+.bc-mark-editable-fields-citroen,
+.bc-mark-editable-fields-ds {
+	.x-grid {
+		.x-form-trigger-wrap {
+			border: 1px solid #d0d0d0 !important;
+		}
+	}
+}
+

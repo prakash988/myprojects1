@@ -1,0 +1,9 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_1_25_BldTo_1_26__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_1_25_BldTo_1_26__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_25_BldTo_1_26__C_InsertMarketCarPoolData.sql
+\i PSAFSI_UpdSch_BldFrom_1_25_BldTo_1_26__D_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_25_BldTo_1_26__Z_CurrentVersion.sql
+-- 
+-- 

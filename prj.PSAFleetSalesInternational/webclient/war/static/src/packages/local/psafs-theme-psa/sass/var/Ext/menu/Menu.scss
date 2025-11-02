@@ -1,0 +1,30 @@
+$menu-item-active-background-color: $psa-action-color;
+
+@include extjs-button-small-ui(
+	$ui: 'main-menu-button',
+	$font-family: $font-family-titles,
+	$color: $psa-action-unfocused-color,
+	$color-over: $psa-button-color-over,
+	$background-color: transparent,
+	$background-color-over: transparent,
+	$background-color-focus: transparent,
+	$background-color-pressed: transparent,
+	$background-color-focus-over: transparent,
+	$border-color: transparent,
+	$font-size: round($font-size * 1.15),
+	$padding: 8px 15px,
+	$arrow-glyph-color: $psa-action-unfocused-color
+);
+
+@include extjs-button-small-ui(
+	$ui: 'main-submenu-button',
+	$color: $psa-action-unfocused-color,
+	$color-over: $psa-main-submenu-color-over,
+	$background-color: transparent,
+	$background-color-over: transparent,
+	$background-color-focus: transparent,
+	$background-color-focus-over: transparent,
+	$border-color: transparent,
+	$font-size: round($font-size * 1.15),
+	$padding: 8px 15px,
+);

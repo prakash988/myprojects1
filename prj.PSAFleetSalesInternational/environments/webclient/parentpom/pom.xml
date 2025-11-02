@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<artifactId>tool.Maven.bcpomjava</artifactId>
+		<groupId>com.bcpraha.tool.maven.pom</groupId>
+		<version>4.0.7</version>
+	</parent>
+
+	<groupId>com.bcpraha.prj.psafs</groupId>
+	<artifactId>prj.PSAFleetSalesInternational.environments.webclient.parentpom</artifactId>
+	<version>1.11.0-SNAPSHOT</version>
+	<packaging>pom</packaging>
+	<name>prj.PSAFleetSalesInternational.environments.webclient.parentpom</name>
+	<description>Parent for environment specific war projects.</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</url>
+		<tag>HEAD</tag>
+	</scm>
+
+	<properties>
+		<!-- competition core application version -->
+		<warDirectory>${project.basedir}/war</warDirectory>
+		<cfg.dir>${warDirectory}/WEB-INF/config</cfg.dir>
+		<cfgtpl.dir>${warDirectory}/WEB-INF/config/tpl</cfgtpl.dir>
+		<java_version>1.8</java_version>
+		<java_compiler_path>${java_1.8_compiler_path}</java_compiler_path>
+	</properties>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-war-plugin</artifactId>
+				<configuration>
+					<overlays>
+						<overlay>
+							<groupId>com.bcpraha.prj.psafs</groupId>
+							<artifactId>prj.PSAFleetSalesInternational.webclient</artifactId>
+						</overlay>
+					</overlays>
+					<failOnMissingWebXml>false</failOnMissingWebXml>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+	<dependencies>
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.webclient</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+			<type>war</type>
+		</dependency>
+	</dependencies>
+
+</project>

@@ -1,0 +1,9 @@
+.x-form-checkboxgroup.bc-mode-edit, .x-form-checkboxgroup.bc-mode-create {
+	.x-form-checkboxgroup-body [aria-required="true"][aria-invalid="true"]
+	.x-field.x-form-item.psafs-field-psa.x-checkboxgroup-form-item .x-form-item-body.x-form-cb-wrap{
+		border-width: 1px;
+		border-style: solid;
+		border-color: lighten($psa-invalid-form-field-border-color, 30);
+		border-bottom-color: $psa-invalid-form-field-border-color;
+	}
+}

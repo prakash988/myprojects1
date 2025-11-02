@@ -1,0 +1,121 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.psafs</groupId>
+		<artifactId>prj.PSAFleetSalesInternational.parentpom</artifactId>
+		<version>1.11.0-SNAPSHOT</version>
+		<relativePath>../../../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.PSAFleetSalesInternational.ws.svc4omni.bcdefs</artifactId>
+	<packaging>jar</packaging>
+	<name>prj.PSAFleetSalesInternational.ws.svc4omni.bcdefs</name>
+	<url>${psafsSiteProjectUrl}</url>
+
+	<description>Solicitation submission implementation of the Web Services based on the FleetSales core</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</url>
+		<tag>prj.PSAFleetSalesInternational.aggregator-1.10.0</tag>
+	</scm>
+
+	<build>
+		<testResources>
+			<testResource>
+				<directory>src/develop/config</directory>
+				<filtering>true</filtering>
+			</testResource>
+			<testResource>
+				<directory>src/develop/resources</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</testResource>
+		</testResources>
+		<resources>
+			<resource>
+				<directory>src/product/config</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+			<resource>
+				<directory>src/product/resources</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+		</resources>
+
+
+		<plugins>
+			<plugin>
+				<groupId>io.swagger.codegen.v3</groupId>
+				<artifactId>swagger-codegen-maven-plugin</artifactId>
+				<version>${swagger-plugin-version}</version>
+				<executions>
+					<execution>
+						<goals>
+							<goal>generate</goal>
+						</goals>
+						<configuration>
+							<language>spring</language>
+							<generateSupportingFiles>false</generateSupportingFiles>
+							<inputSpec>${project.basedir}/src/product/config/svc4omni.yml</inputSpec>
+
+							<output>${project.basedir}</output>
+
+							<apiPackage>com.bcpraha.prj.psafs.ws.svc4omni.api</apiPackage>
+
+							<modelPackage>com.bcpraha.prj.psafs.ws.svc4omni.model</modelPackage>
+							<modelNamePrefix>BCc</modelNamePrefix>
+							<modelNameSuffix>CO</modelNameSuffix>
+
+							<configOptions>
+								<sourceFolder>src/product/javagen</sourceFolder>
+								<interfaceOnly>true</interfaceOnly>
+								<dateLibrary>legacy</dateLibrary>
+							</configOptions>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+		</plugins>
+
+	</build>
+
+	<dependencies>
+
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>io.swagger.core.v3</groupId>
+			<artifactId>swagger-annotations</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>javax.validation</groupId>
+			<artifactId>validation-api</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>javax.annotation</groupId>
+			<artifactId>javax.annotation-api</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-web</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-context</artifactId>
+		</dependency>
+
+	</dependencies>
+
+</project>
+

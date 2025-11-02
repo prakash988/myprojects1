@@ -1,0 +1,13 @@
+.icon-boolean-column-closed::after {
+	font-family: 'Font Awesome 5 Pro Solid';
+}
+
+.fa-check-square-o:before, .icon-boolean-column-checked:before {
+	content: "\f14a" !important;
+	font-family: 'Font Awesome 5 Pro Light';
+}
+
+.fa-square-o:before, .icon-boolean-column-unchecked:before {
+	content: "\f0c8" !important;
+	font-family: 'Font Awesome 5 Pro Light';
+}

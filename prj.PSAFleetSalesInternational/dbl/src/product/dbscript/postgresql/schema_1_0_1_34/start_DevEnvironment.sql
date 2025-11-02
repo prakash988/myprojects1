@@ -1,0 +1,14 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_1_33_BldTo_1_34__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_1_33_BldTo_1_34__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_33_BldTo_1_34__C_UpdateExternalSystemConfiguration.sql
+\i PSAFSI_UpdSch_BldFrom_1_33_BldTo_1_34__D_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_33_BldTo_1_34__E_GenerateCustomerRelationData.sql
+\i PSAFSI_UpdSch_BldFrom_1_33_BldTo_1_34__F_UpdateFranceMarket.sql
+\i PSAFSI_UpdSch_BldFrom_1_33_BldTo_1_34__G_UpdateProtocolValidityDependentData.sql
+\i PSAFSI_UpdSch_BldFrom_1_33_BldTo_1_34__Z_CurrentVersion.sql
+-- 
+-- 
+\i PSAFSI_UpdDev_BldFrom_1_33_BldTo_1_34__A_UpdateTestData.sql
+-- 

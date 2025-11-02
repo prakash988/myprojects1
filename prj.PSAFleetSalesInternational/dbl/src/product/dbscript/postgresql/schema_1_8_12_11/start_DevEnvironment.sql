@@ -1,0 +1,13 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_12_10_BldTo_12_11__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_12_10_BldTo_12_11__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_12_10_BldTo_12_11__C_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_12_10_BldTo_12_11__D_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_12_10_BldTo_12_11__E_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_12_10_BldTo_12_11__F_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_12_10_BldTo_12_11__Z_CurrentVersion.sql
+-- 
+-- 
+\i PSAFSI_UpdDev_BldFrom_12_10_BldTo_12_11__01_InsertTaskTestData.sql
+-- 

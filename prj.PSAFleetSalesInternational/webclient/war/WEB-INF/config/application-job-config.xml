@@ -1,0 +1,729 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/util https://www.springframework.org/schema/util/spring-util.xsd">
+
+	<import
+		resource="classpath:/com/bcpraha/common/spring/web/default-application-persistable-job-config.xml"/>
+
+	<!-- JOB DEFINITIONS -->
+
+	<!-- Overriding parent configuration in order to avoid default locale setting -->
+	<bean id="abstractJob"
+		  class="com.bcpraha.common.spring.common.scheduling.job.BCcAbstractScheduledJob"
+		  abstract="true">
+	</bean>
+
+	<!-- DB clean -->
+	<bean id="cleanDatabaseJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="cleanDatabaseJob"/>
+		<property name="description" value="${job.cleanDatabaseJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.cleanDatabaseJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.cleanDatabaseJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.cleanDatabaseJob.jobMandant}}"/>
+
+				<entry key="temporaryDataMaxAge" value="${job.cleanDatabaseJob.tempDataMaxAge}"/>
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.system.job.BCcCleanDatabaseJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="cleanDatabaseJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="cleanDatabaseJobTrigger"/>
+		<property name="jobDetail" ref="cleanDatabaseJobDetail"/>
+		<property name="cronExpression" value="${job.cleanDatabaseJob.cronExpression}"/>
+	</bean>
+
+	<!-- History data clean -->
+
+	<bean id="cleanHistoryDataJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="cleanHistoryDataJob"/>
+		<property name="description" value="${job.cleanHistoryDataJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.cleanHistoryDataJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.cleanHistoryDataJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.cleanHistoryDataJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.system.job.BCcCleanHistoryDataJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="cleanHistoryDataJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="cleanHistoryDataJobTrigger"/>
+		<property name="jobDetail" ref="cleanHistoryDataJobDetail"/>
+		<property name="cronExpression" value="${job.cleanHistoryDataJob.cronExpression}"/>
+	</bean>
+
+	<!-- Daily data update-->
+
+	<bean id="dailyDataUpdateJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="dailyDataUpdateJob"/>
+		<property name="description" value="${job.dailyDataUpdateJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.dailyDataUpdateJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.dailyDataUpdateJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.dailyDataUpdateJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcDailyDataUpdateJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="dailyDataUpdateJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="dailyDataUpdateJobTrigger"/>
+		<property name="jobDetail" ref="dailyDataUpdateJobDetail"/>
+		<property name="cronExpression" value="${job.dailyDataUpdateJob.cronExpression}"/>
+	</bean>
+
+	<!-- Complete sales data update-->
+
+	<bean id="completeSalesDataUpdateJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"
+		  parent="abstractJobDetail">
+		<property name="name" value="completeSalesDataUpdateJob"/>
+		<property name="description" value="${job.completeSalesDataUpdateJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.completeSalesDataUpdateJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.completeSalesDataUpdateJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.completeSalesDataUpdateJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcCompleteSalesDataUpdateJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="completeSalesDataUpdateJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="completeSalesDataUpdateJobTrigger"/>
+		<property name="jobDetail" ref="completeSalesDataUpdateJobDetail"/>
+		<property name="cronExpression" value="${job.completeSalesDataUpdateJob.cronExpression}"/>
+	</bean>
+
+	<!--  sales data update-->
+
+	<bean id="salesDataUpdateJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"
+		  parent="abstractJobDetail">
+		<property name="name" value="salesDataUpdateJob"/>
+		<property name="description" value="${job.salesDataUpdateJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.salesDataUpdateJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.salesDataUpdateJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.salesDataUpdateJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcSalesDataUpdateJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="salesDataUpdateJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="salesDataUpdateJobTrigger"/>
+		<property name="jobDetail" ref="salesDataUpdateJobDetail"/>
+		<property name="cronExpression" value="${job.salesDataUpdateJob.cronExpression}"/>
+	</bean>
+
+	<!-- Cronos import -->
+
+	<bean id="cronosImportJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="cronosImportJob"/>
+		<property name="description" value="${job.cronosImportJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.cronosImportJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.cronosImportJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.cronosImportJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalCronosImportJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="cronosImportJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="cronosImportJobTrigger"/>
+		<property name="jobDetail" ref="cronosImportJobDetail"/>
+		<property name="cronExpression" value="${job.cronosImportJob.cronExpression}"/>
+	</bean>
+
+	<!-- Cronos after import -->
+
+	<bean id="cronosAfterImportJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="cronosAfterImportJob"/>
+		<property name="description" value="${job.cronosAfterImportJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.cronosAfterImportJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.cronosAfterImportJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.cronosAfterImportJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalCronosAfterImportJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="cronosAfterImportJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="cronosAfterImportJobTrigger"/>
+		<property name="jobDetail" ref="cronosAfterImportJobDetail"/>
+		<property name="cronExpression" value="${job.cronosAfterImportJob.cronExpression}"/>
+	</bean>
+
+	<!-- Arcad import -->
+
+	<bean id="arcadImportJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="arcadImportJob"/>
+		<property name="description" value="${job.arcadImportJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.arcadImportJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.arcadImportJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.arcadImportJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalArcadImportJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="arcadImportJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="arcadImportJobTrigger"/>
+		<property name="jobDetail" ref="arcadImportJobDetail"/>
+		<property name="cronExpression" value="${job.arcadImportJob.cronExpression}"/>
+	</bean>
+
+
+	<!-- IFDB export -->
+	<bean id="ifdbExportJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="ifdbExportJob"/>
+		<property name="description" value="${job.ifdbExportJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.ifdbExportJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.ifdbExportJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.ifdbExportJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalIfdbExportJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="ifdbExportJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="ifdbExportJobTrigger"/>
+		<property name="jobDetail" ref="ifdbExportJobDetail"/>
+		<property name="cronExpression" value="${job.ifdbExportJob.cronExpression}"/>
+	</bean>
+
+
+	<!-- FT export -->
+	<bean id="ftExportJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="ftExportJob"/>
+		<property name="description" value="${job.ftExportJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.ftExportJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.ftExportJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.ftExportJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalFtExportJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="ftExportJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="ftExportJobTrigger"/>
+		<property name="jobDetail" ref="ftExportJobDetail"/>
+		<property name="cronExpression" value="${job.ftExportJob.cronExpression}"/>
+	</bean>
+
+
+	<!-- FT financial approval export -->
+	<bean id="ftFinancialApprovalExportJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"
+		  parent="abstractJobDetail">
+		<property name="name" value="ftFinancialApprovalExportJob"/>
+		<property name="description" value="${job.ftFinancialApprovalExportJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.ftFinancialApprovalExportJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.ftFinancialApprovalExportJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.ftFinancialApprovalExportJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalFtFinancialApprovalExportJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="ftFinancialApprovalExportJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="ftFinancialApprovalExportJobTrigger"/>
+		<property name="jobDetail" ref="ftFinancialApprovalExportJobDetail"/>
+		<property name="cronExpression" value="${job.ftFinancialApprovalExportJob.cronExpression}"/>
+	</bean>
+
+
+	<!-- C1ST export -->
+	<bean id="c1stExportJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="c1stExportJob"/>
+		<property name="description" value="${job.c1stExportJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.c1stExportJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.c1stExportJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.c1stExportJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalC1stExportJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="c1stExportJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="c1stExportJobTrigger"/>
+		<property name="jobDetail" ref="c1stExportJobDetail"/>
+		<property name="cronExpression" value="${job.c1stExportJob.cronExpression}"/>
+	</bean>
+
+
+	<!-- External system init export schedule  -->
+	<bean id="externalSystemInitExportScheduleJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"
+		  parent="abstractJobDetail">
+		<property name="name" value="externalSystemInitExportScheduleJob"/>
+		<property name="description" value="${job.externalSystemInitExportScheduleJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.externalSystemInitExportScheduleJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.externalSystemInitExportScheduleJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.externalSystemInitExportScheduleJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalSystemInitExportScheduleJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="externalSystemInitExportScheduleJobTrigger"
+		  class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="externalSystemInitExportScheduleJobTrigger"/>
+		<property name="jobDetail" ref="externalSystemInitExportScheduleJobDetail"/>
+		<property name="cronExpression" value="${job.externalSystemInitExportScheduleJob.cronExpression}"/>
+	</bean>
+
+	<!-- GEOS import -->
+	<bean id="geosImportJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="geosImportJob"/>
+		<property name="description" value="${job.geosImportJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.geosImportJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.geosImportJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.geosImportJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalGeosImportJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="geosImportJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="geosImportJobTrigger"/>
+		<property name="jobDetail" ref="geosImportJobDetail"/>
+		<property name="cronExpression" value="${job.geosImportJob.cronExpression}"/>
+	</bean>
+
+	<!-- FPC import -->
+	<bean id="fpcImportJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="fpcImportJob"/>
+		<property name="description" value="${job.fpcImportJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.fpcImportJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.fpcImportJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.fpcImportJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalFpcImportJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="fpcImportJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="fpcImportJobTrigger"/>
+		<property name="jobDetail" ref="fpcImportJobDetail"/>
+		<property name="cronExpression" value="${job.fpcImportJob.cronExpression}"/>
+	</bean>
+
+	<!-- RECLID export -->
+	<bean id="reclidExportJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="reclidExportJob"/>
+		<property name="description" value="${job.reclidExportJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.reclidExportJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.reclidExportJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.reclidExportJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalReclidExportJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="reclidExportJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="reclidExportJobTrigger"/>
+		<property name="jobDetail" ref="reclidExportJobDetail"/>
+		<property name="cronExpression" value="${job.reclidExportJob.cronExpression}"/>
+	</bean>
+
+	<bean id="reclidOptimizedExportJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="reclidOptimizedExportJob"/>
+		<property name="description" value="${job.reclidOptimizedExportJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.reclidOptimizedExportJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.reclidOptimizedExportJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.reclidOptimizedExportJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.extsys.job.BCcExternalOptimizedReclidExportJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="reclidOptimizedExportJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="reclidOptimizedExportJobTrigger"/>
+		<property name="jobDetail" ref="reclidOptimizedExportJobDetail"/>
+		<property name="cronExpression" value="${job.reclidOptimizedExportJob.cronExpression}"/>
+	</bean>
+
+	<!-- Customer update -->
+	<bean id="customerUpdateJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="customerUpdateJob"/>
+		<property name="description" value="${job.customerUpdateJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.customerUpdateJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.customerUpdateJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.customerUpdateJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.customer.job.BCcCustomerUpdateJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="customerUpdateJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="customerUpdateJobTrigger"/>
+		<property name="jobDetail" ref="customerUpdateJobDetail"/>
+		<property name="cronExpression" value="${job.customerUpdateJob.cronExpression}"/>
+	</bean>
+
+	<!-- Customer profile -->
+	<bean id="customerProfileJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="customerProfileJob"/>
+		<property name="description" value="${job.customerProfileJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.customerProfileJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.customerProfileJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.customerProfileJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.customer.job.BCcCustomerProfileJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="customerProfileJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="customerProfileJobTrigger"/>
+		<property name="jobDetail" ref="customerProfileJobDetail"/>
+		<property name="cronExpression" value="${job.customerProfileJob.cronExpression}"/>
+	</bean>
+
+	<!-- Financial Approval Authorization Update -->
+	<bean id="financialApprovalAuthorizationUpdateJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"
+		  parent="abstractJobDetail">
+		<property name="name" value="financialApprovalAuthorizationUpdateJob"/>
+		<property name="description" value="${job.financialApprovalAuthorizationUpdateJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.financialApprovalAuthorizationUpdateJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.financialApprovalAuthorizationUpdateJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.financialApprovalAuthorizationUpdateJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName"
+					   value="com.bcpraha.prj.psafs.bl.facade.finance.approval.BCcFinancialApprovalAuthorizationUpdateJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="financialApprovalAuthorizationUpdateJobTrigger"
+		  class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="financialApprovalAuthorizationUpdateJobTrigger"/>
+		<property name="jobDetail" ref="financialApprovalAuthorizationUpdateJobDetail"/>
+		<property name="cronExpression" value="${job.financialApprovalAuthorizationUpdateJob.cronExpression}"/>
+	</bean>
+
+	<!-- Protocol Solicitation Analysis -->
+	<bean id="protocolSolicitationAnalysisJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"
+		  parent="abstractJobDetail">
+		<property name="name" value="protocolSolicitationAnalysisJob"/>
+		<property name="description" value="${job.protocolSolicitationAnalysisJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.protocolSolicitationAnalysisJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.protocolSolicitationAnalysisJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.protocolSolicitationAnalysisJob.jobMandant}}"/>
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.protocol.job.BCcProtocolSolicitationAnalysisJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="protocolSolicitationAnalysisJobTrigger"
+		  class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="protocolSolicitationAnalysisJobTrigger"/>
+		<property name="jobDetail" ref="protocolSolicitationAnalysisJobDetail"/>
+		<property name="cronExpression" value="${job.protocolSolicitationAnalysisJob.cronExpression}"/>
+	</bean>
+
+	<!-- Protocol Mass Operation Execution Job -->
+	<bean id="protocolMassOperationExecutionJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"
+		  parent="abstractJobDetail">
+		<property name="name" value="protocolMassOperationExecutionJob"/>
+		<property name="description" value="${job.protocolMassOperationExecutionJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.protocolMassOperationExecutionJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.protocolMassOperationExecutionJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.protocolMassOperationExecutionJob.jobMandant}}"/>
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.protocol.job.BCcProtocolMassOperationExecutionJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="protocolMassOperationExecutionJobTrigger"
+		  class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="protocolMassOperationExecutionJobTrigger"/>
+		<property name="jobDetail" ref="protocolMassOperationExecutionJobDetail"/>
+		<property name="cronExpression" value="${job.protocolMassOperationExecutionJob.cronExpression}"/>
+	</bean>
+
+	<!-- Protocol Mass Operation Update -->
+	<bean id="protocolMassOperationUpdateJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean"
+		  parent="abstractJobDetail">
+		<property name="name" value="protocolMassOperationUpdateJob"/>
+		<property name="description" value="${job.protocolMassOperationUpdateJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.protocolMassOperationUpdateJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.protocolMassOperationUpdateJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.protocolMassOperationUpdateJob.jobMandant}}"/>
+				<entry key="innerJobClassName" value="com.bcpraha.prj.psafs.bl.facade.protocol.job.BCcProtocolMassOperationUpdateJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="protocolMassOperationUpdateJobTrigger"
+		  class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="protocolMassOperationUpdateJobTrigger"/>
+		<property name="jobDetail" ref="protocolMassOperationUpdateJobDetail"/>
+		<property name="cronExpression" value="${job.protocolMassOperationUpdateJob.cronExpression}"/>
+	</bean>
+
+	<!-- System Task Execution Update Job -->
+	<bean id="taskUpdateJobDetail" class="org.springframework.scheduling.quartz.JobDetailFactoryBean" parent="abstractJobDetail">
+		<property name="name" value="taskUpdateJob"/>
+		<property name="description" value="${job.systemTaskUpdateJob.jobDescription}"/>
+		<property name="durability" value="true"/>
+		<property name="jobClass" value="com.bcpraha.common.spring.web.context.scheduling.BCcQuartzJobWrapper"/>
+		<property name="jobDataAsMap">
+			<map merge="true">
+				<entry key="jobLoginName" value="${job.systemTaskUpdateJob.jobLoginName}"/>
+				<entry key="jobUserRole"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnUserRole).${job.systemTaskUpdateJob.jobUserRole}}"/>
+				<entry key="jobMandant"
+					   value="#{T(com.bcpraha.prj.psafs.bl.common.system.BCnMandant).${job.systemTaskUpdateJob.jobMandant}}"/>
+
+				<entry key="innerJobClassName"
+					   value="com.bcpraha.prj.psafs.bl.facade.system.job.BCcSystemTaskUpdateJob"/>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="taskUpdateJobTrigger" class="com.bcpraha.common.spring.common.scheduling.BCcPersistableCronTriggerFactoryBean">
+		<property name="name" value="taskUpdateJobTrigger"/>
+		<property name="jobDetail" ref="taskUpdateJobDetail"/>
+		<property name="cronExpression" value="${job.systemTaskUpdateJob.cronExpression}"/>
+	</bean>
+
+	<!-- JOB FACTORY BEAN -->
+
+	<util:properties id="quartzProperties">
+		<prop key="org.quartz.scheduler.instanceId">${org.quartz.scheduler.instanceId}</prop>
+		<prop key="org.quartz.jobStore.useProperties">${org.quartz.jobStore.useProperties}</prop>
+		<prop key="org.quartz.jobStore.tablePrefix">${org.quartz.jobStore.tablePrefix}</prop>
+		<prop key="org.quartz.jobStore.isClustered">${org.quartz.jobStore.isClustered}</prop>
+		<prop key="org.quartz.jobStore.clusterCheckinInterval">${org.quartz.jobStore.clusterCheckinInterval}</prop>
+		<prop key="org.quartz.jobStore.misfireThreshold">${org.quartz.jobStore.misfireThreshold}</prop>
+		<prop key="org.quartz.jobStore.driverDelegateClass">${org.quartz.jobStore.driverDelegateClass}</prop>
+		<prop key="org.quartz.jobStore.tablePrefix">${org.quartz.jobStore.tablePrefix}</prop>
+		<prop key="org.quartz.threadPool.threadCount">${org.quartz.threadPool.threadCount}</prop>
+	</util:properties>
+
+	<bean id="schedulerFactoryBean" parent="abstractSchedulerFactoryBean"
+		  class="org.springframework.scheduling.quartz.SchedulerFactoryBean">
+
+		<property name="dataSource" ref="jndiDataSource"/>
+		<property name="transactionManager" ref="transactionManager"/>
+		<property name="schedulerName" value="FleetSalesScheduler"/>
+		<property name="quartzProperties" ref="quartzProperties"/>
+
+		<property name="waitForJobsToCompleteOnShutdown" value="true"/>
+		<property name="startupDelay" value="30"/>
+
+		<!-- REGISTER ALL JOB DETAILS TO BE SCHEDULED ACCORDING TO JOB.PROPERTIES 
+			CONFIGURATION -->
+		<property name="jobDetails">
+			<list merge="true">
+				<ref bean="cleanDatabaseJobDetail"/>
+				<ref bean="cleanHistoryDataJobDetail"/>
+				<ref bean="dailyDataUpdateJobDetail"/>
+				<ref bean="completeSalesDataUpdateJobDetail"/>
+				<ref bean="salesDataUpdateJobDetail"/>
+				<ref bean="cronosImportJobDetail"/>
+				<ref bean="cronosAfterImportJobDetail"/>
+				<ref bean="arcadImportJobDetail"/>
+				<ref bean="ifdbExportJobDetail"/>
+				<ref bean="ftExportJobDetail"/>
+				<ref bean="ftFinancialApprovalExportJobDetail"/>
+				<ref bean="c1stExportJobDetail"/>
+				<ref bean="externalSystemInitExportScheduleJobDetail"/>
+				<ref bean="geosImportJobDetail"/>
+				<ref bean="fpcImportJobDetail"/>
+				<ref bean="reclidExportJobDetail"/>
+				<ref bean="reclidOptimizedExportJobDetail"/>
+				<ref bean="customerUpdateJobDetail"/>
+				<ref bean="customerProfileJobDetail"/>
+				<ref bean="financialApprovalAuthorizationUpdateJobDetail"/>
+				<ref bean="protocolSolicitationAnalysisJobDetail"/>
+				<ref bean="protocolMassOperationExecutionJobDetail"/>
+				<ref bean="protocolMassOperationUpdateJobDetail"/>
+				<ref bean="taskUpdateJobDetail"/>
+			</list>
+		</property>
+
+		<!-- REGISTER ALL TRIGGERS TO BE SCHEDULED ACCORDING TO JOB.PROPERTIES
+		   CONFIGURATION -->
+		<property name="triggers">
+			<list merge="true">
+				<ref bean="cleanDatabaseJobTrigger"/>
+				<ref bean="cleanHistoryDataJobTrigger"/>
+				<ref bean="dailyDataUpdateJobTrigger"/>
+				<ref bean="completeSalesDataUpdateJobTrigger"/>
+				<ref bean="salesDataUpdateJobTrigger"/>
+				<ref bean="cronosImportJobTrigger"/>
+				<ref bean="cronosAfterImportJobTrigger"/>
+				<ref bean="arcadImportJobTrigger"/>
+				<ref bean="ifdbExportJobTrigger"/>
+				<ref bean="ftExportJobTrigger"/>
+				<ref bean="ftFinancialApprovalExportJobTrigger"/>
+				<ref bean="c1stExportJobTrigger"/>
+				<ref bean="externalSystemInitExportScheduleJobTrigger"/>
+				<ref bean="geosImportJobTrigger"/>
+				<ref bean="fpcImportJobTrigger"/>
+				<ref bean="reclidExportJobTrigger"/>
+				<ref bean="reclidOptimizedExportJobTrigger"/>
+				<ref bean="customerUpdateJobTrigger"/>
+				<ref bean="customerProfileJobTrigger"/>
+				<ref bean="financialApprovalAuthorizationUpdateJobTrigger"/>
+				<ref bean="protocolSolicitationAnalysisJobTrigger"/>
+				<ref bean="protocolMassOperationExecutionJobTrigger"/>
+				<ref bean="protocolMassOperationUpdateJobTrigger"/>
+				<ref bean="taskUpdateJobTrigger"/>
+			</list>
+		</property>
+	</bean>
+
+</beans>

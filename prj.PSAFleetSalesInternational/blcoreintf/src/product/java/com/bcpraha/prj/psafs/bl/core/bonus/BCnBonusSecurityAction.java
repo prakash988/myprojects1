@@ -1,0 +1,51 @@
+package com.bcpraha.prj.psafs.bl.core.bonus;
+
+import com.bcpraha.common.spring.common.security.BCiSecurityAction;
+
+/**
+ * <p>
+ * Title: {@link BCnBonusSecurityAction}
+ * </p>
+ * <p>
+ * Description: bonus security action
+ * </p>
+ * <p>
+ * Copyright: Copyright (c) 2021 Baader Computer
+ * </p>
+ * <p>
+ * Company: Baader Computer
+ * </p>
+ *
+ * @author marketa.jarkovska
+ * @date 7/2/2021 9:10 AM
+ */
+public enum BCnBonusSecurityAction implements BCiSecurityAction {
+
+	VIEW_BONUS_LIST,
+	EXPORT_BONUS_LIST,
+	VIEW_BONUS,
+	CREATE_BONUS,
+	DELETE_BONUS,
+	VIEW_BONUS_BASE_DATA,
+	MODIFY_BONUS_BASE_DATA,
+	VIEW_BONUS_CUSTOMER_RECIPIENT_DATA,
+	MODIFY_BONUS_CUSTOMER_RECIPIENT_DATA,
+	VIEW_BONUS_CONFIGURATION_DATA,
+	MODIFY_BONUS_CONFIGURATION_DATA,
+	VIEW_BONUS_EXCLUSIONS_DATA,
+	MODIFY_BONUS_EXCLUSIONS_DATA,
+	VIEW_BONUS_PAYMENT_DATA,
+	MODIFY_BONUS_PAYMENT_DATA,
+	UPDATE_BONUSES,
+
+	VIEW_BONUS_PAYMENT_LIST,
+	EXPORT_BONUS_PAYMENT_LIST,
+	MARK_BONUS_PAYMENT_AS_PAID,
+	MARK_BONUS_PAYMENT_AS_UNPAID,
+	PREPARE_BONUS_PAYMENT_EXPORT_SELECTION,
+
+	VIEW_BONUS_PAYMENT_EXPORT_SELECTION_LIST,
+	EXPORT_BONUS_PAYMENT_EXPORT_SELECTION_LIST,
+	GENERATE_BONUS_PAYMENT_EXPORT
+
+}

@@ -1,0 +1,22 @@
+.form-default-padding {
+	.x-panel-body-bcFormPanel {
+		padding: 14px !important;
+
+		.x-autocontainer-innerCt {
+			padding: 0 !important;
+		}
+	}
+}
+
+.x-panel-body.x-panel-body-formPanel-ui.x-panel-body-formPanel-ui {
+	padding-top: 0 !important;
+}
+
+.#{$prefix}panel-bcFormPanel .psafs-recommended-field:not(.#{$prefix}item-disabled) .#{$prefix}form-field.#{$prefix}form-text.#{$prefix}form-empty-field {
+	border: 1px solid $psa-form-recommended-border-color;
+	background-color: $psa-form-recommended-bg-color !important;
+}
+
+.bc-allow-blank-false-mark {
+	color: $error-color;
+}

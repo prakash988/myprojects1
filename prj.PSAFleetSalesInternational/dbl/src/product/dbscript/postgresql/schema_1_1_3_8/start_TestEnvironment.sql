@@ -1,0 +1,16 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_3_7_BldTo_3_8__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_3_7_BldTo_3_8__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_3_7_BldTo_3_8__C_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_3_7_BldTo_3_8__D_UpdateCustomerLeaserData.sql
+\i PSAFSI_UpdSch_BldFrom_3_7_BldTo_3_8__E_UpdateGermanMarket.sql
+\i PSAFSI_UpdSch_BldFrom_3_7_BldTo_3_8__F_HofixAlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_3_7_BldTo_3_8__G_HofixUpdateMigratedData.sql
+\i PSAFSI_UpdSch_BldFrom_3_7_BldTo_3_8__H_HotfixAlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_3_7_BldTo_3_8__I_HotfixAlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_3_7_BldTo_3_8__J_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_3_7_BldTo_3_8__Z_CurrentVersion.sql
+-- 
+-- 
+-- 

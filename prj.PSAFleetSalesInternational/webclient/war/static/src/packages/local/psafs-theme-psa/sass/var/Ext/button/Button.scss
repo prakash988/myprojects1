@@ -1,0 +1,47 @@
+/* all buttons */
+$button-default-glyph-color: $psa-button-color;
+$button-default-color: $psa-button-color;
+$button-portlet-font-family:$font-family-titles;
+
+/* default button */
+//$button-default-color-disabled: lighten($button-default-color, 90%);
+$button-default-color-focus: null;
+$button-default-color-focus-over: null;
+$button-default-color-over: $psa-button-color-over;
+$button-default-background-color: $psa-button-bg-color;
+$button-default-background-color-disabled: lighten($button-default-background-color,20%);
+$button-default-background-color-focus: $psa-button-bg-color-focused; //$button-default-background-color;
+$button-default-background-color-over: $psa-button-bg-color-over; //lighten($button-default-background-color, 25%);
+$button-default-background-color-focus-over: $psa-button-bg-color-over; //lighten($button-default-background-color, 25%);
+$button-default-border-color: $psa-button-border-color;
+$button-default-border-color-focus: $psa-button-border-color-focus;
+$button-default-border-color-over: $psa-button-border-color-over;
+$button-default-border-color-disabled: lighten($button-default-border-color,20%);
+$button-opacity-disabled: 0.3;
+
+$button-small-border-width: dynamic(0px);
+
+
+/* default toolbar button */
+$button-toolbar-color:$psa-toolbar-button-color;
+$button-toolbar-color-over:$psa-toolbar-button-color-over;
+$button-toolbar-arrow-glyph-color: $psa-toolbar-button-glyph-color;
+$button-toolbar-glyph-color: $psa-toolbar-button-glyph-color;
+$button-toolbar-background-color: $psa-toolbar-button-bg-color; // dynamic(#1f1f1f);
+$button-toolbar-background-color-focus: $psa-toolbar-button-bg-color-over;
+$button-toolbar-background-color-over: $psa-toolbar-button-bg-color-over; //lighten($button-toolbar-background-color, 35%);
+$button-toolbar-background-color-focus: $psa-toolbar-button-bg-color-over;
+$button-toolbar-background-color-focus-over: $psa-toolbar-button-bg-color-over;
+$button-toolbar-border-color: $psa-toolbar-button-border-color;
+$button-toolbar-border-color-focus: $psa-toolbar-button-border-color-over;
+$button-toolbar-opacity-disabled: 0.2;
+
+
+/* plain toolbar buttons - e.g. grid-toolbar*/
+$button-plain-toolbar-border-color: blue;
+$button-plain-toolbar-background-color: red;
+$button-plain-toolbar-color: yellow;
+$button-plain-toolbar-glyph-color: green;
+
+$button-plain-toolbar-background-color-pressed: pink;
+$plain-toolbar-background-color-pressed: pink;

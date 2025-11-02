@@ -1,0 +1,72 @@
+.x-item-disabled, .x-item-disabled * {
+	cursor: default;
+	pointer-events: all;
+}
+
+$imgResourcePath: get_resource_path('images');
+
+.icon-green-light {
+	background-image: url(get_resource_path('images') + '/icons/green-light.png') !important;
+	background-repeat: no-repeat;
+}
+
+.icon-red-light {
+	background-image: url(get_resource_path('images') + '/icons/red-light.png') !important;
+	background-repeat: no-repeat;
+}
+
+.icon-yellow-light {
+	background-image: url(get_resource_path('images') + '/icons/yellow-light.png') !important;
+	background-repeat: no-repeat;
+}
+
+.navigation-detail {
+	.x-field.x-form-item:not(.x-form-readonly):not(.icon-mapper-font-awesome) {
+		margin-top: 2px;
+		margin-bottom: 0;
+	}
+}
+
+.x-window-body {
+	.x-field.x-form-item {
+		margin-top: 2px;
+		margin-bottom: 0px;
+	}
+}
+
+// cell editor aligment
+.x-grid-item-container .x-grid-item:first-child {
+	.x-field.x-form-item {
+		margin-top: 0px;
+		margin-bottom: 0px;
+	}
+
+	margin-top: 0px !important;
+	.x-grid-cell-editor {
+		top: 3px !important;
+		margin-top: 0px !important;
+		input {
+			min-height: 16px;
+			height: 16px;
+			font-size: 12px;
+		}
+	}
+}
+
+.x-grid-item-container .x-grid-item {
+	margin-top: 0px !important;
+
+	.x-field.x-form-item {
+		margin-top: 0px;
+		margin-bottom: 0px;
+	}
+
+	.x-grid-cell-editor {
+		margin-top: 0px !important;
+		input {
+			min-height: 15px;
+			height: 15px;
+			font-size: 12px;
+		}
+	}
+}

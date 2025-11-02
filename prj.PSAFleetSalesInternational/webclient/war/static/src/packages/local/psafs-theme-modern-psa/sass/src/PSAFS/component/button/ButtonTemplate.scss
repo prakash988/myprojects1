@@ -1,0 +1,17 @@
+.x-button .x-body-el {
+	flex: 1;
+	.x-innerhtml {
+		display: flex;
+		flex: 1;
+		.text-wrap {
+			margin: auto;
+			font-size: 17px;
+			padding-left: 16px;
+			flex: 1;
+		}
+		.icon-outer-wrap {
+			font-size: 20px;
+			padding-right: 6px;
+		}
+	}
+}

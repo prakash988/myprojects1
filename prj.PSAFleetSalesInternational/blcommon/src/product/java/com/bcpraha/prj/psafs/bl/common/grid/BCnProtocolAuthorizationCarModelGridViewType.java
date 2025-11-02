@@ -1,0 +1,85 @@
+package com.bcpraha.prj.psafs.bl.common.grid;
+
+import com.bcpraha.common.common.enums.BCiEnumItem;
+import com.bcpraha.common.common.enums.annotation.PlEnum;
+import com.bcpraha.common.util.grid.BCiGridViewType;
+
+/**
+ * <p>
+ * Title: {@link BCnProtocolAuthorizationCarModelGridViewType}
+ * </p>
+ * <p>
+ * Description: the protocol authorization car model grid view type
+ * </p>
+ * <p>
+ * Copyright: Copyright (c) 2021 Baader Computer
+ * </p>
+ * <p>
+ * Company: Baader Computer
+ * </p>
+ *
+ * @author roman.kunovsky
+ * @date 7.10.2021 16:47:00
+ */
+@PlEnum(generateConstants = true)
+public enum BCnProtocolAuthorizationCarModelGridViewType implements BCiEnumItem, BCiGridViewType {
+
+	// default configuration is persistent in a storage
+	DEFAULT("Protocol authorization car model default configuration", null, null);
+
+	private final String text;
+	private final BCiGridViewType persistedRootViewType;
+	private final BCiGridViewType persistedDeltaViewType;
+	private final BCiGridViewType persistedFallbackRootViewType;
+
+	/**
+	 * @param aText the view type description
+	 * @param aRootViewType when this value is <code>not null</code>, it is expected, that this
+	 * 		constant represents a delta configuration. When this value is set to <code>null</code>,
+	 * 		it is expected, that this constant represents a persisted root configuration.
+	 * @param aFallbackRootViewType set this view type when you want to fall back to an alternative
+	 * 		view, when this one is not persisted in a storage. The configuration loader service is
+	 * 		responsible for reading this property.
+	 */
+	BCnProtocolAuthorizationCarModelGridViewType(final String aText, final BCiGridViewType aRootViewType, final BCiGridViewType aFallbackRootViewType) {
+		this.text = aText;
+		this.persistedRootViewType = aRootViewType == null ? this : aRootViewType;
+		this.persistedDeltaViewType = aRootViewType == null ? null : this;
+		this.persistedFallbackRootViewType = aFallbackRootViewType;
+	}
+
+	@Override
+	public String getText() {
+		return text;
+	}
+
+	@Override
+	public BCiGridViewType getRootViewType() {
+		return this.persistedRootViewType;
+	}
+
+	@Override
+	public BCiGridViewType getFallbackRootViewType() {
+		return this.persistedFallbackRootViewType;
+	}
+
+	@Override
+	public BCiGridViewType getDeltaViewType() {
+		return this.persistedDeltaViewType;
+	}
+
+	@Override
+	public String getProgramCode() {
+		return this.name();
+	}
+
+	@Override
+	public boolean isDelta() {
+		return this.persistedDeltaViewType != null;
+	}
+
+	@Override
+	public String getName() {
+		return name();
+	}
+}

@@ -1,0 +1,186 @@
+$base-color: #CCCCCC !default;
+$color: #000;
+$font-family: arial, tahoma, helvetica, sans-serif !default;
+$font-weight: 400;
+$placeholder-color: lightgrey;
+
+$glyph-green: #1abc9c;
+
+$psa-base-gray: #777;
+
+$peugeot-blue: #002355;
+$citroen-red: #FE5F55;
+$ds-base-color: orange;
+
+$dialog-color-citroen: #e1412d;
+$dialog-color-peugeot: #557e9c;
+$dialog-color-ds: #C4B7A6;
+$dialog-color-psa: #1e2336;
+
+$cell-edit-color-psa: #ec7f37;
+
+$tab-bg-color-citroen: #e1412d;
+$tab-bg-color-peugeot: #557e9c;
+$tab-bg-color-ds: #C4B7A6;
+
+$portlet-color-citroen: #e1412d;
+$portlet-color-peugeot: #557e9c;
+$portlet-color-ds: #C4B7A6;
+
+$button-main-menu-color-citroen: #646464;
+//$button-main-menu-color-peugeot
+$button-main-menu-color-ds: #ffffff;
+
+$button-main-menu-color-over-citroen: #e1412d;
+//$button-main-menu-color-over-peugeot
+$button-main-menu-color-over-ds: #e1412d;
+
+//$ds-button: darkgreen;
+$button-bg-color-peugeot: #007edb;
+$button-bg-color-citroen: #007C92;
+$button-bg-color-ds: #AD0040;
+
+$trigger-color-citroen: #007C92;
+$trigger-color-peugeot: #007edb;
+$trigger-color-ds: #AD0040;
+
+$field-border-color-citroen: #007C92;
+$field-border-color-peugeot: #007edb;
+$field-border-color-ds: #C4B7A6;
+
+$peugeot-header: #f6f6f6;
+$citroen-header: #f6f6f6;
+$ds-header: #f6f6f6;
+
+$peugeot-app-header: #162133;
+$citroen-app-header: #e1412d;
+$ds-app-header: #1d1717;
+
+$citroen-action-button-text: #007C92;
+$citroen-action-button-submenu-text: #007C92;
+$citroen-action-button-icon: #007C92;
+$citroen-action-button-border: #007C92;
+$citroen-action-button-background: #007C92;
+$citroen-editable-form-field: #007C92;
+
+$ds-action-button-border: #AD0040;
+$ds-action-button-background: #AD0040;
+$ds-action-button-text: white;
+$ds-action-button-icon: white;
+
+$editable-form-field-border-color-citroen: #007C92;
+$editable-form-field-border-color-peugeot: #007edb;
+$editable-form-field-border-color-ds: #AD9D91;
+
+$invalid-form-field-border-color-ds: #AD0040;
+
+$psa-border-color: #bbbbbb;
+$psa-line-height: 17px;
+
+//$citroen-link: #007C92;
+//$peugeot-link: #007C92;
+//$ds-link: #007C92;
+$link-color-citroen: #007C92;
+$link-color-peugeot: #007edb;
+$link-color-ds: #AD0040;
+
+$peugeot-list-bg-color-selected: #007edb;
+$citroen-list-bg-color-selected: #007C92;
+$ds-list-bg-color-selected: #AD0040;
+
+$peugeot-tab: #557e9c;
+$citroen-tab: #e1412d;
+$ds-tab: #e1412d;
+
+$citroen-top-toolbar-button: #e1412d;
+
+$peugeot-top-toolbar-button-over: #0062c5;
+$ds-top-toolbar-button-over: #C4B7A6;
+
+$font-color-peugeot: #3c3947;
+$font-color-citroen: #646464;
+$font-color-ds: #646464;
+
+$peugeot-highlight-background-color: #88b1cf;
+$citroen-highlight-background-color: #ffb34d;
+$ds-highlight-background-color: #C4B7A6;
+
+$font-size: 13px !default;
+$fa-font-size: 16px;
+
+$button-background-neutral-gray: #cdcdcd;
+
+
+/**
+* File contains the application variables which are used in the special module
+*/
+$psafs-image-folder-name: "images/psafs";
+$psafs-common-image-folder-name: $psafs-image-folder-name + "/common";
+$psafs-icons-folder-name: "icons";
+
+$mandant-context-name: 'common' !default;
+$mandant-data-link-name: 'common-link' !default;
+$mandant-image-folder-name: $psafs-image-folder-name + "/" + $mandant-context-name;
+
+$mandant-ext-theme: "ext_" +  $mandant-context-name;
+
+/* Indicator */
+$mandant-loading-indicator-width: 220px !default;
+$mandant-loading-indicator-height: 80px !default;
+
+/**/
+$mandant-header-height: 80px !default;
+$mandant-header-width: 350px !default;
+$mandant-top-header-bg: #FFFFFF !default;
+$mandant-header-text-color: #000000 !default;
+$mandant-color: #002355 !default;
+
+/* icons prefix name */
+
+$small_icon_suffix: '_16x16' !default;
+$large_icon_suffix: '_32x32' !default;
+
+$cancel-icon: 'cancel-icon';
+$open-icon: 'open-icon';
+$process-icon: 'process-icon';
+$done-icon: 'done-icon';
+
+/*$open-small-icon-name : ${open}*/
+
+/* MANDANT SPECIFIC COLORS */
+
+// peugeot ui style
+//$peugeot-background-color: #FFFFFF !default;
+//$peugeot-background-color-active: #002355 !default;
+//$peugeot-background-color-over: $peugeot-background-color-active !default;
+//$peugeot-background-color-disabled: darken($peugeot-background-color,15%) !default;
+//
+//$peugeot-color: #002355 !default;
+//
+//$peugeot-color-active: $peugeot-background-color !default;
+//$peugeot-color-over: $peugeot-background-color !default;
+//$peugeot-color-disabled: darken($peugeot-color,15%) !default;
+
+//// volvo ui style
+//$volvo-background-color: #FFFFFF !default;
+//$volvo-highlight-background-color: #88b1cf;
+//$volvo-background-color-active: #002355 !default;
+//$volvo-background-color-over: $volvo-background-color-active !default;
+//$volvo-background-color-disabled: darken($volvo-background-color,15%) !default;
+//
+//$volvo-color: #002355 !default;
+//$volvo-color-active: $volvo-background-color !default;
+//$volvo-color-over: $volvo-background-color !default;
+//$volvo-color-disabled: darken($volvo-color,15%) !default;
+
+//// citroen ui tab style
+//$citroen-background-color: #FFFFFF !default;
+//$citroen-background-color-active: #DC002E !default;
+//$citroen-background-color-over: $citroen-background-color-active !default;
+//$citroen-background-color-disabled: darken($citroen-background-color,15%) !default;
+//
+////$citroen-color: #DC002E !default;
+
+//$citroen-color-active: #FFFFFF !default;
+//$citroen-color-over: $citroen-color-active !default;
+////$citroen-color-disabled: darken($citroen-color,15%) !default;

@@ -1,0 +1,48 @@
+.tab-bar-citroen {
+	background-color: $citroen-header;
+	.x-autocontainer-innerCt {
+		vertical-align: middle;
+	}
+}
+
+.tab-bar-peugeot {
+	background-color: $peugeot-header;
+	.x-autocontainer-innerCt {
+		vertical-align: middle;
+	}
+}
+
+.tab-bar-ds {
+	background-color: $ds-header;
+	.x-autocontainer-innerCt {
+		vertical-align: middle;
+	}
+}
+
+.tab-bar-neutral {
+	background-color: #f6f6f6;
+}
+
+.slave-tab-citroen-with-tbar > .x-panel-bodyWrap > .x-panel-body-default {
+	top: 42px !important;
+}
+
+.tab-bar-citroen.x-docked-top {
+	height: 42px !important;
+}
+
+.slave-tab-peugeot-with-tbar > .x-panel-bodyWrap > .x-panel-body-default {
+	top: 42px !important;
+}
+
+.tab-bar-peugeot.x-docked-top {
+	height: 42px !important;
+}
+
+.slave-tab-peugeot-with-tbar > .x-panel-bodyWrap > .x-panel-body-default {
+	top: 42px !important;
+}
+
+.tab-bar-ds.x-docked-top {
+	height: 42px !important;
+}

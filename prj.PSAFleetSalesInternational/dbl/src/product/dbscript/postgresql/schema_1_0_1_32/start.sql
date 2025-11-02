@@ -1,0 +1,12 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_1_31_BldTo_1_32__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_1_31_BldTo_1_32__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_31_BldTo_1_32__C_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_31_BldTo_1_32__D_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_31_BldTo_1_32__E_UpdateCustomerOrigin.sql
+\i PSAFSI_UpdSch_BldFrom_1_31_BldTo_1_32__F_InsertFranceMarket.sql
+\i PSAFSI_UpdSch_BldFrom_1_31_BldTo_1_32__G_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_31_BldTo_1_32__Z_CurrentVersion.sql
+-- 
+-- 

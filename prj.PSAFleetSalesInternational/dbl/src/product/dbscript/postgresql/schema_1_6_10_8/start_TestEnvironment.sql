@@ -1,0 +1,13 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_10_7_BldTo_10_8__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_10_7_BldTo_10_8__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_10_7_BldTo_10_8__C_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_10_7_BldTo_10_8__D_ImportedFcaModelFix.sql
+\i PSAFSI_UpdSch_BldFrom_10_7_BldTo_10_8__E_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_10_7_BldTo_10_8__G_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_10_7_BldTo_10_8__H_InsertPaymentTermAuthorizationGroupTestData.sql
+\i PSAFSI_UpdSch_BldFrom_10_7_BldTo_10_8__Z_CurrentVersion.sql
+-- 
+-- 
+-- 

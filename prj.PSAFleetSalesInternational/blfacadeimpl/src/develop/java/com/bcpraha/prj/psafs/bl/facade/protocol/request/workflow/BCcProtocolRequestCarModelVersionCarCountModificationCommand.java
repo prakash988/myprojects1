@@ -1,0 +1,58 @@
+package com.bcpraha.prj.psafs.bl.facade.protocol.request.workflow;
+
+import org.testng.Assert;
+
+import com.bcpraha.common.common.datamng.BCcDataId;
+import com.bcpraha.common.test.workflow.BCcWorkflowStepCommand;
+import com.bcpraha.prj.psafs.bl.facade.to.protocol.carmodel.BCiCarModelVersionAssignmentModificationResultOTO;
+
+/**
+ * <p>
+ * Title: {@link BCcProtocolRequestCarModelVersionCarCountModificationCommand}
+ * </p>
+ * <p>
+ * Description: protocol request car model version car count modification command
+ * </p>
+ * <p>
+ * Copyright: Copyright (c) 2022 Baader Computer
+ * </p>
+ * <p>
+ * Company: Baader Computer
+ * </p>
+ *
+ * @author marketa.jarkovska
+ * @date 10.05.2022 10:57
+ */
+public abstract class BCcProtocolRequestCarModelVersionCarCountModificationCommand extends
+		BCcWorkflowStepCommand<BCiProtocolRequestCarModelVersionWorkflowResult, BCiProtocolRequestCarModelVersionWorkflowResult> {
+
+	abstract Integer getCarCount();
+
+	@Override
+	public BCiProtocolRequestCarModelVersionWorkflowResult execute(BCiProtocolRequestCarModelVersionWorkflowResult aProtocolRequestCarModelVersionWorkflowResult) {
+
+		BCcDataId protocolRequestCarModelId = aProtocolRequestCarModelVersionWorkflowResult.getProtocolRequestCarModelId();
+		BCcDataId carModelVersionId = aProtocolRequestCarModelVersionWorkflowResult.getCarModelVersionId();
+		BCcDataId transactionId = aProtocolRequestCarModelVersionWorkflowResult.getTransactionId();
+		Long changeTimestamp = aProtocolRequestCarModelVersionWorkflowResult.getChangeTimestamp();
+
+		BCiCarModelVersionAssignmentModificationResultOTO carModelVersionAssignmentModificationResultOTO =
+				BCsProtocolRequestWorkflowHelper.getProtocolRequestFacade().modifyProtocolRequestCarModelVersionCarCount(
+						protocolRequestCarModelId,
+						carModelVersionId,
+						transactionId,
+						getCarCount(),
+						changeTimestamp);
+
+		Assert.assertNotNull(carModelVersionAssignmentModificationResultOTO);
+
+		BCcProtocolRequestCarModelVersionWorkflowResult protocolRequestCarModelVersionWorkflowResult = new BCcProtocolRequestCarModelVersionWorkflowResult(
+				aProtocolRequestCarModelVersionWorkflowResult.getProtocolRequestId(),
+				protocolRequestCarModelId,
+				carModelVersionId,
+				transactionId,
+				carModelVersionAssignmentModificationResultOTO.getCurrentCarModelVersionAssignmentItem().getChangeTimestamp(),
+				aProtocolRequestCarModelVersionWorkflowResult.getProtocolRequestCarModelChangeTimestamp());
+		return protocolRequestCarModelVersionWorkflowResult;
+	}
+}

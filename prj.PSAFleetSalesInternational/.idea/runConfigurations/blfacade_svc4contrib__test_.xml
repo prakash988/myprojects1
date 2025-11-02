@@ -1,0 +1,21 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="blfacade svc4contrib [test]" type="TestNG">
+    <module name="prj.PSAFleetSalesInternational.ws.svc4contrib.blfacadeimpl" />
+    <shortenClasspath name="ARGS_FILE" />
+    <useClassPathOnly />
+    <option name="SUITE_NAME" value="" />
+    <option name="PACKAGE_NAME" value="com.bcpraha.prj.psafs.bl.facade" />
+    <option name="MAIN_CLASS_NAME" value="" />
+    <option name="METHOD_NAME" value="" />
+    <option name="GROUP_NAME" value="" />
+    <option name="TEST_OBJECT" value="PACKAGE" />
+    <option name="PARAMETERS" value="" />
+    <option name="OUTPUT_DIRECTORY" value="" />
+    <option name="PROPERTIES_FILE" value="" />
+    <properties />
+    <listeners />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

@@ -1,0 +1,13 @@
+.psafs-button-detailGrid-addMultiple-icon {
+	@extend .fa;
+	@extend .fa-plus;
+}
+
+.psafs-button-detailGrid-addMultiple-icon::before {
+	content: "\f067  \f067" !important;
+}
+
+.x-btn-icon-el.x-btn-icon-el-grid-toolbar-button-with-text-psa-small.psafs-button-detailGrid-addMultiple-icon {
+	margin-right: 10px;
+	padding-right:20px;
+}

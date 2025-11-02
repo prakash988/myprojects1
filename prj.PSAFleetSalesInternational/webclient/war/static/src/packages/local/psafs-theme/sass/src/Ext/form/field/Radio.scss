@@ -1,0 +1,49 @@
+.radio-button-citroen {
+	:before {
+		color: $trigger-color-citroen !important;
+	}
+
+	.x-form-field.x-form-radio {
+		background-color: white !important;
+	}
+}
+
+.radio-button-peugeot {
+	:before {
+		color: $trigger-color-peugeot !important;
+	}
+
+	.x-form-field.x-form-radio {
+		background-color: white !important;
+	}
+}
+
+.radio-button-ds {
+	:before {
+		color: $trigger-color-ds !important;
+	}
+
+	.x-form-field.x-form-radio {
+		background-color: white !important;
+	}
+}
+
+.radio-invalid {
+	:before {
+		color: #cf4c35 !important;
+	}
+
+	.x-form-field.x-form-radio {
+		background-color: white !important;
+	}
+}
+
+//-----------------------------------------------------------------
+
+.radio-button-citroen.x-item-disabled,
+.radio-button-peugeot.x-item-disabled,
+.radio-button-ds.x-item-disabled {
+	:before {
+		color: gray !important;
+	}
+}

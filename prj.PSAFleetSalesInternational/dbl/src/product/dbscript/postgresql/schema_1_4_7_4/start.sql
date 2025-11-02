@@ -1,0 +1,11 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_7_3_BldTo_7_4__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_7_3_BldTo_7_4__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_7_3_BldTo_7_4__C_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_7_3_BldTo_7_4__D_InsertNetherlandsMarket.sql
+\i PSAFSI_UpdSch_BldFrom_7_3_BldTo_7_4__E_InsertFcMandants.sql
+\i PSAFSI_UpdSch_BldFrom_7_3_BldTo_7_4__F_FawActivation.sql
+\i PSAFSI_UpdSch_BldFrom_7_3_BldTo_7_4__Z_CurrentVersion.sql
+-- 
+-- 

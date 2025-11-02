@@ -1,0 +1,25 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" >
+<suite name="WSFS Test Suite">
+	<test name="Simulation Client Tests">
+
+		<!--
+				<groups>
+					<define name = "all">
+						<exclude name = "functest"/>
+						<include name = "checkintest"/>
+					</define>
+
+					<run>
+						<include name = "all"/>
+					</run>
+				</groups>
+
+				<classes>
+					<class name = "com.bcpraha.lib.customer.psa.ws.sdh.protocol.solicitation.BCtcSolicitationSubmissionClientTest" />
+					<class name = "com.bcpraha.lib.customer.psa.ws.sdh.protocol.solicitation.BCtcSolicitationQueryClientTest" />
+				</classes>
+		-->
+
+	</test>
+</suite>

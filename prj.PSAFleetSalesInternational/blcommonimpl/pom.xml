@@ -1,0 +1,130 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.psafs</groupId>
+		<artifactId>prj.PSAFleetSalesInternational.parentpom</artifactId>
+		<version>1.11.0-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.PSAFleetSalesInternational.blcommonimpl</artifactId>
+	<packaging>jar</packaging>
+	<name>prj.PSAFleetSalesInternational.blcommonimpl</name>
+	<url>${psafsSiteProjectUrl}</url>
+
+	<description>!!!TODO missing description prj.PSAFleetSalesInternational.blcommonimpl!!!</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</url>
+		<tag>prj.PSAFleetSalesInternational.aggregator-1.10.0</tag>
+  </scm>
+
+	<build>
+		<resources>
+			<resource>
+				<directory>src/develop/resources</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+			<resource>
+				<directory>src/product/config</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+		</resources>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-jar-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>create-test-jar</id>
+						<phase>package</phase>
+						<goals>
+							<goal>test-jar</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-source-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>create-develop-src-jar</id>
+						<phase>package</phase>
+						<goals>
+							<goal>test-jar-no-fork</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-javadoc-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>develop-javadoc-jar</id>
+						<phase>package</phase>
+						<goals>
+							<goal>test-jar</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+	<dependencies>
+		<!-- Common libraries: compile scope -->
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi-ooxml</artifactId>
+		</dependency>
+
+		<!-- Common libraries: test scope -->
+		<dependency>
+			<groupId>org.testng</groupId>
+			<artifactId>testng</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Project modules: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.blcommon</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+
+		<!-- Common BC libraries: test scope -->
+		<dependency>
+			<groupId>com.bcpraha.lib.java.spring</groupId>
+			<artifactId>lib.Java.spring.common-tests</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.java.common</groupId>
+			<artifactId>lib.Java.common.test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.java.common</groupId>
+			<artifactId>lib.Java.common.testcontainers</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+	</dependencies>
+
+</project>
+

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	   xmlns:util="http://www.springframework.org/schema/util"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+		http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util.xsd">
+
+	<!-- DEFAULT CONFIGS -->
+	<import
+		resource="classpath:/com/bcpraha/common/spring/orm/default-database-config.xml"/>
+
+	<context:component-scan base-package="com.bcpraha.prj.psafs.dal"/>
+
+	<bean id="fleetSalesCommonInterceptorId"
+		  class="com.bcpraha.prj.psafs.dal.eo.common.BCcCommonInterceptor"/>
+
+	<bean name="sessionFactoryBeanId"
+		  class="org.springframework.orm.hibernate5.LocalSessionFactoryBean"
+		  parent="defaultSessionFactoryBeanId">
+		<property name="packagesToScan">
+			<list merge="true">
+				<value>com.bcpraha.prj.psafs.dal.eo</value>
+			</list>
+		</property>
+		<property name="mappingResources">
+			<list merge="true">
+			</list>
+		</property>
+		<property name="hibernateProperties">
+			<props merge="true">
+				<prop key="hibernate.show_sql">false</prop>
+				<prop key="hibernate.format_sql">true</prop>
+				<prop key="hibernate.hql.bulk_id_strategy">org.hibernate.hql.spi.id.inline.InlineIdsInClauseBulkIdStrategy</prop>
+				<prop key="hibernate.session.events.log.LOG_QUERIES_SLOWER_THAN_MS">${db.logQueriesSlowerThenMs}</prop>
+			</props>
+		</property>
+		<property name="entityInterceptor">
+			<ref bean="fleetSalesCommonInterceptorId"/>
+		</property>
+		<property name="dataSource" ref="jndiDataSource"/>
+	</bean>
+
+	<!-- Map for BCcCommonEntityObjectBeanValidator with types that should be checked -->
+	<util:map id="typeMap">
+		<entry key="java.util.Date" value="com.bcpraha.common.hibernate.type.BCcDateTimeUserType"/>
+		<entry key="com.bcpraha.common.common.datamng.BCcDataId" value="com.bcpraha.prj.psafs.dal.common.BCcCommonDataIdUserType"/>
+	</util:map>
+
+	<bean class="com.bcpraha.prj.psafs.dal.dao.common.BCcEntityObjectFieldValidator">
+		<property name="typeMap" ref="typeMap"/>
+		<property name="enforceNumberPrecisionDefinition" value="true" />
+	</bean>
+
+	<bean name="dataSource" class="com.zaxxer.hikari.HikariDataSource"
+		  destroy-method="close">
+		<property name="driverClassName" value="${db.driverClass}"/>
+		<property name="jdbcUrl" value="${db.jdbcUrl}"/>
+		<property name="username" value="${db.user}"/>
+		<property name="password" value="${db.password}"/>
+		<property name="minimumIdle" value="${db.minPoolSize}"/>
+		<property name="maximumPoolSize" value="${db.maxPoolSize}"/>
+		<property name="idleTimeout" value="${db.maxIdleTime}"/>
+		<property name="autoCommit" value="false"/>
+		<property name="dataSourceProperties">
+			<props>
+				<prop key="prepareThreshold">${db.prepareStatementsThreshold}</prop>
+				<prop key="preparedStatementCacheQueries ">${db.maxStatements}</prop>
+			</props>
+		</property>
+	</bean>
+
+	<bean id="jndiDataSource" class="org.springframework.jndi.JndiObjectFactoryBean">
+		<property name="jndiName" value="#{'${db.jndiName}' == '' ? '${db.jndiName.default}' : '${db.jndiName}'}"/>
+		<property name="expectedType" value="javax.sql.DataSource"/>
+		<property name="defaultObject" ref="dataSource"/>
+	</bean>
+
+</beans>

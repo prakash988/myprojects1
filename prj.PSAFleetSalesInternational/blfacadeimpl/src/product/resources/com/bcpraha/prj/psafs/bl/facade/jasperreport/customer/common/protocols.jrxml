@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="models" pageWidth="495" pageHeight="17" columnWidth="495" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="0fe44168-2c5f-46fd-a84d-bdc4c5dc7474">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<field name="protocolCode" class="java.lang.String"/>
+	<field name="promoCode" class="java.lang.String"/>
+	<field name="protocolLevel" class="java.lang.String"/>
+	<field name="protocolSalesType" class="java.lang.String"/>
+	<field name="validSinceValue" class="java.lang.String"/>
+	<field name="validUntilValue" class="java.lang.String"/>
+	<field name="backColor" class="java.lang.String"/>
+	<field name="foreColor" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="17" splitType="Stretch">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="RelativeToBandHeight" mode="Opaque" x="0" y="0" width="100" height="17" isPrintWhenDetailOverflows="true" uuid="ceb93894-56fe-4221-8a85-dbc942a7bdef">
+					<propertyExpression name="net.sf.jasperreports.style.forecolor"><![CDATA[$F{foreColor}]]></propertyExpression>
+					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{backColor}]]></propertyExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="10"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{protocolCode}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="RelativeToBandHeight" mode="Opaque" x="100" y="0" width="145" height="17" isPrintWhenDetailOverflows="true" uuid="1199d49e-2cff-4660-8fba-49a14e995c46">
+					<propertyExpression name="net.sf.jasperreports.style.forecolor"><![CDATA[$F{foreColor}]]></propertyExpression>
+					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{backColor}]]></propertyExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{promoCode}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="RelativeToBandHeight" mode="Opaque" x="245" y="0" width="130" height="17" isPrintWhenDetailOverflows="true" uuid="fab74967-100f-4f1e-a3d9-5107517d4a1f">
+					<propertyExpression name="net.sf.jasperreports.style.forecolor"><![CDATA[$F{foreColor}]]></propertyExpression>
+					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{backColor}]]></propertyExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{protocolLevel} + "/" + $F{protocolSalesType}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="RelativeToBandHeight" mode="Opaque" x="375" y="0" width="120" height="17" isPrintWhenDetailOverflows="true" uuid="fc670520-b75c-4380-83cf-855ffa4af7b1">
+					<propertyExpression name="net.sf.jasperreports.style.forecolor"><![CDATA[$F{foreColor}]]></propertyExpression>
+					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{backColor}]]></propertyExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="10"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{validSinceValue} + " – " + $F{validUntilValue}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

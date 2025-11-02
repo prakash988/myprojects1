@@ -1,0 +1,292 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>com.inetpsa.fts</groupId>
+	<artifactId>parentpom</artifactId>
+	<packaging>pom</packaging>
+	<version>1.11.0-SNAPSHOT</version>
+	<name>com.inetpsa.fts.parentpom</name>
+	<description>Basic project that defines deployment settings common for all FTS artifacts for PSA deployment.</description>
+
+	<organization>
+		<name>PSA</name>
+		<url>http://www.psa-peugeot-citroen.com/</url>
+	</organization>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</url>
+		<tag>HEAD</tag>
+	</scm>
+
+	<properties>
+		<using-git>true</using-git>
+		<git.plugin.prefix>git</git.plugin.prefix>
+
+		<deploy-plugin-version>3.1.2</deploy-plugin-version>
+		<site-plugin-version>4.0.0-M15</site-plugin-version>
+		<project-info-reports-plugin-version>3.4.1</project-info-reports-plugin-version>
+		<release-plugin-version>3.0.1</release-plugin-version>
+
+		<bc-deploy-plugin-version>3.0.2</bc-deploy-plugin-version>
+		<svn-revision-plugin-version>2.0.3</svn-revision-plugin-version>
+		<git-commit-id-plugin-version>9.0.1</git-commit-id-plugin-version>
+
+	</properties>
+
+	<build>
+		<extensions>
+			<extension>
+				<groupId>org.apache.maven.wagon</groupId>
+				<artifactId>wagon-webdav-jackrabbit</artifactId>
+				<version>2.1</version>
+			</extension>
+		</extensions>
+
+		<plugins>
+			<!-- Both following plugins could be in pluginManagement section, but
+				we also want to use them for this bcpomsvn project -->
+			<!-- disabling default maven-deploy-plugin and enabling tweaked bc-deploy-plugin -->
+			<plugin>
+				<!-- BC specific implementation which checks whether project is commited
+					and not modified.-->
+				<!-- TODO PJA : Check is done in forked maven execution with custom lifecycle.
+					Plugin had to be tweaked: 1. because there is no phase between install and
+					deploy to do this check; 2. because maven does not order executions of plugins
+					inside single phase. Alternative solution would be to define new lifecycle
+					with one more phase. Wait for Maven 3 release and better lifecycle support.
+					Now the phase names have to be subset of existing names. Reimplementation
+					of LifecycleMapping would be needed. -->
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.bc-deploy-plugin</artifactId>
+				<version>${bc-deploy-plugin-version}</version>
+				<executions>
+					<execution>
+						<id>bc-deploy-with-scm-check</id>
+						<phase>deploy</phase>
+						<goals>
+							<goal>deploy</goal>
+						</goals>
+					</execution>
+				</executions>
+				<configuration>
+					<svnPluginEntryPrefix>${svn.plugin.prefix}</svnPluginEntryPrefix>
+					<gitPluginEntryPrefix>${git.plugin.prefix}</gitPluginEntryPrefix>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-deploy-plugin</artifactId>
+				<version>${deploy-plugin-version}</version>
+				<configuration>
+					<skip>true</skip>
+				</configuration>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-enforcer-plugin</artifactId>
+				<version>3.0.0-M2</version>
+				<dependencies>
+					<dependency>
+						<groupId>com.bcpraha.tool.maven.plugin</groupId>
+						<artifactId>tool.Maven.bc-maven-enforcer-rule</artifactId>
+						<version>1.0.0</version>
+					</dependency>
+				</dependencies>
+				<executions>
+					<execution>
+						<id>enforce-maven-version</id>
+						<goals>
+							<goal>enforce</goal>
+						</goals>
+						<configuration>
+							<rules>
+								<requireMavenVersion>
+									<version>3.2.3</version>
+								</requireMavenVersion>
+							</rules>
+						</configuration>
+					</execution>
+
+					<execution>
+						<id>enforce-git-or-svn</id>
+						<goals>
+							<goal>enforce</goal>
+						</goals>
+						<configuration>
+							<rules>
+								<requirePropertyDefined implementation="com.bcpraha.tool.maven.plugin.enforcer.rule.BCcRequirePropertyDefined">
+									<properties>
+										<property>using-git</property>
+										<property>using-svn</property>
+									</properties>
+									<message>Project is either not versioned with git nor svn or is versioned with both</message>
+								</requirePropertyDefined>
+							</rules>
+							<fail>true</fail>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+		</plugins>
+
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-project-info-reports-plugin</artifactId>
+					<version>${project-info-reports-plugin-version}</version>
+				</plugin>
+				<plugin>
+					<!-- 2.5 version resolves common root for SVN tag, older versions fail -->
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-release-plugin</artifactId>
+					<version>${release-plugin-version}</version>
+					<configuration>
+						<releaseProfiles>release</releaseProfiles>
+						<useReleaseProfile>false</useReleaseProfile>
+					</configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+
+	<profiles>
+
+		<profile>
+			<id>psa-deployment</id>
+			<activation>
+				<activeByDefault>true</activeByDefault>
+			</activation>
+			<repositories>
+				<repository>
+					<id>bcreleases</id>
+					<name>Sharp Release Repository</name>
+					<url>http://archrepo.svc.bcl/repository/bcreleases</url>
+				</repository>
+				<repository>
+					<id>bcsnapshots</id>
+					<name>Sharp Snapshot Repository</name>
+					<url>http://archrepo.svc.bcl/repository/bcsnapshots</url>
+				</repository>
+				<repository>
+					<id>bccache</id>
+					<name>Sharp Cache Repository</name>
+					<url>http://archrepo.svc.bcl/repository/bccache</url>
+				</repository>
+			</repositories>
+			<pluginRepositories>
+				<pluginRepository>
+					<id>bcreleases</id>
+					<name>Sharp Release Repository</name>
+					<url>http://archrepo.svc.bcl/repository/bcreleases</url>
+				</pluginRepository>
+				<pluginRepository>
+					<id>bcsnapshots</id>
+					<name>Sharp Snapshot Repository</name>
+					<url>http://archrepo.svc.bcl/repository/bcsnapshots</url>
+				</pluginRepository>
+				<pluginRepository>
+					<id>bccache</id>
+					<name>Sharp Cache Repository</name>
+					<url>http://archrepo.svc.bcl/repository/bccache</url>
+				</pluginRepository>
+			</pluginRepositories>
+			<distributionManagement>
+				<!-- use the following if you're not using a snapshot version. -->
+				<repository>
+					<id>psareleases</id>
+					<name>Artifactory-releases</name>
+					<url>https://repository.mpsa.com/maven-psa-releases-private</url>
+				</repository>
+				<!-- use the following if you ARE using a snapshot version. -->
+				<snapshotRepository>
+					<id>psasnapshots</id>
+					<name>Artifactory-snapshots</name>
+					<url>https://repository.mpsa.com/maven-psa-snapshots-private</url>
+				</snapshotRepository>
+			</distributionManagement>
+		</profile>
+
+		<profile>
+			<!-- used when releasing with maven-release-plugin -->
+			<!-- disables BC tweaked deploy plugin and enables the default deploy
+				plugin -->
+			<id>release</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>com.bcpraha.tool.maven.plugin</groupId>
+						<artifactId>tool.Maven.bc-deploy-plugin</artifactId>
+						<version>${bc-deploy-plugin-version}</version>
+						<executions>
+							<execution>
+								<id>bc-deploy-with-scm-check</id>
+								<phase>deploy</phase>
+								<configuration>
+									<skip>true</skip>
+								</configuration>
+							</execution>
+						</executions>
+					</plugin>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-deploy-plugin</artifactId>
+						<configuration>
+							<skip>false</skip>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+
+		<profile>
+			<id>git</id>
+			<activation>
+				<activeByDefault>
+					true
+				</activeByDefault>
+			</activation>
+			<properties>
+				<using-git>true</using-git>
+				<project.scm.id>bcgitlab</project.scm.id>
+			</properties>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>io.github.git-commit-id</groupId>
+						<artifactId>git-commit-id-maven-plugin</artifactId>
+						<version>${git-commit-id-plugin-version}</version>
+						<executions>
+							<execution>
+								<id>get-the-git-infos</id>
+								<goals>
+									<goal>revision</goal>
+								</goals>
+								<phase>initialize</phase>
+							</execution>
+						</executions>
+
+						<configuration>
+							<prefix>${git.plugin.prefix}</prefix>
+							<skipPoms>false</skipPoms>
+							<offline>true</offline>
+							<evaluateOnCommit>HEAD</evaluateOnCommit>
+							<useNativeGit>true</useNativeGit>
+							<runOnlyOnce>false</runOnlyOnce>
+							<includeOnlyProperties>
+								<includeOnlyProperty>git.commit.user.*</includeOnlyProperty>
+								<includeOnlyProperty>git.branch</includeOnlyProperty>
+								<includeOnlyProperty>git.commit.id</includeOnlyProperty>
+								<includeOnlyProperty>git.dirty</includeOnlyProperty>
+							</includeOnlyProperties>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+
+	</profiles>
+</project>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<!-- DEFAULT CONFIGS -->
+
+	<import resource="classpath:/com/bcpraha/prj/psafs/bl/facade/application-facade-config.xml"/>
+
+	<bean id="ldapContextSource" class="org.springframework.ldap.core.support.LdapContextSource">
+		<property name="url" value="${ldap.url}"/>
+		<property name="base" value="${ldap.base}"/>
+		<property name="userDn" value="${ldap.userdn}"/>
+		<property name="password" value="${ldap.psw}"/>
+	</bean>
+
+	<bean id="userAttributeResolver" class="com.bcpraha.prj.psafs.bl.facade.system.ldap.BCcCachedLdapAttributeResolver">
+		<constructor-arg name="aSearchBase" value="${ldap.userSearchBase}"/>
+		<constructor-arg name="aSearchFilter" value="${ldap.userSearchFilter}"/>
+		<constructor-arg name="aContextSource" ref="ldapContextSource"/>
+	</bean>
+
+	<bean id="fakeLdapAuthenticator" class="com.bcpraha.prj.psafs.bl.facade.system.ldap.BCcFakeLdapAuthenticator">
+		<constructor-arg name="aUserDbLocation" value="${ldap.fakeLdapUserDb}"/>
+	</bean>
+
+	<bean id="ldapAuthenticator" class="com.bcpraha.prj.psafs.bl.facade.system.ldap.BCcLdapAuthenticator">
+		<constructor-arg name="aUserAttributeResolver" ref="userAttributeResolver"/>
+		<constructor-arg name="aRoleAttributeName" value="${ldap.roleAttributeName}"/>
+		<constructor-arg name="aRoleAttributePrefix" value="${ldap.rolePrefix}"/>
+	</bean>
+
+	<bean id="ldapAuthProvider" class="com.bcpraha.prj.psafs.bl.facade.system.ldap.BCcLdapAuthenticationProvider">
+		<constructor-arg name="aLdapAuthenticator" ref="ldapAuthenticator"/>
+		<constructor-arg name="aFakeLdapAuthenticator" ref="fakeLdapAuthenticator"/>
+		<constructor-arg name="aUseFakeLdap" value="${ldap.useFakeLdap}"/>
+	</bean>
+
+</beans>

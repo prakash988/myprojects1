@@ -1,0 +1,374 @@
+$fontsResourcePath: get_resource_path('fonts');
+
+$font-color-citroen: #646464;
+
+// citroen fonts
+@font-face {
+	font-family: 'citroenNormal';
+	src: url($fontsResourcePath + '/citroen_regular-webfont.woff2') format('woff2'),
+		url($fontsResourcePath + '/citroen_regular-webfont.woff') format('woff');
+}
+
+@font-face {
+	font-family: 'citroenBold';
+	src: url($fontsResourcePath + '/Citroen-Bold.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'citroenBoldItalic';
+	src: url($fontsResourcePath + '/Citroen-boldItalic.otf') format('otf');
+}
+
+@font-face {
+	font-family: 'citroenHpsLight';
+	src: url($fontsResourcePath + '/CitroenHPS-Light.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'citroenHpsLightItalic';
+	src: url($fontsResourcePath + '/CitroenHPSLight-Italic.otf') format('otf');
+}
+
+@font-face {
+	font-family: 'citroenItalic';
+	src: url($fontsResourcePath + '/Citroen-Italic.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'citroenLight';
+	src: url($fontsResourcePath + '/Citroen-Light.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'citroenLightItalic';
+	src: url($fontsResourcePath + '/CitroenLight-italic.otf') format('otf');
+}
+
+@font-face {
+	font-family: ubuntu;
+	src: url($fontsResourcePath + '/Ubuntu-latin_bold.woff2') format('woff2'),
+	url($fontsResourcePath + '/Ubuntu-latin_bold.woff') format('woff');
+	font-weight: 700;
+	font-style: normal
+}
+
+@font-face {
+	font-family: ubuntu;
+	src: url($fontsResourcePath + '/Ubuntu-latin_bold_italic.woff2') format('woff2'),;
+	font-weight: 700;
+	font-style: italic
+}
+
+@font-face {
+	font-family: ubuntu;
+	src: url($fontsResourcePath + '/Ubuntu-latin_light.woff2') format('woff2'),
+	url($fontsResourcePath + '/Ubuntu-latin_light.woff') format('woff');
+	font-weight: 100;
+	font-style: normal
+}
+
+@font-face {
+	font-family: ubuntu;
+	src: url($fontsResourcePath + '/Ubuntu-latin_light_italic.woff2') format('woff2');
+	font-weight: 100;
+	font-style: italic
+}
+
+@font-face {
+	font-family: ubuntu;
+	src: url($fontsResourcePath + '/Ubuntu-latin_italic.woff2') format('woff2');
+	font-weight: 400;
+	font-style: italic
+}
+
+@font-face {
+	font-family: ubuntu;
+	src: url($fontsResourcePath + '/Ubuntu-latin_regular.woff2') format('woff2'),
+	url($fontsResourcePath + '/Ubuntu-latin_regular.woff') format('woff');
+	font-weight: 400;
+	font-style: normal
+}
+
+// <<<<<<<<<----------------------- fonts for citroen start --------------------------------->>>>>>>>>>> ///
+.white-background-peugeot {
+	.x-btn-inner-detailTab-action-button-citroen-small {
+		font-family: ubuntu, arial, tahoma, helvetica;
+		text-transform: uppercase;
+		font-size: 12px;
+	}
+}
+
+.white-background-citroen {
+	.psafs-portlet-peugeot {
+		.x-box-inner {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+	}
+
+	label {
+		font-family: ubuntu, arial, tahoma, helvetica;
+		color: $font-color-citroen;
+	}
+
+	//.x-component-default {
+	//	font-family: ubuntu, arial, tahoma, helvetica;
+	//	font-weight: 300;
+	//	color: $font-color-citroen;
+	//
+	//}
+
+	.x-panel-body-default {
+		font-family: ubuntu, arial, tahoma, helvetica;
+		color: $font-color-citroen;
+	}
+
+	// -- header
+	.x-btn-top-toolbar-button-citroen-small {
+		.x-btn-inner-top-toolbar-button-citroen-small {
+			font-family: citroenNormal, arial, tahoma, helvetica;
+			font-size: 15px;
+		}
+	}
+
+	//.x-btn-inner-psafsTopControlToolbarBtn-citroen-small {
+	//	font-family: citroenNormal, arial, tahoma, helvetica;
+	//}
+
+	.x-tab-inner-navigation-citroen {
+		font-family: citroenNormal, arial, tahoma, helvetica;
+	}
+
+	//.x-tab-inner-navigation-peugeot-for-citroen {
+	//	font: 400 13px/15px peugeotNormal, arial, tahoma, helvetica, sans-serif !important;
+	//	color: #777 !important;
+	//	max-width: 100%;
+	//}
+	//
+	//.x-tab-navigation-peugeot-for-citroen.x-tab-over{
+	//	.x-tab-inner-navigation-peugeot-for-citroen {
+	//		color: white !important;
+	//	}
+	//}
+	//
+	//.x-tab-navigation-peugeot-for-citroen.x-tab-active{
+	//	.x-tab-inner-navigation-peugeot-for-citroen {
+	//		color: white !important;
+	//	}
+	//}
+
+	//--- end header
+
+	// ---- dashboard
+
+	.x-window-header-dialog-window-ui-citroen {
+		.x-title-text {
+			font-family: ubuntu, arial, tahoma, helvetica;
+		}
+	}
+
+	// ---- end dashboard
+
+	.x-form-checkbox {
+		&::before {
+			font-family: ExtJS !important;
+		}
+	}
+
+	.x-form-radio {
+		&::before {
+			font-family: FontAwesome !important;
+		}
+	}
+
+	.combobox-picker-citroen {
+		.x-boundlist-item {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			//color: $font-color-citroen;
+		}
+
+		.x-boundlist-item-selected {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+
+		font-family: ubuntu, arial, tahoma, helvetica;
+		color: $font-color-citroen;
+	}
+
+	.x-btn-inner-detailTab-action-button-citroen-small {
+		font-family: ubuntu, arial, tahoma, helvetica;
+		text-transform: uppercase;
+		font-size: 12px;
+	}
+
+	.browse-grid-citroen {
+		.x-column-header-text-inner {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+
+		.x-grid-empty{
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+	}
+
+	.browse-grid-citroen {
+		.x-grid-cell-inner {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+	}
+
+	.grid-panel-citroen{
+		.x-grid-empty{
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+	}
+
+	.header-container-citroen {
+		.x-form-display-field-default {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+
+		.x-form-item-label-text {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+	}
+
+	.x-window-body-dialog-window-ui-citroen {
+		input {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+
+		.x-form-text-default {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+
+		.x-window-text {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+
+		.x-column-header-text-inner {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+
+		.x-grid-cell-inner {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+
+		.x-form-display-field {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+
+		.x-form-cb-label-default {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+	}
+
+	.x-window-body-dialog-window-ui-citroen {
+		.x-form-item-label-text {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+	}
+
+	.x-panel-body-navigation-citroen {
+		.x-fieldset-header-text {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+
+		.x-form-item-label-text {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+
+		.x-form-display-field-default {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+
+		.x-form-field {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+
+		.x-column-header-text {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+
+		.x-grid-cell-inner {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+
+		.x-form-cb-label-default {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+
+		.x-toolbar-text-default {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+
+		.x-panel-header-title-default-framed {
+			font-family: ubuntu, arial, tahoma, helvetica;
+		}
+
+		.x-grid-rowbody {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+	}
+
+	.psafs-portlet-citroen {
+		.x-box-inner {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+	}
+
+	.portlet-header-citroen {
+		.x-form-item-label-text {
+			color: #f0f0f0;
+		}
+	}
+
+	.multiSelector-search-citroen{
+		.x-form-field {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+
+		.x-grid-cell-inner {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color: $font-color-citroen;
+		}
+
+		.x-grid-empty {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color:  $font-color-citroen;
+		}
+	}
+
+	.multiSelector-citroen {
+		.x-grid-empty {
+			font-family: ubuntu, arial, tahoma, helvetica;
+			color:  $font-color-citroen;
+		}
+	}
+}

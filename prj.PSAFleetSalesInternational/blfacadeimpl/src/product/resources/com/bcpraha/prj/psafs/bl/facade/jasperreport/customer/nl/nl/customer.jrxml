@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="premiumapplication" pageWidth="595" pageHeight="842" whenNoDataType="NoDataSection" columnWidth="495" leftMargin="50" rightMargin="50" topMargin="20" bottomMargin="20" whenResourceMissingType="Empty" uuid="210d223b-0fd5-41a2-b376-5e97e81eda20">
+	<property name="ireport.zoom" value="1.6105100000000032"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="1399"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSalesInternational\\git\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\customer\\nl\\nl\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="MAIN_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSalesInternational\\git\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\common\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="CUSTOMER_MAIN_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSalesInternational\\git\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\customer\\common\\"]]></defaultValueExpression>
+	</parameter>
+	<field name="customerLegalName" class="java.lang.String"/>
+	<field name="customerNationalIdent" class="java.lang.String"/>
+	<field name="street" class="java.lang.String"/>
+	<field name="streetNumber" class="java.lang.String"/>
+	<field name="zip" class="java.lang.String"/>
+	<field name="city" class="java.lang.String"/>
+	<field name="country" class="java.lang.String"/>
+	<field name="phone" class="java.lang.String"/>
+	<field name="www" class="java.lang.String"/>
+	<field name="mainCustomerPersonSalutation" class="java.lang.String"/>
+	<field name="mainCustomerPersonFirstName" class="java.lang.String"/>
+	<field name="mainCustomerPersonLastName" class="java.lang.String"/>
+	<field name="mainCustomerPersonEmail" class="java.lang.String"/>
+	<field name="mainCustomerPersonPhone" class="java.lang.String"/>
+	<field name="protocolFilterValidSinceValue" class="java.lang.String"/>
+	<field name="protocolFilterValidUntilValue" class="java.lang.String"/>
+	<field name="isValidityPeriodFilterUsedForCarModels" class="java.lang.Boolean"/>
+	<field name="customerPersonList" class="java.util.List"/>
+	<field name="customerDvlaCodeList" class="java.util.List"/>
+	<field name="customerProtocolList" class="java.util.List"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="52" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="20" width="375" height="32" forecolor="#999999" uuid="c7a8872d-5628-40e6-95df-b70b6a6353aa"/>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Overeenkomst voor " + $F{customerLegalName}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="375" y="0" width="130" height="42" uuid="84f417ea-1a6e-4855-9335-5bf5f0c17ab5"/>
+				<imageExpression><![CDATA[$P{MAIN_DIR} + "Logo_Stellantis_Pos_RGB.png"]]></imageExpression>
+			</image>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="14">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="310" height="14" forecolor="#000000" uuid="b2bb6d2f-4443-4996-a68c-2c4eb5691313"/>
+				<textElement>
+					<font fontName="Arial" size="13" isBold="true"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Klant informatie"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="10">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="10" forecolor="#000000" uuid="99f1659f-2b30-4915-96a3-b05af7765aae"/>
+				<textElement>
+					<font fontName="Arial" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="14">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="260" height="14" forecolor="#000000" uuid="89b89311-f40c-4cd4-ba6a-38b94049fdde"/>
+				<textElement>
+					<font fontName="Arial" size="13"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{customerLegalName}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="260" y="0" width="85" height="14" forecolor="#000000" uuid="df2d203c-d2b3-4aca-9c07-066eb4fcd082"/>
+				<textElement>
+					<font fontName="Arial" size="13"/>
+				</textElement>
+				<textFieldExpression><![CDATA["KVK-nummer:"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="375" y="0" width="120" height="14" forecolor="#000000" uuid="0798bc4e-da5d-414b-a0f6-6a81b3222a92"/>
+				<textElement>
+					<font fontName="Arial" size="13"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{customerNationalIdent} == null ? "" : $F{customerNationalIdent})]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="5">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="5" forecolor="#000000" uuid="6c770382-0c08-4300-96c6-6f9f2b7e0727"/>
+				<textElement>
+					<font fontName="Arial" size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<printWhenExpression><![CDATA[$F{street} != null || $F{streetNumber} != null || $F{www} != null]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="260" height="12" forecolor="#000000" uuid="9c5e13fe-9ecd-496d-be15-bcab1dc334ee"/>
+				<textElement>
+					<font fontName="Arial" size="10"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{street} == null ? "" : ($F{street} + " ")) + ($F{streetNumber} == null ? "" : $F{streetNumber})]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="260" y="0" width="85" height="12" forecolor="#000000" uuid="8e81ecab-ce15-43f3-8238-9b1256f712d9"/>
+				<textElement>
+					<font fontName="Arial" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{www} == null ? "" : "web :"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="375" y="0" width="120" height="12" forecolor="#000000" uuid="b2893cb6-6416-48af-af7b-b6fa60821782"/>
+				<textElement>
+					<font fontName="Arial" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{www} == null ? "" : $F{www}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<printWhenExpression><![CDATA[$F{zip} != null || $F{city} != null]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="12" forecolor="#000000" uuid="100f7e62-cfbb-4ae6-bfa1-aea2ece854d5"/>
+				<textElement>
+					<font fontName="Arial" size="10"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{zip} == null ? "" : ($F{zip} + " ")) + ($F{city} == null ? "" : $F{city})]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="15" forecolor="#000000" uuid="7f9c4772-f26c-4499-8558-3cffcb1a66dc"/>
+				<textElement>
+					<font fontName="Arial" size="15"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="14">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="14" forecolor="#000000" uuid="02cd1f52-7a62-47b5-8b82-28f954437ffd"/>
+				<textElement>
+					<font fontName="Arial" size="13"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Hoofd contactpersoon:"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="12" forecolor="#000000" uuid="9afcc1d0-ca47-4399-9cdf-e951eb39f0ca"/>
+				<textElement>
+					<font fontName="Arial" size="10"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{mainCustomerPersonSalutation} == null ? "" : $F{mainCustomerPersonSalutation} + " ")  + ($F{mainCustomerPersonFirstName} == null ? "" : $F{mainCustomerPersonFirstName} + " ") + $F{mainCustomerPersonLastName}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="5">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="5" forecolor="#000000" uuid="5c4aa990-80f1-4bcf-9953-833168f7e6c2"/>
+				<textElement>
+					<font fontName="Arial" size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<printWhenExpression><![CDATA[$F{mainCustomerPersonEmail} != null]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="12" forecolor="#000000" uuid="b8167032-4356-46f7-aa2f-b82579c96704"/>
+				<textElement>
+					<font fontName="Arial" size="10"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["mail: " + $F{mainCustomerPersonEmail}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="5">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="5" forecolor="#000000" uuid="27311afc-825f-46ac-ae44-24a616d961b9"/>
+				<textElement>
+					<font fontName="Arial" size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<printWhenExpression><![CDATA[$F{mainCustomerPersonPhone} != null]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="12" forecolor="#000000" uuid="7e7b447c-e052-473e-a376-58913010650f"/>
+				<textElement>
+					<font fontName="Arial" size="10"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["telefoon: " + $F{mainCustomerPersonPhone}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="15" forecolor="#000000" uuid="18a2cf42-60c9-4c91-9440-401f73cefb60"/>
+				<textElement>
+					<font fontName="Arial" size="15"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="14">
+			<printWhenExpression><![CDATA[$F{customerProtocolList} != null && $F{customerProtocolList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="14" forecolor="#000000" uuid="8c5b9358-bc94-4a2d-953f-cbe598f0e9db"/>
+				<textElement>
+					<font fontName="Arial" size="13"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Lijst met protocollen:"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="5">
+			<printWhenExpression><![CDATA[$F{customerProtocolList} != null && $F{customerProtocolList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="5" forecolor="#000000" uuid="49364046-5b92-491b-9481-cce5d2a385fe"/>
+				<textElement>
+					<font fontName="Arial" size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="17" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{customerProtocolList} != null && $F{customerProtocolList}.size() > 0]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="495" height="17" uuid="a6f1c9bb-cdcb-4418-b3ac-7a9437be2971"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)($F{customerProtocolList}))]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{CUSTOMER_MAIN_DIR} + "protocols.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="15">
+			<printWhenExpression><![CDATA[$F{customerProtocolList} != null && $F{customerProtocolList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="15" forecolor="#000000" uuid="9a77d45f-9090-408b-99c0-8ff11aea83ad"/>
+				<textElement>
+					<font fontName="Arial" size="15"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="13">
+			<printWhenExpression><![CDATA[$F{isValidityPeriodFilterUsedForCarModels}]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="13" forecolor="#000000" uuid="733aab49-e285-4c14-82ab-6f2596b385f2"/>
+				<textElement>
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["BELANGRIJKE OPMERKING:"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="13">
+			<printWhenExpression><![CDATA[$F{isValidityPeriodFilterUsedForCarModels}]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="13" forecolor="#000000" uuid="40e62c83-72ec-48cc-b2ba-2626242ddc18"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De modellen en condities in onderstaande tabel geven niet uitputtend de modellen weer die worden gedekt door de volledige Overeenkomst en de toepasselijke geldigheidsduur zoals beschreven in de eerste paragraaf van deze Bijlage. De tabel geeft alleen modellen en condities weer die beschikbaar zijn tussen " + $F{protocolFilterValidSinceValue} + " – " + $F{protocolFilterValidUntilValue} + "."]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<printWhenExpression><![CDATA[$F{isValidityPeriodFilterUsedForCarModels}]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="15" forecolor="#000000" uuid="c025241e-d780-48ef-9ea3-0a6a4aa40b17"/>
+				<textElement>
+					<font fontName="Arial" size="15"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="13">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="13" forecolor="#000000" uuid="9316b58b-06d1-4d3a-9e3a-85ba14563b57"/>
+				<textElement>
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Let op!"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="13">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="13" forecolor="#000000" uuid="cff1e20a-8367-42e2-99b6-2cce80668f1b"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["De getoonde condities betreffen de totale korting per model.Te weten: advies fleet & lease korting + klantspecifieke additionele korting."]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="15" forecolor="#000000" uuid="1a9368c0-f331-4810-b37b-986e6e796560"/>
+				<textElement>
+					<font fontName="Arial" size="15"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="13">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="13" forecolor="#000000" uuid="17af955c-1402-4468-b1b1-3be0af24c981"/>
+				<textElement>
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Advies fleet & lease korting Stellantis Personenauto’s"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="13">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="13" forecolor="#000000" uuid="0bd1234e-2e34-491d-8a67-9521abfba65d"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Mainstream en Premium 3%"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="15" forecolor="#000000" uuid="6c6347bb-9f68-4997-87c4-8bdc09d38635"/>
+				<textElement>
+					<font fontName="Arial" size="15"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="13">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="13" forecolor="#000000" uuid="78e408a9-d863-4ee3-a5c7-d95768b60c1a"/>
+				<textElement>
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Advies fleet & lease korting Stellantis Bedrijfswagens"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="13">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="13" forecolor="#000000" uuid="50b11cfe-9a8b-4ace-8b48-81ae939110f4"/>
+				<textElement>
+					<font fontName="Arial" size="12"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["ICE - Partner, Berlingo, Combo, Doblo K9 13%\nICE - Expert, Jumpy, Vivaro, Scudo 13%\nICE - Boxer, Jumper, Movano, Ducato 11%\nBEV - e-Partner, ë-Berlingo, Combo-e, Doblo-e K9 (incl Rifter/VP/Life) 5%\nBEV - e-Expert, ë-Jumpy, Vivaro-e, E-Scudo (incl Combi/Traveller/Spacetourer/Zafira) 5%\nBEV- e-Boxer, ë-Jumper, Movano-e, E-Ducato 0%"]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="33"/>
+	</pageFooter>
+</jasperReport>

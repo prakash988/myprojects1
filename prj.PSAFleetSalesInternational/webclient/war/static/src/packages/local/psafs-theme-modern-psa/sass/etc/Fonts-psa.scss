@@ -1,0 +1,41 @@
+$fontsResourcePath: get_resource_path('fonts/');
+
+$font-color-psa: #3c3947;
+
+//$font-family-content-normal: neue_haas_unica_normal, Helvetica, Arial, sans-serif;
+//$font-family-psa: "Gotham Light", Helvetica, Arial, sans-serif;
+//$font-family-psa: peugeotNormal, arial, tahoma, helvetica;
+
+// psa fonts
+@font-face {
+	font-family: 'PSAGroupeHMISansCS_Regular';
+	src: url($fontsResourcePath + 'PSAGroupeHMISansCS_Regular.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'PSAGroupeHMISansCS_Light';
+	src: url($fontsResourcePath + 'PSAGroupeHMISansCS_Light.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'PSAGroupeHMISansCS_Bold';
+	src: url($fontsResourcePath + 'PSAGroupeHMISansCS_Bold.woff2') format('woff2');
+}
+// <<<<<<<<<----------------------- fonts for psa start --------------------------------->>>>>>>>>>> ///
+
+.x-form-checkbox {
+	&::before {
+		font-family: ExtJS;
+	}
+}
+
+.x-form-radio {
+	&::before {
+		font-family: 'Font Awesome 5 Pro Regular';
+	}
+}
+
+label {
+	font-family: $font-family-content-normal;
+	//color: $psa-form-label-font-color;
+}

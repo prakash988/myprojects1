@@ -1,0 +1,285 @@
+var CREATE_DATE_FIELD_NAME = 'create_date';
+var CREATE_USER_FIELD_NAME = 'create_user_id';
+var CHANGE_DATE_FIELD_NAME = 'change_date';
+var CHANGE_USER_FIELD_NAME = 'change_user_id';
+
+var ID_DOMAIN_NAME = 'ID';
+var CREATE_CHANGE_DATE_DOMAIN_NAME = 'CreateChangeDate';
+
+var BEFORE_INSERT_TRIGGER_FUNCTION = 'check_before_insert';
+var BEFORE_UPDATE_TRIGGER_FUNCTION = 'check_before_update';
+
+
+function main(){
+  var locLog = System.CreateObject('Log');
+
+  var locApplication = System.GetInterface('Application');
+  
+  var locModel = findModel(locApplication, 'Land Rover Sales Cockpit (1.0.1.4)');
+  if (locModel == null) {
+     locLog.Information('Model was not found!');
+     return;
+  }
+  
+  locLog.Information('Model found [' + locModel.Name + ']');
+  
+  addCreateAndChangeFields(locModel);   
+  addCreateAndChangeDateFieldTriggers(locModel);
+  addSequences(locModel);
+  removeSequences(locModel);
+}
+
+function findModel(aApplication, aModelName) {
+  for (i=0; i < aApplication.Models.Count; i++) {
+      var locModel = aApplication.Models.GetObject(i);
+      if (locModel.Name == aModelName) {
+        return locModel;
+      }
+  }
+  
+  return null;
+}
+
+function addCreateAndChangeFields(aModel) {
+
+  var locLog = System.CreateObject('Log');
+                                   
+  var locIDDomain = aModel.Domains.GetObjectByName(ID_DOMAIN_NAME);
+  var locCreateChangeDateDomain = aModel.Domains.GetObjectByName(CREATE_CHANGE_DATE_DOMAIN_NAME);
+  
+  aModel.Lock();
+  for (i=0; i < aModel.Entities.Count; i++) {
+      var locEntity = aModel.Entities.GetObject(i);
+      locLog.Information('Processing entity [' + locEntity.Name + ']');
+       
+      var locCreateDateFieldFound = false;
+      var locCreateUserFieldFound = false;
+      var locChangeDateFieldFound = false;
+      var locChangeUserFieldFound = false;
+      
+      locEntity.Lock();
+      for (a=0; a < locEntity.Attributes.Count; a++) {
+          var locAttribute = locEntity.Attributes.GetObject(a);
+          if (locAttribute.Name == CREATE_DATE_FIELD_NAME) {
+             if ((locAttribute.Domain != null) && (locAttribute.Domain == locCreateChangeDateDomain)) {
+                locCreateDateFieldFound = true;
+             }
+             else {
+                locAttribute.Delete();
+             } 
+          }
+          else if (locAttribute.Name == CREATE_USER_FIELD_NAME) {
+             locCreateUserFieldFound = true; 
+          }
+          else if (locAttribute.Name == CHANGE_DATE_FIELD_NAME) {
+             locChangeDateFieldFound = true; 
+          }
+          else if (locAttribute.Name == CHANGE_USER_FIELD_NAME) {
+             locChangeUserFieldFound = true; 
+          }
+      }
+      
+      if (!locCreateDateFieldFound) {
+         locLog.Information('  Create field [' + locEntity.Name + '.' + CREATE_DATE_FIELD_NAME +  ']');
+         createNewField(locEntity, CREATE_DATE_FIELD_NAME, locCreateChangeDateDomain);
+      }
+      if (!locCreateUserFieldFound) {
+         locLog.Information('  Create field [' + locEntity.Name + '.' + CREATE_USER_FIELD_NAME +  ']');
+         createNewField(locEntity, CREATE_USER_FIELD_NAME, locIDDomain);
+      }
+      if (!locChangeDateFieldFound) {
+         locLog.Information('  Create field [' + locEntity.Name + '.' + CHANGE_DATE_FIELD_NAME +  ']');
+         createNewField(locEntity, CHANGE_DATE_FIELD_NAME, locCreateChangeDateDomain);
+      }
+      if (!locChangeUserFieldFound) {
+         locLog.Information('  Create field [' + locEntity.Name + '.' + CHANGE_USER_FIELD_NAME +  ']');
+         createNewField(locEntity, CHANGE_USER_FIELD_NAME, locIDDomain);
+      }
+      
+      
+      locEntity.UnLock();
+  }
+  aModel.UnLock();
+
+}
+
+function createNewField(aEntity, aFieldName, aDomain) {
+  var locAttribute = aEntity.createNewObject(2003);
+  
+  locAttribute.Name = aFieldName;
+  locAttribute.Caption = aFieldName;
+  locAttribute.SetLinkedObject('Domain', aDomain);
+}
+
+
+function addCreateAndChangeDateFieldTriggers(aModel) {
+
+  var locLog = System.CreateObject('Log');
+                                   
+  aModel.Lock();
+  for (i=0; i < aModel.Entities.Count; i++) {
+      var locEntity = aModel.Entities.GetObject(i);
+      locLog.Information('Processing entity [' + locEntity.Name + ']');
+                        
+      var locInsertTriggerName = 'ti_' + locEntity.Name;
+      var locUpdateTriggerName = 'tu_' + locEntity.Name;
+
+      var locInsertTriggerFound = false;
+      var locUpdateTriggerFound = false;
+      
+      locEntity.Lock();
+      
+  /*    for (a=locEntity.Triggers.Count-1; a >= 0; a--) {
+          var locTrigger = locEntity.Triggers.GetObject(0);
+          locTrigger.Delete();
+      }
+    */  
+      
+      
+      for (a=0; a < locEntity.Triggers.Count; a++) {
+          var locTrigger = locEntity.Triggers.GetObject(a);
+          if (locTrigger.Name == locInsertTriggerName) {
+            locInsertTriggerFound = true;
+          }
+          else if (locTrigger.Name == locUpdateTriggerName) {
+            locUpdateTriggerFound = true;
+          }
+      }
+      
+      if (!locInsertTriggerFound) {
+         locLog.Information('  Create trigger [' + locInsertTriggerName + ']');
+         createTrigger(locEntity, locInsertTriggerName, true, false, BEFORE_INSERT_TRIGGER_FUNCTION);
+      }
+      if (!locUpdateTriggerFound) {
+         locLog.Information('  Create trigger [' + locUpdateTriggerName + ']');
+         createTrigger(locEntity, locUpdateTriggerName, false, true, BEFORE_UPDATE_TRIGGER_FUNCTION);
+      }
+      
+      locEntity.UnLock();
+  }
+  aModel.UnLock();
+
+}
+
+function findFunction(aModel, aFunctionName) {
+  for (i=0; i < aModel.Functions.Count; i++) {
+    var locFunction = aModel.Functions.GetObject(i);
+    if (locFunction.Name == aFunctionName) {
+      return locFunction;
+    }
+  }
+  return null;
+}
+
+function createTrigger(aEntity, aTriggerName, aEventInsert, aEventUpdate, aFunction) {
+  var locTrigger = aEntity.createNewObject(2016);
+  
+  locTrigger.Name = aTriggerName;
+  locTrigger.EachRow = true;
+  locTrigger.EventInsert = aEventInsert;
+  locTrigger.EventUpdate = aEventUpdate;
+  
+  locTrigger.Fire = 'BEFORE';
+  
+  locTrigger.Function = findFunction(aEntity.Owner, aFunction);
+}
+
+function addSequences(aModel) {
+
+  var locLog = System.CreateObject('Log');
+                                   
+  aModel.Lock();
+  for (i=0; i < aModel.Entities.Count; i++) {
+      var locEntity = aModel.Entities.GetObject(i);
+      locLog.Information('Processing entity [' + locEntity.Name + ']');
+
+      var locSequenceName = 's_' + locEntity.Name;
+      var locGenerateSequence = false;
+
+      if (locEntity.PK.KeyItems.Count == 1) {
+        var locPrimaryKeyItem = locEntity.PK.KeyItems.GetObject(0)
+        var locPrimaryKeyAttribute = locPrimaryKeyItem.Attribute;
+
+        if (locPrimaryKeyAttribute.Migrated == false) {
+          locGenerateSequence = true;
+          for (a=0; a < aModel.Sequences.Count; a++) {
+            var locSequence = aModel.Sequences.GetObject(a);
+          
+            if (locSequence.Name == locSequenceName) {
+              locGenerateSequence = false;
+            }
+          }
+        } 
+      }                              
+
+      
+      locEntity.Lock();
+      
+      if (locGenerateSequence == true) {
+         locLog.Information('  Create sequence [' + locSequenceName + ']');
+         createSequence(aModel, locSequenceName);
+      }                       
+      
+      locEntity.UnLock();    
+  }
+  aModel.UnLock();
+
+}
+
+function removeSequences(aModel) {
+
+  var locLog = System.CreateObject('Log');
+                                   
+  aModel.Lock();
+  var i = aModel.Sequences.Count - 1;
+  while (i >= 0) {    
+      var locSequence = aModel.Sequences.GetObject(i);
+      locLog.Information('Processing sequence [' + locSequence.Name + ']');
+
+      var locValidSequence = false;
+
+      for (a=0; a < aModel.Entities.Count; a++) {
+        var locEntity = aModel.Entities.GetObject(a);
+        var locExpectedSequenceName = 's_' + locEntity.Name;
+        
+        if (locExpectedSequenceName == locSequence.Name) {
+        
+          if (locEntity.PK.KeyItems.Count == 1) {
+            var locPrimaryKeyItem = locEntity.PK.KeyItems.GetObject(0)
+            var locPrimaryKeyAttribute = locPrimaryKeyItem.Attribute;
+
+            if (locPrimaryKeyAttribute.Migrated == false) {
+              locValidSequence = true;
+            }
+          } 
+        }                              
+      }
+      
+      if (locValidSequence == false) {
+        locLog.Information('   deleted');
+        locSequence.Delete();
+      }
+      i--;
+  }
+  aModel.UnLock();
+
+}
+
+
+function createSequence(aModel, aSequenceName) {
+  var locSequence = aModel.createNewObject(51000);
+  
+  locSequence.Name = aSequenceName;   
+  locSequence.IncrementBy = '1';   
+  locSequence.Cache = '20';
+  locSequence.NoCycle = true;
+  locSequence.NoMaxValue = true;
+  locSequence.NoMinValue = true;
+  locSequence.StartWith = '1000000';
+  
+}
+
+
+
+
+

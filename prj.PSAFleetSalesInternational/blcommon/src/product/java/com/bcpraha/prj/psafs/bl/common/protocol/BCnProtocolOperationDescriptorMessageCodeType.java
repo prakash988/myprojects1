@@ -1,0 +1,340 @@
+package com.bcpraha.prj.psafs.bl.common.protocol;
+
+import com.bcpraha.common.common.enums.BCiPersistentItem;
+import com.bcpraha.common.common.enums.BCnMessageType;
+import com.bcpraha.common.common.resmng.BCiResourceKey;
+import com.bcpraha.common.resmng.i18n.BCsResourceManagementUtils;
+import com.bcpraha.prj.psafs.bl.common.BCsCommonUtils;
+import com.bcpraha.prj.psafs.bl.common.i18n.BCrgPSAFSBundle;
+
+/**
+ * <p>
+ * Title: {@link BCnProtocolOperationDescriptorMessageCodeType}
+ * </p>
+ * <p>
+ * Description: Protocol operation descriptor message code type
+ * </p>
+ * <p>
+ * Copyright: Copyright (c) 2023 Baader Computer
+ * </p>
+ * <p>
+ * Company: Baader Computer
+ * </p>
+ *
+ * @author simon.kohout
+ * @date 19.06.2023 14:51
+ */
+public enum BCnProtocolOperationDescriptorMessageCodeType implements BCiPersistentItem<String> {
+
+	// PROTOCOL MASS CREATION
+
+	MISSING_FIELDS(
+			"PODM_01",
+			"MISSING_FIELDS",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS,
+			BCnMessageType.ERROR),
+	CUSTOMER_NOT_FOUND(
+			"PODM_02",
+			"CUSTOMER_NOT_FOUND",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS1,
+			BCnMessageType.ERROR),
+	CUSTOMER_IS_SUBSIDIARY(
+			"PODM_03",
+			"CUSTOMER_IS_SUBSIDIARY",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS2,
+			BCnMessageType.ERROR),
+	INVALID_CARE_TYPE(
+			"PODM_04",
+			"INVALID_CARE_TYPE",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS3,
+			BCnMessageType.ERROR),
+	NO_VALID_PROMO_CODE(
+			"PODM_05",
+			"NO_VALID_PROMO_CODE",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS4,
+			BCnMessageType.ERROR),
+	INVALID_PROMO_CODES(
+			"PODM_06",
+			"INVALID_PROMO_CODES",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS5,
+			BCnMessageType.WARNING),
+	NO_OWNER_AREA(
+			"PODM_07",
+			"NO_OWNER_AREA",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS6,
+			BCnMessageType.ERROR),
+	PROTOCOL_START_DATE_OUTSIDE_BASE_CONDITION(
+			"PODM_08",
+			"PROTOCOL_START_DATE_OUTSIDE_BASE_CONDITION",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS7,
+			BCnMessageType.ERROR),
+	OUTDATED_PROTOCOL_START_DATE(
+			"PODM_09",
+			"OUTDATED_PROTOCOL_START_DATE",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS8,
+			BCnMessageType.ERROR),
+	INVALID_PROTOCOL_PERIOD(
+			"PODM_10",
+			"INVALID_PROTOCOL_PERIOD",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS9,
+			BCnMessageType.ERROR),
+	INVALID_DEALERS_ACCESS_TYPE(
+			"PODM_11",
+			"INVALID_DEALERS_ACCESS_TYPE",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS10,
+			BCnMessageType.ERROR),
+	NO_DEALERS_DEFINED(
+			"PODM_12",
+			"NO_DEALERS_DEFINED",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS11,
+			BCnMessageType.ERROR),
+	INVALID_DEALERS(
+			"PODM_13",
+			"INVALID_DEALERS",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS12,
+			BCnMessageType.WARNING),
+	INVALID_LEASERS(
+			"PODM_14",
+			"INVALID_LEASERS", BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS13,
+			BCnMessageType.WARNING),
+	OVERLAPPING_PROTOCOLS(
+			"PODM_15",
+			"OVERLAPPING_PROTOCOLS",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS14,
+			BCnMessageType.WARNING),
+	OVERLAPPING_PROTOCOL_TYPES(
+			"PODM_16",
+			"OVERLAPPING_PROTOCOL_TYPES",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS15,
+			BCnMessageType.WARNING),
+	DUPLICATED_CUSTOMER(
+			"PODM_17",
+			"DUPLICATED_CUSTOMER",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS16,
+			BCnMessageType.ERROR),
+	CUSTOMER_MISSING_FIELDS(
+			"PODM_18",
+			"CUSTOMER_MISSING_FIELDS",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS17,
+			BCnMessageType.ERROR),
+	PROTOCOL_CAN_NOT_BE_APPROVED(
+			"PODM_19",
+			"PROTOCOL_CAN_NOT_BE_APPROVED",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS18,
+			BCnMessageType.ERROR),
+	MISSING_RESPONSIBLE_USER(
+			"PODM_20",
+			"MISSING_RESPONSIBLE_USER",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS19,
+			BCnMessageType.ERROR),
+	INCOMPATIBLE_PROTOCOL_TYPE(
+			"PODM_21",
+			"INCOMPATIBLE_PROTOCOL_TYPE",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS20,
+			BCnMessageType.ERROR),
+	INVALID_FINANCING_FIELDS_LENGTH(
+			"PODM_22",
+			"INVALID_FINANCING_FIELDS_LENGTH",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS21,
+			BCnMessageType.ERROR),
+	CCB_CODES_SHOULD_EQUALS(
+			"PODM_23",
+			"CCB_CODES_SHOULD_EQUALS",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS22,
+			BCnMessageType.WARNING),
+	CCB_CODES_SHOULD_NOT_EQUALS(
+			"PODM_24",
+			"CCB_CODES_SHOULD_NOT_EQUALS",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS23,
+			BCnMessageType.WARNING),
+	LEASER_CCB_EXPECTED(
+			"PODM_25",
+			"LEASER_CCB_EXPECTED",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS24,
+			BCnMessageType.WARNING),
+	UNSUPPORTED_CASH_CCB_CODE(
+			"PODM_26",
+			"UNSUPPORTED_CASH_CCB_CODE",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS25,
+			BCnMessageType.ERROR),
+	UNSUPPORTED_LEASER_CCB_CODE(
+			"PODM_27",
+			"UNSUPPORTED_LEASER_CCB_CODE",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS26,
+			BCnMessageType.ERROR),
+	UNSUPPORTED_TCO_CODE(
+			"PODM_28",
+			"UNSUPPORTED_TCO_CODE",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS27,
+			BCnMessageType.ERROR),
+	UNSUPPORTED_PROTOCOL_OVERLAPPING(
+			"PODM_45",
+			"UNSUPPORTED_PROTOCOL_OVERLAPPING",
+			BCsResourceManagementUtils.createDummyResourceKey(
+					"$$enum.protocol.massoperation.protocolOperationDescriptorMessageCodeType.unsuportedprotocoloverlapping|||The selected Protocol Types and Promo Codes will cause overlapping protocols for this brand. Fleet Sales will not create protocols for this brand##"),
+			BCnMessageType.ERROR),
+	NO_PROTOCOL_BASE_CONDITION(
+			"PODM_46",
+			"UNSUPPORTED_PROTOCOL_OVERLAPPING",
+			BCsResourceManagementUtils.createDummyResourceKey(
+					"$$enum.protocol.massoperation.protocolOperationDescriptorMessageCodeType.nobasecondition|||No valid base conditions found for given time period##"),
+			BCnMessageType.ERROR),
+	PROTOCOL_CANNOT_BE_APPROVED(
+			"PODM_47",
+			"PROTOCOL_CANNOT_BE_APPROVED",
+			BCsResourceManagementUtils.createDummyResourceKey(
+					"$$enum.protocol.massoperation.protocolOperationDescriptorMessageCodeType.protocolcannotbeapproved|||No valid base conditions found for given time period##"),
+			BCnMessageType.WARNING),
+	INVALID_PROTOCOL_TYPE_PROTOCOL_CREATION_STRATEGY(
+			"PODM_48",
+			"INVALID_PROTOCOL_TYPE_PROTOCOL_CREATION_STRATEGY",
+			BCsResourceManagementUtils.createDummyResourceKey(
+					"$$enum.protocol.massoperation.protocolOperationDescriptorMessageCodeType.invalidprotocoltypeprotocolcreationstrategy|||The Protocol Type-settings of this brand does not allow the automatic creation of approved protocols. Fleet Sales will not be able to create a protocol for this brand. Please resolve this situation##"),
+			BCnMessageType.ERROR),
+	PROTOCOL_BASE_CONDITION_CAR_MODEL_WITHOUT_DISCOUNT(
+			"PODM_49",
+			"PROTOCOL_BASE_CONDITION_CAR_MODEL_WITHOUT_DISCOUNT",
+			BCsResourceManagementUtils.createDummyResourceKey(
+					"$$enum.protocol.massoperation.protocolOperationDescriptorMessageCodeType.protocolbaseconditioncarmodelwithoutdiscount|||Some of the models in the Base Conditions of this brand do not have a Base Condition discount. Fleet Sales will not be able to add them to an approved protocol. Only models with Base Condition discounts will be added to the protocols. Please add Base Condition discounts if required.##"),
+			BCnMessageType.WARNING),
+	NO_PROTOCOL_BASE_CONDITION_CAR_MODEL_WITH_DISCOUNT(
+			"PODM_50",
+			"NO_PROTOCOL_BASE_CONDITION_CAR_MODEL_WITH_DISCOUNT",
+			BCsResourceManagementUtils.createDummyResourceKey(
+					"$$enum.protocol.massoperation.protocolOperationDescriptorMessageCodeType.noprotocolbaseconditioncarmodelwithdiscount|||The models in the Base Conditions of this brand do not have Base Condition discounts. Fleet Sales will not be able to create the protocol.##"),
+			BCnMessageType.ERROR),
+
+	// PROTOCOL MASS MODIFICATION
+
+	INVALID_PROTOCOL_STATUS(
+			"PODM_29",
+			"INVALID_PROTOCOL_STATUS",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS28,
+			BCnMessageType.ERROR),
+	INACTIVE_PROTOCOL(
+			"PODM_30",
+			"INACTIVE_PROTOCOL",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS29,
+			BCnMessageType.WARNING),
+	PROTOCOL_OUTDATED(
+			"PODM_31",
+			"PROTOCOL_OUTDATED",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS30,
+			BCnMessageType.ERROR),
+	PROTOCOL_WITH_OPEN_CHANGE_REQUEST(
+			"PODM_32",
+			"PROTOCOL_WITH_OPEN_CHANGE_REQUEST",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS31,
+			BCnMessageType.WARNING),
+	PROTOCOL_INCONSISTENT(
+			"PODM_33",
+			"PROTOCOL_INCONSISTENT",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS32,
+			BCnMessageType.ERROR),
+	INVALID_REQUEST_VALID_FROM_DATE(
+			"PODM_34",
+			"INVALID_REQUEST_VALID_FROM_DATE",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS33,
+			BCnMessageType.ERROR),
+	PROTOCOL_VALIDITY_OUT_OF_RANGE(
+			"PODM_35",
+			"PROTOCOL_VALIDITY_OUT_OF_RANGE",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS34,
+			BCnMessageType.ERROR),
+	DISCOUNT_LINE_VALIDITY_OUT_OF_RANGE(
+			"PODM_36",
+			"DISCOUNT_LINE_VALIDITY_OUT_OF_RANGE",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS35,
+			BCnMessageType.WARNING),
+	UNCHANGED_PROTOCOL_VALIDITY(
+			"PODM_37",
+			"UNCHANGED_PROTOCOL_VALIDITY",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS36,
+			BCnMessageType.ERROR),
+	OVERLAPPING_FUTURE_PROTOCOL(
+			"PODM_38",
+			"OVERLAPPING_FUTURE_PROTOCOL",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS37,
+			BCnMessageType.ERROR),
+	LEASER_OWNED_PROTOCOL(
+			"PODM_39",
+			"LEASER_OWNED_PROTOCOL",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS38,
+			BCnMessageType.ERROR),
+	FUTURE_PROTOCOL_CAR_MODEL_EXIST(
+			"PODM_40",
+			"FUTURE_PROTOCOL_CAR_MODEL_EXIST",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS39,
+			BCnMessageType.WARNING),
+	INVALID_LEASER_REQUEST_VALIDITY(
+			"PODM_41",
+			"INVALID_LEASER_REQUEST_VALIDITY",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS40,
+			BCnMessageType.ERROR),
+	INCONSISTENT_LEASER_REQUEST_VALIDITY(
+			"PODM_42",
+			"INCONSISTENT_LEASER_REQUEST_VALIDITY",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS41,
+			BCnMessageType.ERROR),
+	LEASER_ALREADY_ASSIGNED(
+			"PODM_43",
+			"LEASER_ALREADY_ASSIGNED",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS42,
+			BCnMessageType.WARNING),
+	PROTOCOL_WITH_CANCELLATION_REQUEST(
+			"PODM_44",
+			"PROTOCOL_WITH_CANCELLATION_REQUEST",
+			BCrgPSAFSBundle.ENUM_PROTOCOL_MASSOPERATION_PROTOCOLOPERATIONDESCRIPTORMESS43,
+			BCnMessageType.ERROR);
+
+	private final String itemCode;
+	private final String text;
+	private final BCiResourceKey resourceKey;
+	private final BCnMessageType messageType;
+
+	BCnProtocolOperationDescriptorMessageCodeType(String aItemCode, String aText, BCiResourceKey aResourceKey, BCnMessageType aMessageType) {
+		itemCode = aItemCode;
+		text = aText;
+		resourceKey = aResourceKey;
+		messageType = aMessageType;
+	}
+
+	/**
+	 * @return resource key
+	 */
+	public BCiResourceKey getResourceKey() {
+		return resourceKey;
+	}
+
+	/**
+	 * @return message type
+	 */
+	public BCnMessageType getMessageType() {
+		return messageType;
+	}
+
+	@Override
+	public String getItemCode() {
+		return itemCode;
+	}
+
+	@Override
+	public String getName() {
+		return name();
+	}
+
+	@Override
+	public String getText() {
+		return text;
+	}
+
+	/**
+	 * Finds item according to the code
+	 *
+	 * @param aItemCode Internal code
+	 * @return type by item code
+	 */
+	public static BCnProtocolOperationDescriptorMessageCodeType findItem(String aItemCode) {
+		return BCsCommonUtils.findItem(BCnProtocolOperationDescriptorMessageCodeType.values(), aItemCode);
+	}
+}

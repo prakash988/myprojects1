@@ -1,0 +1,75 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.psafs</groupId>
+		<artifactId>prj.PSAFleetSalesInternational.parentpom</artifactId>
+		<version>1.11.0-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.PSAFleetSalesInternational.webclientto</artifactId>
+	<packaging>jarto</packaging>
+	<name>prj.PSAFleetSalesInternational.webclientto</name>
+	<url>${psafsSiteProjectUrl}</url>
+
+	<description>!!!TODO, add project description of prj.PSAFleetSalesInternational.webclientto!!!</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</url>
+		<tag>prj.PSAFleetSalesInternational.aggregator-1.10.0</tag>
+  </scm>
+
+	<build>
+		<extensions>
+			<extension>
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.transferobject-packaging-plugin</artifactId>
+				<version>${bctool-transferobject-packaging-plugin-version}</version>
+
+			</extension>
+		</extensions>
+		<plugins>
+			<plugin>
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.transferobjectmetadata-plugin</artifactId>
+				<version>${bctool-to-metadata-plugin-version}</version>
+				<executions>
+					<execution>
+						<id>generate-psafs-webclient-tometadata</id>
+						<goals>
+							<goal>generate-java-to-metadata</goal>
+						</goals>
+						<phase>process-resources</phase>
+						<configuration>
+							<destinationPackage>com.bcpraha.prj.psafs.pl.to.common.metadata</destinationPackage>
+							<packageToScan>com.bcpraha.prj.psafs.pl.to</packageToScan>
+							<annotationDriven>true</annotationDriven>
+							<generatePackage>true</generatePackage>
+							<ignorePackagePrefixes>
+								<ignorePackagePrefix>com.bcpraha.prj.psafs.pl.to</ignorePackagePrefix>
+							</ignorePackagePrefixes>
+						</configuration>
+					</execution>
+				</executions>
+				<configuration>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+	<dependencies>
+		<!-- Project modules: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.blfacadeto</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+	</dependencies>
+
+
+</project>
+

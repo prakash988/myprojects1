@@ -1,0 +1,22 @@
+$panel-header-color: $color;
+$panel-body-font-size: 13px !default;
+$panel-header-font-size: round($font-size * 1.1);
+$tab-line-height: 17px !default;
+$panel-header-padding: 0px;
+$panel-frame-padding: 0px;
+$tab-outline-width-focus: 0;
+
+@include extjs-tab-panel-ui(
+	$ui: 'navigation-tab-panel',
+	$ui-tab-margin: 0,
+	$ui-tab-color: $psa-navigation-tab-panel-color,
+	$ui-tab-color-active: $psa-navigation-tab-panel-color-active,
+	$ui-tab-color-over: $psa-navigation-tab-panel-color-over,
+	$ui-bar-background-color: $psa-navigation-tab-panel-bg-color,
+	$ui-tab-closable-icon-glyph-color: $psa-navigation-tab-panel-closable-icon-glyph-color,
+	$ui-tab-closable-icon-glyph-color-active: $psa-navigation-tab-panel-closable-icon-glyph-color-active, // close icon color
+	$ui-tab-line-height: $psa-line-height,
+	$ui-tab-background-color: $psa-navigation-tab-panel-bg-color,
+	$ui-tab-background-color-over: $psa-navigation-tab-panel-bg-color-over,
+	$ui-tab-background-color-active: $psa-navigation-tab-panel-bg-color-active, //$ui-tab-padding: 8px 14px,
+);

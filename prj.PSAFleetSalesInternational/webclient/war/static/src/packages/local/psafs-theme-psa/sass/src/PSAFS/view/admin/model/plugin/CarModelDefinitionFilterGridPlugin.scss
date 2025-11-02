@@ -1,0 +1,9 @@
+.#{$prefix}segmented-button-item-horizontal.#{$prefix}btn-segmented-filter-button-small {
+	border-top-style: none;
+	border-right-style: none;
+	border-left-style: none;
+}
+
+.#{$prefix}btn-segmented-filter-button-small.#{$prefix}btn-pressed {
+	cursor: auto;
+}

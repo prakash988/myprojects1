@@ -1,0 +1,13 @@
+$imgResourcePath: get_resource_path('images');
+
+.refresh {
+	background: url($imgResourcePath + '/main/dashboard/refresh.png') no-repeat center center #e1e1e1;
+}
+
+.kunde-portlet-button-test {
+	background: url($imgResourcePath + '/main/dashboard/kundePortletButton.png') no-repeat center center;
+}
+
+.kunde-portlet-button {
+	background: url($imgResourcePath + '/main/dashboard/customer.png') no-repeat center center;
+}

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="models" pageWidth="495" pageHeight="73" columnWidth="495" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="0fe44168-2c5f-46fd-a84d-bdc4c5dc7474">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<parameter name="PROTOCOL_MAIN_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSalesInternational\\git\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\protocol\\customer\\common\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="DEFAULT_FORECOLOR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["#000000"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="DEFAULT_BACKCOLOR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["#FFF61F"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="IS_COLOR_SET" class="java.lang.Boolean" isForPrompting="false"/>
+	<parameter name="FORE_COLOR" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="BACK_COLOR" class="java.lang.String" isForPrompting="false"/>
+	<field name="carModelName" class="java.lang.String"/>
+	<field name="discount" class="java.math.BigDecimal"/>
+	<field name="isDiscountWithOptions" class="java.lang.Boolean"/>
+	<field name="protocolCarModelOptionList" class="java.util.List"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="15">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="15" forecolor="#000000" uuid="e147be38-4e70-4b97-a2c7-eaa574cb460e"/>
+				<textElement>
+					<font fontName="Arial" size="15"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\n"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="30" splitType="Stretch">
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="0" y="0" width="495" height="30" uuid="2a5b665a-ffef-4eac-96ae-8f653a5424f4">
+					<propertyExpression name="net.sf.jasperreports.style.forecolor"><![CDATA[$P{IS_COLOR_SET} ? $P{FORE_COLOR} : $P{DEFAULT_FORECOLOR}]]></propertyExpression>
+					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$P{IS_COLOR_SET} ? $P{BACK_COLOR} : $P{DEFAULT_BACKCOLOR}]]></propertyExpression>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{carModelName}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="10">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="10" forecolor="#000000" uuid="e147be38-4e70-4b97-a2c7-eaa574cb460e"/>
+				<textElement>
+					<font fontName="Arial" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\n"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="17" splitType="Stretch">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="17" forecolor="#000000" uuid="192c03c3-ed27-4a73-9943-0195302b40f6"/>
+				<textElement>
+					<font fontName="Arial" size="10"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Auf alle Sonderausstattungen wird ein Rabatt "
+				+ (($F{protocolCarModelOptionList} != null && $F{protocolCarModelOptionList}.size() > 0) ? ("von " + $F{discount} + " % gewährt, außer auf die folgenden:") : ($F{isDiscountWithOptions} ? "gewährt, identisch mit dem Modellrabatt." : "von " + $F{discount} + " %."))]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="2">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="2" forecolor="#000000" uuid="e147be38-4e70-4b97-a2c7-eaa574cb460e"/>
+				<textElement>
+					<font fontName="Arial" size="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\n"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="17" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{protocolCarModelOptionList} != null && $F{protocolCarModelOptionList}.size() > 0]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="495" height="17" uuid="3529328e-7e15-4d13-b50f-0285191e0e43"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)($F{protocolCarModelOptionList}))]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{PROTOCOL_MAIN_DIR} + "options.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

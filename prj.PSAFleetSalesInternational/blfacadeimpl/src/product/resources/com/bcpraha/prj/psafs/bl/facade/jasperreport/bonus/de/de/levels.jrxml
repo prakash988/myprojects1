@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="models" pageWidth="293" pageHeight="20" columnWidth="193" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="0fe44168-2c5f-46fd-a84d-bdc4c5dc7474">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<parameter name="BONUS_MAIN_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSalesInternational\\git\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\bonus\\common\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="CURRENCY_SYMBOL" class="java.lang.String" isForPrompting="false"/>
+	<field name="order" class="java.lang.Integer"/>
+	<field name="volumeFrom" class="java.lang.Integer"/>
+	<field name="volumeTo" class="java.lang.Integer"/>
+	<field name="bonusValue" class="java.math.BigDecimal"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="20">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="5" y="0" width="25" height="20" forecolor="#999999" uuid="ea3c299a-2523-4b64-a87a-0d37b7466211"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["L" + $F{order}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="30" y="0" width="30" height="20" forecolor="#999999" uuid="36e0d201-a513-4d60-af97-c9d7e4674337"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{volumeFrom} + " -"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="60" y="0" width="53" height="20" forecolor="#999999" uuid="d98feddd-7e5a-4fb6-a192-45c1ccdacb3d"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{volumeTo} + " cars"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="113" y="0" width="60" height="20" forecolor="#999999" uuid="59c621a1-f0f5-48f0-86c6-02c115f938be"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{bonusValue} != null ? ($F{bonusValue} + " " + $P{CURRENCY_SYMBOL}) : ""]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="173" y="0" width="20" height="20" forecolor="#999999" uuid="59c621a1-f0f5-48f0-86c6-02c115f938be"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\n"]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

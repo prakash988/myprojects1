@@ -1,0 +1,46 @@
+// PSAFSI-737 When a given protocol is invalid whole grid line is rendered with light-gray color
+.protocol-grid-validity-warning {
+	color: #ccc;
+}
+
+.solicitation .x-panel-header {
+	background-color: transparent;
+
+	.x-panel-header-title {
+		color: #919191;
+		font-weight: 700;
+
+		.x-title-text {
+			padding: 2px 8px;
+			font-size: 15px;
+		}
+	}
+
+}
+
+
+.x-panel.solicitation {
+	overflow: visible !important;
+	.x-panel-header.x-header {
+		overflow: visible !important;
+		.x-title-text {
+			position: absolute;
+			top: -18px;
+			left: 10px;
+			padding: 0 5px;
+			background: white;
+		}
+		.x-tool {
+			top: -10px !important;
+			margin: 0px 6px !important;
+			background-color: white;
+		}
+		.x-tool-tool-el {
+			left: -30px;
+			position: absolute;
+			background-color: white !important;
+			margin: 0px 6px;
+			width: 30px;
+		}
+	}
+}

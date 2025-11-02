@@ -1,0 +1,137 @@
+package com.bcpraha.prj.psafs.dal.eo.system;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import javax.validation.constraints.Size;
+
+import org.hibernate.annotations.Parameter;
+import org.hibernate.annotations.Type;
+
+import com.bcpraha.common.common.datamng.BCcDataId;
+import com.bcpraha.common.common.datamng.annotation.Nullable;
+import com.bcpraha.prj.psafs.dal.common.BCcCommonDataIdUserType;
+import com.bcpraha.prj.psafs.dal.eo.common.BCcCommonPersistentEO;
+import com.bcpraha.prj.psafs.dal.eo.common.BCiExternalLibraryItemEO;
+import com.bcpraha.prj.psafs.dal.metadata.BCcgMetadata;
+
+/**
+ * <p>Title: {@link BCcCountryEO}</p>
+ * <p>Description: Country EO</p>
+ * <p>Copyright: Copyright (c) 2020 Baader Computer</p>
+ * <p>Company: Baader Computer</p>
+ *
+ * @author Roman Kunovsky
+ * @version $Rev$
+ * @date 16.7.2020 14:54:58
+ */
+
+@Entity
+@Table(name = BCcgMetadata.LSY_COUNTRY_ENTITY.ENTITY_NAME)
+public class BCcCountryEO extends BCcCommonPersistentEO implements BCiExternalLibraryItemEO {
+
+	@Id
+	@Type(type = BCcCommonDataIdUserType.PATH, parameters = @Parameter(name = BCcCommonDataIdUserType.ROOT_FIELD, value = BCcgMetadata.LSY_COUNTRY_ENTITY.COUNTRY_ID_ROOT_PRIMARY_KEY))
+	@Column(name = BCcgMetadata.LSY_COUNTRY_ENTITY.COUNTRY_ID_FIELD_NAME, nullable = BCcgMetadata.LSY_COUNTRY_ENTITY.COUNTRY_ID_NULLABLE, unique = true, insertable = false, updatable = false)
+	private BCcDataId countryId;
+
+	@Nullable(BCcgMetadata.LSY_COUNTRY_ENTITY.COUNTRY_CODE_NULLABLE)
+	@Size(max = BCcgMetadata.LSY_COUNTRY_ENTITY.COUNTRY_CODE_LENGTH)
+	@Column(name = BCcgMetadata.LSY_COUNTRY_ENTITY.COUNTRY_CODE_FIELD_NAME, nullable = BCcgMetadata.LSY_COUNTRY_ENTITY.COUNTRY_CODE_NULLABLE, length = BCcgMetadata.LSY_COUNTRY_ENTITY.COUNTRY_CODE_LENGTH, insertable = false, updatable = false)
+	private String countryCode;
+
+	@Nullable(BCcgMetadata.LSY_COUNTRY_ENTITY.COUNTRY_NAME_NULLABLE)
+	@Size(max = BCcgMetadata.LSY_COUNTRY_ENTITY.COUNTRY_NAME_LENGTH)
+	@Column(name = BCcgMetadata.LSY_COUNTRY_ENTITY.COUNTRY_NAME_FIELD_NAME, nullable = BCcgMetadata.LSY_COUNTRY_ENTITY.COUNTRY_NAME_NULLABLE, length = BCcgMetadata.LSY_COUNTRY_ENTITY.COUNTRY_NAME_LENGTH, insertable = false, updatable = false)
+	private String countryName;
+
+	@Nullable(BCcgMetadata.LSY_COUNTRY_ENTITY.ISO2_CODE_NULLABLE)
+	@Size(max = BCcgMetadata.LSY_COUNTRY_ENTITY.ISO2_CODE_LENGTH)
+	@Column(name = BCcgMetadata.LSY_COUNTRY_ENTITY.ISO2_CODE_FIELD_NAME, nullable = BCcgMetadata.LSY_COUNTRY_ENTITY.ISO2_CODE_NULLABLE, length = BCcgMetadata.LSY_COUNTRY_ENTITY.ISO2_CODE_LENGTH, insertable = false, updatable = false)
+	private String iso2Code;
+
+	@Nullable(BCcgMetadata.LSY_COUNTRY_ENTITY.ISO3_CODE_NULLABLE)
+	@Size(max = BCcgMetadata.LSY_COUNTRY_ENTITY.ISO3_CODE_LENGTH)
+	@Column(name = BCcgMetadata.LSY_COUNTRY_ENTITY.ISO3_CODE_FIELD_NAME, nullable = BCcgMetadata.LSY_COUNTRY_ENTITY.ISO3_CODE_NULLABLE, length = BCcgMetadata.LSY_COUNTRY_ENTITY.ISO3_CODE_LENGTH, insertable = false, updatable = false)
+	private String iso3Code;
+
+	@Nullable(BCcgMetadata.LSY_COUNTRY_ENTITY.EXTERNAL_COUNTRY_CODE_NULLABLE)
+	@Size(max = BCcgMetadata.LSY_COUNTRY_ENTITY.EXTERNAL_COUNTRY_CODE_LENGTH)
+	@Column(name = BCcgMetadata.LSY_COUNTRY_ENTITY.EXTERNAL_COUNTRY_CODE_FIELD_NAME, nullable = BCcgMetadata.LSY_COUNTRY_ENTITY.EXTERNAL_COUNTRY_CODE_NULLABLE, length = BCcgMetadata.LSY_COUNTRY_ENTITY.EXTERNAL_COUNTRY_CODE_LENGTH, insertable = false, updatable = false)
+	private String externalCountryCode;
+
+	/**
+	 * Constructs {@link BCcCountryEO}
+	 */
+	public BCcCountryEO() {
+		super();
+	}
+
+	@Override
+	protected Object getBusinessKey() {
+		return getCountryId();
+	}
+
+	/**
+	 * @return the countryId
+	 */
+	public BCcDataId getCountryId() {
+		return countryId;
+	}
+
+	@Override
+	public BCcDataId getItemId() {
+		return getCountryId();
+	}
+
+	/**
+	 * @return the countryCode
+	 */
+	public String getCountryCode() {
+		return countryCode;
+	}
+
+	@Override
+	public String getItemCode() {
+		return getCountryCode();
+	}
+
+	/**
+	 * @return the countryName
+	 */
+	public String getCountryName() {
+		return countryName;
+	}
+
+	@Override
+	public String getItemName() {
+		return getCountryName();
+	}
+
+	@Override
+	public String getExternalItemCode() {
+		return getExternalCountryCode();
+	}
+
+	/**
+	 * @return the iso2Code
+	 */
+	public String getIso2Code() {
+		return iso2Code;
+	}
+
+	/**
+	 * @return the iso3Code
+	 */
+	public String getIso3Code() {
+		return iso3Code;
+	}
+
+	/**
+	 * @return the externalCountryCode
+	 */
+	public String getExternalCountryCode() {
+		return externalCountryCode;
+	}
+}

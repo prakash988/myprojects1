@@ -1,0 +1,120 @@
+/*-----Components-----*/
+
+$psa-dialog-bg-color: #557e9c;
+
+$psa-tab-bg-color: #557e9c;
+
+$psa-displayfield-value-color: #3c3947;
+
+/*-----Header-------*/
+
+$psa-app-header: #000000;
+
+$psa-main-header-logo-color: white;
+
+$psa-header-button-underscore: #0062c5;
+
+/*-------Portlet-------------*/
+$psa-portlet-header-color: #f0f0f0;
+
+$psa-portlet-bg-color: #557e9c;
+
+/*----Action components---*/
+$psa-action-unfocused-color: #777; //$psa-action-unfocused-color is used for clickable components, that should stand out
+
+$psa-action-color: #007edb; // psa-action-color is used for active clickable components (buttons, links, triggers)
+
+$psa-action-color-hover: #007edb;
+
+/*------Main Navigation Tab Panel----*/
+//x-tab-bar-navigation-tab-panel-docked-top
+
+$psa-navigation-tab-panel-color: #3c3947;
+
+$psa-navigation-tab-panel-color-over: white;
+
+$psa-navigation-tab-panel-color-active: white;
+
+$psa-navigation-tab-panel-closable-icon-glyph-color: white;
+
+$psa-navigation-tab-panel-closable-icon-glyph-color-active-over: white;
+
+$psa-navigation-tab-panel-closable-icon-glyph-color-active: darken($psa-navigation-tab-panel-closable-icon-glyph-color-active-over, 15%);
+
+$psa-navigation-tab-panel-bg-color: white;
+
+$psa-navigation-tab-panel-bg-color-over: #557e9c;
+
+$psa-navigation-tab-panel-bg-color-active: #557e9c;
+
+$psa-navigation-tab-panel-border-bottom-color: #557e9c;
+
+$psa-navigation-tab-panel-separator-color: black;
+
+/*----Buttons---*/
+$psa-button-color: white;
+
+$psa-button-color-over: white;
+
+$psa-button-bg-color: #007edb;
+
+$psa-button-bg-color-focused: darken($psa-button-bg-color, 15%);
+
+$psa-button-bg-color-over: darken($psa-button-bg-color, 15%);
+
+$psa-button-border-color: transparent;
+
+$psa-button-border-color-over: transparent;
+
+$psa-button-border-color-focus: transparent;
+
+/*------Toolbar-------*/
+
+$psa-toolbar-button-color: white;
+
+$psa-toolbar-button-color-over: white;
+
+$psa-toolbar-button-glyph-color: #007edb;
+
+$psa-toolbar-button-bg-color: #007edb;
+
+$psa-toolbar-button-bg-color-over: darken($psa-toolbar-button-bg-color, 15%);
+
+$psa-toolbar-button-border-color: transparent;
+
+/*------Top Toolbar-----*/
+//x-toolbar-top-toolbar-psa
+
+$psa-top-toolbar-color: white;
+
+$psa-top-toolbar-bg-color: #162133;
+
+/*-------Bottom Toolbar-----*/
+
+$psa-bottom-toolbar-button-color: white;
+
+$psa-bottom-toolbar-button-color-over: white;
+
+$psa-bottom-toolbar-bg-color: #f6f6f6;
+
+/*-------Slave tab-----------*/
+
+$psa-slaveTab-color: $psa-navigation-tab-panel-color;
+
+$psa-slaveTab-color-active: $psa-navigation-tab-panel-color-active;
+
+$psa-slaveTab-color-over: $psa-navigation-tab-panel-color-over;
+
+$psa-slaveTab-panel-bg-color: white;
+
+$psa-slaveTab-bg-color: transparent;
+
+$psa-slaveTab-bg-color-active: $psa-navigation-tab-panel-bg-color-active;
+
+$psa-slaveTab-bg-color-over: $psa-navigation-tab-panel-bg-color-over;
+
+/*---Forms----*/
+
+$psa-invalid-form-field-border-color: #AD0040;
+
+$placeholder-color: lightgrey;

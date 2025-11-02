@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	   xmlns:cache="http://www.springframework.org/schema/cache"
+	   xmlns:task="http://www.springframework.org/schema/task"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+	http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+	http://www.springframework.org/schema/cache http://www.springframework.org/schema/cache/spring-cache.xsd
+	http://www.springframework.org/schema/task http://www.springframework.org/schema/task/spring-task.xsd">
+
+	<!-- DEFAULT CONFIGS -->
+
+	<import
+		resource="classpath:/com/bcpraha/common/spring/common/default-global-config.xml"/>
+	<import
+		resource="classpath:/com/bcpraha/common/spring/common/default-application-config.xml"/>
+	<import resource="classpath:/com/bcpraha/prj/psafs/dal/database-config.xml"/>
+
+	<context:component-scan base-package="com.bcpraha.prj.psafs.bl.common"/>
+	<context:component-scan base-package="com.bcpraha.prj.psafs.bl.core"/>
+
+	<cache:annotation-driven/>
+
+	<import resource="classpath:/com/bcpraha/lib/customer/psa/ws/sirweb/default-sirweb-config.xml"/>
+	<bean name="sirwebClientConfiguration" class="com.bcpraha.lib.customer.psa.ws.sirweb.BCcSirwebClientConfiguration">
+		<constructor-arg name="aBaseUrl" value="${sirweb.url}"/>
+		<constructor-arg name="aProxyEnabled" value="${sirweb.proxyEnabled}"/>
+		<constructor-arg name="aProxyHostName" value="${sirweb.proxyHost}"/>
+		<constructor-arg name="aProxyPort" value="${sirweb.proxyPort}"/>
+		<constructor-arg name="aProxyAuthenticationEnabled" value="${sirweb.proxyAuthenticationEnabled}"/>
+		<constructor-arg name="aProxyUsername" value="${sirweb.proxyUsername}"/>
+		<constructor-arg name="aProxyPassword" value="${sirweb.proxyPassword}"/>
+		<constructor-arg name="aUserName" value="${sirweb.username}"/>
+		<constructor-arg name="aUserPassword" value="${sirweb.password}"/>
+		<constructor-arg name="aCompanyIdent" value="${sirweb.companyIdent}"/>
+	</bean>
+
+	<bean id="passwordEncoder" class="org.springframework.security.crypto.argon2.Argon2PasswordEncoder"/>
+
+	<!-- Application link configuration -->
+
+	<bean id="applicationSystemInfoProvider"
+		  class="com.bcpraha.prj.psafs.bl.core.system.BCcApplicationSystemInfoProvider">
+		<constructor-arg name="aApplicationVersion" value="${version.applicationVersion}"/>
+		<constructor-arg name="aRevisionNumber" value="${version.revisionNumber}"/>
+	</bean>
+
+	<bean id="hazelcastClusterResolver" class="com.bcpraha.prj.psafs.bl.core.hazelcast.BCcHazelcastClusterResolver">
+		<constructor-arg name="aApplicationSystemInfoProvider" ref="applicationSystemInfoProvider"/>
+		<constructor-arg name="aEnvironmentName" value="${hazelcast.environment}"/>
+		<constructor-arg name="aIsIsolated" value="${hazelcast.isIsolated}"/>
+	</bean>
+	<bean id="hazelcastTaskQueueStore" class="com.bcpraha.prj.psafs.bl.core.task.BCcHazelcastTaskQueueStore"/>
+	<bean id="hazelcastConfigPreparer" class="com.bcpraha.prj.psafs.bl.core.hazelcast.BCcHazelcastConfigPreparer">
+		<constructor-arg name="aGlobalSerializer" ref="globalHazelcastSerializer"/>
+		<constructor-arg name="aMulticastTimoutSeconds" value="${hazelcast.timeoutSeconds}"/>
+		<constructor-arg name="aTrustedInterfaces" value="${hazelcast.trustedInterfaces}"/>
+		<constructor-arg ref="hazelcastTaskQueueStore"/>
+	</bean>
+
+	<bean id="globalHazelcastSerializer" class="com.bcpraha.prj.psafs.bl.core.hazelcast.BCcHazelcastObjectSerializer">
+		<constructor-arg name="aMinPoolSize" value="${hazelcast.serializerMinPoolSize}"/>
+		<constructor-arg name="aMaxIdlePoolSize" value="${hazelcast.serializerMaxIdlePoolSize}"/>
+		<constructor-arg name="aMaxPoolSize" value="${hazelcast.serializerMaxPoolSize}"/>
+	</bean>
+
+
+	<bean id="hazelcastInstance" class="com.hazelcast.client.HazelcastClient" factory-method="newHazelcastClient"
+		  destroy-method="shutdown">
+		<constructor-arg>
+			<bean class="com.bcpraha.prj.psafs.bl.core.hazelcast.BCcHazelcastClientConfig">
+				<constructor-arg name="aConfigPreparer" ref="hazelcastConfigPreparer"/>
+				<property name="clusterName">
+					<bean factory-bean="hazelcastClusterResolver" factory-method="resolveHazelcastClusterFullName">
+						<constructor-arg value="psafsHazelcastCluster"/>
+					</bean>
+				</property>
+			</bean>
+		</constructor-arg>
+	</bean>
+
+	<bean abstract="true" name="abstractCacheManager" class="com.hazelcast.spring.cache.HazelcastCacheManager">
+		<constructor-arg ref="hazelcastInstance"/>
+	</bean>
+	<bean id="cacheManager" parent="abstractCacheManager"/>
+
+	<bean name="scheduledTaskExecutor" class="com.bcpraha.prj.psafs.bl.core.task.BCcHazelcastTaskExecutor">
+		<constructor-arg ref="hazelcastInstance"/>
+		<constructor-arg type="java.lang.Integer" value="${task.threadCount}"/>
+	</bean>
+
+	<bean name="taskManager" class="com.bcpraha.prj.psafs.bl.core.task.BCcTaskManager"/>
+
+	<bean name="resourceBundleProvider" class="com.bcpraha.prj.psafs.bl.core.resource.BCcPsafsResourceBundleResolver">
+		<property name="defaultResourceBundleResolver" ref="defaultResourceBundleProvider"/>
+	</bean>
+
+	<!-- ARCAD configuration -->
+
+	<bean id="arcadExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.arcad.BCcExternalArcadConfiguration">
+		<property name="actorDataSourcePath">
+			<value>${arcad.actorInputPath}</value>
+		</property>
+		<property name="actorFilePattern">
+			<value>${arcad.actorFilePattern}</value>
+		</property>
+		<property name="assigmentDataSourcePath">
+			<value>${arcad.assignmentInputPath}</value>
+		</property>
+		<property name="assignmentFilePattern">
+			<value>${arcad.assignmentFilePattern}</value>
+		</property>
+		<property name="webDacDataSourcePath">
+			<value>${arcad.webdacInputPath}</value>
+		</property>
+		<property name="webDacFilePattern">
+			<value>${arcad.webdacFilePattern}</value>
+		</property>
+		<property name="useTempDir">
+			<value>${arcad.useTempDir}</value>
+		</property>
+		<property name="removeProcessedFile">
+			<value>${arcad.removeProcessedFile}</value>
+		</property>
+		<property name="archivePath">
+			<value>${arcad.archivePath}</value>
+		</property>
+		<property name="encoding">
+			<value>${arcad.encoding}</value>
+		</property>
+	</bean>
+
+	<!-- CRONOS configuration -->
+
+	<bean id="cronosExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.cronos.BCcExternalCronosConfiguration">
+		<property name="inputPath">
+			<value>${cronos.inputPath}</value>
+		</property>
+		<property name="filePattern">
+			<value>${cronos.filePattern}</value>
+		</property>
+		<property name="useTempDir">
+			<value>${cronos.useTempDir}</value>
+		</property>
+		<property name="removeProcessedFile">
+			<value>${cronos.removeProcessedFile}</value>
+		</property>
+		<property name="archivePath">
+			<value>${cronos.archivePath}</value>
+		</property>
+		<property name="encoding">
+			<value>${cronos.encoding}</value>
+		</property>
+		<property name="headerCode">
+			<value>${cronos.headerCode}</value>
+		</property>
+	</bean>
+
+	<!-- ISIS configuration -->
+
+	<bean id="isisExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.isis.BCcExternalIsisConfiguration">
+		<property name="inputPath">
+			<value>${isis.inputPath}</value>
+		</property>
+		<property name="filePattern">
+			<value>${isis.filePattern}</value>
+		</property>
+		<property name="useTempDir">
+			<value>${isis.useTempDir}</value>
+		</property>
+		<property name="removeProcessedFile">
+			<value>${isis.removeProcessedFile}</value>
+		</property>
+		<property name="archivePath">
+			<value>${isis.archivePath}</value>
+		</property>
+		<property name="encoding">
+			<value>${isis.encoding}</value>
+		</property>
+		<property name="headerCode">
+			<value>${isis.headerCode}</value>
+		</property>
+	</bean>
+
+
+	<!-- RECLID configuration -->
+
+	<bean id="reclidExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.reclid.BCcExternalReclidConfiguration">
+		<property name="outputPath">
+			<value>${reclid.outputPath}</value>
+		</property>
+		<property name="tempDirectoryPath">
+			<value>${reclid.tempDirectory}</value>
+		</property>
+		<property name="archiveDirectoryPath">
+			<value>${reclid.archiveDirectory}</value>
+		</property>
+		<property name="localeCode">
+			<value>${reclid.localeCode}</value>
+		</property>
+		<property name="decimalSeparator">
+			<value>${reclid.decimalSeparator}</value>
+		</property>
+		<property name="encoding">
+			<value>${reclid.encoding}</value>
+		</property>
+	</bean>
+
+	<!-- IFDB configuration -->
+
+	<bean id="ifdbExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.ifdb.BCcExternalIfdbConfiguration">
+		<property name="tempDirectoryPath">
+			<value>${ifdb.tempDirectory}</value>
+		</property>
+		<property name="archiveDirectoryPath">
+			<value>${ifdb.archiveDirectory}</value>
+		</property>
+		<property name="localeCode">
+			<value>${ifdb.localeCode}</value>
+		</property>
+		<property name="decimalSeparator">
+			<value>${ifdb.decimalSeparator}</value>
+		</property>
+		<property name="encoding">
+			<value>${ifdb.encoding}</value>
+		</property>
+	</bean>
+
+	<!-- FT configuration -->
+
+	<bean id="ftExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.ft.BCcExternalFtConfiguration">
+		<property name="outputPath">
+			<value>${ft.outputPath}</value>
+		</property>
+		<property name="tempDirectoryPath">
+			<value>${ft.tempDirectory}</value>
+		</property>
+		<property name="archiveDirectoryPath">
+			<value>${ft.archiveDirectory}</value>
+		</property>
+	</bean>
+
+	<!-- FAD configuration -->
+
+	<bean id="fadExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.fad.BCcExternalFadConfiguration">
+		<property name="opportunityIdentifiedDealsheetsInputPath">
+			<value>${fad.opportunityIdentifiedDealsheetsInputPath}</value>
+		</property>
+		<property name="referenceIdentifiedDealsheetsInputPath">
+			<value>${fad.referenceIdentifiedDealsheetsInputPath}</value>
+		</property>
+		<property name="deleteImportedFiles">
+			<value>${fad.deleteImportedFiles}</value>
+		</property>
+		<property name="outputPath">
+			<value>${fad.outputPath}</value>
+		</property>
+		<property name="tempDirectoryPath">
+			<value>${fad.tempDirectory}</value>
+		</property>
+		<property name="archiveDirectoryPath">
+			<value>${fad.archiveDirectory}</value>
+		</property>
+		<property name="fileNamePattern">
+			<value>${fad.fileNamePattern}</value>
+		</property>
+		<property name="zipFileNamePattern">
+			<value>${fad.zipFileNamePattern}</value>
+		</property>
+	</bean>
+
+	<!-- PROFLEETS configuration -->
+
+	<bean id="profleetsExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.profleets.BCcExternalProfleetsConfiguration">
+		<property name="outputPath">
+			<value>${profleets.outputPath}</value>
+		</property>
+
+		<property name="archiveDirectoryPath">
+			<value>${profleets.archiveDirectory}</value>
+		</property>
+	</bean>
+
+	<!-- SDH configuration -->
+
+	<bean id="sdhExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.sdh.BCcExternalSdhConfiguration">
+		<property name="outputPath">
+			<value>${sdh.outputPath}</value>
+		</property>
+
+		<property name="archiveDirectoryPath">
+			<value>${sdh.archiveDirectory}</value>
+		</property>
+	</bean>
+
+	<!-- BODISTRI configuration -->
+
+	<bean id="bodistriExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.bodistri.BCcExternalBoDistriConfiguration">
+		<property name="outputPath">
+			<value>${boDistri.outputPath}</value>
+		</property>
+
+		<property name="archiveDirectoryPath">
+			<value>${boDistri.archiveDirectory}</value>
+		</property>
+	</bean>
+
+	<!-- GEOS configuration -->
+
+	<bean id="geosExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.geos.BCcExternalGeosConfiguration">
+		<property name="inputPath">
+			<value>${geos.inputPath}</value>
+		</property>
+		<property name="filePrefix">
+			<value>${geos.filePrefix}</value>
+		</property>
+		<property name="useTempDir">
+			<value>${geos.useTempDir}</value>
+		</property>
+		<property name="removeProcessedFiled">
+			<value>${geos.removeProcessedFile}</value>
+		</property>
+		<property name="archiveDirectoryPath">
+			<value>${geos.archiveDirectory}</value>
+		</property>
+		<property name="encoding">
+			<value>${geos.encoding}</value>
+		</property>
+		<property name="headerCode">
+			<value>${geos.headerCode}</value>
+		</property>
+	</bean>
+
+	<!-- FPC configuration -->
+
+	<bean id="fpcExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.fpc.BCcExternalFpcConfiguration">
+		<property name="inputPath">
+			<value>${fpc.inputPath}</value>
+		</property>
+		<property name="filePattern">
+			<value>${fpc.filePattern}</value>
+		</property>
+		<property name="useTempDir">
+			<value>${fpc.useTempDir}</value>
+		</property>
+		<property name="removeProcessedFile">
+			<value>${fpc.removeProcessedFile}</value>
+		</property>
+		<property name="archivePath">
+			<value>${fpc.archivePath}</value>
+		</property>
+		<property name="encoding">
+			<value>${fpc.encoding}</value>
+		</property>
+	</bean>
+
+	<!-- DIALOG configuration -->
+
+	<bean id="dialogConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.dialog.BCcExternalDialogConfiguration">
+		<property name="tempDirectoryPath">
+			<value>${dialog.tempDirectory}</value>
+		</property>
+		<property name="archiveDirectoryPath">
+			<value>${dialog.archiveDirectory}</value>
+		</property>
+		<property name="localeCode">
+			<value>${dialog.localeCode}</value>
+		</property>
+		<property name="outputPath">
+			<value>${dialog.outputPath}</value>
+		</property>
+		<property name="encoding">
+			<value>${dialog.encoding}</value>
+		</property>
+	</bean>
+
+	<!-- Contrib configuration -->
+
+	<bean id="contribExternalConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.contrib.BCcExternalContribConfiguration">
+		<property name="contribUrl">
+			<value>${contrib.contribUrl}</value>
+		</property>
+	</bean>
+
+	<!-- C1st extsys -->
+	<bean id="c1stCommunicationProvider" class="com.bcpraha.prj.psafs.bl.core.extsys.c1st.BCcC1stDummyCommunicationProvider"/>
+
+	<!-- Contrib extsys -->
+	<bean id="contribCommunicationProvider" class="com.bcpraha.prj.psafs.bl.core.extsys.contrib.BCcContribDummyCommunicationProvider"/>
+
+	<!-- Incident reporting -->
+
+	<bean id="psaIncidentMessageDefSupplier" scope="singleton"
+		  class="com.bcpraha.prj.psafs.bl.core.extsys.incident.BCcPsaIncidentMessageDefinitionSupplier"/>
+	<bean id="psaIncidentReporter" scope="singleton"
+		  class="com.bcpraha.lib.customer.psa.incidmgmt.reporting.BCcPsaIncidentReporter">
+		<constructor-arg name="aIsEnabled" value="${incidmgmt.reporting.enabled}"/>
+		<constructor-arg name="aPrdSystemCode" value="${incidmgmt.prdCode}"/>
+		<constructor-arg name="aMessageBaseFileName" value="${incidmgmt.reporting.msgBaseFileName}"/>
+		<constructor-arg name="aMessageBaseFileFolder" value="${incidmgmt.reporting.msgBaseFileFolder}"/>
+		<constructor-arg name="aReporterScriptFileName" value="${incidmgmt.reporting.reporterScriptFileName}"/>
+		<constructor-arg name="aReporterScriptFolder" value="${incidmgmt.reporting.reporterScriptFolder}"/>
+		<constructor-arg name="aFifoInVarContent" value="${incidmgmt.reporting.fifoInVarContent}"/>
+		<constructor-arg name="aDefinitionSupplier" ref="psaIncidentMessageDefSupplier"/>
+	</bean>
+
+	<!-- Application link configuration -->
+
+	<bean id="applicationLinkConfiguration"
+		  class="com.bcpraha.prj.psafs.bl.core.system.BCcApplicationLinkConfiguration">
+		<property name="applicationUrl">
+			<value>${applicationLink.url}</value>
+		</property>
+		<property name="applicationLinkEncodingEnabled">
+			<value>${applicationLink.linkEncodingEnabled}</value>
+		</property>
+	</bean>
+
+
+	<!-- cache -->
+
+	<bean id="globalStateCache" scope="singleton"
+		  class="com.bcpraha.common.util.cache.state.BCcGlobalStateCache"/>
+	<bean id="processCache" scope="singleton"
+		  class="com.bcpraha.prj.psafs.bl.core.hazelcast.BCcHazelcastProcessCache">
+		<constructor-arg name="aHazelcastInstance" ref="hazelcastInstance"/>
+		<property name="globalStateCache" ref="globalStateCache"/>
+	</bean>
+
+	<!-- parallel stream provider-->
+	<bean id="parallelStreamProvider" class="com.bcpraha.prj.psafs.bl.core.common.BCcParallelStreamProvider"/>
+
+	<!-- support for scheduled/asynchronous processes -->
+
+	<task:scheduler id="myScheduler" pool-size="10"/>
+
+	<bean id="myExecutor" class="org.springframework.core.task.SimpleAsyncTaskExecutor">
+		<property name="concurrencyLimit" value="100"/>
+	</bean>
+	<bean id="myExecutorWrapper" class="org.springframework.security.task.DelegatingSecurityContextAsyncTaskExecutor">
+		<constructor-arg ref="myExecutor"/>
+	</bean>
+
+	<task:annotation-driven executor="myExecutorWrapper"
+							scheduler="myScheduler"/>
+
+	<!-- security user role matrix generator strategy -->
+	<bean id="securityUserRoleMatrixGeneratorStrategy"
+		  class="com.bcpraha.prj.psafs.bl.core.security.BCcSecurityUserRoleMatrixGeneratorStrategy"/>
+
+	<!-- business code generator strategy -->
+	<bean id="businessCodeGeneratorStrategy"
+		  class="com.bcpraha.prj.psafs.bl.core.system.BCcBusinessCodeGeneratorStrategy"/>
+
+	<!-- support for export -->
+
+	<!--	<bean id="xslTransformator" scope="singleton"
+			  class="com.bcpraha.common.util.xslt.BCcXslTransformator"> -->
+	<!-- this reference is defined in Spring default XML configuration -->
+	<!--	<property name="resourceLoader" ref="resourceLoader"/>
+	</bean>
+
+	<bean id="xlsExportService" scope="singleton"
+		  class="com.bcpraha.prj.psafs.bl.core.common.export.BCcPsafsXlsDataExportService">
+		<property name="xslTransformator" ref="xslTransformator"/>
+	</bean> -->
+
+	<bean id="xlsExportService" scope="singleton"
+		  class="com.bcpraha.prj.psafs.bl.core.common.export.BCcPsafsSxssfDataExportService">
+	</bean>
+
+	<!-- Bean validation -->
+	<bean
+		class="org.springframework.validation.beanvalidation.MethodValidationPostProcessor"/>
+
+
+	<bean class="com.bcpraha.prj.psafs.bl.core.extsys.sso.BCcPsafsSsoService">
+		<property name="applicationIdent" value="${psaSso.applicationIdent}"/>
+		<property name="environment" value="${psaSso.environment}"/>
+		<property name="ignoreList" value="${psaSso.ignoreList}"/>
+	</bean>
+
+</beans>

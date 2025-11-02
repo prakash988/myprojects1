@@ -1,0 +1,128 @@
+.psafs-portlet {
+	font-size: 13px !important;
+}
+
+/* --------------------------------------------------------------- */
+.psafs-portlet-citroen {
+	.psafs-field-citroen {
+		.x-form-trigger-wrap-default {
+			border-width: 1px;
+			border-style: solid;
+			border-color: lighten($editable-form-field-border-color-citroen, 50);
+			border-bottom-color: $form-text-field-border-color;
+		}
+	}
+
+	.psafs-field-citroen:not(.x-item-disabled) {
+		.x-form-trigger-wrap-default {
+			border-bottom-color: $editable-form-field-border-color-citroen;
+		}
+	}
+
+	.psafs-field-citroen:not(.x-item-disabled) {
+		.x-form-trigger-wrap-focus {
+			border: 1px solid $editable-form-field-border-color-citroen;
+		}
+	}
+
+	.x-panel-body-bcFormPanel {
+		padding-left: 5px !important;
+	}
+}
+
+.portlet-header-citroen {
+	background-color: $portlet-color-citroen;
+	border-color: $portlet-color-citroen;
+}
+
+.psafs-portlet-citroen {
+	margin-top: 7px;
+	border-color: $portlet-color-citroen;
+}
+
+/* --------------------------------------------------------------- */
+.psafs-portlet-peugeot {
+	.psafs-field-peugeot {
+		.x-form-trigger-wrap-default {
+			border-width: 1px;
+			border-style: solid;
+			border-color: lighten($editable-form-field-border-color-peugeot, 40);
+			border-bottom-color: $form-text-field-border-color;
+		}
+	}
+
+	.psafs-field-peugeot:not(.x-item-disabled) {
+		.x-form-trigger-wrap-default {
+			border-bottom-color: $editable-form-field-border-color-peugeot;
+		}
+	}
+
+	.psafs-field-peugeot:not(.x-item-disabled) {
+		.x-form-trigger-wrap-focus {
+			border: 1px solid $editable-form-field-border-color-peugeot;
+		}
+	}
+}
+
+.portlet-header-peugeot {
+	background-color: $portlet-color-peugeot;
+	border-color: $portlet-color-peugeot;
+}
+
+.psafs-portlet-peugeot {
+	margin-top: 7px;
+	border-color: $portlet-color-peugeot;
+	.x-panel-body-default-framed {
+		margin-right: 14px;
+	}
+
+	.x-panel-body-bcFormPanel {
+		padding-left: 5px !important;
+	}
+}
+
+/* --------------------------------------------------------------- */
+.psafs-portlet-ds {
+	.psafs-field-ds {
+		.x-form-trigger-wrap-default {
+			border-width: 1px;
+			border-style: solid;
+			border-color: lighten($editable-form-field-border-color-ds, 25);
+			border-bottom-color: $form-text-field-border-color;
+		}
+	}
+
+	.psafs-field-ds:not(.x-item-disabled) {
+		.x-form-trigger-wrap-default {
+			border-bottom-color: $editable-form-field-border-color-ds;
+		}
+	}
+
+	.psafs-field-ds:not(.x-item-disabled) {
+		.x-form-trigger-wrap-focus {
+			border: 1px solid $editable-form-field-border-color-ds;
+		}
+	}
+
+	.x-panel-body-bcFormPanel {
+		padding-left: 5px !important;
+	}
+}
+
+.portlet-header-ds {
+	background-color: $portlet-color-ds;
+	border-color: $portlet-color-ds;
+
+	.x-title-text {
+		color: white;
+	}
+
+	.x-tool-tool-el {
+		color: white !important;
+	}
+}
+
+.psafs-portlet-ds {
+	margin-top: 7px;
+	border-color: $portlet-color-ds;
+}

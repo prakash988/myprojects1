@@ -1,0 +1,12 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_6_10_BldTo_6_11__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_6_10_BldTo_6_11__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_6_10_BldTo_6_11__C_InsertEssorExternalSystem.sql
+\i PSAFSI_UpdSch_BldFrom_6_10_BldTo_6_11__D_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_6_10_BldTo_6_11__E_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_6_10_BldTo_6_11__F_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_6_10_BldTo_6_11__G_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_6_10_BldTo_6_11__Z_CurrentVersion.sql
+-- 
+-- 

@@ -1,0 +1,272 @@
+$fontsResourcePath: get_resource_path('fonts');
+
+$font-color-ds: #3c3947;
+
+// peugeot fonts
+@font-face {
+	font-family: 'ds_roboto';
+	src: url($fontsResourcePath + '/DS_roboto_regular-webfont.woff') format('woff');
+}
+
+@font-face {
+	font-family: 'ds_title_italic';
+	src: url($fontsResourcePath + '/DS_TitleWebMedium-Italic.woff') format('woff');
+}
+
+@font-face {
+	font-family: 'ds_title_regular';
+	src: url($fontsResourcePath + '/DS_TitleWebMedium-Regular.woff') format('woff2');
+}
+
+// <<<<<<<<<----------------------- fonts for peugeot start --------------------------------->>>>>>>>>>> ///
+.white-background-ds {
+
+	//.x-tab-inner-navigation-citroen-for-peugeot {
+	//	font: 400 15px/15px citroenNormal, arial, tahoma, helvetica, sans-serif !important;
+	//	color: black !important;
+	//	max-width: 100%;
+	//}
+
+	.psafs-portlet-ds {
+		.x-box-inner {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+	}
+
+	.portlet-header-ds {
+		.x-form-item-label-text {
+			color: #f0f0f0;
+		}
+	}
+
+	label {
+		font-family: ds_roboto, arial, tahoma, helvetica;
+		color: $font-color-ds;
+	}
+
+	//.x-component-default {
+	//	font-family: ds_roboto, arial, tahoma, helvetica;
+	//	font-weight: 300;
+	//	color: $font-color-ds;
+	//}
+
+	.x-panel-body-default {
+		font-family: ds_roboto, arial, tahoma, helvetica;
+		color: $font-color-ds;
+	}
+
+	.x-form-checkbox {
+		&::before {
+			font-family: ExtJS !important;
+		}
+	}
+
+	.x-form-radio {
+		&::before {
+			font-family: FontAwesome !important;
+		}
+	}
+
+	.combobox-picker-ds {
+		.x-boundlist-item {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			//color: $font-color-ds;
+		}
+
+		.x-boundlist-item-selected {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+
+		font-family: ds_roboto, arial, tahoma, helvetica;
+		color: $font-color-ds;
+	}
+
+	.x-btn-top-toolbar-button-ds-small {
+		.x-btn-inner-top-toolbar-button-ds-small {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			font-size: 13px;
+		}
+	}
+
+	.x-btn-inner-detailTab-action-button-ds-small {
+		font-family: ds_roboto, arial, tahoma, helvetica;
+		text-transform: uppercase;
+		font-size: 12px;
+	}
+
+	.browse-grid-ds {
+		.x-column-header-text-inner {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+
+		.x-grid-empty{
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+	}
+
+	.browse-grid-ds {
+		.x-grid-cell-inner {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+	}
+
+	.grid-panel-ds{
+		.x-grid-empty{
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+	}
+
+	.header-container-ds {
+		.x-form-display-field-default {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+
+		.x-form-item-label-text {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+	}
+
+	.x-window-body-dialog-window-ui-ds {
+		input {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+
+		.x-form-text-default {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+
+		.x-window-text {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+
+		.x-column-header-text-inner {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+
+		.x-grid-cell-inner {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+
+		.x-form-display-field {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+
+		.x-form-cb-label-default {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+	}
+
+	.x-window-header-dialog-window-ui-ds {
+		.x-title-text {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+		}
+	}
+
+	.x-window-body-dialog-window-ui-ds {
+		.x-form-item-label-text {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+	}
+
+	.x-panel-body-navigation-ds {
+		.x-fieldset-header-text {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+
+		.x-form-item-label-text {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+
+		.x-form-display-field-default {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+
+		.x-form-field {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+
+		.x-column-header-text {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+
+		.x-grid-cell-inner {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+		}
+
+		.x-form-cb-label-default {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+
+		.x-toolbar-text-default {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+
+		.x-panel-header-title-default-framed {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+		}
+
+		.x-grid-rowbody {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+		}
+	}
+
+	.psafs-portlet-ds {
+		.x-box-inner {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+	}
+
+	.portlet-header-ds {
+		.x-form-item-label-text {
+			color: #f0f0f0;
+		}
+	}
+
+	.multiSelector-search-ds {
+		.x-form-field {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+
+		.x-grid-cell-inner {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+
+		.x-grid-empty {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+	}
+
+	.multiSelector-ds {
+		.x-grid-empty {
+			font-family: ds_roboto, arial, tahoma, helvetica;
+			color: $font-color-ds;
+		}
+	}
+}

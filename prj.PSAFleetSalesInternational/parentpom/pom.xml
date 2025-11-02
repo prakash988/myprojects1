@@ -1,0 +1,328 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.tool.maven.pom</groupId>
+		<artifactId>tool.Maven.bcpomjava</artifactId>
+		<version>4.0.7</version>
+		<relativePath/>
+	</parent>
+
+	<groupId>com.bcpraha.prj.psafs</groupId>
+	<artifactId>prj.PSAFleetSalesInternational.parentpom</artifactId>
+	<packaging>pom</packaging>
+	<name>prj.PSAFleetSalesInternational.parentpom</name>
+	<version>1.11.0-SNAPSHOT</version>
+	<url>${psafsSiteProjectParentUrl}</url>
+
+	<description>!!!TODO missing description prj.PSAFleetSalesInternational.parentpom!!!</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</url>
+		<tag>prj.PSAFleetSalesInternational.aggregator-1.10.0</tag>
+	</scm>
+
+	<properties>
+		<groupIdAsUrlPart>com/bcpraha/prj/psafs</groupIdAsUrlPart>
+		<psafsSiteProjectParentUrl>${bcpomjavaSiteProjectUrl}/prj.PSAFleetSalesInternational.parentpom</psafsSiteProjectParentUrl>
+		<psafsSiteProjectUrl>${psafsSiteProjectParentUrl}/${project.artifactId}</psafsSiteProjectUrl>
+
+		<ws-webapp-name-fs>wsfs</ws-webapp-name-fs>
+		<!-- End of common naming of WS web application urls and war-files: -->
+
+		<psalib-version>11.111.1-SNAPSHOT</psalib-version>
+		<!-- WARNING: This version has to always correspond to the version of lib.Java
+		     libraries used in lib.Customers.stellantis from the above line: -->
+		<bclib-qdsl-version>11.113.3-SNAPSHOT</bclib-qdsl-version>
+
+		<qdsl-version>5.0.0</qdsl-version>
+		<hibernate.version>5.4.33.Final</hibernate.version>
+		<jmockit.version>1.46</jmockit.version>
+
+		<bctool-transferobject-packaging-plugin-version>3.0.6</bctool-transferobject-packaging-plugin-version>
+		<bctool-entity-metadata-plugin-version>3.0.6</bctool-entity-metadata-plugin-version>
+		<bctool-to-metadata-plugin-version>11.0.1</bctool-to-metadata-plugin-version>
+		<bctool-enum-metadata-plugin-version>3.0.2</bctool-enum-metadata-plugin-version>
+		<bctool-localization-plugin-version>4.0.9-SNAPSHOT</bctool-localization-plugin-version>
+
+		<exec-maven-plugin-version>1.4.0</exec-maven-plugin-version>
+
+		<swagger-plugin-version>3.0.36</swagger-plugin-version>
+
+		<java_version>11</java_version>
+		<java_compiler_path>${java_11_compiler_path}</java_compiler_path>
+
+		<!-- Javadoc validation  -->
+		<additionalJOption>-Xdoclint:none</additionalJOption>
+
+		<!-- Default values for src/develop/config/jdbc.properties used by tests -->
+		<prj.PSAFleetSalesInternational.testdb.hibernateDialect>com.bcpraha.common.hibernate.querydsl.dialect.BCcPostgreSQL9Dialect
+		</prj.PSAFleetSalesInternational.testdb.hibernateDialect>
+
+		<!--		<prj.PSAFleetSalesInternational.testdb.driverClass>org.postgresql.Driver-->
+		<!--		</prj.PSAFleetSalesInternational.testdb.driverClass>-->
+		<!--		<prj.PSAFleetSalesInternational.testdb.jdbcUrl>jdbc:postgresql://bcph-postgresql-lp5.secure.sharp.bcpraha.com:5432/psafsi_unit_test-->
+		<!--		</prj.PSAFleetSalesInternational.testdb.jdbcUrl>-->
+
+		<prj.PSAFleetSalesInternational.testdb.driverClass>org.testcontainers.jdbc.ContainerDatabaseDriver
+		</prj.PSAFleetSalesInternational.testdb.driverClass>
+		<prj.PSAFleetSalesInternational.testdb.jdbcUrl>jdbc:tc:bcpostgresql:psafsi_unit_test|1.11.15.0_2024-09-27_10-43-44:///
+		</prj.PSAFleetSalesInternational.testdb.jdbcUrl>
+
+		<prj.PSAFleetSalesInternational.testdb.user>psafsi_user</prj.PSAFleetSalesInternational.testdb.user>
+		<prj.PSAFleetSalesInternational.testdb.password>psafsi_user</prj.PSAFleetSalesInternational.testdb.password>
+
+		<!-- Default values for /WEB-INF/config/jdbc.properties used for local development -->
+		<prj.PSAFleetSalesInternational.devdb.hibernateDialect>com.bcpraha.common.hibernate.querydsl.dialect.BCcPostgreSQL9Dialect
+		</prj.PSAFleetSalesInternational.devdb.hibernateDialect>
+		<prj.PSAFleetSalesInternational.devdb.driverClass>org.postgresql.Driver</prj.PSAFleetSalesInternational.devdb.driverClass>
+		<prj.PSAFleetSalesInternational.devdb.jdbcUrl>jdbc:postgresql://bcph-postgresql-lp5.secure.sharp.bcpraha.com:5432/psafsi_develop
+		</prj.PSAFleetSalesInternational.devdb.jdbcUrl>
+		<prj.PSAFleetSalesInternational.devdb.user>psafsi_user</prj.PSAFleetSalesInternational.devdb.user>
+		<prj.PSAFleetSalesInternational.devdb.password>psafsi_user</prj.PSAFleetSalesInternational.devdb.password>
+
+		<prj.PSAFleetSalesInternational.devdb.quartz.driverClass>
+			com.bcpraha.common.spring.common.scheduling.jobstore.BCcQuartzPostgreSqlDelegate
+		</prj.PSAFleetSalesInternational.devdb.quartz.driverClass>
+	</properties>
+
+	<build>
+
+		<resources>
+			<resource>
+				<directory>src/product/config</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+		</resources>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<source>${java_version}</source>
+					<target>${java_version}</target>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-source-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-checkstyle-plugin</artifactId>
+			</plugin>
+		</plugins>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>com.bcpraha.tool.maven.plugin</groupId>
+					<artifactId>tool.Maven.transferobject-plugin</artifactId>
+					<executions>
+						<execution>
+							<id>default-generate</id>
+							<phase>process-sources</phase>
+							<goals>
+								<goal>generate</goal>
+							</goals>
+						</execution>
+					</executions>
+					<configuration>
+						<useJavaStandardFieldNameConvention>true</useJavaStandardFieldNameConvention>
+						<jreVersion>${java_version}</jreVersion>
+					</configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+
+	<dependencyManagement>
+		<dependencies>
+
+			<!-- Common BC libraries: compile scope -->
+			<dependency>
+				<groupId>com.bcpraha.lib.customer.stellantis</groupId>
+				<artifactId>lib.Customers.stellantis.parentbom</artifactId>
+				<version>${psalib-version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+
+			<!-- Exclusion of incompatible javax.mail version 1.4 -->
+			<!-- It has to be solved in the WS libraries -->
+			<dependency>
+				<groupId>com.sun.xml.wss</groupId>
+				<artifactId>xws-security</artifactId>
+
+				<exclusions>
+					<exclusion>
+						<groupId>javax.mail</groupId>
+						<artifactId>mail</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+
+			<!-- Common libraries: compile scope -->
+			<dependency>
+				<groupId>net.sf.log4jdbc</groupId>
+				<artifactId>log4jdbc</artifactId>
+				<version>1.2beta2</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+
+
+			<dependency>
+				<groupId>org.apache.commons</groupId>
+				<artifactId>commons-pool2</artifactId>
+				<version>2.12.0</version>
+			</dependency>
+
+			<dependency>
+				<groupId>com.hazelcast</groupId>
+				<artifactId>hazelcast</artifactId>
+				<version>5.3.7</version>
+			</dependency>
+			<dependency>
+				<groupId>com.hazelcast</groupId>
+				<artifactId>hazelcast-spring</artifactId>
+				<version>5.3.7</version>
+			</dependency>
+
+			<dependency>
+				<groupId>org.springframework.session</groupId>
+				<artifactId>spring-session-hazelcast</artifactId>
+				<version>2.7.4</version>
+			</dependency>
+
+			<dependency>
+				<groupId>de.ruedigermoeller</groupId>
+				<artifactId>fst</artifactId>
+				<version>2.56</version>
+			</dependency>
+
+			<dependency>
+				<groupId>org.postgresql</groupId>
+				<artifactId>postgresql</artifactId>
+				<version>42.7.3</version>
+				<type>jar</type>
+				<scope>compile</scope>
+			</dependency>
+
+			<dependency>
+				<groupId>com.zaxxer</groupId>
+				<artifactId>HikariCP</artifactId>
+				<version>5.1.0</version>
+			</dependency>
+
+			<dependency>
+				<groupId>net.sf.jasperreports</groupId>
+				<artifactId>jasperreports-pdf</artifactId>
+				<version>7.0.0</version>
+				<exclusions>
+					<exclusion>
+						<groupId>log4j</groupId>
+						<artifactId>log4j</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>org.apache.commons</groupId>
+						<artifactId>commons-collections4</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>commons-logging</groupId>
+						<artifactId>commons-logging</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>com.fasterxml.jackson.core</groupId>
+						<artifactId>jackson-annotations</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>com.fasterxml.jackson.core</groupId>
+						<artifactId>jackson-core</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>com.fasterxml.jackson.core</groupId>
+						<artifactId>jackson-databind</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>org.bouncycastle</groupId>
+						<artifactId>bcmail-jdk15on</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>org.bouncycastle</groupId>
+						<artifactId>bcprov-jdk15on</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>org.bouncycastle</groupId>
+						<artifactId>bcpkix-jdk15on</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>xml-apis</groupId>
+						<artifactId>xml-apis</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>com.fasterxml.jackson.dataformat</groupId>
+						<artifactId>jackson-dataformat-xml</artifactId>
+					</exclusion>
+					<exclusion>
+						<groupId>com.github.librepdf</groupId>
+						<artifactId>openpdf</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>com.github.librepdf</groupId>
+				<artifactId>openpdf</artifactId>
+				<version>1.4.2</version>
+			</dependency>
+
+			<dependency>
+				<groupId>org.apache.pdfbox</groupId>
+				<artifactId>pdfbox</artifactId>
+				<version>2.0.26</version>
+			</dependency>
+
+			<dependency>
+				<groupId>org.jsoup</groupId>
+				<artifactId>jsoup</artifactId>
+				<version>1.17.2</version>
+			</dependency>
+
+			<dependency>
+				<groupId>com.sun.mail</groupId>
+				<artifactId>javax.mail</artifactId>
+				<version>1.6.2</version>
+				<exclusions>
+					<exclusion>
+						<groupId>javax.activation</groupId>
+						<artifactId>activation</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+
+			<dependency>
+				<groupId>com.querydsl</groupId>
+				<artifactId>querydsl-apt</artifactId>
+				<version>${qdsl-version}</version>
+			</dependency>
+
+			<dependency>
+				<groupId>io.swagger.core.v3</groupId>
+				<artifactId>swagger-annotations</artifactId>
+				<version>2.2.22</version>
+			</dependency>
+
+			<dependency>
+				<groupId>com.bcpraha.lib.fonts</groupId>
+				<artifactId>lib.Fonts.jasperextensionpsafsfonts</artifactId>
+				<version>1.0.4</version>
+				<scope>compile</scope>
+			</dependency>
+
+		</dependencies>
+	</dependencyManagement>
+</project>
+

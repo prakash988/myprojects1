@@ -1,0 +1,14 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_4_7_BldTo_5_0__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_4_7_BldTo_5_0__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_4_7_BldTo_5_0__C_InsertUserRoles.sql
+\i PSAFSI_UpdSch_BldFrom_4_7_BldTo_5_0__D_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_4_7_BldTo_5_0__E_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_4_7_BldTo_5_0__F_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_4_7_BldTo_5_0__G_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_4_7_BldTo_5_0__H_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_4_7_BldTo_5_0__I_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_4_7_BldTo_5_0__Z_CurrentVersion.sql
+-- 
+-- 

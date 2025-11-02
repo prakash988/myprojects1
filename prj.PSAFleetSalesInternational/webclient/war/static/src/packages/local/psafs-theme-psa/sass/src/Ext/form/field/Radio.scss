@@ -1,0 +1,29 @@
+
+
+.radio-button-psa {
+	:before {
+		color: $psa-form-border-color-active;
+	}
+
+	.x-form-field.x-form-radio {
+		background-color: white;
+	}
+}
+
+.radio-invalid {
+	:before {
+		color: #cf4c35;
+	}
+
+	.x-form-field.x-form-radio {
+		background-color: white;
+	}
+}
+
+//-----------------------------------------------------------------
+
+.radio-button-psa.x-item-disabled, .radio-button-psa.x-form-readonly {
+	:before {
+		color: gray;
+	}
+}

@@ -1,0 +1,349 @@
+openapi: "3.0.0"
+info:
+  title: SVC4OMNI
+  description: SVC4OMNI
+  version: 0.0.1
+servers:
+  - url: https://ws.fleetsales.mpsa.com
+    description: public production server
+  - url: https://ws.fleetsales.preprod.mpsa.com/fts-ws
+    description: public preprod server
+paths:
+  /services/svc4omni/v1/getProtocolConditionsForVersions:
+    post:
+      summary: summary
+      operationId: getProtocolConditionsForVersions
+      requestBody:
+        description: request body
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProtocolConditionsForVersionsRequest'
+      responses:
+        200:
+          description: protocol conditions for versions
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProtocolConditionsForVersionsResponse'
+
+components:
+  schemas:
+    ProtocolConditionsForVersionsRequest:
+      type: object
+      required:
+        - processData
+        - dealerData
+        - clientData
+        - modelSelector
+        - webServiceResults
+      properties:
+        processData:
+          $ref: '#/components/schemas/ProcessData'
+        dealerData:
+          $ref: '#/components/schemas/DealerData'
+        clientData:
+          $ref: '#/components/schemas/ClientRequestData'
+        modelSelector:
+          $ref: '#/components/schemas/ModelSelector'
+        webServiceResults:
+          $ref: '#/components/schemas/WebServiceResults'
+        languageCode:
+            type: string
+
+    ProtocolConditionsForVersionsResponse:
+      allOf:
+        - $ref: '#/components/schemas/CommonErrorContainingResponse'
+        - type: object
+          required:
+            - processData
+            - dealerData
+            - clientData
+          properties:
+            processData:
+              $ref: '#/components/schemas/ProcessData'
+            dealerData:
+              $ref: '#/components/schemas/DealerData'
+            clientData:
+              $ref: '#/components/schemas/ClientResponseData'
+            carFamiliesUnderProtocols:
+              type: array
+              items:
+                $ref: '#/components/schemas/CarFamilyData'
+            versionsUnderProtocols:
+              type: array
+              items:
+                $ref: '#/components/schemas/VersionData'
+            protocols:
+              type: array
+              items:
+                $ref: '#/components/schemas/ProtocolData'
+
+
+    ProcessData:
+      type: object
+      required:
+        - timestamp
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+
+    DealerData:
+      type: object
+      properties:
+        dealerId:
+          type: string
+        oic:
+          type: string
+
+    CommonClientData:
+      type: object
+      required:
+        - country
+        - brand
+      properties:
+        accountId:
+          type: string
+        nationalIdentifier:
+          type: string
+        country:
+          type: string
+        brand:
+          $ref: '../../../../../common/bcdefs/src/product/config/common.yml#/components/schemas/Brand'
+
+    ClientRequestData:
+      allOf:
+        - $ref: '#/components/schemas/CommonClientData'
+        - type: object
+
+    ClientResponseData:
+      allOf:
+        - $ref: '#/components/schemas/CommonClientData'
+        - type: object
+          properties:
+            clientName:
+              type: string
+            vatId:
+              type: string
+            leadTimeTypeCode:
+              type: string
+            leadTimeTypeLocalizations:
+              type: array
+              items:
+                $ref: '#/components/schemas/LeadTimeTypeLocalization'
+            leadTimeCode:
+              type: string
+            leadTime:
+              type: integer
+
+    ModelSelector:
+      type: object
+      properties:
+        version:
+          type: string
+        carFamily:
+          type: string
+
+    WebServiceResults:
+      type: object
+      required:
+        - sendOnlyCarFamilies
+        - sendDiscountOnOptions
+        - sendLeasersOfProtocol
+      properties:
+        sendOnlyCarFamilies:
+          type: boolean
+        sendDiscountOnOptions:
+          type: boolean
+        sendLeasersOfProtocol:
+          type: boolean
+        leaserNationalId:
+          type: string
+
+    CarFamilyData:
+      type: object
+      properties:
+        carFamilyName:
+          type: string
+        carFamilyId:
+          type: string
+
+    VersionData:
+      type: object
+      required:
+        - version
+        - fleetSalesModelId
+        - fleetSalesModelName
+        - validStartDate
+        - validEndDate
+        - fleetSalesProtocolId
+      properties:
+        version:
+          type: string
+        fleetSalesModelId:
+          type: string
+        fleetSalesModelName:
+          type: string
+        carFamilyName:
+          type: string
+        carFamilyId:
+          type: string
+        versionName:
+          type: string
+        validStartDate:
+          type: string
+          format: date-time
+        validEndDate:
+          type: string
+          format: date-time
+        currency:
+          type: string
+        discountType:
+          $ref: '#/components/schemas/DiscountType'
+        discount:
+          type: number
+        discountAmount:
+          type: number
+        optionsDiscounts:
+          type: array
+          items:
+            $ref: '#/components/schemas/OptionDiscount'
+        fleetSalesProtocolId:
+          type: string
+
+    OptionDiscount:
+      type: object
+      properties:
+        optionId:
+          type: string
+        optionCode:
+          type: string
+        optionValidStartDate:
+          type: string
+          format: date-time
+        optionValidEndDate:
+          type: string
+          format: date-time
+        optionDiscount:
+          type: number
+        optionDiscountAmount:
+          type: number
+
+    ProtocolData:
+      type: object
+      required:
+        - fleetSalesProtocolId
+        - nationalIdProtocolHolder
+        - protocolType
+        - validStartDate
+        - validEndDate
+      properties:
+        fleetSalesProtocolId:
+          type: string
+        nationalIdProtocolHolder:
+          type: string
+        protocolType:
+          type: string
+        tco:
+          type: string
+        ccb:
+          type: string
+        promoCodes:
+          type: array
+          items:
+            $ref: '#/components/schemas/PromoCode'
+        validStartDate:
+          type: string
+          format: date-time
+        validEndDate:
+          type: string
+          format: date-time
+        protocolLeasers:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProtocolLeaser'
+
+    SubSubChannel:
+      type: object
+      properties:
+        ssc:
+          type: string
+        ope:
+          type: string
+        eotp:
+          type: string
+
+    PromoCode:
+      type: object
+      required:
+        - promoCode
+      properties:
+        promoCode:
+          type: string
+        subSubChannels:
+          type: array
+          items:
+            $ref: '#/components/schemas/SubSubChannel'
+
+    ProtocolLeaser:
+      type: object
+      required:
+        - leaserId
+        - leaserNationalId
+        - leaserName
+        - leaserValidStartDate
+      properties:
+        leaserId:
+          type: string
+        leaserNationalId:
+          type: string
+        leaserName:
+          type: string
+        tco:
+          type: string
+        ccb:
+          type: string
+        leaserValidStartDate:
+          type: string
+          format: date-time
+        leaserValidEndDate:
+          type: string
+          format: date-time
+        vatId:
+          type: string
+        leadTimeTypeCode:
+          type: string
+        leadTimeTypeLocalizations:
+          type: array
+          items:
+            $ref: '#/components/schemas/LeadTimeTypeLocalization'
+        leadTimeCode:
+          type: string
+        leadTime:
+          type: integer
+
+    LeadTimeTypeLocalization:
+      type: object
+      properties:
+        leadTimeType:
+          type: string
+        languageCode:
+          type: string
+
+    CommonErrorContainingResponse:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            $ref: '../../../../../common/bcdefs/src/product/config/common.yml#/components/schemas/Error'
+
+
+    DiscountType:
+      type: string
+      enum:
+        - PRICE_LIST_WITH_OPTION
+        - PRICE_LIST_WITHOUT_OPTION
+

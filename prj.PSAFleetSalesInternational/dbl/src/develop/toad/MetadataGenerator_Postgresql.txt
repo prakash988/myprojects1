@@ -1,0 +1,180 @@
+var METADATA_MODE_DATABASE = 'DB';
+var METADATA_MODE_TO = 'TO';
+
+var CURRENT_METADATA_MODE = METADATA_MODE_DATABASE;
+
+function main() {
+	var locLog = System.CreateObject('Log');
+
+	var locApplication = System.GetInterface('Application');
+
+	var locModel = findModel(locApplication, 'PSA Fleet Sales International (1.5.8.1)');
+	if (locModel == null) {
+		locLog.Information('Model was not found!');
+		return;
+	}
+
+	locLog.Information('Model found [' + locModel.Name + ']');
+
+	generateMetadata(locModel, 'D:/Temp/metadata.java');
+}
+
+function findModel(aApplication, aModelName) {
+	for (i = 0; i < aApplication.Models.Count; i++) {
+		var locModel = aApplication.Models.GetObject(i);
+		if (locModel.Name == aModelName) {
+			return locModel;
+		}
+	}
+
+	return null;
+}
+
+function generateMetadata(aModel, aFileName) {
+
+	var locLog = System.CreateObject('Log');
+	var locStream = System.CreateObject('TextStream');
+	locStream.FileName = aFileName;
+
+	locStream.WriteLine(' ');
+	locStream.WriteLine(' ');
+	locStream.WriteLine(' ');
+
+	for (i = 0; i < aModel.Entities.Count; i++) {
+		var locEntity = aModel.Entities.GetObject(i);
+		locLog.Information('Processing entity [' + locEntity.Name + ']');
+
+		var locEntityClassName = locEntity.Name.toUpperCase() + '_ENTITY';
+
+		locStream.WriteLine('public static final class ' + locEntityClassName + ' {');
+		locStream.WriteLine(' ');
+
+		if (CURRENT_METADATA_MODE == METADATA_MODE_DATABASE) {
+			locStream.WriteLine('    public static final String ENTITY_NAME = "' + locEntity.Name + '";');
+			locStream.WriteLine(' ');
+		}
+
+		if (CURRENT_METADATA_MODE == METADATA_MODE_DATABASE) {
+			if (locEntity.PK.KeyItems.Count == 1) {
+				var locPrimaryKeyItem = locEntity.PK.KeyItems.GetObject(0)
+				var locPrimaryKeyAttribute = locPrimaryKeyItem.Attribute;
+
+				if (locPrimaryKeyAttribute.Migrated == false) {
+					locStream.WriteLine('    public static final String SEQUENCE_NAME = "s_' + locEntity.Name + '";');
+					locStream.WriteLine(' ');
+				}
+			}
+		}
+
+
+		for (a = 0; a < locEntity.Attributes.Count; a++) {
+			var locAttribute = locEntity.Attributes.GetObject(a);
+
+			var locDataTypeParam1; // size for char and varchar or precision for numeric
+			var locDataTypeParam2; // scale for numeric
+			var locDataTypeName;
+			if (locAttribute.Domain != null) {
+				locDataTypeParam1 = locAttribute.Domain.DataTypeParam1;
+				locDataTypeParam2 = locAttribute.Domain.DataTypeParam2;
+				locDataTypeName = locAttribute.Domain.DataType.Name;
+			} else {
+				locDataTypeParam1 = locAttribute.DataTypeParam1;
+				locDataTypeName = locAttribute.DataType.Name;
+			}
+
+			locLog.Information('   [' + locAttribute.Name + '] ' + locDataTypeName);
+
+			if (CURRENT_METADATA_MODE == METADATA_MODE_DATABASE) {
+				locStream.WriteLine('    public static final String ' + locAttribute.Name.toUpperCase() + '_FIELD_NAME = "' + locAttribute.Name + '";');
+			}
+
+			if (locAttribute.NotNull) {
+				locStream.WriteLine('    public static final boolean ' + locAttribute.Name.toUpperCase() + '_NULLABLE = false;');
+			} else {
+				locStream.WriteLine('    public static final boolean ' + locAttribute.Name.toUpperCase() + '_NULLABLE = true;');
+			}
+
+			if (((locDataTypeName == 'NVarchar2(%p1)') || (locDataTypeName == 'Varchar2(%p1 %p2)') || (locDataTypeName == 'Char(%p1 %p2)') || (locDataTypeName == 'Character varying(%p1)') || (locDataTypeName == 'Character(%p1)')) && (locDataTypeParam1 != '')) {
+				locStream.WriteLine('    public static final int ' + locAttribute.Name.toUpperCase() + '_LENGTH = ' + locDataTypeParam1 + ';');
+			}
+
+			if (CURRENT_METADATA_MODE == METADATA_MODE_DATABASE) {
+				if (locDataTypeName == 'Numeric(%p1,%p2)' && locDataTypeParam1 != '' && locDataTypeParam2 != '') {
+					locStream.WriteLine('    public static final int ' + locAttribute.Name.toUpperCase() + '_PRECISION = ' + locDataTypeParam1 + ';');
+					locStream.WriteLine('    public static final int ' + locAttribute.Name.toUpperCase() + '_SCALE = ' + locDataTypeParam2 + ';');
+				}
+
+				if (locAttribute.FKForeignKeys.Count == 1) {
+					var locForeignKey = locAttribute.FKForeignKeys.GetObject(0);
+					var locParentAttribute = locForeignKey.AttrParent;
+
+					locStream.WriteLine('    public static final String ' + locAttribute.Name.toUpperCase() + '_ROOT_PRIMARY_KEY = "' + locParentAttribute.Owner.Name + '.' + locParentAttribute.Name + '";');
+				}
+				if ((locAttribute.IsPrimaryKey == true) && (locAttribute.Migrated == false)) {
+					locStream.WriteLine('    public static final String ' + locAttribute.Name.toUpperCase() + '_ROOT_PRIMARY_KEY = "' + locAttribute.Owner.Name + '.' + locAttribute.Name + '";');
+				}
+			}
+
+			locStream.WriteLine(' ');
+		}
+
+		locStream.WriteLine(' ');
+		locStream.WriteLine('}');
+
+		locStream.WriteLine(' ');
+		locStream.WriteLine(' ');
+	}
+
+	if (CURRENT_METADATA_MODE == METADATA_MODE_DATABASE) {
+		for (i = 0; i < aModel.Views.Count; i++) {
+			var locView = aModel.Views.GetObject(i);
+			locLog.Information('Processing view [' + locView.Name + ']');
+
+			var locEntityClassName = locView.Name.toUpperCase() + '_ENTITY';
+
+			locStream.WriteLine('public static final class ' + locEntityClassName + ' {');
+			locStream.WriteLine(' ');
+			locStream.WriteLine('    public static final String ENTITY_NAME = "' + locView.Name + '";');
+			locStream.WriteLine(' ');
+
+			var locViewStartIndex = 0;
+			var locViewEndIndex = 0;
+
+			var locXmlClause = locView.Notes;
+
+			locViewStartIndex = locXmlClause.indexOf('(', locViewStartIndex);
+
+			while ((locViewStartIndex != -1) && (locViewEndIndex != -1)) {
+				/*So long as the next field tags will be found. IndexOf returns -1 when substring is not found.*/
+
+				locViewEndIndex = locXmlClause.indexOf(',', locViewStartIndex + 1);
+				if (locViewEndIndex == -1) {
+					locViewEndIndex = locXmlClause.indexOf(')', locViewStartIndex + 1);
+				}
+
+				if ((locViewStartIndex != -1) && (locViewEndIndex != -1)) {
+
+					var locViewFieldName = locXmlClause.substring(locViewStartIndex + 1, locViewEndIndex);
+					locViewFieldName = locViewFieldName.replace(/\s/g, '');
+
+					locStream.WriteLine('    public static final String ' + locViewFieldName.toUpperCase() + '_FIELD_NAME = "' + locViewFieldName + '";');
+					locStream.WriteLine(' ');
+
+					locViewStartIndex = locViewEndIndex + 1;
+				}
+			}
+
+			locStream.WriteLine(' ');
+			locStream.WriteLine('}');
+
+			locStream.WriteLine(' ');
+			locStream.WriteLine(' ');
+		}
+	}
+
+
+	var locResult = locStream.SaveToFile();
+
+	locLog.Information('Save [' + locResult + ']');
+}
+  

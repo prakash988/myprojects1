@@ -1,0 +1,77 @@
+.browse-grid-menu-peugeot {
+	.x-menu-item {
+		.x-menu-item-text {
+			font-family: peugeotNormal;
+			color: $font-color-peugeot;
+		}
+
+		.x-menu-item-icon-default::before {
+			color: $trigger-color-peugeot !important;
+		}
+	}
+
+	.x-menu-item.x-menu-item-active {
+		.x-menu-item-text {
+			font-family: peugeotNormal;
+			color: white;
+		}
+
+		background-color: $peugeot-list-bg-color-selected;
+
+		.x-menu-item-icon-default::before {
+			color: white !important;
+		}
+	}
+}
+
+.browse-grid-menu-citroen {
+	.x-menu-item {
+		.x-menu-item-text {
+			font-family: ubuntu;
+			color: $font-color-citroen;
+		}
+
+		.x-menu-item-icon-default::before {
+			color: $trigger-color-citroen !important;
+		}
+	}
+
+	.x-menu-item.x-menu-item-active {
+		.x-menu-item-text {
+			font-family: ubuntu;
+			color: white;
+		}
+
+		background-color: $citroen-list-bg-color-selected;
+
+		.x-menu-item-icon-default::before {
+			color: white !important;
+		}
+	}
+}
+
+.browse-grid-menu-ds {
+	.x-menu-item {
+		.x-menu-item-text {
+			font-family: ubuntu;
+			color: $font-color-ds;
+		}
+
+		.x-menu-item-icon-default::before {
+			color: $trigger-color-ds !important;
+		}
+	}
+
+	.x-menu-item.x-menu-item-active {
+		.x-menu-item-text {
+			font-family: ubuntu;
+			color: white;
+		}
+
+		background-color: $ds-list-bg-color-selected;
+
+		.x-menu-item-icon-default::before {
+			color: white !important;
+		}
+	}
+}

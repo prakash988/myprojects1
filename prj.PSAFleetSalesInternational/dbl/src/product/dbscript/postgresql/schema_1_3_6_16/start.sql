@@ -1,0 +1,10 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_6_15_BldTo_6_16__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_6_15_BldTo_6_16__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_6_15_BldTo_6_16__C_UpdateSystemConfiguration.sql
+\i PSAFSI_UpdSch_BldFrom_6_15_BldTo_6_16__D_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_6_15_BldTo_6_16__E_InsertBelgiumMarket.sql
+\i PSAFSI_UpdSch_BldFrom_6_15_BldTo_6_16__Z_CurrentVersion.sql
+-- 
+-- 

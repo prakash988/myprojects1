@@ -1,0 +1,53 @@
+.conflict-error-field-highlight .x-form-display-field-body{
+	background-color: red !important;
+}
+.empty-discount-field-highlight .x-form-display-field-body{
+	background-color: yellow !important;
+}
+.column-import-error{
+	background-color: red !important;
+}
+.column-conflict{
+	color: red !important;
+}
+.column-empty-value{
+	background-color: yellow !important;
+}
+.cell-editable{
+	cursor: pointer;
+}
+.cell-editable:not(.cell-import-error):not(.cell-conflict){
+	.x-grid-cell-inner:before{
+		@extend .fa;
+		@extend .fa-pencil-alt;
+		float: right;
+		position: inherit !important;
+		color: #0981dc;
+		padding-top: 3px;
+	}
+}
+.cell-import-error{
+	background-color: red !important;
+	.x-grid-cell-inner:before{
+		@extend .fa;
+		@extend .fa-exclamation;
+		color: red;
+		position: inherit !important;
+		float: right;
+		padding-top: 3px;
+	}
+}
+.cell-conflict{
+	color: red !important;
+	.x-grid-cell-inner:before{
+		@extend .fa;
+		@extend .fa-exclamation-triangle;
+		float: right;
+		position: inherit !important;
+		color: red;
+		padding-top: 3px;
+	}
+}
+.cell-empty-value{
+	background-color: yellow !important;
+}

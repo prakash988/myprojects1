@@ -1,0 +1,38 @@
+openapi: "3.1.0"
+info:
+  title: SVC4C1ST
+  description: Fleet Sales web-service for Consutation4Solicitation
+  version: 0.0.1
+
+components:
+  schemas:
+
+    Error:
+      type: object
+      properties:
+        errorCode:
+          type: string
+        errorDescription:
+          type: string
+
+    DiscountRequestState:
+      type: string
+      enum:
+        - NONE
+        - PENDING
+        - ACCEPTED
+        - REJECTED
+
+    Brand:
+      type: string
+      enum:
+        - AP # Peugeot
+        - AC # Citroen
+        - DS # DS
+        - OV # Opel/Vauxhall
+        - FT # Fiat
+        - AH # Abarth
+        - JE # Jeep
+        - AR # Alfa Romeo
+        - LA # Lancia
+        - FO # Fiat Professional

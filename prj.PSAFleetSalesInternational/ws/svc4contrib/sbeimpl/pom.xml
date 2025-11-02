@@ -1,0 +1,198 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.psafs</groupId>
+		<artifactId>prj.PSAFleetSalesInternational.parentpom</artifactId>
+		<version>1.11.0-SNAPSHOT</version>
+		<relativePath>../../../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.PSAFleetSalesInternational.ws.svc4contrib.sbeimpl</artifactId>
+	<packaging>jar</packaging>
+	<name>prj.PSAFleetSalesInternational.ws.svc4contrib.sbeimpl</name>
+	<url>${psafsSiteProjectUrl}</url>
+
+	<description>Solicitation submission implementation of the Web Services based on the FleetSales core</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</url>
+		<tag>prj.PSAFleetSalesInternational.aggregator-1.10.0</tag>
+	</scm>
+
+	<build>
+		<testResources>
+			<testResource>
+				<directory>src/develop/config</directory>
+				<filtering>true</filtering>
+			</testResource>
+			<testResource>
+				<directory>src/develop/resources</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</testResource>
+		</testResources>
+		<resources>
+			<resource>
+				<directory>src/product/config</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+			<resource>
+				<directory>src/product/resources</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+		</resources>
+	</build>
+
+	<dependencies>
+		<!-- Common libraries: compile scope -->
+
+		<!-- Common libraries: test scope -->
+		<dependency>
+			<groupId>org.testng</groupId>
+			<artifactId>testng</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.aspectj</groupId>
+			<artifactId>aspectjweaver</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>commons-logging</groupId>
+			<artifactId>commons-logging</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>ch.qos.logback</groupId>
+			<artifactId>logback-classic</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.javassist</groupId>
+			<artifactId>javassist</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>net.sf.log4jdbc</groupId>
+			<artifactId>log4jdbc</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>javax.el</groupId>
+			<artifactId>javax.el-api</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.glassfish</groupId>
+			<artifactId>javax.el</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Common BC libraries: test scope -->
+		<dependency>
+			<groupId>com.bcpraha.lib.java.spring</groupId>
+			<artifactId>lib.Java.spring.common-tests</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.java.common</groupId>
+			<artifactId>lib.Java.common.test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.java.common</groupId>
+			<artifactId>lib.Java.common.testcontainers</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.java.spring</groupId>
+			<artifactId>lib.Java.spring.web</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Project libraries: compile scope: -->
+		<dependency>
+			<groupId>com.bcpraha.lib.customer.stellantis</groupId>
+			<artifactId>lib.Customers.stellantis.ws.svc4contrib.sbeintf</artifactId>
+			<scope>compile</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>com.bcpraha.lib.customer.stellantis</groupId>
+			<artifactId>lib.Customers.stellantis.ws.cli2contrib.cbfimpl</artifactId>
+			<scope>compile</scope>
+		</dependency>
+
+		<!-- Project modules: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.ws.common.sbeimpl</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.blfacadeimpl</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+
+		<!-- Project modules: test scope -->
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.blcommonimpl</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+			<type>jar</type>
+			<classifier>tests</classifier>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.blcoreimpl</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+			<type>jar</type>
+			<classifier>tests</classifier>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.blfacadeimpl</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+			<type>jar</type>
+			<classifier>tests</classifier>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.ws.common.sbeimpl</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+			<type>jar</type>
+			<classifier>tests</classifier>
+			<scope>test</scope>
+		</dependency>
+
+	</dependencies>
+
+</project>
+

@@ -1,0 +1,121 @@
+/*Tab variables*/
+$tab-inner-border: false !default;
+
+$tab-base-color: #FFFFFF !default;
+$tab-base-color-active: #002355 !default;
+$tab-base-color-over: $tab-base-color-active !default;
+$tab-base-color-disabled: darken($tab-base-color,15%);
+
+$tab-color: #002355 !default;
+$tab-color-active: #FFFFFF !default;
+$tab-color-over: $tab-color-active !default;
+
+$tab-background-gradient: $tab-base-color !default;
+$tab-background-gradient-over: $tab-base-color-over !default;
+$tab-background-gradient-active: $tab-base-color-active !default;
+$tab-background-gradient-disabled: $tab-base-color-disabled !default;
+$tab-border-color:black;
+
+$tabbar-strip-background-color:#eaeaea !default;
+$tabbar-base-color: transparent !default; 
+$tabbar-background-gradient: null !default;
+//$tabbar-top-body-border-width: 0 !default;
+//$tabbar-top-strip-border-width: 0 !default;
+//$tabbar-top-plain-body-border-width: 0 !default;
+
+$tab-color-disabled: darken($tab-color,15%); 
+
+//$psafs-second-level-tab-panel-bg-color-base: $tab-base-color !default;
+//$psafs-second-level-tab-panel-bg-color-active: $tab-base-color-active !default;
+//$psafs-second-level-tab-panel-bg-color-over: $tab-base-color-over !default;
+
+//$psafs-second-level-tab-color: $tab-color !default;
+//$psafs-second-level-tab-color-active: $tab-color-active !default;
+//$psafs-second-level-tab-color-over: $tab-color-over !default;
+//
+//$psafs-tab-closable-icon-top: 4px !default;
+//$psafs-tab-closable-icon-right: 4px !default;
+//$psafs-tab-closable-icon-spacing: 0px !default;
+
+$psafs-tab-closable-icon-top: 4px !default;
+$psafs-tab-closable-icon-right: 4px !default;
+$psafs-tab-closable-icon-spacing: 0px !default;
+
+$tab-closable-icon-top: $psafs-tab-closable-icon-top;
+$tab-closable-icon-right: $psafs-tab-closable-icon-right;
+$tab-closable-icon-spacing: $psafs-tab-closable-icon-spacing;
+
+$tab-inner-border: false;
+
+
+// peugeot ui tab style
+//$peugeot-tab-background-color: $peugeot-background-color;
+//$peugeot-tab-background-color-active: $peugeot-background-color-active;
+//$peugeot-tab-background-color-over: $peugeot-background-color-over;
+//$peugeot-tab-background-color-disabled: $peugeot-background-color-disabled;
+//
+//$peugeot-tab-color: $peugeot-color;
+//$peugeot-tab-color-active: $peugeot-color-active;
+//$peugeot-tab-color-over: $peugeot-color-over;
+//$peugeot-tab-color-disabled: $peugeot-color-disabled;
+//
+//$peugeot-tab-background-gradient: $peugeot-tab-background-color !default;
+//$peugeot-tab-background-gradient-over: $peugeot-tab-background-color-over !default;
+//$peugeot-tab-background-gradient-active: $peugeot-tab-background-color-active !default;
+//$peugeot-tab-background-gradient-disabled: $peugeot-tab-background-color-disabled !default;
+//$peugeot-tab-border-color:black;
+//
+//$peugeot-tabbar-strip-background-color: #EAEAEA !default;
+//$peugeot-tabbar-base-color: transparent !default;
+//$peugeot-tabbar-background-gradient: null !default;
+//$peugeot-tabbar-top-body-border-width: 0 !default;
+//$peugeot-tabbar-top-strip-border-width: 0 !default;
+//$peugeot-tabbar-top-plain-body-border-width: 0 !default;
+
+// volvo ui tab style
+//$volvo-tab-background-color: $volvo-background-color;
+//$volvo-tab-background-color-active: $volvo-background-color-active;
+//$volvo-tab-background-color-over: $volvo-background-color-over;
+//$volvo-tab-background-color-disabled: $volvo-background-color-disabled;
+//
+//$volvo-tab-color: $volvo-color;
+//$volvo-tab-color-active: $volvo-color-active;
+//$volvo-tab-color-over: $volvo-color-over;
+//$volvo-tab-color-disabled: $volvo-color-disabled;
+//
+//$volvo-tab-background-gradient: $volvo-tab-background-color !default;
+//$volvo-tab-background-gradient-over: $volvo-tab-background-color-over !default;
+//$volvo-tab-background-gradient-active: $volvo-tab-background-color-active !default;
+//$volvo-tab-background-gradient-disabled: $volvo-tab-background-color-disabled !default;
+//$volvo-tab-border-color:black;
+//
+//$volvo-tabbar-strip-background-color: #EAEAEA !default;
+//$volvo-tabbar-base-color: transparent !default;
+//$volvo-tabbar-background-gradient: null !default;
+//$volvo-tabbar-top-body-border-width: 0 !default;
+//$volvo-tabbar-top-strip-border-width: 0 !default;
+//$volvo-tabbar-top-plain-body-border-width: 0 !default;
+
+//// citroen ui tab style
+//$citroen-tab-background-color: $citroen-background-color;
+//$citroen-tab-background-color-active: $citroen-background-color-active;
+//$citroen-tab-background-color-over: $citroen-background-color-over;
+//$citroen-tab-background-color-disabled: $citroen-background-color-disabled;
+//
+////$citroen-tab-color: $citroen-color;
+//$citroen-tab-color-active: $citroen-color-active;
+//$citroen-tab-color-over: $citroen-color-over;
+////$citroen-tab-color-disabled: $citroen-color-disabled;
+//
+//$citroen-tab-background-gradient: $citroen-tab-background-color !default;
+//$citroen-tab-background-gradient-over: $citroen-tab-background-color-over !default;
+//$citroen-tab-background-gradient-active: $citroen-tab-background-color-active !default;
+//$citroen-tab-background-gradient-disabled: $citroen-tab-background-color-disabled !default;
+//$citroen-tab-border-color:black;
+//
+//$citroen-tabbar-strip-background-color: #EAEAEA !default;
+//$citroen-tabbar-base-color: transparent !default;
+//$citroen-tabbar-background-gradient: null !default;
+//$citroen-tabbar-top-body-border-width: 0 !default;
+//$citroen-tabbar-top-strip-border-width: 0 !default;
+//$citroen-tabbar-top-plain-body-border-width: 0 !default;

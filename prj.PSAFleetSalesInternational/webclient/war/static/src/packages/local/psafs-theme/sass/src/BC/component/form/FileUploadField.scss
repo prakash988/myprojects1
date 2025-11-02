@@ -1,0 +1,99 @@
+.file-upload-peugeot {
+	input {
+		border-top-color: white !important;
+		border-bottom-color: $field-border-color-peugeot !important;
+		border-width: 0 0 1px 0 !important;
+	}
+
+	.x-btn-default-small {
+		border: 0;
+		background-color: $button-bg-color-peugeot;
+		:before {
+			color: white;
+		}
+	}
+
+	.x-btn-default-small.x-btn-over {
+		border: 0;
+		background-color: $button-bg-color-peugeot;
+		:before {
+			color: white;
+		}
+	}
+}
+
+.remove-button-peugeot {
+	margin-left: 2px !important;
+	height: 22px;
+	max-height: 23px;
+	width: 23px !important;
+	top: 1px !important;
+	padding-right: 7px !important;
+	padding-top: 2px !important;
+}
+
+.file-upload-citroen {
+	input {
+		border-top-color: white !important;
+		border-bottom-color: $field-border-color-citroen !important;
+		border-width: 0 0 1px 0 !important;
+	}
+
+	.x-btn-default-small {
+		border: 0;
+		background-color: $button-bg-color-citroen;
+		:before {
+			color: white;
+		}
+	}
+
+	.x-btn-default-small.x-btn-over {
+		border: 0;
+		background-color: $button-bg-color-citroen;
+		:before {
+			color: white;
+		}
+	}
+
+	.x-form-display-field-body {
+		border-bottom: 1px solid #d0d0d0;
+	}
+
+	.x-form-item-label {
+		vertical-align: bottom !important;
+	}
+}
+
+.remove-button-citroen {
+	margin-left: 2px !important;
+	height: 22px;
+	max-height: 23px;
+	width: 23px !important;
+	top: 1px !important;
+	padding-right: 7px !important;
+	padding-top: 2px !important;
+}
+
+.file-upload-ds {
+	input {
+		border-top-color: white !important;
+		border-bottom-color: $field-border-color-ds !important;
+		border-width: 0 0 1px 0 !important;
+	}
+
+	.x-btn-default-small {
+		border: 0;
+		background-color: $button-bg-color-ds;
+		:before {
+			color: white;
+		}
+	}
+
+	.x-btn-default-small.x-btn-over {
+		border: 0;
+		background-color: $button-bg-color-ds;
+		:before {
+			color: white;
+		}
+	}
+}

@@ -1,0 +1,12 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_1_20_BldTo_1_21__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_1_20_BldTo_1_21__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_20_BldTo_1_21__C_ExternalSystems.sql
+\i PSAFSI_UpdSch_BldFrom_1_20_BldTo_1_21__D_InsertSpainMarket.sql
+\i PSAFSI_UpdSch_BldFrom_1_20_BldTo_1_21__E_InsertPortugalMarket.sql
+\i PSAFSI_UpdSch_BldFrom_1_20_BldTo_1_21__F_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_20_BldTo_1_21__G_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_20_BldTo_1_21__Z_CurrentVersion.sql
+-- 
+-- 

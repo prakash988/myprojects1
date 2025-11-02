@@ -1,0 +1,596 @@
+// -------------- Top toolbar buttons
+
+// citroen
+@include extjs-button-small-ui(
+	$ui: 'top-toolbar-button-citroen',
+	$background-color: white,
+	$color: $button-main-menu-color-citroen,
+	$color-over: $button-main-menu-color-over-citroen, //#e1412d,
+	$background-color-over: white
+);
+
+.x-btn-inner-top-toolbar-button-citroen-small {
+	font-size: 13px;
+}
+
+.x-btn-top-toolbar-button-citroen-small.x-btn-over {
+	background-color: white !important;
+}
+
+.x-btn-top-toolbar-button-citroen-small .x-btn-pressed {
+	.x-btn-icon-el-top-toolbar-button-citroen-small {
+		color: $citroen-red;
+	}
+}
+
+.x-btn-icon-el-top-toolbar-button-citroen-small {
+	color: $font-color-citroen;
+}
+
+// peugeot
+@include extjs-button-small-ui(
+	$ui: 'top-toolbar-button-peugeot',
+	$background-color: $peugeot-app-header,
+	$color-over: white,
+	$color: white
+);
+
+.x-btn-inner-top-toolbar-button-peugeot-small {
+	font-size: 13px;
+}
+
+.x-btn-top-toolbar-button-peugeot-small.x-btn-over {
+	border-top: 3px solid #0062c5 !important;
+	padding-top: 4px !important;
+}
+
+// DS
+@include extjs-button-small-ui(
+	$ui: 'top-toolbar-button-ds',
+	$background-color: $ds-app-header,
+	$color: white
+);
+
+.x-btn-inner-top-toolbar-button-ds-small {
+	font-size: 13px;
+}
+
+.x-btn-top-toolbar-button-ds-small.x-btn-over {
+	background-color: $ds-app-header !important;
+
+	.x-btn-inner-top-toolbar-button-ds-small{
+		color: $ds-top-toolbar-button-over;
+	}
+}
+
+.x-btn-top-toolbar-button-ds-small .x-btn-pressed {
+	.x-btn-icon-el-top-toolbar-button-ds-small {
+		color: $citroen-red;
+	}
+}
+
+.x-btn-icon-el-top-toolbar-button-ds-small {
+	color: white;
+}
+
+// Dialog action button
+@include extjs-button-small-ui(
+	$ui: 'dialog-action-button-neutral',
+	$color: white,
+	$background-color: $dialog-color-psa,
+	$border-color: $dialog-color-psa,
+	$inner-border-color: $dialog-color-psa
+);
+
+@include extjs-button-small-ui(
+	$ui: 'detailTab-action-button-neutral',
+	$color: white,
+	$background-color: $dialog-color-psa,
+	$border-color: $psa-button-border-color,
+	$inner-border-color: $psa-button-border-color
+);
+
+@include extjs-button-small-ui(
+	$ui: 'dialog-action-button-neutral-white',
+	$color: black,
+	$background-color: white,
+	$border-color: $psa-button-border-color,
+	$inner-border-color: $psa-button-border-color
+);
+
+@include extjs-button-small-ui(
+	$ui: 'detailTab-action-button-citroen',
+	$color: white,
+	$color-over: $citroen-action-button-text,
+	$color-pressed: $citroen-action-button-text,
+	$background-color: $citroen-action-button-background,
+	$background-color-over: white,
+	$background-color-pressed: white,
+	$border-color: $citroen-action-button-border
+);
+
+.x-btn-detailTab-action-button-citroen-small {
+	.x-btn-icon-el-detailTab-action-button-citroen-small::before {
+		color: white !important;
+	}
+}
+
+.x-btn-detailTab-action-button-citroen-small.x-btn-menu-active {
+	.x-btn-icon-el-detailTab-action-button-citroen-small::before {
+		color: $citroen-action-button-icon !important;
+	}
+
+	.x-btn-wrap-detailTab-action-button-citroen-small::after {
+		color: $citroen-action-button-icon !important;
+	}
+}
+
+.x-btn-detailTab-action-button-citroen-small.x-btn-over {
+	.x-btn-icon-el-detailTab-action-button-citroen-small::before {
+		color: $citroen-action-button-icon !important;
+	}
+
+	.x-btn-wrap-detailTab-action-button-citroen-small::after {
+		color: $citroen-action-button-icon !important;
+	}
+}
+
+@include extjs-button-small-ui(
+	$ui: 'detailTab-action-button-ds',
+	$color: white,
+	$color-pressed: $ds-action-button-text,
+	$background-color: $ds-action-button-background,
+	$border-color: $ds-action-button-border
+);
+
+.x-btn-detailTab-action-button-ds-small {
+	.x-btn-icon-el-detailTab-action-button-ds-small::before {
+		color: $ds-action-button-icon !important;
+	}
+}
+
+.x-btn-detailTab-action-button-ds-small.x-btn-menu-active {
+	.x-btn-icon-el-detailTab-action-button-ds-small::before {
+		color: $ds-action-button-icon !important;
+	}
+
+	.x-btn-wrap-detailTab-action-button-ds-small::after {
+		color: $ds-action-button-icon !important;
+	}
+}
+
+.x-btn-detailTab-action-button-ds-small.x-btn-over {
+	.x-btn-icon-el-detailTab-action-button-ds-small::before {
+		color: $ds-action-button-icon !important;
+	}
+
+	.x-btn-wrap-detailTab-action-button-ds-small::after {
+		color: $ds-action-button-icon !important;
+	}
+}
+
+@include extjs-button-small-ui(
+	$ui: 'detailTab-action-button-peugeot',
+	$color: white,
+	$background-color: $button-bg-color-peugeot,
+	$glyph-color: white,
+	$border-width: 0
+);
+
+.x-btn-icon-el-detailTab-action-button-peugeot-small::before {
+	color: white !important;
+}
+
+// export button peugeot
+
+.export-button-peugeot {
+	color: white !important;
+	background-color: $button-bg-color-peugeot;
+
+	.x-btn-inner.x-btn-inner-plain-toolbar-small {
+		color: white !important;
+	}
+
+	:after {
+		color: white !important;
+	}
+
+	:before {
+		color: white !important;
+	}
+}
+
+.export-icon-button-peugeot {
+	color: $button-bg-color-peugeot;
+
+	:before {
+		color: $button-bg-color-peugeot !important;
+	}
+	:after {
+		color: $button-bg-color-peugeot !important;
+	}
+}
+
+.export-button-peugeot.x-btn-pressed {
+	color: white !important;
+	background-color: $button-bg-color-peugeot;
+
+	.x-btn-inner.x-btn-inner-plain-toolbar-small {
+		color: white !important;
+	}
+
+	:after {
+		color: white !important;
+	}
+
+	:before {
+		color: white !important;
+	}
+}
+
+.export-button-peugeot.x-btn-over {
+	color: white !important;
+	background-color: $button-bg-color-peugeot;
+	border-color: $button-bg-color-peugeot;
+
+	.x-btn-inner.x-btn-inner-plain-toolbar-small {
+		color: white !important;
+	}
+
+	:after {
+		color: white !important;
+	}
+
+	:before {
+		color: white !important;
+	}
+}
+
+// export button citroen
+
+.export-button-citroen {
+	color: white !important;
+	background-color: $field-border-color-citroen !important;
+	border-color: $field-border-color-citroen !important;
+
+	.x-btn-inner.x-btn-inner-plain-toolbar-small {
+		color: white !important;
+	}
+
+	:after {
+		color: white !important;
+	}
+
+	:before {
+		color: white !important;
+	}
+}
+
+.export-icon-button-citroen {
+	color: $citroen-action-button-icon;
+
+	:before {
+		color: $citroen-action-button-icon !important;
+	}
+	:after {
+		color: $citroen-action-button-icon !important;
+	}
+}
+
+.export-button-citroen.x-btn-pressed {
+	color: white !important;
+	background-color: $field-border-color-citroen;
+
+	.x-btn-inner.x-btn-inner-plain-toolbar-small {
+		color: white !important;
+	}
+
+	:after {
+		color: white !important;
+	}
+
+	:before {
+		color: white !important;
+	}
+}
+
+.export-button-citroen.x-btn-over {
+	color: white !important;
+	background-color: $field-border-color-citroen !important;
+	border-color: $field-border-color-citroen !important;
+
+	.x-btn-inner.x-btn-inner-plain-toolbar-small {
+		color: white !important;
+	}
+
+	:after {
+		color: white !important;
+	}
+
+	:before {
+		color: white !important;
+	}
+}
+
+// export button ds
+
+.export-button-ds {
+	color: white !important;
+	background-color: $field-border-color-citroen !important;
+	border-color: $field-border-color-citroen !important;
+
+	.x-btn-inner.x-btn-inner-plain-toolbar-small {
+		color: white !important;
+	}
+
+	:after {
+		color: white !important;
+	}
+
+	:before {
+		color: white !important;
+	}
+}
+
+.export-icon-button-ds {
+	color: $ds-action-button-background;
+
+	:before {
+		color: $ds-action-button-background !important;
+	}
+	:after {
+		color: $ds-action-button-background !important;
+	}
+}
+
+.export-button-ds.x-btn-pressed {
+	color: white !important;
+	background-color: $field-border-color-ds;
+
+	.x-btn-inner.x-btn-inner-plain-toolbar-small {
+		color: white !important;
+	}
+
+	:after {
+		color: white !important;
+	}
+
+	:before {
+		color: white !important;
+	}
+}
+
+.export-button-ds.x-btn-over {
+	color: white !important;
+	background-color: $button-bg-color-ds !important;
+	border-color: $button-bg-color-ds !important;
+
+	.x-btn-inner.x-btn-inner-plain-toolbar-small {
+		color: white !important;
+	}
+
+	:after {
+		color: white !important;
+	}
+
+	:before {
+		color: white !important;
+	}
+}
+
+// contact type button
+.contactType-button-peugeot {
+	border: 1px solid $button-background-neutral-gray;
+	background-color: white;
+
+	:before {
+		color: $base-color !important;
+	}
+}
+
+.contactType-button-peugeot.x-btn-pressed {
+	border: 1px solid $button-background-neutral-gray;
+	background-color: $button-bg-color-peugeot !important;
+	:before {
+		color: white !important;
+	}
+}
+
+.contactType-button-peugeot.x-btn-over {
+	border: 1px solid #cdcdcd;
+	background-color: $button-bg-color-peugeot !important;
+	:before {
+		color: white !important;
+	}
+}
+
+.x-btn.focusButton.contactType-button-peugeot.x-unselectable.x-box-item.bc-mode-view {
+	border: 1px solid #cdcdcd;
+	border-color: $button-bg-color-peugeot !important;
+	background-color: $button-bg-color-peugeot;
+	:before {
+		color: white !important;
+	}
+}
+
+///-----------------
+.contactType-button-citroen {
+	border: 1px solid #cdcdcd;
+	background-color: white;
+
+	:before {
+		color: $base-color !important;
+	}
+}
+
+.contactType-button-citroen.x-btn-pressed {
+	border: 1px solid $button-bg-color-citroen;
+	border-color: $button-bg-color-citroen !important;
+	background-color: $button-bg-color-citroen !important;
+	:before {
+		color: white !important;
+	}
+}
+
+.contactType-button-citroen.x-btn-over {
+	border: 1px solid $button-bg-color-citroen;
+	border-color: $button-bg-color-citroen !important;
+	background-color: $button-bg-color-citroen !important;
+	:before {
+		color: white !important;
+	}
+}
+
+.x-btn.focusButton.contactType-button-citroen.x-unselectable.x-box-item.bc-mode-view {
+	border: 1px solid $button-bg-color-citroen;
+	border-color: $button-bg-color-citroen !important;
+	background-color: $button-bg-color-citroen;
+	:before {
+		color: white !important;
+	}
+}
+
+///-----------------
+.contactType-button-ds {
+	border: 1px solid #cdcdcd;
+	background-color: white;
+
+	:before {
+		color: $base-color !important;
+	}
+}
+
+.contactType-button-ds.x-btn-pressed {
+	border: 1px solid $button-bg-color-ds;
+	border-color: $button-bg-color-ds !important;
+	background-color: $button-bg-color-ds !important;
+	:before {
+		color: white !important;
+	}
+}
+
+.contactType-button-ds.x-btn-over {
+	border: 1px solid $button-bg-color-ds;
+	border-color: $button-bg-color-ds !important;
+	background-color: $button-bg-color-ds !important;
+	:before {
+		color: white !important;
+	}
+}
+
+.x-btn.focusButton.contactType-button-ds.x-unselectable.x-box-item.bc-mode-view {
+	border: 1px solid $button-bg-color-ds;
+	border-color: $button-bg-color-ds !important;
+	background-color: $button-bg-color-ds;
+	:before {
+		color: white !important;
+	}
+}
+
+// export menu button
+// peugeot
+.export-menu-button-peugeot {
+	.x-menu-body {
+		background-color: white !important;
+		.x-box-inner {
+			background-color: white !important;
+		}
+	}
+
+	background-color: white;
+
+	.x-menu-item-text {
+		color: $font-color-peugeot;
+		font-family: peugeotNormal;
+	}
+}
+
+.export-menu-button-peugeot.x-menu-item-active {
+	background-color: $peugeot-list-bg-color-selected;
+	color: $psa-base-gray;
+
+	.x-menu-item-text {
+		color: white;
+		font-family: peugeotNormal;
+	}
+}
+
+// citroen
+.export-menu-button-citroen {
+	.x-menu-body {
+		background-color: white !important;
+		.x-box-inner {
+			background-color: white !important;
+		}
+	}
+
+	background-color: white;
+
+	.x-menu-item-text {
+		color: $font-color-citroen;
+		font-family: ubuntu;
+	}
+}
+
+.export-menu-button-citroen.x-menu-item-active {
+	background-color: $citroen-list-bg-color-selected;
+	color: $psa-base-gray;
+
+	.x-menu-item-text {
+		color: white;
+		font-family: ubuntu;
+	}
+}
+
+// DS
+.export-menu-button-ds {
+	.x-menu-body {
+		.x-box-inner {
+			background-color: #ececee !important;
+		}
+	}
+
+	background-color: white;
+
+	.x-menu-item-text {
+		color: $psa-base-gray;
+	}
+}
+
+.export-menu-button-ds.x-menu-item-active {
+	background-color: $button-bg-color-ds;
+	color: $psa-base-gray;
+
+	.x-menu-item-text {
+		color: white;
+	}
+}
+
+// formLine buttons are prepared to fit form line height
+.formLine-button-peugeot {
+	height: 26px !important;
+	padding-top: 4px;
+	margin-top: 2px !important;
+}
+
+.formLine-button-citroen {
+	height: 26px !important;
+	padding-top: 4px;
+	margin-top: 2px !important;
+}
+
+.formLine-button-ds {
+	height: 26px !important;
+	padding-top: 4px;
+	margin-top: 2px !important;
+}
+
+.formLine-button-psa {
+	height: 26px !important;
+	padding-top: 4px;
+	margin-top: 2px !important;
+}
+
+.icon-pdf14 {
+	background: url(get_resource_path('images') + '/view/dealer/care/pdf14.png') no-repeat center center !important;
+}

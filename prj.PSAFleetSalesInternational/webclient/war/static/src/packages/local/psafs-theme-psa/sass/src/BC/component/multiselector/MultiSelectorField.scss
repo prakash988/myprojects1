@@ -1,0 +1,14 @@
+//.bc-mark-editable-fields .x-multiselector.x-multiselector-invalid .x-panel-body {
+//	background-color: #dbc6e9;
+//}
+
+.bc-mark-editable-fields {
+	.x-multiselector.x-multiselector-invalid {
+		.x-panel-body {
+			background-color: #dbc6e9;
+		}
+		.x-grid-empty {
+			background-color: transparent;
+		}
+	}
+}

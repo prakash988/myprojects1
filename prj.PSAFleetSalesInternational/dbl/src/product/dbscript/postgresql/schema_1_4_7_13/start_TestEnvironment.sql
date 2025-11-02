@@ -1,0 +1,13 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_7_12_BldTo_7_13__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_7_12_BldTo_7_13__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_7_12_BldTo_7_13__C_UpdateExternalSystem.sql
+\i PSAFSI_UpdSch_BldFrom_7_12_BldTo_7_13__D_InsertExternalSystemDataExportType.sql
+\i PSAFSI_UpdSch_BldFrom_7_12_BldTo_7_13__E_InsertExternalSystemConfigurations.sql
+\i PSAFSI_UpdSch_BldFrom_7_12_BldTo_7_13__F_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_7_12_BldTo_7_13__G_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_7_12_BldTo_7_13__Z_CurrentVersion.sql
+-- 
+-- 
+-- 

@@ -1,0 +1,14 @@
+.psafs-massUpdate-processInfo-processRunning {
+	@extend .fad;
+	@extend .fa-spinner;
+	@extend .fa-pulse;
+ 	cursor: pointer;
+	--fa-primary-color: #1B365E;
+	--fa-secondary-color: #4C4540;
+}
+
+.psafs-massUpdate-processInfo-infoWarning {
+	@extend .fas;
+	@extend .fa-exclamation-triangle;
+	color: #F7AC08;
+}

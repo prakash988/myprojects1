@@ -1,0 +1,1 @@
+uid=WS_SDH,sub=WS_SDH,username=WS_SDH,firstname=WS_SDH,lastname=WS_SDH,roles=FTS.WS.Sollicitation.Study_WS|FTS.WS.EtudeRentabilite.Study_WS|FTS.WS.AppellCommerciale.Study_WS|FTS.WS.InfoOpportunite.Study_WS|FTS.WS.ConsultSolicitation.Study_WS|FTS.WS.ProtocolList.Study_WS

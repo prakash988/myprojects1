@@ -1,0 +1,34 @@
+
+.container-overflow.x-toolbar-main-navigation-toolbar {
+	.x-box-scroller-toolbar-main-navigation-toolbar.x-box-scroller-left, .x-box-scroller-toolbar-main-navigation-toolbar.x-box-scroller-right {
+		margin-top: -2px;
+	}
+
+	.x-btn-main-menu-button-small {
+		padding: 0px 7px 5px 0px;
+		text-transform: uppercase;
+	}
+
+	.x-btn-over.x-btn-main-menu-button-small {
+		background-image: none;
+		background-color: initial;
+		border-bottom: 2px solid $psa-header-button-underscore !important;
+		padding-bottom: 1px !important;
+	}
+
+	.x-btn {
+		.x-btn-wrap-main-menu-button-small.x-btn-arrow-right:after, .x-btn-inner {
+			color: $psa-main-menu-color;
+		}
+	}
+
+	.x-btn.x-btn-over {
+		.x-btn-wrap-main-menu-button-small.x-btn-arrow-right:after, .x-btn-inner {
+			color: $psa-main-menu-color-over;
+		}
+	}
+
+	.x-box-scroller-toolbar-main-navigation-toolbar.x-box-scroller-hover:not(.x-box-scroller-disabled) {
+		cursor: pointer;
+	}
+}

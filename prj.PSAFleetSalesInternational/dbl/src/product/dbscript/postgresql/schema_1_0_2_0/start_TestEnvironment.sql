@@ -1,0 +1,19 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_1_34_BldTo_2_0__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_1_34_BldTo_2_0__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_34_BldTo_2_0__C_UpdateExternalSystemConfiguration.sql
+\i PSAFSI_UpdSch_BldFrom_1_34_BldTo_2_0__D_UpdateMarketingUserRole.sql
+\i PSAFSI_UpdSch_BldFrom_1_34_BldTo_2_0__E_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_34_BldTo_2_0__F_UpdateMarketCarPoolData.sql
+\i PSAFSI_UpdSch_BldFrom_1_34_BldTo_2_0__G_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_34_BldTo_2_0__H_UpdateSystemData.sql
+\i PSAFSI_UpdSch_BldFrom_1_34_BldTo_2_0__I_InsertUKMarket.sql
+\i PSAFSI_UpdSch_BldFrom_1_34_BldTo_2_0__J_UpdateSystemData.sql
+\i PSAFSI_UpdSch_BldFrom_1_34_BldTo_2_0__K_HotfixAlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_34_BldTo_2_0__L_HotfixUpdateJobConfiguration.sql
+\i PSAFSI_UpdSch_BldFrom_1_34_BldTo_2_0__Z_CurrentVersion.sql
+-- 
+\i PSAFSI_UpdTest_BldFrom_1_34_BldTo_2_0__A_UpdateTestDealer.sql
+-- 
+-- 

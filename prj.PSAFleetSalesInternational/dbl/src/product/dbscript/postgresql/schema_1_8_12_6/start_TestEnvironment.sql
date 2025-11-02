@@ -1,0 +1,14 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_12_5_BldTo_12_6__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_12_5_BldTo_12_6__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_12_5_BldTo_12_6__C_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_12_5_BldTo_12_6__D_UpdateSalesAreas.sql
+\i PSAFSI_UpdSch_BldFrom_12_5_BldTo_12_6__E_InsertDealerSalesAreas.sql
+\i PSAFSI_UpdSch_BldFrom_12_5_BldTo_12_6__F_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_12_5_BldTo_12_6__G_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_12_5_BldTo_12_6__H_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_12_5_BldTo_12_6__Z_CurrentVersion.sql
+-- 
+-- 
+-- 

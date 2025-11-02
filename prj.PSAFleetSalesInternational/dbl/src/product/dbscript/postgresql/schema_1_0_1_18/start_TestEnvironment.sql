@@ -1,0 +1,12 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_1_17_BldTo_1_18__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_1_17_BldTo_1_18__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_17_BldTo_1_18__C_UpdateSystemData.sql
+\i PSAFSI_UpdSch_BldFrom_1_17_BldTo_1_18__D_UpdateExternalSystemConfig.sql
+\i PSAFSI_UpdSch_BldFrom_1_17_BldTo_1_18__E_QuartzJobReset.sql
+\i PSAFSI_UpdSch_BldFrom_1_17_BldTo_1_18__Z_CurrentVersion.sql
+-- 
+\i PSAFSI_UpdTest_BldFrom_1_17_BldTo_1_18__01_UpdateTestProtocols.sql
+-- 
+-- 

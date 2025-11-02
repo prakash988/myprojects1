@@ -1,0 +1,50 @@
+.tab-bar-citroen {
+	.psafs-field-peugeot:not(.x-item-disabled) {
+		.x-form-trigger-wrap-default {
+			border-top-color: white !important;
+			border-bottom-color: $editable-form-field-border-color-citroen !important;
+			border-width: 0px 0px 1px 0px !important;
+		}
+	}
+
+	.psafs-field-citroen {
+		.x-form-trigger-wrap-default {
+			border-top-color: white !important;
+			border-width: 0px 0px 1px 0px !important;
+		}
+	}
+}
+
+.tab-bar-ds {
+	.psafs-field-ds:not(.x-item-disabled) {
+		.x-form-trigger-wrap-default {
+			border-top-color: white !important;
+			border-bottom-color: $editable-form-field-border-color-ds !important;
+			border-width: 0px 0px 1px 0px !important;
+		}
+	}
+
+	.psafs-field-ds {
+		.x-form-trigger-wrap-default {
+			border-top-color: white !important;
+			border-width: 0px 0px 1px 0px !important;
+		}
+	}
+}
+
+.tab-bar-peugeot {
+	.psafs-field-peugeot:not(.x-item-disabled) {
+		.x-form-trigger-wrap-default {
+			border-top-color: white !important;
+			border-bottom-color: $editable-form-field-border-color-peugeot !important;
+			border-width: 0px 0px 1px 0px !important;
+		}
+	}
+
+	.psafs-field-peugeot {
+		.x-form-trigger-wrap-default {
+			border-top-color: white !important;
+			border-width: 0px 0px 1px 0px !important;
+		}
+	}
+}

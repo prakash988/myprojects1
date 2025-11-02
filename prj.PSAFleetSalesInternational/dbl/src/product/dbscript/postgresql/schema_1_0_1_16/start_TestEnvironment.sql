@@ -1,0 +1,12 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_1_15_BldTo_1_16__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_1_15_BldTo_1_16__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_15_BldTo_1_16__C_UpdateProtocolData.sql
+\i PSAFSI_UpdSch_BldFrom_1_15_BldTo_1_16__D_UpdateSystemData.sql
+\i PSAFSI_UpdSch_BldFrom_1_15_BldTo_1_16__E_UpdateItalyMarketData.sql
+\i PSAFSI_UpdSch_BldFrom_1_15_BldTo_1_16__F_UpdateLibraryData.sql
+\i PSAFSI_UpdSch_BldFrom_1_15_BldTo_1_16__Z_CurrentVersion.sql
+-- 
+-- 
+-- 

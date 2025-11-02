@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CheckStyle-IDEA" serialisationVersion="2">
+    <checkstyleVersion>8.26</checkstyleVersion>
+    <scanScope>JavaOnlyWithTests</scanScope>
+    <copyLibs>true</copyLibs>
+    <option name="thirdPartyClasspath" />
+    <option name="activeLocationIds">
+      <option value="6a55f28e-b3a3-473b-aed3-5a4cd5893211" />
+    </option>
+    <option name="locations">
+      <list>
+        <ConfigurationLocation id="bundled-sun-checks" type="BUNDLED" scope="All" description="Sun Checks">(bundled)</ConfigurationLocation>
+        <ConfigurationLocation id="bundled-google-checks" type="BUNDLED" scope="All" description="Google Checks">(bundled)</ConfigurationLocation>
+        <ConfigurationLocation id="6a55f28e-b3a3-473b-aed3-5a4cd5893211" type="INSECURE_HTTP_URL" scope="All" description="BC Default">http://ci.svc.bcl:9000/api/qualityprofiles/export?exporterKey=checkstyle&amp;language=java&amp;qualityProfile=BC_default&amp;organization=default-organization</ConfigurationLocation>
+      </list>
+    </option>
+  </component>
+</project>

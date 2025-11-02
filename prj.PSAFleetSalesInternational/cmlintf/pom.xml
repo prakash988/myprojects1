@@ -1,0 +1,51 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.psafs</groupId>
+		<artifactId>prj.PSAFleetSalesInternational.parentpom</artifactId>
+		<version>1.11.0-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.PSAFleetSalesInternational.cmlintf</artifactId>
+	<packaging>jar</packaging>
+	<name>prj.PSAFleetSalesInternational.cmlintf</name>
+	<url>${psafsSiteProjectUrl}</url>
+
+	<description>!!!TODO missing description prj.PSAFleetSalesInternational.cmlintf!!!</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</url>
+		<tag>prj.PSAFleetSalesInternational.aggregator-1.10.0</tag>
+	</scm>
+
+
+	<dependencies>
+		<!-- Common BC libraries: compile scope -->
+		<!--		<dependency>-->
+		<!--			<groupId>com.bcpraha.lib.customer.stellantis</groupId>-->
+		<!--			<artifactId>lib.Customers.stellantis.ws.cli2c1sf.cbfto</artifactId>-->
+		<!--		</dependency>-->
+		<dependency>
+			<groupId>com.bcpraha.lib.customer.stellantis</groupId>
+			<artifactId>lib.Customers.stellantis.ws.cli2contrib.cbfto</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.customer.stellantis</groupId>
+			<artifactId>lib.Customers.stellantis.ws.cli2ppas.cbfto</artifactId>
+		</dependency>
+
+		<!-- Project modules: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.blcommonto</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+	</dependencies>
+
+</project>
+

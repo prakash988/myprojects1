@@ -1,0 +1,17 @@
+.background-psa {
+	background-color: $psa-app-header;
+}
+
+.highlight-background-psa {
+	.x-form-item-label-text{
+		color: black;
+	}
+	background-color: $psa-highlight-background-color;
+}
+
+.highlight-background-neutral {
+	.x-form-item-label-text{
+		color: black;
+	}
+	background-color: $psa-highlight-neutral-background-color;
+}

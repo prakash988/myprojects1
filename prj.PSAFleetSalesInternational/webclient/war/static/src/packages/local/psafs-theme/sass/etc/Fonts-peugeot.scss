@@ -1,0 +1,274 @@
+$fontsResourcePath: get_resource_path('fonts');
+
+$font-color-peugeot: #3c3947;
+
+// peugeot fonts
+@font-face {
+	font-family: 'peugeotBold';
+	src: url($fontsResourcePath + '/peugeot_bold_v2-webfont.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'peugeotLight';
+	src: url($fontsResourcePath + '/peugeot_light_v2-webfont.woff2') format('woff2'),
+	url($fontsResourcePath + '/peugeot_light_v2-webfont.woff') format('woff');
+}
+
+@font-face {
+	font-family: 'peugeotNormal';
+	src: url($fontsResourcePath + '/peugeot_normal_v2-webfont.woff2') format('woff2'),
+	url($fontsResourcePath + '/peugeot_normal_v2-webfont.woff') format('woff');
+}
+
+// <<<<<<<<<----------------------- fonts for peugeot start --------------------------------->>>>>>>>>>> ///
+.white-background-peugeot {
+
+	//.x-tab-inner-navigation-citroen-for-peugeot {
+	//	font: 400 15px/15px citroenNormal, arial, tahoma, helvetica, sans-serif !important;
+	//	color: black !important;
+	//	max-width: 100%;
+	//}
+
+	.psafs-portlet-peugeot {
+		.x-box-inner {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+	}
+
+	.portlet-header-peugeot {
+		.x-form-item-label-text {
+			color: #f0f0f0;
+		}
+	}
+
+	label {
+		font-family: peugeotNormal, arial, tahoma, helvetica;
+		color: $font-color-peugeot;
+	}
+
+	//.x-component-default {
+	//	font-family: peugeotNormal, arial, tahoma, helvetica;
+	//	font-weight: 300;
+	//	color: $font-color-peugeot;
+	//}
+
+	.x-panel-body-default {
+		font-family: peugeotNormal, arial, tahoma, helvetica;
+		color: $font-color-peugeot;
+	}
+
+	.x-form-checkbox {
+		&::before {
+			font-family: ExtJS !important;
+		}
+	}
+
+	.x-form-radio {
+		&::before {
+			font-family: FontAwesome !important;
+		}
+	}
+
+	.combobox-picker-peugeot {
+		.x-boundlist-item {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			//color: $font-color-peugeot;
+		}
+
+		.x-boundlist-item-selected {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+
+		font-family: peugeotNormal, arial, tahoma, helvetica;
+		color: $font-color-peugeot;
+	}
+
+	.x-btn-top-toolbar-button-peugeot-small {
+		.x-btn-inner-top-toolbar-button-peugeot-small {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			font-size: 13px;
+		}
+	}
+
+	.x-btn-inner-detailTab-action-button-peugeot-small {
+		font-family: peugeotNormal, arial, tahoma, helvetica;
+		text-transform: uppercase;
+		font-size: 12px;
+	}
+
+	.browse-grid-peugeot {
+		.x-column-header-text-inner {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+
+		.x-grid-empty{
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+	}
+
+	.browse-grid-peugeot {
+		.x-grid-cell-inner {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+	}
+
+	.grid-panel-peugeot{
+		.x-grid-empty{
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+	}
+
+	.header-container-peugeot {
+		.x-form-display-field-default {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+
+		.x-form-item-label-text {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+	}
+
+	.x-window-body-dialog-window-ui-peugeot {
+		input {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+
+		.x-form-text-default {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+
+		.x-window-text {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+
+		.x-column-header-text-inner {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+
+		.x-grid-cell-inner {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+
+		.x-form-display-field {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+
+		.x-form-cb-label-default {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+	}
+
+	.x-window-header-dialog-window-ui-peugeot {
+		.x-title-text {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+		}
+	}
+
+	.x-window-body-dialog-window-ui-peugeot {
+		.x-form-item-label-text {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+	}
+
+	.x-panel-body-navigation-peugeot {
+		.x-fieldset-header-text {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+
+		.x-form-item-label-text {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+
+		.x-form-display-field-default {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+
+		.x-form-field {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+
+		.x-column-header-text {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+
+		.x-grid-cell-inner {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+		}
+
+		.x-form-cb-label-default {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+
+		.x-toolbar-text-default {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+
+		.x-panel-header-title-default-framed {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+		}
+
+		.x-grid-rowbody {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+		}
+	}
+
+	.psafs-portlet-peugeot {
+		.x-box-inner {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+	}
+
+	.portlet-header-peugeot {
+		.x-form-item-label-text {
+			color: #f0f0f0;
+		}
+	}
+
+	.multiSelector-search-peugeot {
+		.x-form-field {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+
+		.x-grid-cell-inner {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+
+		.x-grid-empty {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+	}
+
+	.multiSelector-peugeot {
+		.x-grid-empty {
+			font-family: peugeotNormal, arial, tahoma, helvetica;
+			color: $font-color-peugeot;
+		}
+	}
+}

@@ -1,0 +1,7 @@
+.icon-excel {
+	@extend .fa;
+	@extend .fa-file-excel-o;
+	@extend .fa-lg;
+	//color: $glyph-green;
+	font-size: $fa-font-size;
+}

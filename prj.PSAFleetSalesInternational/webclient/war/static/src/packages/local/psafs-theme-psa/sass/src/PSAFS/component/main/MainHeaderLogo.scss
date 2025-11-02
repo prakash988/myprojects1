@@ -1,0 +1,15 @@
+.main-header-logo {
+	color:$psa-main-header-logo-color;
+	.header-text-main{
+		font-family: $font-family-titles;
+		font-size: 32px;
+		line-height: 32px;
+	}
+	.header-text-second{
+		font-size: 18px;
+		line-height: 20px;
+	}
+	.x-box-inner{
+		min-width:240px;
+	}
+}

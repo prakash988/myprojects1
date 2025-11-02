@@ -1,0 +1,7 @@
+.#{$prefix}form-cb-checked-minus .#{$prefix}form-checkbox:before {
+	@extend .fa;
+	@extend .fa-minus-square;
+	font-family: 'Font Awesome 5 Pro Light' !important;
+	font-size: 16px;
+	padding-left: 1px;
+}

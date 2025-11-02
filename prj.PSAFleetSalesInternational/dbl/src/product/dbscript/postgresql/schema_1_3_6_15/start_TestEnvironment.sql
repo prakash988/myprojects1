@@ -1,0 +1,13 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_6_14_BldTo_6_15__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_6_14_BldTo_6_15__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_6_14_BldTo_6_15__C_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_6_14_BldTo_6_15__D_InsertDefaultData.sql
+\i PSAFSI_UpdSch_BldFrom_6_14_BldTo_6_15__E_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_6_14_BldTo_6_15__Z_CurrentVersion.sql
+-- 
+\i PSAFSI_UpdTest_BldFrom_6_14_BldTo_6_15__A_InsertFinancialApprovalTestData.sql
+\i PSAFSI_UpdTest_BldFrom_6_14_BldTo_6_15__B_UpdateFinancialApprovalMarketSettings.sql
+-- 
+-- 

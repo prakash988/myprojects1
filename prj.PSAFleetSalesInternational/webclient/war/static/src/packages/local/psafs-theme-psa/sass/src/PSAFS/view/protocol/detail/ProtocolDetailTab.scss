@@ -1,0 +1,15 @@
+.x-tab-bar .x-tab.cancellation_tab .x-tab-inner-slaveTabPanel {
+	color: #ff0404;
+	font-weight: bold;
+	font-size: 15px;
+}
+
+.x-tab-bar .x-tab.cancellation_tab.x-tab-over, .x-tab-bar .x-tab.cancellation_tab.x-tab-active {
+	background-color: #ff0404;
+	font-weight: bold;
+	font-size: 15px;
+
+	.x-tab-inner-slaveTabPanel {
+		color: white;
+	}
+}

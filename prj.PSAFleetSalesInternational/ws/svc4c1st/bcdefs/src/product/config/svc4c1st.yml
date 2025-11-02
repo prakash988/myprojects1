@@ -1,0 +1,155 @@
+openapi: "3.0.0"
+info:
+  title: SVC4C1ST
+  description: Fleet Sales web-service for Consutation4Solicitation
+  version: 0.0.1
+servers:
+  - url: https://ws.fleetsales.mpsa.com
+    description: public production server
+  - url: https://ws.fleetsales.preprod.mpsa.com/fts-ws
+    description: public preprod server
+paths:
+  /services/svc4c1st/v1/getConsultation4Solicitation:
+    post:
+      summary: summary
+      operationId: getConsultation4Solicitation
+      requestBody:
+        description: web-service response request body
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsultSolicitationsRequest'
+      responses:
+        200:
+          description: web-service response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsultSolicitationsResponse'
+
+components:
+  schemas:
+    ConsultSolicitationsRequest:
+      type: object
+      required:
+        - dealerNumber
+        - country
+        - brand
+        - customerNationalId
+        - c1stCustomerId
+      properties:
+        dealerNumber:
+          type: string
+        country:
+          type: string
+        brand:
+          $ref: '../../../../../common/bcdefs/src/product/config/common.yml#/components/schemas/Brand'
+        customerNationalId:
+          type: string
+        c1stCustomerId:
+          type: string
+        minimalCreationDate:
+          type: string
+          format: date-time
+        solicitationState:
+          $ref: '#/components/schemas/SolicitationState'
+
+    ConsultSolicitationsResponse:
+      allOf:
+        - $ref: '#/components/schemas/CommonResponse'
+        - type: object
+          required:
+          - dealerNumber
+          - country
+          - brand
+          - customerNationalId
+          - solicitationList
+          - partialResponse
+          properties:
+            dealerNumber:
+              type: string
+            country:
+              type: string
+            brand:
+              $ref: '../../../../../common/bcdefs/src/product/config/common.yml#/components/schemas/Brand'
+            customerNationalId:
+              type: string
+            c1stCustomerId:
+              type: string
+            solicitationList:
+              type: array
+              items:
+                $ref: '#/components/schemas/Solicitation'
+            partialResponse:
+              type: boolean
+
+    Solicitation:
+      type: object
+      required:
+        - solicitationInfo
+        - discountRequestList
+      properties:
+        solicitationInfo:
+          $ref: '#/components/schemas/SolicitationInfo'
+        discountRequestList:
+          type: array
+          items:
+            $ref: '#/components/schemas/DiscountRequest'
+
+    SolicitationInfo:
+      type: object
+      required:
+        - promoCode
+        - protocolId
+        - solicitationState
+      properties:
+        promoCode:
+          type: string
+        solicitationComment:
+          type: string
+        protocolId:
+          type: string
+        solicitationState:
+          $ref: '#/components/schemas/SolicitationState'
+
+    DiscountRequest:
+      type: object
+      required:
+        - carModelName
+        - requestDiscount
+        - discountRequestState
+        - discountValidSince
+      properties:
+        carModelName:
+          type: string
+        volume:
+          type: integer
+        requestDiscount:
+          type: number
+        discountComment:
+          type: string
+        discountRequestState:
+          $ref: '../../../../../common/bcdefs/src/product/config/common.yml#/components/schemas/DiscountRequestState'
+        discountValidSince:
+          type: string
+          format: date-time
+        approvedDiscount:
+          type: number
+
+    CommonResponse: # todo this could be in common file but omni has 'errors' instead of 'errorList'
+      type: object
+      properties:
+        errorList:
+          type: array
+          items:
+            $ref: '../../../../../common/bcdefs/src/product/config/common.yml#/components/schemas/Error'
+
+
+    SolicitationState:
+      type: string
+      enum:
+        - WAITING_FOR_ASSIGNMENT
+        - IN_PROGRESS
+        - REJECTED
+        - ACCEPTED

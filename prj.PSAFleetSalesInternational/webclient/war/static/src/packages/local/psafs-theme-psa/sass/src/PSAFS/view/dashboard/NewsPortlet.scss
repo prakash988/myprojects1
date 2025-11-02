@@ -1,0 +1,13 @@
+$imgResourcePath: get_resource_path('images');
+
+.psafs-dashboard-news-button {
+	background: url(get_resource_path('images') + '/view/dashboard/news.png') no-repeat center center !important;
+	width: 130px;
+	height: 130px;
+}
+
+.psafs-dashboard-customer-news-button {
+	background: url(get_resource_path('images') + '/view/dashboard/portal_news.png') no-repeat center center !important;
+	width: 130px;
+	height: 130px;
+}

@@ -1,0 +1,241 @@
+.formButtonHeight {
+	height: 25px !important;
+	padding-top: 4px !important;
+}
+
+.bc-button-refresh-icon {
+	@extend .fa;
+	@extend .fa-sync;
+}
+
+.bc-button-detailGrid-add-icon {
+	@extend .fa;
+	@extend .fa-plus;
+}
+
+.icon-button-detailGrid-ballot {
+	@extend .fa;
+	@extend .fa-ballot-check;
+}
+
+.bc-button-ok-icon {
+	@extend .bc-button-ok-icon;
+}
+
+.fa-chevron-circle-right {
+	@extend .fa-chevron-circle-right;
+}
+
+.bc-button-edit-icon {
+	@extend .fa;
+	@extend .fa-pencil;
+}
+
+.bc-button-close-icon{
+	@extend .fa;
+	@extend .fa-times;
+}
+
+.bc-button-save-icon {
+	@extend .bc-button-save-icon;
+}
+
+.bc-button-detailGrid-detail-icon {
+	@extend .bc-button-detailGrid-detail-icon;
+}
+
+.bc-button-detailGrid-remove-icon {
+	@extend .bc-button-detailGrid-remove-icon;
+}
+
+.bc-button-import-icon {
+	@extend .bc-button-import-icon;
+}
+
+.bc-button-report-icon {
+	@extend .bc-button-report-icon;
+}
+
+.bc-button-pdf-icon {
+	@extend .fa;
+	@extend .fa-file-pdf;
+}
+
+.icon-button-download {
+	@extend .fa;
+	@extend .fa-download;
+}
+
+.bc-button-excel-icon {
+	@extend .bc-button-excel-icon;
+}
+
+.bc-button-next-icon {
+	@extend .bc-button-next-icon;
+}
+
+.bc-button-previous-icon {
+	@extend .bc-button-previous-icon;
+}
+
+.bc-button-copy-icon {
+	@extend .fa;
+	@extend .fa-copy;
+}
+
+.bc-button-choose-icon {
+	@extend .bc-button-choose-icon;
+}
+
+.icon-button-choose {
+	@extend .icon-button-choose;
+}
+
+.icon-button-status {
+	@extend .icon-button-status;
+}
+
+.icon-button-split {
+	@extend .fa;
+	@extend .fa-code-branch;
+}
+
+.icon-dialogGrid-down {
+	@extend .fa;
+	@extend .fa-arrow-alt-down;
+}
+
+.icon-dialogGrid-up {
+	@extend .fa;
+	@extend .fa-arrow-alt-up;
+}
+
+.icon-button-assignCarModel {
+	@extend .fa;
+	@extend .fa-plus;
+	width: 36px !important;
+}
+.icon-button-assignCarModel::before {
+	left: 2px;
+	position: absolute;
+}
+
+.icon-button-assignCarModel::after {
+	//@extend .fa;
+	content: "\f0c9"; //.fa-bar
+	left: 20px;
+	position: absolute;
+}
+
+.icon-button-addingCarModelList {
+	@extend .fa;
+	@extend .fa-plus;
+	width: 36px !important;
+}
+.icon-button-addingCarModelList::before {
+	left: 2px;
+	position: absolute;
+}
+
+.icon-button-addingCarModelList::after {
+	content: "\f14a";
+	left: 20px;
+	position: absolute;
+}
+
+
+
+
+
+.icon-pdf14 {
+	background: url(get_resource_path('images') + '/view/dealer/care/pdf14.png') no-repeat center center !important;
+}
+
+.x-btn {
+	border-radius: 0.2rem;
+	text-transform: uppercase;
+}
+
+.x-btn.x-btn-over {
+	.x-btn-wrap-plain-toolbar-small.x-btn-arrow-right:after {
+		color: $psa-navigation-tab-panel-color-over;
+	}
+}
+
+.x-btn-button-default-toolbar-small {
+	.x-btn-inner-default-toolbar-small {
+		color: $psa-button-color;
+	}
+
+	:before {
+		color: $psa-button-color;
+	}
+}
+
+.x-btn.x-btn-top-toolbar-button-psa-small {
+	.x-btn-icon-el-top-toolbar-button-psa-small, .x-btn-inner-top-toolbar-button-psa-small {
+		color: $psa-top-toolbar-color;
+	}
+}
+
+.x-btn.x-btn-top-toolbar-button-psa-small.x-btn-over {
+	.x-btn-inner-top-toolbar-button-psa-small {
+		color: $psa-top-toolbar-color-over;
+	}
+}
+
+
+.x-toolbar-default-docked-top .x-btn-plain-toolbar-small.x-btn-over {
+	background-color: $psa-button-bg-color-over !important;
+}
+
+.x-btn-icon-el.x-btn-icon-el-default-small.bc-button-detailGrid-remove-icon {
+	font-size: 16px;
+	height: 16px;
+	line-height: 16px;
+}
+
+// formLine buttons are prepared to fit form line height
+.formLine-button-psa {
+	height: 26px !important;
+	padding-top: 4px;
+	//margin-top: 2px !important;
+}
+
+// contact type button
+.contactType-button-psa {
+	border: 1px solid $psa-button-background-neutral-gray;
+	background-color: white;
+
+	:before {
+		color: $base-color !important;
+	}
+}
+
+.contactType-button-psa.x-btn-pressed {
+	border: 1px solid $psa-button-background-neutral-gray;
+	background-color: $psa-button-bg-color !important;
+
+	:before {
+		color: white !important;
+	}
+}
+
+.contactType-button-psa.x-btn-over {
+	border: 1px solid $psa-button-background-neutral-gray;
+	background-color: $psa-button-bg-color !important;
+
+	:before {
+		color: white !important;
+	}
+}
+
+.x-btn.focusButton.contactType-button-psa.x-unselectable.x-box-item.bc-mode-view {
+	border: 1px solid $psa-button-background-neutral-gray;
+	border-color: $psa-button-bg-color !important;
+	background-color: $psa-button-bg-color;
+
+	:before {
+		color: white !important;
+	}
+}

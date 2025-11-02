@@ -1,0 +1,1268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="premiumapplication" pageWidth="595" pageHeight="842" whenNoDataType="NoDataSection" columnWidth="495" leftMargin="50" rightMargin="50" topMargin="20" bottomMargin="20" whenResourceMissingType="Empty" uuid="210d223b-0fd5-41a2-b376-5e97e81eda20">
+	<property name="ireport.zoom" value="1.6105100000000032"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="1399"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSalesInternational\\git\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\protocol\\customer\\de\\de\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="MAIN_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSalesInternational\\git\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\common\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="PROTOCOL_MAIN_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSalesInternational\\git\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\protocol\\customer\\common\\"]]></defaultValueExpression>
+	</parameter>
+	<field name="currentDate" class="java.lang.String"/>
+	<field name="currentUserName" class="java.lang.String"/>
+	<field name="mandantName" class="java.lang.String"/>
+	<field name="protocolCode" class="java.lang.String"/>
+	<field name="customerLegalName" class="java.lang.String"/>
+	<field name="customerNationalIdent" class="java.lang.String"/>
+	<field name="streetNumber" class="java.lang.String"/>
+	<field name="street" class="java.lang.String"/>
+	<field name="city" class="java.lang.String"/>
+	<field name="zip" class="java.lang.String"/>
+	<field name="orderedNscSectionText" class="java.lang.String"/>
+	<field name="customerNationalIdentType" class="java.lang.String"/>
+	<field name="validSinceValue" class="java.lang.String"/>
+	<field name="validUntilValue" class="java.lang.String"/>
+	<field name="protocolOwnerPhone" class="java.lang.String"/>
+	<field name="protocolOwnerName" class="java.lang.String"/>
+	<field name="protocolOwnerEmail" class="java.lang.String"/>
+	<field name="protocolComment" class="java.lang.String"/>
+	<field name="foreColor" class="java.lang.String"/>
+	<field name="backColor" class="java.lang.String"/>
+	<field name="salesType" class="java.lang.String"/>
+	<field name="promoCodes" class="java.lang.String"/>
+	<field name="excludedCarModelExists" class="java.lang.Boolean"/>
+	<field name="filterValidSinceValue" class="java.lang.String"/>
+	<field name="filterValidUntilValue" class="java.lang.String"/>
+	<field name="protocolReportSectionList" class="java.util.List"/>
+	<field name="protocolCarModelList" class="java.util.List"/>
+	<field name="protocolBenefitList" class="java.util.List"/>
+	<field name="protocolLeaserList" class="java.util.List"/>
+	<field name="protocolDealerList" class="java.util.List"/>
+	<field name="protocolBuybackList" class="java.util.List"/>
+	<field name="protocolCarModelDiscountList" class="java.util.List"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="70">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="10" forecolor="#000000" uuid="44aabb7e-572e-4311-af3f-a7e1f17f0801"/>
+				<textElement>
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="-8" y="10" width="124" height="40" uuid="20a4a518-6a41-4566-b12f-7d2eb467cd55"/>
+				<imageExpression><![CDATA[$P{MAIN_DIR} + "Logo_Stellantis_Pos_RGB.png"]]></imageExpression>
+			</image>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="50" width="495" height="20" forecolor="#000000" uuid="56697982-b321-423f-bdd1-71d34032c494"/>
+				<textElement>
+					<font fontName="EncodeSans_Expanded" size="20"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="90" splitType="Stretch">
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="0" y="0" width="150" height="90" forecolor="#000000" backcolor="#CFCFCF" uuid="0ae488f3-9bc0-4f4d-b7d5-82a9d5deb928"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="11" isBold="true"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Anlage\nKonditionen\n\n\n\n"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="150" y="0" width="100" height="30" forecolor="#000000" backcolor="#CFCFCF" uuid="6eefeea2-aaa6-4e02-bfae-76579b5f744a"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Zum Abkommen Nr.:"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="150" y="30" width="100" height="30" forecolor="#000000" backcolor="#CFCFCF" uuid="919389f3-c12e-4bf6-aa4a-0d002dcabb98"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Mit Kunde:"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="150" y="60" width="100" height="30" forecolor="#000000" backcolor="#CFCFCF" uuid="e5b157bd-3a84-4f75-81dd-bad0411ce9f6"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Protokoll-Nr."]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="250" y="0" width="245" height="30" forecolor="#000000" backcolor="#FFFFFF" uuid="7dc805da-e448-4611-9f71-a5c86d875d19"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{customerNationalIdent}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="250" y="30" width="245" height="30" forecolor="#000000" backcolor="#FFFFFF" uuid="65d97c5c-7d5b-4113-92d8-afb94341b4b9"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{customerLegalName}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="250" y="60" width="245" height="30" forecolor="#000000" backcolor="#FFFFFF" uuid="faceb166-c536-4ba6-8d94-ae5e1f78597e"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mandantName} + "-" + $F{protocolCode}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="9">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="9" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="b5416df7-c18d-4c5b-b988-7c052fdcd628"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="9">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="9" isPrintWhenDetailOverflows="true" forecolor="#666666" uuid="70ad7773-95e7-4f81-a9bb-77de9d01c89c"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Gedruckt durch: " + $F{currentUserName}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="9">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="9" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="0a83f360-845b-43b4-8fec-8f1e1e09c808"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="9">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="9" isPrintWhenDetailOverflows="true" forecolor="#666666" uuid="a5070b04-e906-4a69-a0b0-debf4dbb4bb4"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Gedruckt am: " + $F{currentDate}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="3">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="3" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="760b20d3-dfd0-4877-98f2-6c7a6bc4ae9e"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="3" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="63">
+			<printWhenExpression><![CDATA[!$F{excludedCarModelExists}]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="493" height="15" forecolor="#666666" uuid="87c4b2cf-8f22-4131-84c4-62b15bea8fe6"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Hinweise:"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="13" width="493" height="50" forecolor="#000000" uuid="d1d3d763-5945-4998-8584-e54a014720e4"/>
+				<box>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Gültige Konditionen zum Zeitpunkt des Ausdruckes. Änderungen, Irrtümer und Druckfehler, der u.g. Bedingungen, sind vorbehalten. STELLANTIS behält sich vor, bei Marktänderungen Konditionsanpassungen vorzunehmen. Es gelten die Bestimmungen der jeweiligen Rundschreiben, Sonderzusagen & der Richtlinien, worüber Sie Ihr Händler informiert."]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="108">
+			<printWhenExpression><![CDATA[$F{excludedCarModelExists}]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="493" height="15" forecolor="#666666" uuid="90c573dc-64a3-4444-84b7-d7dcae5b583a"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Hinweise:"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="13" width="493" height="95" forecolor="#000000" uuid="e54c90f4-98c2-44ca-bc4c-b5ccbe9a858b"/>
+				<box>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Gültige Konditionen zum Zeitpunkt des Ausdruckes. Änderungen, Irrtümer und Druckfehler, der u.g. Bedingungen, sind vorbehalten. STELLANTIS behält sich vor, bei Marktänderungen Konditionsanpassungen vorzunehmen. Es gelten die Bestimmungen der jeweiligen Rundschreiben, Sonderzusagen & der Richtlinien, worüber Sie Ihr Händler informiert.\nDie in der folgenden Tabelle aufgeführten Modelle und Konditionen stellen nicht notwendigerweise alle dar, die für das gesamte Rahmenabkommen verfügbar sind.\nIn der Tabelle werden nur Modelle und Konditionen aufgeführt, die im Zeitraum vom " + $F{filterValidSinceValue} + " bis " + $F{filterValidUntilValue} + " verfügbar sind bzw. waren."]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="9">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="9" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="809a7832-0de5-40d4-857e-b438ae933649"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="9">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="9" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="187f50d7-81ea-4316-8adc-9fc472ddf5c0"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Nachlass auf Fahrzeuge"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="9">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="9" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="04586da7-8bcb-408e-93f1-f690f2029174"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="45" splitType="Stretch">
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="0" y="0" width="138" height="45" forecolor="#000000" backcolor="#CFCFCF" uuid="9c2d6bbc-395f-41b8-9a71-d53afb677ccb"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Marke / Modell-reihe(n)\n\n"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="138" y="0" width="126" height="27" forecolor="#000000" backcolor="#CFCFCF" uuid="0e69d9b2-030a-49d1-9dd8-e52bfc961962"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Laufzeit"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="138" y="27" width="63" height="18" forecolor="#000000" backcolor="#CFCFCF" uuid="0a12d2ac-439c-40cf-b7ae-cf982fac671c"/>
+				<box>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Von"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="201" y="27" width="63" height="18" forecolor="#000000" backcolor="#CFCFCF" uuid="aeeb5c1c-9ff3-4440-9342-c4d5f1bd4835"/>
+				<box>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Bis"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="264" y="0" width="47" height="45" forecolor="#000000" backcolor="#CFCFCF" uuid="6a96e6cc-c8d9-4d33-b5ae-2f9229138a50"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Volumen\n\n"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="311" y="0" width="62" height="45" forecolor="#000000" backcolor="#CFCFCF" uuid="f08a6570-ecae-4fcb-adae-51fde70a5ee8"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Nachlass\n\nin %"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="373" y="0" width="122" height="45" forecolor="#000000" backcolor="#CFCFCF" uuid="d1ab12be-93bf-41c1-836f-9cd0a37b6b67"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Nachlass auf\nSonderausstattungen\n"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="54" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{protocolCarModelList} != null && $F{protocolCarModelList}.size() > 0]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="495" height="54" uuid="58c1499c-e319-46ce-a380-a9a7fa868a7e"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)($F{protocolCarModelList}))]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "models.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="9">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="9" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="88193b8c-067a-4972-8940-480e873c50f8"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="9">
+			<printWhenExpression><![CDATA[$F{protocolCarModelDiscountList} != null && $F{protocolCarModelDiscountList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="9" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="5ca9b617-f034-43f7-a5b1-23a2ac8c174e"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Besondere Nachlässe auf Sonderausstattung"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="9">
+			<printWhenExpression><![CDATA[$F{protocolCarModelDiscountList} != null && $F{protocolCarModelDiscountList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="9" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="b787db5a-c97c-40a5-925a-a120706760fe"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="30" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{protocolCarModelDiscountList} != null && $F{protocolCarModelDiscountList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="0" y="0" width="375" height="30" forecolor="#000000" backcolor="#CFCFCF" uuid="1459b602-3809-49f9-86fa-73b8cb198986"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Sonderaustattung\n"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="375" y="0" width="60" height="30" forecolor="#000000" backcolor="#CFCFCF" uuid="4a7f835e-ee44-443e-a8ad-00e18c3aa07a"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Nachlass\nin %"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="435" y="0" width="60" height="30" forecolor="#000000" backcolor="#CFCFCF" uuid="590b1b64-5a2a-4f76-920a-db5e863ee0a3"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Nachlass\nin €"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="30" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{protocolCarModelDiscountList} != null && $F{protocolCarModelDiscountList}.size() > 0]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="495" height="30" uuid="7e50b206-baf5-4b39-a976-385e20c2e7e4"/>
+				<subreportParameter name="SUBREPORT_DIR">
+					<subreportParameterExpression><![CDATA[$P{SUBREPORT_DIR}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)($F{protocolCarModelDiscountList}))]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "models_options.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="2">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="1" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="e978be74-5266-49d7-8de5-19240446d3fa"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="1" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+			<break>
+				<reportElement x="0" y="1" width="100" height="1" uuid="b1d98ccf-76a5-4029-82d6-eb72429eba36"/>
+			</break>
+		</band>
+		<band height="90" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="0" y="0" width="150" height="90" forecolor="#000000" backcolor="#CFCFCF" uuid="8ac3ad60-0e79-45eb-a7f3-b8baeb214795"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="11" isBold="true"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Anlage\nSondervereinbarungen\n\n\n\n"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="150" y="0" width="100" height="30" forecolor="#000000" backcolor="#CFCFCF" uuid="17392237-7544-482e-97e9-46437a17415a"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Zum Abkommen Nr.:"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="150" y="30" width="100" height="30" forecolor="#000000" backcolor="#CFCFCF" uuid="7ec5594e-b67e-4fa5-a008-98b6fea619fa"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Mit Kunde:"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="150" y="60" width="100" height="30" forecolor="#000000" backcolor="#CFCFCF" uuid="016d1e81-d23a-433f-9a92-e73ed76037e7"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Protokoll-Nr."]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="250" y="0" width="245" height="30" forecolor="#000000" backcolor="#FFFFFF" uuid="aa80a1d5-d37e-4606-b6ee-8d5b39dd4a5d"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{customerNationalIdent}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="250" y="30" width="245" height="30" forecolor="#000000" backcolor="#FFFFFF" uuid="f5427775-3dc9-4770-93dd-ab60ca5b6178"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{customerLegalName}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="250" y="60" width="245" height="30" forecolor="#000000" backcolor="#FFFFFF" uuid="1ede3104-b7b2-45d5-92d8-de5fee2ab5a0"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mandantName} + "-" + $F{protocolCode}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="9">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="9" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="d0517408-4f58-498c-bca1-a6c3f8e96f5b"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="9">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="9" isPrintWhenDetailOverflows="true" forecolor="#666666" uuid="f0c91008-b04b-4d43-a4fe-2adbdca56d4d"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Gedruckt durch: " + $F{currentUserName}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="9">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="9" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="5e31018f-c5e2-4d34-8d59-aef1d15a1335"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="9">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="9" isPrintWhenDetailOverflows="true" forecolor="#666666" uuid="3dd3e763-a041-4d42-a45c-6ee545e9f439"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Gedruckt am: " + $F{currentDate}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="20">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="20" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="278701d0-f296-4ab1-9d64-dfe037ff8140"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="20"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="120" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="2b1baa61-4115-4b50-b541-0022c0aacb1b"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Zwischen"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="120" y="0" width="375" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="cf47e0a7-d47c-4a5e-bf25-a872b3fc7ae2"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{customerLegalName}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="120" y="0" width="375" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="d447717a-4fda-4924-8eb8-e3cff2fc2d91"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{street} + " " + $F{streetNumber}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="120" y="0" width="375" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="d17b1e4f-7fb6-47c1-ba90-b1ce0cefed1f"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{zip} + " " + $F{city}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="20">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="20" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="ff7289b8-d9c5-409c-acf1-290e153adb29"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="20"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="682a56aa-992c-47ae-af6a-32ef5061459f"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["- nachfolgend „Großabnehmer“ genannt -"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="20">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="20" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="f42aa223-f8b0-4971-97e9-5f586cdf65ee"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="20"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="80" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="e265947e-dc24-4177-a4eb-f160709d81ab"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["und der"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="120" y="0" width="375" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="8365ba45-f61b-4be7-a679-7e32e618a96d"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Stellantis Germany GmbH"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="120" y="0" width="375" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="e5d7d7fe-9cd3-400e-85c9-fe402509c181"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Bahnhofsplatz"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="120" y="0" width="375" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="a6ef35f7-bd39-4b61-909a-0c61c383096f"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["65423 Rüsselsheim am Main"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="20">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="20" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="2688566b-36f8-4988-8bc8-e0eae80faf58"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="20"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="cdce42bf-ec80-4028-a56c-d5aaea4680c9"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["wird die folgende Sondervereinbarung zum"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="120" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="80d84507-25ba-40a2-b67f-7c4e99cbf8dc"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Abkommen Nr.:"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="120" y="0" width="375" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="d7df51f5-308a-4b20-8ebc-d38d2aa44526"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{customerNationalIdent}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="120" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="7c2d55b8-08df-45f5-bc55-ec7f5b52abf4"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Protokoll Nr.:"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="120" y="0" width="375" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="7afc066f-5e39-41cd-ad74-0cea83ec9295"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mandantName} + "-" + $F{protocolCode}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="378010fd-0f8d-4c95-abe2-b79c0ed7013d"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["getroffen:"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="10">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="ac511edd-8c02-4d83-af4d-42aaf0e0721c"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="17" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="495" height="17" uuid="ea055cf1-8c30-4abc-a665-7caed7e7cfdc"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)($F{protocolBenefitList}))]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "benefits.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="2">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="1" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="ca9065f2-e7c2-41d6-a92e-2b46ed52e5db"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="1" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+			<break>
+				<reportElement x="0" y="1" width="100" height="1" uuid="e5db514e-1874-4463-a2f2-34276a87a92d"/>
+			</break>
+		</band>
+		<band height="12" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="247" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="ea0f9a1f-27c5-40b4-bcdd-7c12710dd976"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Ort und Datum"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="247" y="0" width="248" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="0e052ccd-40fa-478f-ace7-5e75d40e75e5"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Ort und Datum"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="ba3024ea-0d3a-4fa8-87ad-e54a9b11c310"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Rüsselsheim, den " + $F{currentDate}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="50">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="2" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="c1a7e056-429c-4f55-b57d-391031520358"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="50"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="1" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="220" height="1" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="a6f88a50-6c75-4c9e-a194-5bed4ca2e284"/>
+				<box>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="1"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="247" y="0" width="220" height="1" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="98e8edb6-2023-453f-a3f2-4c7507906904"/>
+				<box>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="1"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="14" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="2" width="247" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="d0a3d743-6726-4aaf-acec-31310a108b46"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Rechtsverbindliche"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="247" y="2" width="248" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="3c2748f4-b186-45b3-8a73-408df6e89af8"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Rechtsverbindliche"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="247" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="1cb07d6a-f827-4755-982a-36f4b08664e7"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Unterschrift STELLANTIS"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="247" y="0" width="248" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="27c99c49-950b-4443-b1a1-b733692f65a3"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Unterschrift des Großabnehmers"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="20">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="20" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="5e8fb0b2-9240-4b1f-a208-0143ee6b9488"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="20"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="d275ddda-dfb9-44e8-9f9d-6c1bd8d776ab"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Ort und Datum"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="605e1f79-b79a-4eb7-a43d-0ec816a4a046"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Rüsselsheim, den " + $F{currentDate}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="50">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="2" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="bbed25d4-b025-407f-b637-b3130e17e57e"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="50"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="1" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="220" height="1" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="264f597c-5d22-4a52-91c4-43e77a8e6b8f"/>
+				<box>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="1"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="14" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="2" width="495" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="8c271a6d-6a76-4ca8-9af7-8ac22eff068a"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Rechtsverbindliche"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="10" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="1cb07d6a-f827-4755-982a-36f4b08664e7"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Unterschrift STELLANTIS"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="2">
+			<printWhenExpression><![CDATA[$F{protocolBenefitList} != null && $F{protocolBenefitList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="1" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="ca9065f2-e7c2-41d6-a92e-2b46ed52e5db"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="1" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+			<break>
+				<reportElement x="0" y="1" width="100" height="1" uuid="e5db514e-1874-4463-a2f2-34276a87a92d"/>
+			</break>
+		</band>
+		<band height="90" splitType="Stretch">
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="0" y="0" width="150" height="90" forecolor="#000000" backcolor="#CFCFCF" uuid="f8fba046-5ec9-4db8-bf6c-2fbf18d97219"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="11" isBold="true"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Anlage\nLiefergemeinschaft\n\n\n\n"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="150" y="0" width="100" height="30" forecolor="#000000" backcolor="#CFCFCF" uuid="1f358a47-a63b-47c0-81e4-2bb7d18d48ef"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Zum Abkommen Nr.:"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="150" y="30" width="100" height="30" forecolor="#000000" backcolor="#CFCFCF" uuid="369606d2-690c-4b29-9738-623f28407f59"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Mit Kunde:"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="150" y="60" width="100" height="30" forecolor="#000000" backcolor="#CFCFCF" uuid="4693c46e-e269-43d3-afb4-5cbd900fb851"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Protokoll-Nr."]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="250" y="0" width="245" height="30" forecolor="#000000" backcolor="#FFFFFF" uuid="3339598a-3fa2-4a89-9052-72f15b2245fd"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{customerNationalIdent}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="250" y="30" width="245" height="30" forecolor="#000000" backcolor="#FFFFFF" uuid="4688fb83-3ce3-46f3-ba90-c84738726291"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{customerLegalName}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="250" y="60" width="245" height="30" forecolor="#000000" backcolor="#FFFFFF" uuid="8516b86c-dd37-4b94-a29e-218248816cea"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mandantName} + "-" + $F{protocolCode}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="9">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="9" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="39554d1d-597a-4aae-b1a2-552b45bca13f"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="9">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="9" isPrintWhenDetailOverflows="true" forecolor="#666666" uuid="25f1a2c8-b9a6-4f86-bc39-0b597f488d43"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Gedruckt durch: " + $F{currentUserName}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="9">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="9" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="31c924ac-4ca1-43a7-ac39-52609fdf1371"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="9">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="9" isPrintWhenDetailOverflows="true" forecolor="#666666" uuid="b4a76236-4cba-4f68-a2af-c94a54a95ae9"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Gedruckt am: " + $F{currentDate}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="20">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="495" height="20" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="95aece66-cff1-4956-a2ac-f4b14767c3bc"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="EncodeSans_Expanded" size="20"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="60" splitType="Stretch">
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="0" y="0" width="495" height="30" forecolor="#000000" backcolor="#CFCFCF" uuid="10362797-09d6-411d-9e2e-52f1799af906"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Vertragshändler der Liefergemeinschaft"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="0" y="30" width="60" height="30" forecolor="#000000" backcolor="#CFCFCF" uuid="1ab7457b-fc56-4055-ace1-8f8b09c2821f"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Händler-Nr."]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="60" y="30" width="145" height="30" forecolor="#000000" backcolor="#CFCFCF" uuid="c2bca2bb-eb49-4665-941a-2163af188d33"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Händlername"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="205" y="30" width="145" height="30" forecolor="#000000" backcolor="#CFCFCF" uuid="582c37b5-aafd-4a50-99be-45593fe68669"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["PLZ"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="350" y="30" width="145" height="30" forecolor="#000000" backcolor="#CFCFCF" uuid="d6894346-fe40-4775-b041-da07cfcae077"/>
+				<box>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Ort"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="60" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{protocolDealerList} != null && $F{protocolDealerList}.size() > 0]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="495" height="60" uuid="a5edabe4-f442-441b-9526-865c32e0d714"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)($F{protocolDealerList}))]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "dealers.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="33"/>
+	</pageFooter>
+</jasperReport>

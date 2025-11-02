@@ -1,0 +1,14 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_1_29_BldTo_1_30__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_1_29_BldTo_1_30__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_29_BldTo_1_30__C_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_29_BldTo_1_30__D_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_29_BldTo_1_30__E_ExternalSystemConfiguration.sql
+\i PSAFSI_UpdSch_BldFrom_1_29_BldTo_1_30__F_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_1_29_BldTo_1_30__G_UpdateSalutationData.sql
+\i PSAFSI_UpdSch_BldFrom_1_29_BldTo_1_30__H_CreateMigrationSequences.sql
+\i PSAFSI_UpdSch_BldFrom_1_29_BldTo_1_30__I_CreateMigrationTables.sql
+\i PSAFSI_UpdSch_BldFrom_1_29_BldTo_1_30__Z_CurrentVersion.sql
+-- 
+-- 

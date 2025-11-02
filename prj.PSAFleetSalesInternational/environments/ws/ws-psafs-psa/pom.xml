@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<modelVersion>4.0.0</modelVersion>
+
+<parent>
+	<artifactId>prj.PSAFleetSalesInternational.environments.ws.parentpom</artifactId>
+	<groupId>com.bcpraha.prj.psafs</groupId>
+	<version>1.11.0-SNAPSHOT</version>
+	<relativePath>../parentpom</relativePath>
+</parent>
+
+<artifactId>prj.PSAFleetSalesInternational.ws-psafs-psa</artifactId>
+<packaging>war</packaging>
+<name>prj.PSAFleetSalesInternational.ws-psafs-psa</name>
+<description>PSA Fleet Sales WS: WAR library for PSA artifact environment preparation</description>
+
+<scm>
+	<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</developerConnection>
+	<url>https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</url>
+	<tag>HEAD</tag>
+</scm>
+
+<build>
+	<finalName>psafsiws</finalName>
+</build>
+
+</project>

@@ -1,0 +1,15 @@
+@include extjs-button-small-ui(
+	$ui: 'segmented-filter-button',
+	$color: darken($psa-toolbar-button-glyph-color, 25%),
+	$background-color: transparent,
+	$background-color-over: $psa-toolbar-button-without-text-bg-color-over,
+	$border-width: 4px,
+	$border-color:  lighten($psa-toolbar-button-bg-color, 40%),
+	//$border-color-over: darken($psa-toolbar-button-bg-color-over, 15%),
+	$border-color-focus: darken($psa-toolbar-button-bg-color, 10%),
+	$font-size: 16px,
+	$font-weight-focus-pressed: bold,
+	$font-weight-pressed: bold,
+	$glyph-color: $psa-toolbar-button-color,
+	$padding: 7px 5px
+);

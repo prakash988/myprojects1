@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean name="abstractPropertyFileLocations"
+		  class="org.springframework.context.support.PropertySourcesPlaceholderConfigurer"
+		  abstract="true">
+		<property name="ignoreUnresolvablePlaceholders" value="true"/>
+		<property name="locations">
+			<list merge="true">
+				<value>./jdbc.properties</value>
+				<value>./version.properties</value>
+				<value>./hazelcast.properties</value>
+				<value>./arcad.properties</value>
+				<value>./cronos.properties</value>
+				<value>./isis.properties</value>
+				<value>./ifdb.properties</value>
+				<value>./profleets.properties</value>
+				<value>./sdh.properties</value>
+				<value>./boDistri.properties</value>
+				<value>./reclid.properties</value>
+				<value>./ft.properties</value>
+				<value>./fad.properties</value>
+				<value>./geos.properties</value>
+				<value>./fpc.properties</value>
+				<value>./contrib.properties</value>
+				<value>./dialog.properties</value>
+				<value>./psaSso.properties</value>
+				<value>./psaIncidMgmt.properties</value>
+				<value>./applicationLink.properties</value>
+				<value>./task.properties</value>
+				<value>./sirweb.properties</value>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="propertyFileLocations" parent="abstractPropertyFileLocations"/>
+
+	<import
+		resource="classpath:/com/bcpraha/prj/psafs/bl/facade/application-facade-config.xml"/>
+	<import resource="classpath:/application-email-test-config.xml"/>
+
+	<!-- i18n -->
+	<bean name="defaultResourceBundleProvider" parent="abstractResourceBundleProvider">
+		<property name="resourceBundles">
+			<list value-type="java.lang.Class" merge="true">
+				<value>com.bcpraha.prj.psafs.bl.common.i18n.BCrgPSAFSBundle</value>
+			</list>
+		</property>
+	</bean>
+
+	<!-- Dummy process executor -->
+	<bean class="com.bcpraha.prj.psafs.bl.core.common.BCcDummyAsyncProcessTaskExecutor" primary="true"/>
+
+	<!-- Dummy task executor -->
+	<bean name="scheduledTaskExecutor" class="com.bcpraha.prj.psafs.bl.core.task.dummy.BCcDummyTaskExecutor"/>
+
+	<!-- Dummy task manager	-->
+	<bean name="taskManager" class="com.bcpraha.prj.psafs.bl.core.task.dummy.BCcDummyTaskManager"/>
+
+	<!-- parallel stream provider-->
+	<bean id="parallelStreamProvider" class="com.bcpraha.prj.psafs.bl.core.common.BCcDummyParallelStreamProvider"/>
+
+	<!-- test hazelcast instance -->
+	<bean id="hazelcastInstance" class="com.hazelcast.core.Hazelcast" factory-method="newHazelcastInstance" destroy-method="shutdown">
+		<constructor-arg>
+			<bean class="com.bcpraha.prj.psafs.bl.core.hazelcast.BCcHazelcastConfig">
+				<constructor-arg name="aConfigPreparer" ref="hazelcastConfigPreparer"/>
+				<property name="clusterName">
+					<bean factory-bean="hazelcastClusterResolver" factory-method="resolveHazelcastClusterFullName">
+						<constructor-arg value="psafsHazelcastCluster"/>
+					</bean>
+				</property>
+			</bean>
+		</constructor-arg>
+	</bean>
+
+	<!-- security user role matrix generator strategy -->
+	<bean id="securityUserRoleMatrixGeneratorStrategy"
+		  class="com.bcpraha.prj.psafs.bl.core.security.BCcDummySecurityUserRoleMatrixGeneratorStrategy"/>
+
+	<!-- business code generator strategy -->
+	<bean id="businessCodeGeneratorStrategy"
+		  class="com.bcpraha.prj.psafs.bl.core.system.BCcDummyBusinessCodeGeneratorStrategy"/>
+
+	<!-- test bean scope -->
+
+	<bean class="org.springframework.beans.factory.config.CustomScopeConfigurer">
+		<property name="scopes">
+			<map>
+				<entry key="session">
+					<bean class="com.bcpraha.common.spring.common.scope.BCcSimpleMapScope"/>
+				</entry>
+				<entry key="request">
+					<bean class="com.bcpraha.common.spring.common.scope.BCcSimpleMapScope"/>
+				</entry>
+			</map>
+		</property>
+	</bean>
+
+	<bean id="processCache" scope="singleton"
+		  class="com.bcpraha.common.util.cache.process.BCcProcessCache">
+		<property name="globalStateCache" ref="globalStateCache"/>
+	</bean>
+
+	<bean class="com.bcpraha.prj.psafs.bl.facade.common.BCcCommonFacadeTestAspect"/>
+
+	<bean id="schedulerFactoryBean" class="org.springframework.scheduling.quartz.SchedulerFactoryBean"/>
+
+</beans>

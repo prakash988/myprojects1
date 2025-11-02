@@ -1,0 +1,172 @@
+.x-window-header {
+	padding-top: 5px !important;
+	padding-bottom: 5px !important;
+
+	.x-title-text-dialog-window-ui-neutral {
+		padding-top: 5px !important;
+	}
+
+	.x-box-inner {
+		height: 20px !important;
+	}
+
+	.x-tool-close {
+		font: 12px/1 FontAwesome !important;
+	}
+}
+
+.x-title-text-navigation-citroen {
+	color: white;
+}
+
+.x-title-text-navigation-peugeot {
+	color: white;
+}
+
+.x-title-text-navigation-ds {
+	color: white;
+}
+
+.window-default-padding:not(.form-dialog-window) {
+	.x-window-body {
+		padding: 14px !important;
+	}
+}
+
+.x-toolbar-docked-bottom {
+	background-color: #f6f6f6;
+	padding-right: 10px;
+	padding-left: 10px;
+}
+
+.x-toolbar-docked-bottom .x-toolbar-item:last-child {
+	margin: 0 !important;
+}
+
+.x-window-dialog-window-ui-citroen {
+	padding: 0 !important;
+
+	.x-panel-body-bcFormPanel {
+		background-color: white !important;
+	}
+
+	.#{$prefix}panel-bcFormPanel .#{$prefix}field:not(.#{$prefix}item-disabled):not(.#{$prefix}form-readonly) {
+
+		.x-form-trigger-wrap {
+			border-color: $trigger-color-citroen;
+			border-width: 0px 0px 1px 0px;
+		}
+
+		.#{$prefix}form-field.#{$prefix}form-text, .#{$prefix}form-field, .#{$prefix}form-text {
+			background: white !important;
+		}
+	}
+
+	.#{$prefix}field:not(.#{$prefix}item-disabled):not(.#{$prefix}form-readonly) {
+
+		.x-form-trigger-wrap {
+			border-color: $trigger-color-citroen;
+			border-width: 0px 0px 1px 0px;
+		}
+
+		.#{$prefix}form-field.#{$prefix}form-text, .#{$prefix}form-field, .#{$prefix}form-text {
+			background: white !important;
+		}
+	}
+}
+
+.x-window-dialog-window-ui-peugeot {
+	padding: 0 !important;
+
+	.x-panel-body-bcFormPanel {
+		background-color: white !important;
+	}
+
+	.#{$prefix}panel-bcFormPanel .#{$prefix}field:not(.#{$prefix}item-disabled):not(.#{$prefix}form-readonly) {
+
+		.x-form-trigger-wrap {
+			border-color: $trigger-color-peugeot;
+			border-width: 0px 0px 1px 0px;
+		}
+
+		.#{$prefix}form-field.#{$prefix}form-text, .#{$prefix}form-field, .#{$prefix}form-text {
+			background: white !important;
+		}
+	}
+
+	.#{$prefix}field:not(.#{$prefix}item-disabled):not(.#{$prefix}form-readonly) {
+
+		.x-form-trigger-wrap {
+			border-color: $trigger-color-peugeot;
+			border-width: 0px 0px 1px 0px;
+		}
+
+		.#{$prefix}form-field.#{$prefix}form-text, .#{$prefix}form-field, .#{$prefix}form-text {
+			background: white !important;
+		}
+	}
+}
+
+.x-window-dialog-window-ui-neutral {
+	//padding: 0 !important;
+
+	.x-panel-body-bcFormPanel {
+		background-color: white !important;
+	}
+
+	.#{$prefix}panel-bcFormPanel .#{$prefix}field:not(.#{$prefix}item-disabled):not(.#{$prefix}form-readonly) {
+
+		.x-form-trigger-wrap {
+			border-width: 0px 0px 1px 0px;
+		}
+
+		.#{$prefix}form-field.#{$prefix}form-text, .#{$prefix}form-field, .#{$prefix}form-text {
+			background: white !important;
+		}
+	}
+
+	.#{$prefix}field:not(.#{$prefix}item-disabled):not(.#{$prefix}form-readonly) {
+
+		.x-form-trigger-wrap {
+			border-width: 0px 0px 1px 0px;
+		}
+
+		.#{$prefix}form-field.#{$prefix}form-text, .#{$prefix}form-field, .#{$prefix}form-text {
+			background: white !important;
+		}
+	}
+}
+
+.x-window-dialog-window-ui-ds {
+	padding: 0 !important;
+
+	.x-title-text {
+		color: white;
+	}
+
+	.x-panel-body-bcFormPanel {
+		background-color: white !important;
+	}
+
+	.#{$prefix}panel-bcFormPanel .#{$prefix}field:not(.#{$prefix}item-disabled):not(.#{$prefix}form-readonly) {
+
+		.x-form-trigger-wrap {
+			border-width: 0px 0px 1px 0px;
+		}
+
+		.#{$prefix}form-field.#{$prefix}form-text, .#{$prefix}form-field, .#{$prefix}form-text {
+			background: white !important;
+		}
+	}
+
+	.#{$prefix}field:not(.#{$prefix}item-disabled):not(.#{$prefix}form-readonly) {
+
+		.x-form-trigger-wrap {
+			border-width: 0px 0px 1px 0px;
+		}
+
+		.#{$prefix}form-field.#{$prefix}form-text, .#{$prefix}form-field, .#{$prefix}form-text {
+			background: white !important;
+		}
+	}
+}

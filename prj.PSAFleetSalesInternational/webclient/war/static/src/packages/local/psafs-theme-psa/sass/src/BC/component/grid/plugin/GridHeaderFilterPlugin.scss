@@ -1,0 +1,31 @@
+//.icon-applyfilter {
+.bc-grid-gridHeaderFilter-apply-icon {
+	@extend .fa;
+	@extend .fa-filter;
+	@extend .fa-lg;
+	font-size: $fa-font-size;
+}
+
+.bc-grid-gridHeaderFilter-reset-icon::after {
+	@extend .fa;
+	//@extend .fa-filter;
+	//font: normal normal normal 16px/1 'FontAwesome';
+	font-size: 16px/1;
+	content: "\f0b0";
+	left: -1px;
+	top: -2px;
+	position: absolute;
+}
+
+.bc-grid-gridHeaderFilter-reset-icon::before {
+	@extend .fa;
+	//font: normal normal normal 14px/1 'FontAwesome';
+	display: block;
+	font-size: 14px/1;
+	content: "\f00d";
+	left: 8px;
+	top: 4px;
+	position: absolute;
+}
+
+

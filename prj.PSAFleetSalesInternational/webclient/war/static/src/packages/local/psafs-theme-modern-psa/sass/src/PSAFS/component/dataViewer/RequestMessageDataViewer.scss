@@ -1,0 +1,21 @@
+.request-message-data-viewer{
+	background-color: #5b97bc;
+	color: white;
+	padding: 10px;
+	border-radius: 10px;
+	min-height: 50px;
+	width: 80%;
+	.msg-text-wrap {
+		font-size: 14px;
+		> * {
+			display: block;
+		}
+		//msg-text-line {
+		//
+		//}
+	}
+}
+.request-message-data-viewer.request-message-right {
+	float: right;
+	background-color: #b9b9b9;
+}

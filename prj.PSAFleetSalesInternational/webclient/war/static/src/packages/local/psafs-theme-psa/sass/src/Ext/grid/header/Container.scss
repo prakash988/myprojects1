@@ -1,0 +1,26 @@
+
+.browse-grid-menu-psa {
+	.x-menu-item {
+		.x-menu-item-text {
+			font-family: ubuntu;
+			color: $psa-action-color;
+		}
+
+		.x-menu-item-icon-default::before {
+			color: $psa-action-color !important;
+		}
+	}
+
+	.x-menu-item.x-menu-item-active {
+		.x-menu-item-text {
+			font-family: ubuntu;
+			color: white;
+		}
+
+		background-color: $psa-action-color;
+
+		.x-menu-item-icon-default::before {
+			color: white !important;
+		}
+	}
+}

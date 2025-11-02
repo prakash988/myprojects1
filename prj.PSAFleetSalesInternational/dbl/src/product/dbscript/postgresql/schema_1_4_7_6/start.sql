@@ -1,0 +1,13 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_7_5_BldTo_7_6__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_7_5_BldTo_7_6__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_7_5_BldTo_7_6__C_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_7_5_BldTo_7_6__D_MandantIdRefactoring.sql
+\i PSAFSI_UpdSch_BldFrom_7_5_BldTo_7_6__E_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_7_5_BldTo_7_6__F_InsertFinancialApprovalEmailConfigurationData.sql
+\i PSAFSI_UpdSch_BldFrom_7_5_BldTo_7_6__G_DeleteUnusedMandants.sql
+\i PSAFSI_UpdSch_BldFrom_7_5_BldTo_7_6__H_UpdateFinancialApprovalEmailConfigurationData.sql
+\i PSAFSI_UpdSch_BldFrom_7_5_BldTo_7_6__Z_CurrentVersion.sql
+-- 
+-- 

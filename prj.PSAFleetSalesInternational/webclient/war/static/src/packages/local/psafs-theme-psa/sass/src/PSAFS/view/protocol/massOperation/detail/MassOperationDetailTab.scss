@@ -1,0 +1,80 @@
+.psafs-protocol-massoperation-detail-dataConsistencyState-warning .x-grid-cell-inner {
+	margin-left: 5px;
+	margin-right: 5px;
+	border: 1px solid #d0d0d0;
+	background-color: #f7ac08;
+	color: black;
+}
+
+.psafs-protocol-massoperation-detail-dataConsistencyState-error .x-grid-cell-inner {
+	margin-left: 5px;
+	margin-right: 5px;
+	border: 1px solid #d0d0d0;
+	background-color: #fc4242;
+	color: white;
+}
+
+.psafs-protocol-massoperation-detail-dataConsistencyState-ok .x-grid-cell-inner {
+	margin-left: 5px;
+	margin-right: 5px;
+	border: 1px solid #d0d0d0;
+	background-color: #06af93;
+	color: black;
+}
+
+.psafs-protocol-massoperation-detail-dataConsistencyState-info .x-grid-cell-inner {
+	margin-left: 5px;
+	margin-right: 5px;
+	border: 1px solid #d0d0d0;
+	background-color: white;
+	color: black;
+}
+
+.psafs-protocol-massoperation-detail-dataConsistencyState-unknown .x-grid-cell-inner {
+	margin-left: 5px;
+	margin-right: 5px;
+	border: 1px solid #d0d0d0;
+	background-color: yellow;
+	color: black;
+}
+
+.psafs-protocol-massoperation-detail-executionState-error .x-grid-cell-inner {
+	margin-left: 5px;
+	margin-right: 5px;
+	border: 1px solid #d0d0d0;
+	background-color: #fc4242;
+	color: white;
+}
+
+.psafs-protocol-massoperation-detail-executionState-in-process .x-grid-cell-inner {
+	margin-left: 5px;
+	margin-right: 5px;
+	border: 1px solid #d0d0d0;
+	background-color: #f7ac08;
+	color: black;
+}
+
+.psafs-protocol-massoperation-detail-executionState-done .x-grid-cell-inner {
+	margin-left: 5px;
+	margin-right: 5px;
+	border: 1px solid #d0d0d0;
+	background-color: #06af93;
+	color: black;
+}
+
+.psafs-protocol-massoperation-detail-protocolValidityChangeType-extension .x-grid-cell-inner {
+	color: green;
+}
+.psafs-protocol-massoperation-detail-protocolValidityChangeType-reduction .x-grid-cell-inner {
+	color: #FC4242;
+}
+.psafs-protocol-massoperation-detail-protocolValidityChangeType-noChange .x-grid-cell-inner {
+	color: inherit;
+}
+
+.psafs-protocol-massoperation-detail-recalculateBtn-infoText {
+	@extend .fas;
+	@extend .fa-exclamation-triangle;
+	font-size: 30px;
+	color: #FC4242;
+}

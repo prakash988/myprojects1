@@ -1,0 +1,14 @@
+
+/* background colors      */
+$slaveTab-base-color: $psa-slaveTab-bg-color;
+$slaveTab-base-color-active: $psa-slaveTab-bg-color-active;
+$slaveTab-base-color-over: $psa-slaveTab-bg-color-over;
+$slaveTab-base-color-disabled: darken($slaveTab-base-color, 15%);
+
+/* font colors */
+$slaveTab-color: $psa-slaveTab-color;
+$slaveTab-color-active: $psa-slaveTab-color-active;
+$slaveTab-color-over: $psa-slaveTab-color-over;
+$slaveTab-color-disabled: lighten($slaveTab-color,20%);
+
+

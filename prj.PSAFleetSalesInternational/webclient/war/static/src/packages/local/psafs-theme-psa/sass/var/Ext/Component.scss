@@ -1,0 +1,194 @@
+$base-color: #CCCCCC !default;
+$color: #000;
+$psa-form-label-font-color: #878787;
+
+/*----Fonts----*/
+$font-family-titles: PSAGroupeHMISansCS_Regular, Helvetica, Arial, sans-serif;
+$font-family-content-normal: PSAGroupeHMISansCS_Regular, Helvetica, Arial, sans-serif;
+//$font-family-content-bold: PSAGroupeHMISansCS_Bold, Helvetica, Arial, sans-serif;
+$font-family: $font-family-content-normal;
+$font-icon-font-family: dynamic('Font Awesome 5 Pro Solid');
+$font-icon-font-family-regular: dynamic('Font Awesome 5 Pro Regular');
+$font-weight: 400;
+$font-size: 14px;
+
+$psa-line-height: 17px;
+
+/*----Font Awesome----*/
+
+$fa-font-size: 16px;
+$fa-icon-solor: #919191;
+
+/*-----Components-----*/
+
+$psa-dialog-color: white;
+
+$psa-dialog-bg-color: rgb(0, 85, 135);
+
+$psa-tab-bg-color: rgb(0, 85, 135);
+
+$psa-displayfield-value-color: #3c3947;
+
+$psa-combobox-picker-bg-color: #ffefbb;
+
+$psa-highlight-background-color: #88b1cf;
+
+$psa-highlight-neutral-background-color: #efefef;
+
+/*-----Header-------*/
+
+$psa-app-header: rgb(27, 54, 94);
+
+$psa-main-header-logo-color: white;
+
+$psa-main-menu-color-over: white;
+
+$psa-main-menu-color: darken($psa-main-menu-color-over, 10%);
+
+$psa-header-button-underscore: white;
+
+$psa-main-menu-scroller-arrow-color: white;
+
+$psa-slave-menu-scroller-arrow-color: black;
+
+/*-------Portlet-------------*/
+$psa-portlet-header-color: white;
+
+$psa-portlet-bg-color: rgb(0, 85, 135);
+
+/*----Action components---*/
+$psa-action-unfocused-color: #777; //$psa-action-unfocused-color is used for clickable components, that should stand out
+
+$psa-action-color: #83786f;//rgb(0, 118, 168); // psa-action-color is used for active clickable components (buttons, links, triggers)
+
+$psa-action-color-hover: #ff4238;
+
+$psa-action-button-color-hover: $psa-action-color;
+
+/*------Main Navigation Tab Panel----*/
+//x-tab-bar-navigation-tab-panel-docked-top
+
+$psa-navigation-tab-panel-color: black;
+
+$psa-navigation-tab-panel-color-over: white;
+
+$psa-navigation-tab-panel-color-active: white;
+
+$psa-navigation-tab-panel-closable-icon-glyph-color: white; //color of close btn when tab is inactive and closable
+
+$psa-navigation-tab-panel-closable-icon-glyph-color-active-over: white;//color of clove btn, when tab is active or has mouse over event and mouse is hovering above close btn
+
+$psa-navigation-tab-panel-closable-icon-glyph-color-active: darken($psa-navigation-tab-panel-closable-icon-glyph-color-active-over, 15%);//color of clove btn, when tab is active or has mouse over event
+
+$psa-navigation-tab-panel-bg-color: white;
+
+$psa-navigation-tab-panel-bg-color-over: rgb(0, 118, 168);
+
+$psa-navigation-tab-panel-bg-color-active: rgb(0, 118, 168);
+
+$psa-navigation-tab-panel-border-bottom-color: rgb(0, 118, 168);
+
+$psa-navigation-tab-panel-separator-color:black;
+
+$psa-main-submenu-color-over: $psa-app-header;
+
+//$psa-navigation-tab-panel-border-bottom-color-active: #ff4238;
+
+/*----Buttons---*/
+$psa-button-color: white;
+
+$psa-button-color-over: white;
+
+$psa-button-bg-color: #83786f;
+
+$psa-button-bg-color-focused: darken(#83786f,20%); //rgb(172, 163, 154);
+
+$psa-button-bg-color-over: darken(#83786f,20%);//rgb(172, 163, 154);
+
+$psa-button-border-color: transparent;
+
+$psa-button-border-color-over: transparent;
+
+$psa-button-border-color-focus: transparent;
+
+$psa-button-background-neutral-gray: #cdcdcd;
+
+/*------Toolbar-------*/
+
+$psa-toolbar-bg-color: #f6f6f6;
+
+$psa-toolbar-button-color: white;
+
+$psa-toolbar-button-color-over: white;
+
+$psa-toolbar-button-glyph-color: #83786f;
+
+$psa-toolbar-default-bg-color: $psa-toolbar-bg-color;
+
+$psa-toolbar-button-bg-color: #83786f;
+
+$psa-toolbar-button-bg-color-over: darken(#83786f,20%);//rgb(172, 163, 154);
+
+$psa-toolbar-button-without-text-bg-color-over: #ececec;
+
+$psa-toolbar-button-border-color: transparent;
+
+$psa-toolbar-button-border-color-over: #dbdbdb;
+
+/*------Top Toolbar-----*/
+//x-toolbar-top-toolbar-psa
+
+$psa-top-toolbar-color: white;
+
+$psa-top-toolbar-color-over: white;
+
+$psa-top-toolbar-top-border-color-over: $psa-action-color;
+
+$psa-top-toolbar-bg-color: rgb(27, 54, 94);
+
+/*-------Bottom Toolbar-----*/
+
+$psa-bottom-toolbar-button-color: white;
+
+$psa-bottom-toolbar-button-color-over: white;
+
+$psa-bottom-toolbar-bg-color: #e8e8e8;
+
+/*-------Slave tab-----------*/
+
+$psa-slaveTab-color: #777;
+
+$psa-slaveTab-color-active: white;
+
+$psa-slaveTab-color-over: white;
+
+$psa-slaveTab-panel-bg-color:white;
+
+$psa-slaveTab-bg-color: transparent;
+
+$psa-slaveTab-bg-color-active: rgb(0, 118, 168);
+
+$psa-slaveTab-bg-color-over: rgb(0, 118, 168);
+
+/*---Forms----*/
+
+$psa-form-recommended-border-color: #ffe100;
+
+$psa-form-recommended-bg-color: #ffffed;
+
+$psa-invalid-form-field-border-color: #AD0040;
+
+$psa-invalid-form-field-bg-color: #dbc6e9;
+
+$psa-form-field-editable-bg-color: none;
+
+$psa-form-border-color-active: $psa-action-color;
+
+$placeholder-color: lightgrey;
+
+/*---Grid-----*/
+$psa-grid-column-header-color: #878787;
+
+$psa-grid-header-background-color: $psa-toolbar-bg-color;
+
+$tool-glyph-color: $psa-action-color;

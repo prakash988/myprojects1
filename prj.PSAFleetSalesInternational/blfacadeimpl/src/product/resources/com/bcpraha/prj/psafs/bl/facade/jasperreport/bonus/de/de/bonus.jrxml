@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="premiumapplication" pageWidth="595" pageHeight="842" whenNoDataType="NoDataSection" columnWidth="495" leftMargin="50" rightMargin="50" topMargin="20" bottomMargin="20" whenResourceMissingType="Empty" uuid="210d223b-0fd5-41a2-b376-5e97e81eda20">
+	<property name="ireport.zoom" value="1.6105100000000032"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="1399"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSalesInternational\\git\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\bonus\\de\\de\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="MAIN_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSalesInternational\\git\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\common\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="BONUS_MAIN_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSalesInternational\\git\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\bonus\\de\\"]]></defaultValueExpression>
+	</parameter>
+	<field name="isFirstPage" class="java.lang.Boolean"/>
+	<field name="validSinceValue" class="java.lang.String"/>
+	<field name="validUntilValue" class="java.lang.String"/>
+	<field name="bonusName" class="java.lang.String"/>
+	<field name="bonusType" class="java.lang.String"/>
+	<field name="bonusValidSinceValue" class="java.lang.String"/>
+	<field name="bonusValidUntilValue" class="java.lang.String"/>
+	<field name="bonusRecipientType" class="java.lang.String"/>
+	<field name="bonusCalculationType" class="java.lang.String"/>
+	<field name="referenceDateType" class="java.lang.String"/>
+	<field name="totalTargetVolume" class="java.lang.Integer"/>
+	<field name="bonusPaymentScheduleType" class="java.lang.String"/>
+	<field name="bonusTripartiteSalesInclusionType" class="java.lang.String"/>
+	<field name="currencySymbol" class="java.lang.String"/>
+	<field name="exclusionCarModelType" class="java.lang.String"/>
+	<field name="exclusionCarModelValidSinceValue" class="java.lang.String"/>
+	<field name="exclusionCarModelValidUntilValue" class="java.lang.String"/>
+	<field name="exclusionCustomerSubsidiaryType" class="java.lang.String"/>
+	<field name="exclusionCustomerSubsidiaryValidSinceValue" class="java.lang.String"/>
+	<field name="exclusionCustomerSubsidiaryValidUntilValue" class="java.lang.String"/>
+	<field name="exclusionLeaserType" class="java.lang.String"/>
+	<field name="exclusionLeaserValidSinceValue" class="java.lang.String"/>
+	<field name="exclusionLeaserValidUntilValue" class="java.lang.String"/>
+	<field name="exclusionUtilizationType" class="java.lang.String"/>
+	<field name="exclusionUtilizationValidSinceValue" class="java.lang.String"/>
+	<field name="exclusionUtilizationValidUntilValue" class="java.lang.String"/>
+	<field name="exclusionCustomerType" class="java.lang.String"/>
+	<field name="exclusionCustomerValidSinceValue" class="java.lang.String"/>
+	<field name="exclusionCustomerValidUntilValue" class="java.lang.String"/>
+	<field name="foreColor" class="java.lang.String"/>
+	<field name="backColor" class="java.lang.String"/>
+	<field name="bonusProtocolList" class="java.util.List"/>
+	<field name="bonusLevelList" class="java.util.List"/>
+	<field name="bonusCarModelList" class="java.util.List"/>
+	<field name="bonusExclusionCarModelList" class="java.util.List"/>
+	<field name="bonusExclusionCustomerSubsidiaryList" class="java.util.List"/>
+	<field name="bonusExclusionLeaserList" class="java.util.List"/>
+	<field name="bonusExclusionCustomerList" class="java.util.List"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="52" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="20" width="375" height="32" forecolor="#999999" uuid="d89c24b8-4266-4282-ba54-d08b2143744f"/>
+				<textElement textAlignment="Left">
+					<font fontName="EncodeSans_Expanded" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Appendix 2 – List of bonuses"]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="375" y="0" width="130" height="42" uuid="5f27e1b6-147a-4e92-aa4e-5c323af3bc04"/>
+				<imageExpression><![CDATA[$P{MAIN_DIR} + "Logo_Stellantis_Pos_RGB.png"]]></imageExpression>
+			</image>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="13">
+			<printWhenExpression><![CDATA[$F{isFirstPage} && $F{validSinceValue} != null && $F{validUntilValue} != null]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="13" forecolor="#000000" uuid="b7c62bb3-4bed-4d95-a2ab-5cb3f2a14399"/>
+				<textElement>
+					<font fontName="EncodeSans_Expanded" size="12"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\nThe following bonuses are valid in the time from " + $F{validSinceValue} + " to " + $F{validUntilValue} + ".\n\n"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="20">
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="0" y="0" width="248" height="20" isPrintWhenDetailOverflows="true" uuid="f687ad63-a42b-4766-b655-2a0483596b54">
+					<propertyExpression name="net.sf.jasperreports.style.forecolor"><![CDATA[$F{foreColor}]]></propertyExpression>
+					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{backColor}]]></propertyExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="12" isBold="true"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{bonusName}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="247" y="0" width="248" height="20" isPrintWhenDetailOverflows="true" uuid="ae2b82c2-267d-404e-92eb-1f578a3df5a9">
+					<propertyExpression name="net.sf.jasperreports.style.forecolor"><![CDATA[$F{foreColor}]]></propertyExpression>
+					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{backColor}]]></propertyExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Bonus type: " + $F{bonusType}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="17">
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="0" y="0" width="248" height="17" isPrintWhenDetailOverflows="true" uuid="a329fc55-44f8-48e5-891d-25ef7d95cbb8">
+					<propertyExpression name="net.sf.jasperreports.style.forecolor"><![CDATA[$F{foreColor}]]></propertyExpression>
+					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{backColor}]]></propertyExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="11" isBold="true"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Bonus period: " + $F{bonusValidSinceValue} + " - " + $F{bonusValidUntilValue}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="247" y="0" width="248" height="17" isPrintWhenDetailOverflows="true" uuid="a24ce219-75b7-4787-b0e7-df0ceb106a65">
+					<propertyExpression name="net.sf.jasperreports.style.forecolor"><![CDATA[$F{foreColor}]]></propertyExpression>
+					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{backColor}]]></propertyExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Bonus recipient: " + $F{bonusRecipientType}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="13">
+			<printWhenExpression><![CDATA[$F{bonusProtocolList} != null && $F{bonusProtocolList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="13" forecolor="#000000" uuid="4aa27348-cf7f-49f2-9699-cea25f59f0b3"/>
+				<textElement>
+					<font fontName="EncodeSans_Expanded" size="12"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\nThe following protocol are assigned to this bonus:\n"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="17" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{bonusProtocolList} != null && $F{bonusProtocolList}.size() > 0]]></printWhenExpression>
+			<subreport>
+				<reportElement x="0" y="0" width="495" height="17" uuid="568d58d3-9c53-4ba8-90e8-e546aa90695a"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)($F{bonusProtocolList}))]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "protocols.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="13">
+			<printWhenExpression><![CDATA[$F{bonusProtocolList} != null && $F{bonusProtocolList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="13" forecolor="#000000" uuid="7734473b-c567-44b1-af32-c9ffa91cdb51"/>
+				<textElement>
+					<font fontName="EncodeSans_Expanded" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\n"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="173">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="30" forecolor="#999999" uuid="7fbf8199-3c08-43e0-b8cf-6add7ef6a330"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#999999"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#999999"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#999999"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="12"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Bonus levels:"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="29" width="2" height="143" forecolor="#999999" uuid="2332900c-a4a9-41c6-b65a-be8889e91203"/>
+				<box>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#999999"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="2" y="30" width="193" height="143" uuid="180638cb-6639-4720-9cee-f38356abd5b2"/>
+				<subreportParameter name="CURRENCY_SYMBOL">
+					<subreportParameterExpression><![CDATA[$F{currencySymbol}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)($F{bonusLevelList}))]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "levels.jasper"]]></subreportExpression>
+			</subreport>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="195" y="29" width="100" height="25" forecolor="#999999" uuid="e6821f49-33af-4428-a2ac-4bdfa07ce024"/>
+				<textElement textAlignment="Left">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Calculation type:"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="195" y="53" width="100" height="25" forecolor="#999999" uuid="be578035-557c-4476-a9b0-94c07eb34639"/>
+				<textElement textAlignment="Left">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Reference date:"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="195" y="77" width="100" height="25" forecolor="#999999" uuid="67c44aaa-2a99-4d59-a953-d31be3df2aed"/>
+				<textElement textAlignment="Left">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Total target vol.:"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="195" y="101" width="100" height="25" forecolor="#999999" uuid="888ea51d-1c08-4a5b-beec-99174b72fa73"/>
+				<textElement textAlignment="Left">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Payment schedule:"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="195" y="125" width="100" height="25" forecolor="#999999" uuid="991981df-969b-4fc7-b3f2-d6b90db25ee5"/>
+				<textElement textAlignment="Left">
+					<font fontName="EncodeSans_Expanded" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Tripartite:"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="295" y="29" width="200" height="25" forecolor="#999999" uuid="da8e1d67-0a47-4978-a6cf-05e1823e06b0"/>
+				<box>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#999999"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{bonusCalculationType} != null ? $F{bonusCalculationType} : "")]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="295" y="53" width="200" height="25" forecolor="#999999" uuid="b2cef9a5-41d7-4f28-b91b-c4cd28cdc268"/>
+				<box>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#999999"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{referenceDateType}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="295" y="77" width="200" height="25" forecolor="#999999" uuid="a40da45f-bb75-49f0-89ec-e9b0849acd56"/>
+				<box>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#999999"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{totalTargetVolume} != null ? $F{totalTargetVolume} : "")]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="295" y="101" width="200" height="25" forecolor="#999999" uuid="baa0d203-e889-4cdd-b103-2089056b3378"/>
+				<box>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#999999"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{bonusPaymentScheduleType} != null ? $F{bonusPaymentScheduleType} : "")]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="295" y="125" width="200" height="25" forecolor="#999999" uuid="d6afedee-87c7-4a22-bd1b-c246e2cb05f6"/>
+				<box>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#999999"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{bonusTripartiteSalesInclusionType} != null ? $F{bonusTripartiteSalesInclusionType} : "")]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="295" y="149" width="200" height="23" forecolor="#999999" uuid="86d18f42-7eca-42ae-be5b-d55991dc5ff9"/>
+				<box>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#999999"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="172" width="495" height="1" forecolor="#999999" uuid="c6cc30c6-7842-4fcc-bffe-0622e57407c8"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#999999"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font fontName="EncodeSans_Expanded" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="13">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="13" forecolor="#000000" uuid="278e6b72-9e54-45d0-8947-397d1f6a7fcb"/>
+				<textElement>
+					<font fontName="EncodeSans_Expanded" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\n"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="20">
+			<printWhenExpression><![CDATA[$F{bonusCarModelList} != null && $F{bonusCarModelList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="4" y="0" width="487" height="20" isPrintWhenDetailOverflows="true" uuid="a150447d-4595-4387-b780-5917c7adefad">
+					<propertyExpression name="net.sf.jasperreports.style.forecolor"><![CDATA[$F{foreColor}]]></propertyExpression>
+					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{backColor}]]></propertyExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="12" isBold="true"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Included car models:"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="17" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{bonusCarModelList} != null && $F{bonusCarModelList}.size() > 0]]></printWhenExpression>
+			<subreport>
+				<reportElement x="16" y="0" width="463" height="17" uuid="aceaa84f-001f-48ea-bc30-2b5334ed704f"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)($F{bonusCarModelList}))]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "car_models.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="13">
+			<printWhenExpression><![CDATA[$F{bonusCarModelList} != null && $F{bonusCarModelList}.size() > 0]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="13" forecolor="#000000" uuid="3ce823d6-b480-487f-890c-d9079dcf1ae7"/>
+				<textElement>
+					<font fontName="EncodeSans_Expanded" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\n"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="20">
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="4" y="0" width="487" height="20" isPrintWhenDetailOverflows="true" uuid="b6dca46c-363a-4a02-8859-82b8de3d06d6">
+					<propertyExpression name="net.sf.jasperreports.style.forecolor"><![CDATA[$F{foreColor}]]></propertyExpression>
+					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{backColor}]]></propertyExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="12" isBold="true"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Excluded car models:"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="16" y="0" width="463" height="12" forecolor="#000000" uuid="84a05575-7a8b-4501-abb5-e775fca0166b"/>
+				<textElement>
+					<font fontName="EncodeSans_Expanded" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{bonusExclusionCarModelList} != null && $F{bonusExclusionCarModelList}.size() > 0) ? 
+				("The following car models are excluded (" + $F{exclusionCarModelType} + ") from bonus payments from " + $F{exclusionCarModelValidSinceValue} + " - " + $F{exclusionCarModelValidUntilValue} + ".\n") 
+				: "No car models are excluded from bonus payments.\n"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="17" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{bonusExclusionCarModelList} != null && $F{bonusExclusionCarModelList}.size() > 0]]></printWhenExpression>
+			<subreport>
+				<reportElement x="16" y="0" width="463" height="17" uuid="c007a468-ba76-47c0-a06c-ef9109eb4c20"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)($F{bonusExclusionCarModelList}))]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "car_models.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="13">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="13" forecolor="#000000" uuid="fd169e12-1d32-465d-b6f4-73eabb23a7b9"/>
+				<textElement>
+					<font fontName="EncodeSans_Expanded" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\n"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="20">
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="4" y="0" width="487" height="20" isPrintWhenDetailOverflows="true" uuid="c510e25d-d6a7-4558-ae40-0f8addc5a294">
+					<propertyExpression name="net.sf.jasperreports.style.forecolor"><![CDATA[$F{foreColor}]]></propertyExpression>
+					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{backColor}]]></propertyExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="12" isBold="true"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Excluded subsidiaries:"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="16" y="0" width="463" height="12" forecolor="#000000" uuid="3e712eee-e064-4d69-8625-4fdbc47723f2"/>
+				<textElement>
+					<font fontName="EncodeSans_Expanded" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{bonusExclusionCustomerSubsidiaryList} != null && $F{bonusExclusionCustomerSubsidiaryList}.size() > 0) ? 
+				("The following subsidiaries are excluded (" + $F{exclusionCustomerSubsidiaryType} + ") from bonus payments from " + $F{exclusionCustomerSubsidiaryValidSinceValue} + " - " + $F{exclusionCustomerSubsidiaryValidUntilValue} + ".\n") 
+				: "No subsidiaries are excluded from bonus payments.\n"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="17" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{bonusExclusionCustomerSubsidiaryList} != null && $F{bonusExclusionCustomerSubsidiaryList}.size() > 0]]></printWhenExpression>
+			<subreport>
+				<reportElement x="16" y="0" width="463" height="17" uuid="91cfd5cd-5180-4032-afa5-b44411061fb7"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)($F{bonusExclusionCustomerSubsidiaryList}))]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "exclusion_customer_subsidiaries.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="13">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="13" forecolor="#000000" uuid="bc977af2-83bd-4632-9a14-6ac09faf56db"/>
+				<textElement>
+					<font fontName="EncodeSans_Expanded" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\n"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="20">
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="4" y="0" width="487" height="20" isPrintWhenDetailOverflows="true" uuid="e68f02fb-55ed-4182-b06f-9bc5ef1531d9">
+					<propertyExpression name="net.sf.jasperreports.style.forecolor"><![CDATA[$F{foreColor}]]></propertyExpression>
+					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{backColor}]]></propertyExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="12" isBold="true"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Excluded leasers:"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="16" y="0" width="463" height="12" forecolor="#000000" uuid="9a4af9c3-c62b-4e86-9b16-61c36fdb3fa0"/>
+				<textElement>
+					<font fontName="EncodeSans_Expanded" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{bonusExclusionLeaserList} != null && $F{bonusExclusionLeaserList}.size() > 0) ? 
+				("The following leasers are excluded (" + $F{exclusionLeaserType} + ") from bonus payments from " + $F{exclusionLeaserValidSinceValue} + " - " + $F{exclusionLeaserValidUntilValue} + ".\n") 
+				: "No leasers are excluded from bonus payments.\n"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="17" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{bonusExclusionLeaserList} != null && $F{bonusExclusionLeaserList}.size() > 0]]></printWhenExpression>
+			<subreport>
+				<reportElement x="16" y="0" width="463" height="17" uuid="1c0f8eaf-a8ce-46f5-b77e-c932032b24dc"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)($F{bonusExclusionLeaserList}))]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "exclusion_customer_subsidiaries.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="13">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="13" forecolor="#000000" uuid="525bfef9-97de-4462-8e0f-98c7c2476574"/>
+				<textElement>
+					<font fontName="EncodeSans_Expanded" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\n"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="20">
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="4" y="0" width="487" height="20" isPrintWhenDetailOverflows="true" uuid="2b42a691-40f3-4e16-a149-d7b854095d6a">
+					<propertyExpression name="net.sf.jasperreports.style.forecolor"><![CDATA[$F{foreColor}]]></propertyExpression>
+					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{backColor}]]></propertyExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="12" isBold="true"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["PC/LCV exclusion:"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="16" y="0" width="463" height="12" forecolor="#000000" uuid="d8fee52e-13af-4d6f-be6d-b52b24e3a0a2"/>
+				<textElement>
+					<font fontName="EncodeSans_Expanded" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{exclusionUtilizationType} != null) ? 
+				("All (" + $F{exclusionUtilizationType} + ") cars are excluded from bonus payments from " + $F{exclusionUtilizationValidSinceValue} + " - " + $F{exclusionUtilizationValidUntilValue} + ".") 
+				: "No PC/LCV are excluded from bonus payments."]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="13">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="13" forecolor="#000000" uuid="9f62c2a7-cecf-487e-92b8-978d24fdfb54"/>
+				<textElement>
+					<font fontName="EncodeSans_Expanded" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["\n"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="20">
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="4" y="0" width="487" height="20" isPrintWhenDetailOverflows="true" uuid="2b42a691-40f3-4e16-a149-d7b854095d6a">
+					<propertyExpression name="net.sf.jasperreports.style.forecolor"><![CDATA[$F{foreColor}]]></propertyExpression>
+					<propertyExpression name="net.sf.jasperreports.style.backcolor"><![CDATA[$F{backColor}]]></propertyExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="EncodeSans_Expanded" size="12" isBold="true"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Client exclusion:"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="16" y="0" width="463" height="12" forecolor="#000000" uuid="d8fee52e-13af-4d6f-be6d-b52b24e3a0a2"/>
+				<textElement>
+					<font fontName="EncodeSans_Expanded" size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{bonusExclusionCustomerList} != null && $F{bonusExclusionCustomerList}.size() > 0) ? 
+				("The following customers are excluded (" + $F{exclusionCustomerType} + ") from bonus payments from " + $F{exclusionCustomerValidSinceValue} + " - " + $F{exclusionCustomerValidUntilValue} + ".\n") 
+				: "No customers are excluded from bonus payments.\n"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="17" splitType="Stretch">
+			<printWhenExpression><![CDATA[$F{bonusExclusionCustomerList} != null && $F{bonusExclusionCustomerList}.size() > 0]]></printWhenExpression>
+			<subreport>
+				<reportElement x="16" y="0" width="463" height="17" uuid="2dad19bc-8b0d-49c1-a9d0-127cc437aae1"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)($F{bonusExclusionCustomerList}))]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "exclusion_customers.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="33"/>
+	</pageFooter>
+</jasperReport>

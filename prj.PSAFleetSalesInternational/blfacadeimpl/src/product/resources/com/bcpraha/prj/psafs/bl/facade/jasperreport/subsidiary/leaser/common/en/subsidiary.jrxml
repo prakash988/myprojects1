@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="premiumapplication" pageWidth="595" pageHeight="842" whenNoDataType="NoDataSection" columnWidth="495" leftMargin="50" rightMargin="50" topMargin="20" bottomMargin="20" whenResourceMissingType="Empty" uuid="210d223b-0fd5-41a2-b376-5e97e81eda20">
+	<property name="ireport.zoom" value="1.6105100000000032"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="1399"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSalesInternational\\git\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\subsidiary\\leaser\\common\\en\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="MAIN_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSalesInternational\\git\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\common\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SUBSIDIARY_MAIN_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["V:\\prj\\PSAFleetSalesInternational\\git\\blfacadeimpl\\src\\product\\resources\\com\\bcpraha\\prj\\psafs\\bl\\facade\\jasperreport\\subsidiary\\leaser\\common\\"]]></defaultValueExpression>
+	</parameter>
+	<field name="customerLegalName" class="java.lang.String"/>
+	<field name="subsidiaryList" class="java.util.List"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="52" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="20" width="375" height="32" forecolor="#999999" uuid="6105f95d-3e59-4936-ae99-94c7049da99b"/>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Filiales commerciales de " + $F{customerLegalName}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="375" y="0" width="130" height="42" uuid="9eea689f-9e89-48d1-8fda-236429b532bd"/>
+				<imageExpression><![CDATA[$P{MAIN_DIR} + "Logo_Stellantis_Pos_RGB.png"]]></imageExpression>
+			</image>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="14">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="14" forecolor="#000000" uuid="4b3f2db2-c1ba-40f5-bab6-12a22601d359"/>
+				<textElement>
+					<font fontName="Arial" size="13" isBold="true"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Filiales commerciales :"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="5">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="5" forecolor="#000000" uuid="a3a6075a-009b-407d-8156-ef257761634f"/>
+				<textElement>
+					<font fontName="Arial" size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="12">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="12" forecolor="#000000" uuid="2d86cf53-6ecf-493b-9770-6b08c734df1c"/>
+				<textElement>
+					<font fontName="Arial" size="10"/>
+					<paragraph leftIndent="4"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Filiales commerciales bénéficiant des conditions accordées au client :"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="5">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="0" width="495" height="5" forecolor="#000000" uuid="d7eb6e20-fa78-44cd-a8eb-d34a5a71c7b6"/>
+				<textElement>
+					<font fontName="Arial" size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="30" splitType="Stretch">
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="0" y="0" width="300" height="30" forecolor="#000000" backcolor="#B9B9B9" uuid="188f9367-0aa1-4c56-8bb8-74536d76168e"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+					<paragraph leftIndent="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA["SIREN"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="299" y="0" width="196" height="30" forecolor="#000000" backcolor="#B9B9B9" uuid="188f9367-0aa1-4c56-8bb8-74536d76168e"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Nom du Compte"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="20" splitType="Stretch">
+			<subreport>
+				<reportElement x="0" y="0" width="495" height="20" uuid="3d989020-77d8-4db9-8c7f-9d68ae31b182"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)($F{subsidiaryList}))]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBSIDIARY_MAIN_DIR} + "subsidiaries.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="80" splitType="Stretch">
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Opaque" x="0" y="0" width="495" height="20" forecolor="#666666" uuid="1d431380-e389-46f3-a2bb-776a366d7f24"/>
+				<textElement textAlignment="Left" markup="html">
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA["<i>PS : Il est bien entendu que STELLANTIS France se réservent le droit de modifier le pourcentage de remise fixé ci-dessus, en cas de baisse des barèmes de prix des véhicules neufs pratiqués par les marques du groupe</i><br/>STELLANTIS France – Siège social : 2 boulevard de l'Europe - 78300 POISSY - Tél. (0) 1 55 94 81 00"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

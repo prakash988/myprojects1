@@ -1,0 +1,10 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_10_3_BldTo_10_4__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_10_3_BldTo_10_4__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_10_3_BldTo_10_4__C_InsertExternalSystem.sql
+\i PSAFSI_UpdSch_BldFrom_10_3_BldTo_10_4__D_UpdateUserRoles.sql
+\i PSAFSI_UpdSch_BldFrom_10_3_BldTo_10_4__E_UpdateExternalSystemSetting.sql
+\i PSAFSI_UpdSch_BldFrom_10_3_BldTo_10_4__Z_CurrentVersion.sql
+-- 
+-- 

@@ -1,0 +1,48 @@
+$imgResourcePath: get_resource_path('images');
+
+.psa-icon {
+	background: url($imgResourcePath + '/icons/psa_16x16.png') no-repeat left bottom !important;
+	padding-left: 20px;
+}
+
+.psa-icon {
+	background: url($imgResourcePath + '/icons/psa_16x16.png') no-repeat left bottom !important;
+	padding-left: 20px;
+}
+
+.ds-icon {
+	background: url($imgResourcePath + '/icons/ds_16x16.png') no-repeat left bottom !important;
+	padding-left: 20px;
+}
+
+.center-content {
+	text-align: center;
+	width: 100%;
+}
+
+.icon-red {
+	color: red !important;
+}
+
+.icon-blue {
+	color: blue;
+}
+
+.formLine-link-button-psa {
+	width: 17px !important;
+	height: 18px !important;
+	padding-left: 8px !important;
+	padding-top: 0;
+
+	.x-btn-icon-el {
+		padding-left: 19px !important;
+	}
+
+	.psa-icon {
+		padding-left: 17px !important;
+	}
+}
+
+.formLine-link-button-IE {
+	padding-left: 0 !important;
+}

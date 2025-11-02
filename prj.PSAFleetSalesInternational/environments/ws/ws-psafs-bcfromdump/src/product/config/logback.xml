@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- For assistance related to logback-translator or configuration -->
+<!-- files in general, please contact the logback user mailing list -->
+<!-- at http://www.qos.ch/mailman/listinfo/logback-user -->
+<!-- -->
+<!-- For professional support please see -->
+<!-- http://www.qos.ch/shop/products/professionalSupport -->
+<!-- -->
+<configuration>
+
+	<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>%d{HH:mm:ss.SSS,CET} %-5p [%c{1}] %m%n</pattern>
+		</encoder>
+	</appender>
+
+	<appender name="LOGFILE"
+			  class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<!--See http://logback.qos.ch/manual/appenders.html#RollingFileAppender -->
+		<!--and http://logback.qos.ch/manual/appenders.html#TimeBasedRollingPolicy -->
+		<!--for further documentation -->
+		<File>/tomcat9/logs/psafsiwsfromdump/psafsiws_fromdump.log</File>
+		<Encoding>UTF-8</Encoding>
+		<encoder>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS, CET} %-5p [%c{1}] %m%n</pattern>
+		</encoder>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- daily rollover -->
+			<fileNamePattern>/tomcat9/logs/psafsiwsfromdump/psafsiws_fromdump_%d{yyyy-MM-dd}.log
+			</fileNamePattern>
+		</rollingPolicy>
+	</appender>
+
+	<appender name="PERFORMANCEMONITORLOGBL"
+			  class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<!--See http://logback.qos.ch/manual/appenders.html#RollingFileAppender -->
+		<!--and http://logback.qos.ch/manual/appenders.html#TimeBasedRollingPolicy -->
+		<!--for further documentation -->
+		<File>/tomcat9/logs/psafsiwsfromdump/psafsiws_fromdump_performanceMonitor_bl.log
+		</File>
+		<Encoding>UTF-8</Encoding>
+		<encoder>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS, CET} %-5p [%c{1}] %m%n</pattern>
+		</encoder>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- daily rollover -->
+			<fileNamePattern>/tomcat9/logs/psafsiwsfromdump/psafsiws_fromdump_performanceMonitor_bl_%d{yyyy-MM-dd}.log
+			</fileNamePattern>
+		</rollingPolicy>
+	</appender>
+
+	<appender name="SLOWQUERIESLOG"
+			  class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<!--See http://logback.qos.ch/manual/appenders.html#RollingFileAppender -->
+		<!--and http://logback.qos.ch/manual/appenders.html#TimeBasedRollingPolicy -->
+		<!--for further documentation -->
+		<File>/tomcat9/logs/psafsiwsfromdump/psafsiws_fromdump_slow_queries.log
+		</File>
+		<Encoding>UTF-8</Encoding>
+		<encoder>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS, CET} %-5p [%c{1}] %m%n</pattern>
+		</encoder>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- daily rollover -->
+			<fileNamePattern>/tomcat9/logs/psafsiwsfromdump/psafsiws_fromdump_slow_queries_%d{yyyy-MM-dd}.log
+			</fileNamePattern>
+		</rollingPolicy>
+	</appender>
+
+	<logger name="org.hibernate.SQL_SLOW" level="INFO" additivity="false">
+		<appender-ref ref="SLOWQUERIESLOG"/>
+	</logger>
+
+	<logger name="com.bcpraha.prj.psafs" level="ALL"/>
+	<!-- Level of loggers in com.bcpraha.lib.customers.psa package -->
+	<logger name="com.bcpraha.lib.customer.psa.ws" level="ALL"/>
+	<!-- for test purposes -->
+	<logger name="com.bcpraha.lib.customer.psa.ws.sdh.protocol.solicitation" level="ALL"/>
+	<logger name="com.bcpraha.lib.customers.psa.sso" level="DEBUG">
+		<appender-ref ref="LOGFILE"/>
+	</logger>
+
+	<!-- Logs the SQL, post-execution, including timing statistics on how long
+		the SQL took to execute -->
+	<logger name="jdbc.sqltiming" level="OFF"/>
+	<logger name="jdbc.audit" level="OFF"/>
+	<logger name="jdbc.connection" level="OFF"/>
+	<logger name="jdbc.sqlonly" level="OFF"/>
+	<logger name="jdbc.resultset" level="OFF"/>
+
+	<!-- Hazelcast -->
+	<logger name="com.hazelcast" level="INFO"/>
+
+	<!-- Spring Web Service Payload Logging-->
+	<logger name="org.springframework.ws.client.MessageTracing" level="TRACE"/>
+	<logger name="org.springframework.ws.server.MessageTracing" level="TRACE"/>
+
+	<logger name="org.springframework.ws.soap.server" level="DEBUG"/>
+	<logger name="org.springframework.ws.soap" level="DEBUG"/>
+	<logger name="org.springframework.ws" level="DEBUG"/>
+	<logger name="org.apache.http" level="DEBUG"/>
+
+	<!-- OATH2 debug -->
+	<logger name="org.springframework.security.oauth2" level="WARN"/>
+	<logger name="org.springframework.security.jwt" level="WARN"/>
+
+	<logger name="net.sf.json" level="WARN"/>
+
+	<!-- View beans to get information about user response. -->
+	<logger name="com.bcpraha.common.spring.web.view" level="ALL"/>
+	<!-- Limiting the response logging in order to reduce log verboseness -->
+	<logger name="com.bcpraha.common.spring.web.view.BCcMappingJacksonJsonView"
+			level="INFO"/>
+	<logger name="org.springframework.web.client.RestTemplate" level="DEBUG">
+		<appender-ref ref="LOGFILE"/>
+	</logger>
+
+
+	<logger name="PERFORMANCE_MONITOR_BL_LOGGER" level="OFF" additivity="false">
+		<appender-ref ref="PERFORMANCEMONITORLOGBL"/>
+	</logger>
+
+	<root level="INFO">
+		<appender-ref ref="LOGFILE"/>
+	</root>
+
+</configuration>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg  PUBLIC '-//W3C//DTD SVG 1.1//EN'  'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd' [
+	<!ENTITY ns_extend "http://ns.adobe.com/Extensibility/1.0/">
+	<!ENTITY ns_ai "http://ns.adobe.com/AdobeIllustrator/10.0/">
+	<!ENTITY ns_graphs "http://ns.adobe.com/Graphs/1.0/">
+	<!ENTITY ns_vars "http://ns.adobe.com/Variables/1.0/">
+	<!ENTITY ns_imrep "http://ns.adobe.com/ImageReplacement/1.0/">
+	<!ENTITY ns_sfw "http://ns.adobe.com/SaveForWeb/1.0/">
+	<!ENTITY ns_custom "http://ns.adobe.com/GenericCustomNamespace/1.0/">
+	<!ENTITY ns_adobe_xpath "http://ns.adobe.com/XPath/1.0/">
+	]>
+<svg enable-background="new 744.5 921.5 300 150" version="1.1" viewBox="744.5 921.5 300 150" xml:space="preserve"
+	 xmlns="http://www.w3.org/2000/svg">
+<switch>
+	<foreignObject width="1" height="1" requiredExtensions="http://ns.adobe.com/AdobeIllustrator/10.0/">
+
+	</foreignObject>
+	<g>
+
+			<rect x="744.5" y="921.5" width="299.84" height="149.98" fill="#fff"/>
+		<polygon
+			points="879.43 1011.4 879.43 1071.5 909.42 1071.5 909.42 1011.4 1044.3 1011.4 1044.3 981.46 909.42 981.46 909.42 921.5 879.43 921.5 879.43 981.46 744.5 981.46 744.5 1011.4"
+			fill="#CF142B"/>
+		<polygon points="919.42 970.05 919.42 921.5 1016.5 921.5" fill="#00247D"/>
+		<polygon points="919.42 1022.9 919.42 1071.5 1016.5 1071.5" fill="#00247D"/>
+		<polygon points="869.43 1022.9 869.43 1071.5 772.35 1071.5" fill="#00247D"/>
+		<polygon points="869.43 970.05 869.43 921.5 772.35 921.5" fill="#00247D"/>
+		<polygon points="744.5 935.44 744.5 971.49 816.59 971.49" fill="#00247D"/>
+		<polygon points="1044.3 935.44 1044.3 971.49 972.26 971.49" fill="#00247D"/>
+		<polygon points="1044.3 1057.5 1044.3 1021.5 972.26 1021.5" fill="#00247D"/>
+		<polygon points="744.5 1057.5 744.5 1021.5 816.59 1021.5" fill="#00247D"/>
+		<polyline points="1044.3 921.5 1027.7 921.5 927.9 971.49 944.55 971.49 1044.5 921.5" fill="#CF142B"/>
+		<polyline points="860.94 1021.5 844.29 1021.5 744.5 1071.5 761.15 1071.5 861.1 1021.5" fill="#CF142B"/>
+		<polygon points="827.77 971.53 844.42 971.53 744.5 921.5 744.5 929.88" fill="#CF142B"/>
+		<polygon points="961.02 1021.5 944.37 1021.5 1044.3 1071.5 1044.3 1063.1" fill="#CF142B"/>
+
+	</g>
+</switch>
+
+</svg>

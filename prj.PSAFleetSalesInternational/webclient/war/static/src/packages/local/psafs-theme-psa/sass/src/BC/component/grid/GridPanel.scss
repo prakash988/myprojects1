@@ -1,0 +1,49 @@
+
+/* -------------------------------------------------------------- */
+.cell-edit-psa :not(x-btn) {
+	.x-grid-cell {
+		:before {
+			color: $psa-form-border-color-active !important;
+		}
+	}
+}
+
+.grid-panel-psa {
+	.x-grid-checkcolumn {
+		&::after {
+			color: $psa-form-border-color-active !important;
+		}
+	}
+}
+
+/* GRID cell editing --------------------------------------------- */
+
+.x-grid.bc-mode-edit.bc-cell-editing .#{$prefix}grid-item .bc-editable-cell .#{$prefix}grid-cell-inner,
+.x-grid.bc-mode-create.bc-cell-editing .#{$prefix}grid-item .bc-editable-cell .#{$prefix}grid-cell-inner {
+	@extend .fa-pencil;
+	background-position: left center;
+	cursor: pointer;
+	padding-left: 20px;
+	width: 100%;
+	color: #333;
+	z-index: 0;
+
+	&::before {
+		padding-top: 3px;
+		position: absolute;
+		right: 5px;
+		color: $psa-action-color;
+		font-size: 14px;
+		width: 14px;
+		font: 12px 'Font Awesome 5 Pro Solid' ;
+	}
+}
+
+.x-grid.bc-mode-edit.bc-cell-editing .x-grid-item-focused .x-grid-cell-inner {
+   z-index: 0;
+}
+
+.x-grid.x-masked-relative.x-masked .x-mask {
+	background: transparent;
+}
+

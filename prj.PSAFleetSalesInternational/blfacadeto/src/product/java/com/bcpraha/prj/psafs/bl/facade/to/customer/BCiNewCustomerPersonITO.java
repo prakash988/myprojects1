@@ -1,0 +1,29 @@
+package com.bcpraha.prj.psafs.bl.facade.to.customer;
+
+import com.bcpraha.common.common.datamng.BCcDataId;
+import com.bcpraha.common.common.datamng.annotation.Nullable;
+import com.bcpraha.common.common.datamng.annotation.PlTO;
+import com.bcpraha.prj.psafs.bl.common.to.metadata.BCcgTOConstraintMetadata;
+
+
+/**
+ * <p>Title: {@link BCiNewCustomerPersonITO}</p>
+ * <p>Description: New customer person ITO</p>
+ * <p>Copyright: Copyright (c) 2013 Baader Computer</p>
+ * <p>Company: Baader Computer</p>
+ *
+ * @author Roman Kunovsky
+ * @date 6.10.2013 20:54:08
+ * @version $Rev$
+ *
+ */
+@PlTO
+public interface BCiNewCustomerPersonITO extends BCiCustomerPersonITO {
+
+	/**
+	 * @return the identifier of the customer 
+	 */
+	@Nullable(value = BCcgTOConstraintMetadata.DCU_CUSTOMER_PERSON_ENTITY.CUSTOMER_ID_NULLABLE)
+	BCcDataId getCustomerId();
+	
+}

@@ -1,0 +1,6 @@
+.bc-button-excel-icon {
+	@extend .fa;
+	@extend .fa-file-excel;
+	@extend .fa-lg;
+	font-size: $fa-font-size;
+}

@@ -1,0 +1,28 @@
+
+/* Submenu -------------------------------------------------------------------------- */
+.x-menu-body-navigation-toolbar-menu {
+	.x-btn-main-submenu-button-small:first-child  {
+		padding-top:8px;
+	}
+	.x-btn-main-submenu-button-small {
+		padding: 0px 10px 4px 10px;
+	}
+	.x-btn-main-submenu-button-small:last-child  {
+		padding-bottom:8px;
+	}
+}
+.x-menu-navigation-toolbar-menu {
+	.x-menu-item-active .x-menu-item-text-navigation-toolbar-menu {
+		text-decoration: underline;
+	}
+	.x-menu-item-active .x-menu-item-arrow-navigation-toolbar-menu {
+		color: $psa-main-submenu-color-over;
+	}
+	.x-menu-item-arrow-navigation-toolbar-menu {
+		font-size: 16px;
+	}
+}
+
+.x-btn-over.x-btn-main-submenu-button-small .x-btn-inner {
+	text-decoration: underline;
+}

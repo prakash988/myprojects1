@@ -1,0 +1,70 @@
+// -------------- Global
+$toolbar-background-color: $psa-toolbar-default-bg-color;
+
+// -------------- Navigation toolbar
+
+@include extjs-toolbar-ui(
+	$ui: 'main-navigation-toolbar',
+	$text-font-family: $font-family-titles,
+	$background-color: transparent,
+	$separator-color: #929292,
+	$separator-horizontal-margin: 0,
+	$horizontal-spacing: 0,
+	$vertical-spacing: 0
+)
+
+@include extjs-menu-ui(
+	$ui: 'navigation-toolbar-menu',
+	$ui-background-color: white,
+	$ui-text-color: $psa-action-unfocused-color,
+	$ui-item-border-width: 0,
+	$ui-item-active-background-color: transparent,
+	$ui-item-active-text-color: $psa-main-submenu-color-over,
+	$ui-item-font-size: round($font-size * 1.15),
+	$ui-item-height: 24px,
+	$ui-padding: 8px 15px
+)
+// -------------- Top toolbar
+
+@include extjs-toolbar-ui(
+	$ui: 'top-toolbar-psa',
+	$background-color: transparent
+)
+
+@include extjs-button-small-ui(
+	$ui: 'top-toolbar-button-psa',
+	$font-family: $font-family-titles,
+	$background-color: transparent,
+	$background-color-over: transparent,
+	$color: $psa-top-toolbar-color,
+	$color-over: $psa-top-toolbar-color-over,
+	$glyph-color: $psa-top-toolbar-color,
+	$font-size: 13px
+);
+
+// -------------- Browse Grid Toolbar
+@include extjs-toolbar-ui(
+	$ui: 'grid-toolbar-psa',
+	$background-color: $psa-toolbar-bg-color
+)
+
+@include extjs-button-small-ui(
+	$ui: 'grid-toolbar-button-with-text-psa',
+	$color: $psa-toolbar-button-color,
+	$color-over: $psa-toolbar-button-color-over,
+	$background-color: $psa-toolbar-button-bg-color,
+	$background-color-over: $psa-toolbar-button-bg-color-over,
+	$glyph-color: $psa-toolbar-button-color,
+	$arrow-glyph-color: $psa-toolbar-button-color
+);
+
+@include extjs-button-small-ui(
+	$ui: 'grid-toolbar-button-without-text-psa',
+	$color: $psa-toolbar-button-glyph-color,
+	$color-over: $psa-toolbar-button-glyph-color,
+	$glyph-color: $psa-toolbar-button-glyph-color,
+	$arrow-glyph-color: $psa-toolbar-button-glyph-color,
+	$background-color: $psa-toolbar-button-border-color,
+	$background-color-over: $psa-toolbar-button-without-text-bg-color-over,
+	$border-color-over: $psa-toolbar-button-border-color-over,
+);

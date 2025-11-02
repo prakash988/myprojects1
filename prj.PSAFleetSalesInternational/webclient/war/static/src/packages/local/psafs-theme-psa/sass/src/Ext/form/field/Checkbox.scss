@@ -1,0 +1,9 @@
+.x-form-cb-label-default {
+	margin-top: 2px;
+	color: black;
+}
+
+.x-form-checkbox::before {
+	color: $psa-form-border-color-active;
+
+}

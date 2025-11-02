@@ -1,0 +1,21 @@
+.datefield {
+	:before {
+		color: $psa-form-border-color-active;
+	}
+	.x-form-trigger.x-form-date-trigger {
+		line-height: 20px;
+	}
+}
+
+.datefield.x-item-disabled, .datefield.x-form-readonly {
+	:before {
+		visibility: hidden;
+	}
+	.x-form-time-trigger {
+		visibility: hidden;
+	}
+}
+
+.x-form-field-date .x-form-date-trigger {
+	font-size: 14px;
+}

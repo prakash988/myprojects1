@@ -1,0 +1,42 @@
+$imgResourcePath: get_resource_path('images');
+
+$loading-background-color: #FFF;
+$seat-logo-height: 42px;
+$loader-width: 43px;
+$loader-height: 11px;
+
+#loading {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	bottom: 0;
+	background: $loading-background-color;
+	z-index: -10;
+
+	div {
+		display: block;
+	}
+
+	> div {
+		margin: {
+			top: 25%;
+			left: auto;
+			right: auto;
+		}
+		width: $loader-width;
+		height: $seat-logo-height + $loader-height;
+	}
+
+	.seat-logo {
+		background: url($imgResourcePath + '/seat_logo.png') no-repeat center top;
+		width: $loader-width;
+		height: $seat-logo-height;
+	}
+
+	.loader {
+		background: url($imgResourcePath + '/app-loader.gif') no-repeat center top;
+		width: $loader-width;
+		height: $loader-height;
+	}
+}

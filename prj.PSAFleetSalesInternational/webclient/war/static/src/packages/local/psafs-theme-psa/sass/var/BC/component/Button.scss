@@ -1,0 +1,37 @@
+// ui: segmented-button --------------------------------------------------------------------------------------
+@include extjs-button-small-ui(
+	$ui: 'segmented-button',
+	$color: #1e1e1e,
+	$color-over: white,
+	$color-pressed: #000,
+	$background-color: transparent,
+	$background-color-pressed: transparent,
+	$background-color-over: #222,
+	$background-color-focus: transparent,
+	$background-color-focus-over: transparent,
+	$border-color: transparent,
+	$font-size: 14px,
+	$font-weight-focus-pressed: bold,
+	$font-weight-pressed: bold,
+	$glyph-color: #919191,
+	$padding: 7px 5px
+);
+
+//-------------------------------------------------------------------------------------------------
+
+//login dialog buttons
+@include extjs-button-small-ui(
+	$ui: 'dialog-action-button-neutral',
+	$color: white,
+	$background-color: $psa-dialog-bg-color,
+	$border-color: $psa-dialog-bg-color,
+	$inner-border-color: $psa-dialog-bg-color
+);
+
+@include extjs-button-small-ui(
+	$ui: 'action-button-red',
+	$color: white,
+	$background-color: red,
+	$border-color: $psa-dialog-bg-color,
+	$inner-border-color: $psa-dialog-bg-color
+);

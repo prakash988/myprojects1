@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.tool.maven.pom</groupId>
+		<artifactId>tool.Maven.bcpombasic</artifactId>
+		<version>4.0.5</version>
+	</parent>
+
+	<groupId>com.bcpraha.prj.psafs</groupId>
+	<artifactId>prj.PSAFleetSalesInternational.psa-deploy.aggregator</artifactId>
+	<name>prj.PSAFleetSalesInternational.psa-deploy.aggregator</name>
+	<version>1.11.0-SNAPSHOT</version>
+	<packaging>pom</packaging>
+
+	<description>PSA Fleet Sales : PSA Deployment : aggregator</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</url>
+		<tag>HEAD</tag>
+	</scm>
+
+	<properties>
+		<git.plugin.prefix>git</git.plugin.prefix>
+		<using-git>true</using-git>
+	</properties>
+
+	<modules>
+		<module>parentpom</module>
+		<module>fts-app</module>
+		<module>fts-ws</module>
+	</modules>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-release-plugin</artifactId>
+			</plugin>
+			<!-- no need to deploy, its dummy aggregator only -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-deploy-plugin</artifactId>
+				<configuration>
+					<skip>true</skip>
+				</configuration>
+			</plugin>
+			<plugin>
+				<artifactId>maven-site-plugin</artifactId>
+				<configuration>
+					<skipDeploy>true</skipDeploy>
+					<skip>true</skip>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+	<profiles>
+
+		<profile>
+			<id>bc-basicpom-productive-environment</id>
+			<activation>
+				<activeByDefault>true</activeByDefault>
+			</activation>
+			<repositories>
+				<repository>
+					<id>bcreleases</id>
+					<name>Sharp Release Repository</name>
+					<url>http://archrepo.svc.bcl/repository/bcreleases</url>
+				</repository>
+				<repository>
+					<id>bcsnapshots</id>
+					<name>Sharp Snapshot Repository</name>
+					<url>http://archrepo.svc.bcl/repository/bcsnapshots</url>
+				</repository>
+				<repository>
+					<id>bccache</id>
+					<name>Sharp Cache Repository</name>
+					<url>http://archrepo.svc.bcl/repository/bccache</url>
+				</repository>
+			</repositories>
+			<pluginRepositories>
+				<pluginRepository>
+					<id>bcreleases</id>
+					<name>Sharp Release Repository</name>
+					<url>http://archrepo.svc.bcl/repository/bcreleases</url>
+				</pluginRepository>
+				<pluginRepository>
+					<id>bcsnapshots</id>
+					<name>Sharp Snapshot Repository</name>
+					<url>http://archrepo.svc.bcl/repository/bcsnapshots</url>
+				</pluginRepository>
+				<pluginRepository>
+					<id>bccache</id>
+					<name>Sharp Cache Repository</name>
+					<url>http://archrepo.svc.bcl/repository/bccache</url>
+				</pluginRepository>
+			</pluginRepositories>
+			<distributionManagement>
+				<!-- use the following if you're not using a snapshot version. -->
+				<repository>
+					<id>bcreleases</id>
+					<name>Sharp Release Repository</name>
+					<url>http://archrepo.svc.bcl/repository/bcreleases</url>
+				</repository>
+				<!-- use the following if you ARE using a snapshot version. -->
+				<snapshotRepository>
+					<id>bcsnapshots</id>
+					<name>Sharp Snapshot Repository</name>
+					<url>http://archrepo.svc.bcl/repository/bcsnapshots</url>
+				</snapshotRepository>
+				<site>
+					<id>docweb</id>
+					<name>Sharp Snapshot Repository</name>
+					<url>dav:${bcpombasicSiteProjectUrl}</url>
+				</site>
+			</distributionManagement>
+		</profile>
+
+		<profile>
+			<id>git</id>
+			<activation>
+				<activeByDefault>
+					true
+				</activeByDefault>
+			</activation>
+			<properties>
+				<using-git>true</using-git>
+				<project.scm.id>bcgitlab</project.scm.id>
+			</properties>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>io.github.git-commit-id</groupId>
+						<artifactId>git-commit-id-maven-plugin</artifactId>
+						<version>${git-commit-id-plugin-version}</version>
+						<executions>
+							<execution>
+								<id>get-the-git-infos</id>
+								<goals>
+									<goal>revision</goal>
+								</goals>
+								<phase>initialize</phase>
+							</execution>
+						</executions>
+
+						<configuration>
+							<prefix>${git.plugin.prefix}</prefix>
+							<skipPoms>false</skipPoms>
+							<offline>true</offline>
+							<evaluateOnCommit>HEAD</evaluateOnCommit>
+							<useNativeGit>true</useNativeGit>
+							<runOnlyOnce>false</runOnlyOnce>
+							<includeOnlyProperties>
+								<includeOnlyProperty>git.commit.user.*</includeOnlyProperty>
+								<includeOnlyProperty>git.branch</includeOnlyProperty>
+								<includeOnlyProperty>git.commit.id</includeOnlyProperty>
+								<includeOnlyProperty>git.dirty</includeOnlyProperty>
+							</includeOnlyProperties>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+
+<!--
+		<profile>
+			<id>build-all</id>
+			<modules>
+				<module>environments/webclient/parentpom</module>
+				<module>environments/webclient/webclient-psafs-bcdemo</module>
+				<module>environments/webclient/webclient-psafs-bcdevelop</module>
+				<module>environments/webclient/webclient-psafs-psa</module>
+			</modules>
+		</profile>
+
+		<profile>
+			<id>build-bcdevelop</id>
+			<modules>
+				<module>environments/webclient/parentpom</module>
+				<module>environments/webclient/webclient-psafs-bcdevelop</module>
+			</modules>
+		</profile>
+		<profile>
+			<id>build-bcdemo</id>
+			<modules>
+				<module>environments/webclient/parentpom</module>
+				<module>environments/webclient/webclient-psafs-bcdemo</module>
+			</modules>
+		</profile>
+
+		<profile>
+			<id>build-psa</id>
+			<modules>
+				<module>environments/webclient/parentpom</module>
+				<module>environments/webclient/webclient-psafs-psa</module>
+			</modules>
+		</profile>
+-->
+
+	</profiles>
+
+</project>

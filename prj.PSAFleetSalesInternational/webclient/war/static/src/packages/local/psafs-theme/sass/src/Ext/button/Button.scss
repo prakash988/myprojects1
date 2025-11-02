@@ -1,0 +1,116 @@
+.text-16-green {
+	//color: $glyph-green;
+	font-size: $fa-font-size;
+}
+
+.bc-button-refresh-icon {
+	@extend .bc-button-refresh-icon;
+	@extend .text-16-green;
+}
+
+.bc-button-detailGrid-add-icon {
+	@extend .fa;
+	@extend .fa-plus;
+	@extend .text-16-green;
+}
+
+.bc-button-ok-icon {
+	@extend .bc-button-ok-icon;
+	@extend .text-16-green;
+}
+
+.fa-chevron-circle-right {
+	@extend .fa-chevron-circle-right;
+	@extend .text-16-green;
+}
+
+.bc-button-edit-icon {
+	@extend .bc-button-edit-icon;
+	@extend .text-16-green;
+}
+
+.icon-button-edit {
+	@extend .fa;
+	@extend .fa-pencil;
+	@extend .text-16-green;
+}
+
+.bc-button-close-icon {
+	@extend .bc-button-close-icon;
+	@extend .text-16-green;
+}
+
+.bc-button-save-icon {
+	@extend .bc-button-save-icon;
+	@extend .text-16-green;
+}
+
+.bc-button-detailGrid-detail-icon {
+	@extend .bc-button-detailGrid-detail-icon;
+	@extend .text-16-green;
+}
+
+.bc-button-detailGrid-remove-icon {
+	@extend .bc-button-detailGrid-remove-icon;
+	@extend .text-16-green;
+}
+
+.bc-button-import-icon {
+	@extend .bc-button-import-icon;
+	@extend .text-16-green;
+}
+
+.bc-button-report-icon {
+	@extend .bc-button-report-icon;
+	@extend .text-16-green;
+}
+
+.bc-button-pdf-icon{
+	@extend .bc-button-pdf-icon;
+	@extend .text-16-green;
+}
+
+.icon-excel {
+	@extend .icon-excel;
+	@extend .text-16-green;
+}
+
+.bc-button-next-icon {
+	@extend .bc-button-next-icon;
+	@extend .text-16-green;
+}
+
+.bc-button-previous-icon {
+	@extend .bc-button-previous-icon;
+	@extend .text-16-green;
+}
+
+.bc-button-copy-icon {
+	@extend .bc-button-copy-icon;
+	@extend .text-16-green;
+}
+
+.bc-button-choose-icon {
+	@extend .bc-button-choose-icon;
+	@extend .text-16-green;
+}
+
+.icon-button-choose {
+	@extend .icon-button-choose;
+	@extend .text-16-green;
+}
+
+.bc-button-status-icon {
+	@extend .bc-button-status-icon;
+	@extend .text-16-green;
+}
+
+.icon-button-split {
+	@extend .fa;
+	@extend .fa-code-fork;
+	@extend .text-16-green;
+}
+
+.button-text-black .x-btn-inner-default-small {
+	color: black !important;
+}

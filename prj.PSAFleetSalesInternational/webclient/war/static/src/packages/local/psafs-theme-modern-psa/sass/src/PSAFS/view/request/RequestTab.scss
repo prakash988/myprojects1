@@ -1,0 +1,43 @@
+@include panel-ui(
+	$ui: 'request-list-header',
+	$color: #595959,
+	$header-color: #595959,
+	$tool-color: #595959,
+	$header-icon-color: #595959,
+	$header-font-size: 20px,
+	$header-background-color: transparent
+)
+
+@include displayfield-ui(
+	$ui: 'request-list-displayfield',
+	$input-color: #5e5e5e,
+	$input-font-size: 18px,
+	$input-font-weight: 900
+)
+
+@include field-ui(
+	$ui: 'request-list-field',
+	$label-color: #7c7c7c,
+	$disabled-label-color: #7c7c7c,
+	$label-font-size: 16px,
+	$label-font-weight: 500
+)
+
+@include checkboxfield-ui(
+	$ui: 'request-checkboxfield',
+	$checkbox-color: #5e5e5e,
+	$disabled-checkbox-color: #5e5e5e,
+	$checkbox-font-size: 24px
+)
+
+@include textfield-ui(
+	$ui: 'request-textfield',
+	$input-color: #5e5e5e,
+	$input-font-size: 18px,
+	$input-font-weight: 900
+)
+
+.#{$prefix}tool-type-down {
+	@include icon('keyboard_arrow_right', 'Material Icons');
+}
+

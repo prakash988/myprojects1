@@ -1,0 +1,9 @@
+\set ON_ERROR_STOP on 
+-- 
+\i PSAFSI_UpdSch_BldFrom_6_18_BldTo_6_19__A_CheckCurrentSchemaVersion.sql
+\i PSAFSI_UpdSch_BldFrom_6_18_BldTo_6_19__B_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_6_18_BldTo_6_19__C_AlterDataObjects.sql
+\i PSAFSI_UpdSch_BldFrom_6_18_BldTo_6_19__D_GEOS_option_data_correction.sql
+\i PSAFSI_UpdSch_BldFrom_6_18_BldTo_6_19__Z_CurrentVersion.sql
+-- 
+-- 

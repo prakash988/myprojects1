@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.inetpsa.fts</groupId>
+		<artifactId>parentpom</artifactId>
+		<version>1.11.0-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+
+	<artifactId>fts-app</artifactId>
+	<packaging>war</packaging>
+	<name>com.inetpsa.fts.app</name>
+
+	<description>
+		Implementation of the FleetSales web application deployed into PSA Artifactory
+	</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</url>
+		<tag>HEAD</tag>
+	</scm>
+
+	<properties>
+		<!-- Dirs & configuration -->
+		<!--<svnRevision>${svn.revision}</svnRevision>-->
+		<warDirectory>${project.basedir}/war</warDirectory>
+		<warName>fts-app.war</warName>
+		<cargo-container-start-jvmargs>-Xmx512m</cargo-container-start-jvmargs>
+	</properties>
+	<build>
+		<directory>run/bld</directory>
+		<!-- only single source directory is supported, if you need more see org.codehaus.mojo:build-helper-maven-plugin -->
+
+		<finalName>${warName}</finalName>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-war-plugin</artifactId>
+				<version>2.2</version>
+				<configuration>
+					<packagingExcludes>.keep</packagingExcludes>
+
+					<webResources>
+						<resource>
+							<!--
+							<directory>${project.build.directory}/war</directory>
+							-->
+							<directory>${project.basedir}/war</directory>
+						</resource>
+					</webResources>
+					<workDirectory>${project.build.directory}/overlayed-wars</workDirectory>
+					<overlays>
+						<overlay>
+							<groupId>com.bcpraha.prj.psafs</groupId>
+							<artifactId>prj.PSAFleetSalesInternational.webclient-psafs-psa</artifactId>
+							<includes>
+								<include>WEB-INF/**</include>
+								<include>**</include>
+							</includes>
+						</overlay>
+					</overlays>
+					<failOnMissingWebXml>false</failOnMissingWebXml>
+				</configuration>
+			</plugin>
+
+		</plugins>
+	</build>
+
+	<dependencies>
+		<!-- KDS Project war overlay dependency: -->
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.webclient-psafs-psa</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+			<type>war</type>
+		</dependency>
+
+	</dependencies>
+</project>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	   xmlns:context="http://www.springframework.org/schema/context"
+	   xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+	http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
+
+	<!-- DEFAULT CONFIGS -->
+
+	<import resource="classpath:/com/bcpraha/prj/psafs/bl/core/application-core-config.xml"/>
+	<import resource="classpath:/com/bcpraha/common/spring/security/default-security-config.xml"/>
+	<import resource="classpath:/com/bcpraha/lib/customer/common/quartz/bl/facade/quartz-facade-config.xml" />
+
+	<!-- overwritten the default setting from the library -->
+	<bean
+		class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+		<property name="targetClass"
+				  value="org.springframework.security.core.context.SecurityContextHolder" />
+		<property name="targetMethod" value="setStrategyName" />
+		<property name="arguments" value="MODE_THREADLOCAL" />
+	</bean>
+
+	<context:component-scan base-package="com.bcpraha.prj.psafs.bl.facade"/>
+
+	<bean class="com.bcpraha.prj.psafs.bl.facade.common.BCcAccessFacadeAroundAspect"/>
+
+	<bean class="com.bcpraha.prj.psafs.bl.facade.common.BCcEntityLockingAspect"/>
+
+	<bean class="com.bcpraha.common.spring.common.validation.BCcBeanValidAnnotationValidator">
+		<property name="toValidationRequired" value="true"/>
+		<property name="filterExpression"
+				  value="within(com.bcpraha.prj.psafs.bl.facade.common.BCcCommonFacade+) and !execution(public * com.bcpraha.prj.psafs.bl.facade..*.get*DetailForNew*(..)) and !execution(public * com.bcpraha.prj.psafs.bl.facade..*.get*WizardForNew*(..)) and !execution(public * com.bcpraha.prj.psafs.bl.facade..*.get*DataForNew*(..)) and !execution(public * com.bcpraha.prj.psafs.bl.facade..*.get*ItemForNew*(..)) and !execution(public * com.bcpraha.prj.psafs.bl.facade.bonus.BCcBonusFacade.getBonusLevelForNew(..)) and !execution(public * com.bcpraha.prj.psafs.bl.facade.protocol.BCcProtocolAuthorizationFacade.getProtocolAuthorizationData(..)) and !execution(public * com.bcpraha.prj.psafs.bl.facade.protocol.BCcProtocolAuthorizationFacade.getProtocolAuthorizationFilter(..)) and !execution(public * com.bcpraha.prj.psafs.bl.facade.protocol.BCcProtocolSolicitationAnalysisFacade.getProtocolSolicitationAnalysisFilter(..)) and !execution(public * com.bcpraha.prj.psafs.bl.facade.protocol.BCcProtocolMassOperationFacade.getProtocolMassCreationForCustomerCreationData(..))  and !execution(public * com.bcpraha.prj.psafs.bl.facade..*.getServiceStatus(..))"/>
+	</bean>
+
+	<bean class="com.bcpraha.common.spring.security.validation.BCcAuthorizeAnnotationMethodValidator">
+		<property name="filterExpression"
+				  value="!execution(public * com.bcpraha.prj.psafs.bl.facade.extsys.BCcExternalSystemFacade.validateC1stRequest(..)) and !execution(public * com.bcpraha.prj.psafs.bl.facade.extsys.BCcExternalSystemFacade.getC1stLoginData(..)) and !within(com.bcpraha.prj.psafs.bl.facade.session.BCcSessionFacade) and within(com.bcpraha.prj.psafs.bl.facade.common.BCcCommonFacade+)"/>
+	</bean>
+
+	<bean id="permissionEvaluator" class="com.bcpraha.prj.psafs.bl.facade.common.security.BCcPermissionEvaluator"/>
+
+</beans>

@@ -1,0 +1,191 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.psafs</groupId>
+		<artifactId>prj.PSAFleetSalesInternational.parentpom</artifactId>
+		<version>1.11.0-SNAPSHOT</version>
+		<relativePath>../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.PSAFleetSalesInternational.dal</artifactId>
+	<packaging>jar</packaging>
+	<name>prj.PSAFleetSalesInternational.dal</name>
+	<url>${psafsSiteProjectUrl}</url>
+
+	<description>!!!TODO missing description prj.PSAFleetSalesInternational.dal!!!</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</url>
+		<tag>prj.PSAFleetSalesInternational.aggregator-1.10.0</tag>
+	</scm>
+
+	<properties>
+		<product.javaqdslgen.dir>src/product/javaqdslgen</product.javaqdslgen.dir>
+	</properties>
+
+	<build>
+		<plugins>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-clean-plugin</artifactId>
+				<configuration>
+					<filesets combine.children="append">
+						<fileset>
+							<directory>${product.javaqdslgen.dir}</directory>
+							<includes>
+								<include>**/*</include>
+							</includes>
+							<excludes>
+								<exclude>.svn/**/*</exclude>
+								<exclude>.git/**/*</exclude>
+								<exclude>.keep</exclude>
+							</excludes>
+						</fileset>
+					</filesets>
+				</configuration>
+			</plugin>
+
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>build-helper-maven-plugin</artifactId>
+				<version>${build-helper-maven-plugin-version}</version>
+				<executions>
+					<execution>
+						<id>add-product-javaqdslgen</id>
+						<phase>validate</phase>
+						<goals>
+							<goal>add-source</goal>
+						</goals>
+						<configuration>
+							<sources>
+								<source>${product.javaqdslgen.dir}</source>
+							</sources>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+			<plugin>
+				<groupId>com.bcpraha.tool.maven.plugin</groupId>
+				<artifactId>tool.Maven.entitymetadata-plugin</artifactId>
+				<version>${bctool-entity-metadata-plugin-version}</version>
+				<executions>
+					<execution>
+						<id>generate-entity-metadata</id>
+						<goals>
+							<goal>generate</goal>
+						</goals>
+						<phase>generate-sources</phase>
+					</execution>
+				</executions>
+				<configuration>
+					<!-- PLUGIN IS CLOSED UNTIL WE CREATED SOME RELEVANT INPUT -->
+					<sourceFolder>${project.basedir}/src/product/java/com/bcpraha/prj/psafs/dal/eo</sourceFolder>
+					<destinationPackage>com.bcpraha.prj.psafs.dal.metadata</destinationPackage>
+					<destinationFileName>BCcgEntityMetadata.java</destinationFileName>
+					<ignoreEntityPrefixValues>
+						<ignoreEntityPrefixValue>BCc</ignoreEntityPrefixValue>
+					</ignoreEntityPrefixValues>
+					<ignoreFields>
+						<ignoreField>serialVersionUID</ignoreField>
+						<ignoreField>classRevisionID</ignoreField>
+					</ignoreFields>
+				</configuration>
+			</plugin>
+
+			<plugin>
+				<groupId>com.mysema.maven</groupId>
+				<artifactId>apt-maven-plugin</artifactId>
+				<version>1.1.3</version>
+				<executions>
+					<execution>
+						<id>query-dsl-metadata-generation</id>
+						<goals>
+							<goal>process</goal>
+						</goals>
+						<phase>generate-sources</phase>
+						<configuration>
+							<outputDirectory>${product.javaqdslgen.dir}</outputDirectory>
+							<processor>com.bcpraha.common.hibernate.querydsl.apt.BCcHibernateAnnotationProcessor</processor>
+							<options>
+								<querydsl.prefix />
+								<querydsl.suffix>Metadata</querydsl.suffix>
+								<querydsl.variableNameFunctionClass>
+									com.bcpraha.common.hibernate.querydsl.apt.BCcDefaultVariableNameFunction
+								</querydsl.variableNameFunctionClass>
+							</options>
+						</configuration>
+					</execution>
+				</executions>
+				<dependencies>
+					<dependency>
+						<groupId>com.bcpraha.lib.java.hibernate</groupId>
+						<artifactId>lib.Java.hibernate.querydsl</artifactId>
+						<version>${bclib-qdsl-version}</version>
+					</dependency>
+					<dependency>
+						<groupId>com.querydsl</groupId>
+						<artifactId>querydsl-apt</artifactId>
+						<version>${qdsl-version}</version>
+					</dependency>
+				</dependencies>
+			</plugin>
+
+			<plugin>
+				<groupId>org.hibernate.orm.tooling</groupId>
+				<artifactId>hibernate-enhance-maven-plugin</artifactId>
+				<version>${hibernate.version}</version>
+				<executions>
+					<execution>
+						<configuration>
+							<failOnError>true</failOnError>
+							<enableDirtyTracking>true</enableDirtyTracking>
+							<enableLazyInitialization>false</enableLazyInitialization>
+							<enableAssociationManagement>false</enableAssociationManagement>
+							<enableExtendedEnhancement>false</enableExtendedEnhancement>
+						</configuration>
+						<goals>
+							<goal>enhance</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+
+	<dependencies>
+		<!-- Common BC libraries: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.lib.java.spring</groupId>
+			<artifactId>lib.Java.spring.common</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.java.spring</groupId>
+			<artifactId>lib.Java.spring.orm</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.lib.java.hibernate</groupId>
+			<artifactId>lib.Java.hibernate.querydsl</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>com.zaxxer</groupId>
+			<artifactId>HikariCP</artifactId>
+		</dependency>
+
+		<!-- Project modules: compile scope -->
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.blcommonto</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+	</dependencies>
+
+</project>
+

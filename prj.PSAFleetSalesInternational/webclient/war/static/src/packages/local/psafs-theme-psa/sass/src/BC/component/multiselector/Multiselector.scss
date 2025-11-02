@@ -1,0 +1,82 @@
+.multiSelector-psa.bc-mode-edit, .multiSelector-psa.bc-mode-create {
+	.x-grid-header-ct-hidden {
+		border: 0 !important;
+	}
+
+	.x-grid-with-row-lines.x-grid-body {
+		border: 1px solid lighten($psa-form-border-color-active, 40) !important;
+		border-bottom-color: $psa-form-border-color-active !important;
+	}
+}
+
+.multiSelector-psa.bc-mode-view {
+	.x-grid-header-ct-hidden {
+		border: 0 !important;
+	}
+
+	.x-grid-with-row-lines.x-grid-body {
+		border: 1px solid lighten($psa-action-unfocused-color, 40) !important;
+		border-bottom-color: $psa-action-unfocused-color !important;
+	}
+}
+
+.multiSelector-search-psa {
+	.x-grid-checkcolumn::after {
+		color: $psa-form-border-color-active !important;
+	}
+}
+
+.bordered-component {
+	border: 1px solid $psa-action-unfocused-color;
+}
+
+.x-panel.pasfs-multi-selector .x-panel-header.x-panel-header-default {
+	background-color: transparent !important;
+	padding: 0 0 0 8px;
+	height: 24px;
+
+	a.x-btn {
+		padding: 4px 7px 4px 7px;
+	}
+}
+
+.pasfs-multi-selector {
+	.x-grid-with-row-lines {
+		overflow-x: hidden;
+	}
+
+	.x-grid-cell-inner {
+		line-height: 18px;
+	}
+}
+
+.x-panel.pasfs-multi-selector .x-grid-body.x-panel-body-default .x-grid-empty {
+	padding: 2px 10px;
+}
+
+.x-btn.multi-selector-btn-static {
+	top: 0;
+}
+
+.x-panel.pasfs-multi-selector .x-grid-view.x-grid-view-default {
+	overflow: hidden auto;
+
+	.x-grid-item-container {
+		table {
+			padding: 0;
+		}
+	}
+}
+
+.hide-required-field-marker .x-form-item-label-inner .x-form-item-label-text span {
+	display: none;
+}
+
+.x-form-trigger-wrap-default.x-form-trigger-wrap-invalid {
+	border-color: #cf4c35;
+}
+
+.psafsMultiselectorBtn {
+	height: 20px;
+	padding: 2px 7px 4px 7px;
+}

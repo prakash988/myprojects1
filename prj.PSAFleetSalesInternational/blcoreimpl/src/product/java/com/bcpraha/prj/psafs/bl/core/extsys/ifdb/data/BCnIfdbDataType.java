@@ -1,0 +1,63 @@
+package com.bcpraha.prj.psafs.bl.core.extsys.ifdb.data;
+
+/**
+ * <p>
+ * Title: {@link BCnIfdbDataType}
+ * </p>
+ * <p>
+ * Description: Ifdb data type
+ * </p>
+ * <p>
+ * Copyright: Copyright (c) 2020 Baader Computer
+ * </p>
+ * <p>
+ * Company: Baader Computer
+ * </p>
+ *
+ * @author simon.kohout
+ * @date 19.11.2020 17:59
+ */
+public enum BCnIfdbDataType {
+
+	CUSTOMER("CUSTOMER", "ACCOUNT_IFDB"),
+	PROTOCOL("PROTOCOL", "OPPORTUNITY_IFDB"),
+	PROTOCOL_CAR_MODEL("PROTOCOL_CAR_MODEL", "DISCOUNT_IFDB"),
+	PROTOCOL_CAR_MODEL_OPTION("PROTOCOL_CAR_MODEL_OPTION", "DISCOUNTonOPTIONS_IFDB"),
+	PROTOCOL_LEASER("LEASER", "OPPORTUNITY-LEASER_IFDB"),
+	CUSTOMER_LEASER("CUSTOMER_LEASER", "CUSTOMER-LEASER_IFDB"),
+	PROTOCOL_ACCOUNTING_DEFINITION("PROTOCOL_ACCOUNTING_DEFINITION", "ACCOUNTINGINFO"),
+	PROTOCOL_PROMO_CODE("PROMO_CODE", "CODEPROMO_IFDB"),
+	PROTOCOL_DEALER_ACCESS("DEALER", "OPPORTUNITY-DEALER_IFDB"),
+	CAR_MODEL("CAR_MODEL", "CARFAMILY_IFDB"),
+	CAR_MODEL_VERSION("CAR_MODEL_VERSION", "LCDVCARFAMILY_IFDB"),
+	FLEET_CODE("FLEET_CODE", "FLEETCODE_IFDB"),
+	USER("USER", "USERS_IFDB"),
+	BONUS("BONUS", "BONUSCONDITION_IFDB"),
+	BONUS_PROTOCOL("BONUS_PROTOCOL", "OPPORTUNITYWITHBONUS_IFDB"),
+	BONUS_EXCLUDED_CUSTOMER("BONUS_EXCLUDED_CUSTOMER", "BONUSCONDITION-SUBSIDIARY_IFDB"),
+	BONUS_CAR_MODEL("BONUS_CAR_MODEL", "BONUSCONDITION-CARFAMILY_IFDB"),
+	BONUS_EXCLUDED_CUSTOMER_LEASER("BONUS_EXCLUDED_CUSTOMER_LEASER", "OPPORTUNITY-RENTER_IFDB"),
+	BONUS_INTERNATIONAL_CUSTOMER("BONUS_INTERNATIOANL_CUSTOMER", "ACCOUNTINTERNATIONAL_IFDB");
+
+	private final String itemCode;
+	private final String exportNameCode;
+
+	BCnIfdbDataType(String aItemCode, String aExportNameCode) {
+		itemCode = aItemCode;
+		exportNameCode = aExportNameCode;
+	}
+
+	/**
+	 * @return the itemCode
+	 */
+	public String getItemCode() {
+		return itemCode;
+	}
+
+	/**
+	 * @return the fileNme
+	 */
+	public String getExportNameCode() {
+		return exportNameCode;
+	}
+	}

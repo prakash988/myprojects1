@@ -1,0 +1,14 @@
+.x-column-header.x-group-header {
+	.x-column-header-text.collapsible {
+		cursor: pointer;
+	}
+	.x-column-header-text.collapsible::after {
+		font-family: 'Font Awesome 5 Pro Solid';
+		content: "\f0d7";
+		margin-left: 4px;
+	}
+	.x-column-header-text.collapsible.collapsed::after {
+		content: "\f0da";
+	}
+}
+

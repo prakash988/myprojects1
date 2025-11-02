@@ -1,0 +1,11 @@
+.time-field-psa {
+	:before {
+		color: $psa-action-color
+	}
+}
+
+.time-field-psa.x-item-disabled, .time-field-psa.x-form-readonly {
+	:before {
+		visibility: hidden;
+	}
+}

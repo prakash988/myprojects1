@@ -1,0 +1,67 @@
+$imgResourcePath: get_resource_path('images');
+
+.main-view {
+	background-color: $psa-app-header;
+
+	//.container-overflow .x-box-scroller {
+	//	height: 100%;
+	//	//color: $psa-main-menu-scroller-arrow-color !important;
+	//	top: 2px !important;
+	//}
+	//
+	//.container-overflow .x-box-scroller-body-horizontal {
+	//	margin-left: 30px;
+	//}
+	//
+	//.container-overflow .x-box-scroller-left {
+	//	z-index: 10;
+	//	margin-left: 10px;
+	//	width: 15px;
+	//	@extend .fa;
+	//	@extend .fa-chevron-left;
+	//}
+	//
+	//.container-overflow .x-box-scroller-right {
+	//	margin-right: 20px;
+	//	z-index: 10;
+	//	width: 35px;
+	//	@extend .fa;
+	//	@extend .fa-chevron-right;
+	//}
+	//
+	//.container-overflow:not(.x-container-scroller) {
+	//	margin-left: 0px !important;
+	//	padding-left: 0px !important;
+	//	padding-right: 0px !important;
+	//
+	//}
+}
+
+.main-responsive-container {
+	flex: none !important;
+}
+
+// --------------- Header icon
+.header-customer-text {
+	background: url($imgResourcePath + '/component/main/header_text.gif') no-repeat left top;
+}
+
+.app-header-logo {
+	background: url($imgResourcePath + '/component/main/header-logo-psa.svg') no-repeat left top;
+	background-size: contain;
+	height: 55px;
+	width: 85px;
+	margin: 16px 20px 10px 6px;
+}
+
+.menu-burger-icon {
+	@extend .fa;
+	@extend .fa-bars;
+	width: 30px !important;
+	height: 30px !important;
+	color: $base-foreground-color !important;
+}
+
+.menu-burger-icon:before{
+	font-size: 30px !important;
+}

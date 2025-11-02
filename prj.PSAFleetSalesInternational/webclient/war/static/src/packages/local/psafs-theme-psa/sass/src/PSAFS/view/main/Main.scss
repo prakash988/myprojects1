@@ -1,0 +1,60 @@
+$imgResourcePath: get_resource_path('images');
+
+/* make tab panel items smaller by setting smaller padding */
+.x-tab.x-box-item.x-tab-top {
+	padding-top: 4px;
+	padding-bottom: 4px;
+
+	/* adjust position of close icons */
+	.x-tab-close-btn {
+		top: 0
+	}
+}
+
+.x-container .x-form-item-label {
+	vertical-align: middle;
+}
+
+.x-tab-bar.x-tab-bar-navigation-tab-panel {
+	.x-tab.x-box-item.x-tab-disabled.x-box-item {
+		width: 1px !important;
+		padding-left: 0 !important;
+		padding-right: 0 !important;
+		cursor: initial;
+		top: 7px !important;
+		height: 15px !important;
+		pointer-events: none;
+		background-color: $psa-navigation-tab-panel-separator-color;
+		opacity: 0.1;
+	}
+
+	.x-tab .x-tab-close-btn {
+		color: $psa-navigation-tab-panel-closable-icon-glyph-color !important;
+	}
+
+	.x-tab.x-tab-active, .x-tab.x-tab-over {
+		.x-tab-close-btn {
+			color: $psa-navigation-tab-panel-closable-icon-glyph-color-active !important;
+		}
+
+		.x-tab-close-btn.x-tab-close-btn-over {
+			color: $psa-navigation-tab-panel-closable-icon-glyph-color-active-over !important;
+		}
+	}
+}
+
+.x-form-item-label-default {
+	padding: 0 !important;
+	min-height: 18px;
+}
+
+.psa-main-logo-info {
+	color: $psa-main-header-logo-color;
+	font-size: 17px;
+	.x-form-display-field {
+		color: $psa-main-header-logo-color;
+	}
+	.x-form-item-label-text {
+		color: $psa-main-header-logo-color;
+	}
+}

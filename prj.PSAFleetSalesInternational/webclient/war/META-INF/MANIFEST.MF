@@ -1,0 +1,1461 @@
+Manifest-Version: 1.0
+Class-Path: prj.PSAFleetSales.blcommon-1.2.9-SNAPSHOT.jar prj.PSAFleetSa
+ les.dal-1.2.9-SNAPSHOT.jar prj.PSAFleetSales.blcoreintf-1.2.9-SNAPSHOT.
+ jar prj.PSAFleetSales.blcommonto-1.2.9-SNAPSHOT.jar prj.PSAFleetSales.b
+ lcoreimpl-1.2.9-SNAPSHOT.jar prj.PSAFleetSales.blfacadeto-1.2.9-SNAPSHO
+ T.jar prj.PSAFleetSales.blfacadeintf-1.2.9-SNAPSHOT.jar prj.PSAFleetSal
+ es.blfacadeimpl-1.2.9-SNAPSHOT.jar prj.PSAFleetSales.webclientto-1.2.9-
+ SNAPSHOT.jar lib.Java.spring.orm-3.1.7.jar lib.Java.spring.common-3.1.7
+ .jar spring-context-support-4.1.0.RELEASE.jar quartz-2.1.7.jar slf4j-ap
+ i-1.7.7.jar lib.Java.hibernate.core-3.1.7.jar hibernate-core-4.3.6.Fina
+ l.jar jboss-logging-3.1.3.GA.jar jboss-logging-annotations-1.2.0.Beta1.
+ jar jboss-transaction-api_1.2_spec-1.0.0.Final.jar dom4j-1.6.1.jar xml-
+ apis-1.0.b2.jar hibernate-commons-annotations-4.0.5.Final.jar hibernate
+ -jpa-2.1-api-1.0.0.Final.jar antlr-2.7.7.jar jandex-1.1.0.Final.jar hib
+ ernate-validator-5.1.1.Final.jar validation-api-1.1.0.Final.jar classma
+ te-1.0.0.jar hibernate-validator-cdi-5.1.1.Final.jar jpa-api-2.0-cr-1.j
+ ar spring-orm-4.1.0.RELEASE.jar spring-jdbc-4.1.0.RELEASE.jar jsr250-ap
+ i-1.0.jar c3p0-0.9.5.2.jar mchange-commons-java-0.2.11.jar lib.Java.spr
+ ing.web-3.1.7.jar jackson-core-2.4.2.jar jackson-databind-2.4.2.jar jac
+ kson-annotations-2.4.0.jar jackson-dataformat-xml-2.4.2.jar jackson-mod
+ ule-jaxb-annotations-2.4.2.jar stax2-api-3.1.4.jar json-lib-2.4.jar com
+ mons-collections-3.2.1.jar commons-lang-2.4.jar commons-logging-1.2.jar
+  ezmorph-1.0.6.jar spring-web-4.1.0.RELEASE.jar spring-aop-4.1.0.RELEAS
+ E.jar aopalliance-1.0.jar spring-beans-4.1.0.RELEASE.jar spring-context
+ -4.1.0.RELEASE.jar spring-core-4.1.0.RELEASE.jar spring-webmvc-4.1.0.RE
+ LEASE.jar spring-expression-4.1.0.RELEASE.jar jstl-1.2.jar jaxb-api-2.2
+ .7.jar cglib-3.0.jar asm-4.0.jar javassist-3.18.1-GA.jar standard-1.1.2
+ .jar commons-fileupload-1.3.1.jar commons-io-2.2.jar sqljdbc4-4.0.0.jar
+  log4jdbc-1.2beta2.jar lib.Java.common.resmng-3.1.7.jar lib.Java.common
+ .common-3.1.7.jar logback-classic-1.1.2.jar logback-core-1.1.2.jar jcl-
+ over-slf4j-1.7.7.jar lib.Java.common.util-3.1.7.jar commons-beanutils-1
+ .8.3.jar javax.mail-api-1.4.4.jar commons-codec-1.5.jar lib.Java.common
+ .commonto-3.1.7.jar spring-tx-4.1.0.RELEASE.jar spring-oxm-4.1.0.RELEAS
+ E.jar poi-ooxml-3.11.jar poi-3.11.jar poi-ooxml-schemas-3.11.jar xmlbea
+ ns-2.6.0.jar stax-api-1.0.1.jar jackcess-2.0.2.jar javax.mail-1.4.4.jar
+  activation-1.1.jar aspectjweaver-1.8.2.jar groovy-2.4.7.jar jasperrepo
+ rts-6.3.0.jar commons-digester-2.1.jar itext-2.1.7.js5.jar bcmail-jdk14
+ -138.jar bcprov-jdk14-138.jar bctsp-jdk14-1.38.jar bcprov-jdk14-1.38.ja
+ r bcmail-jdk14-1.38.jar jcommon-1.0.23.jar jfreechart-1.0.19.jar ecj-4.
+ 3.1.jar castor-xml-1.3.3.jar castor-core-1.3.3.jar javax.inject-1.jar s
+ tax-1.2.0.jar stax-api-1.0-2.jar lucene-core-4.5.1.jar lucene-analyzers
+ -common-4.5.1.jar lucene-queryparser-4.5.1.jar lucene-queries-4.5.1.jar
+  lucene-sandbox-4.5.1.jar jakarta-regexp-1.4.jar olap4j-0.9.7.309-JS-3.
+ jar core-2.3.0.jar icu4j-57.1.jar lib.Java.spring.security-3.1.7.jar sp
+ ring-security-core-3.2.5.RELEASE.jar spring-security-config-3.2.5.RELEA
+ SE.jar lib.Customers.psadesso-3.1.7.jar lib.Fonts.jasperextensionpsafsf
+ onts-1.0.1.jar jsbuilder-2.0.jar prj.PSAFleetSales.blcommon-1.2.10-SNAP
+ SHOT.jar prj.PSAFleetSales.dal-1.2.10-SNAPSHOT.jar prj.PSAFleetSales.bl
+ coreintf-1.2.10-SNAPSHOT.jar prj.PSAFleetSales.blcommonto-1.2.10-SNAPSH
+ OT.jar prj.PSAFleetSales.blcoreimpl-1.2.10-SNAPSHOT.jar prj.PSAFleetSal
+ es.blfacadeto-1.2.10-SNAPSHOT.jar prj.PSAFleetSales.blfacadeintf-1.2.10
+ -SNAPSHOT.jar prj.PSAFleetSales.blfacadeimpl-1.2.10-SNAPSHOT.jar prj.PS
+ AFleetSales.webclientto-1.2.10-SNAPSHOT.jar lib.Java.spring.orm-3.1.10.
+ jar lib.Java.spring.common-3.1.10.jar lib.Java.hibernate.core-3.1.10.ja
+ r lib.Java.spring.web-3.1.10.jar lib.Java.common.resmng-3.1.10.jar lib.
+ Java.common.common-3.1.10.jar lib.Java.common.util-3.1.10.jar lib.Java.
+ common.commonto-3.1.10.jar lib.Java.spring.security-3.1.10.jar lib.Cust
+ omers.psadesso-3.1.10.jar lib.Java.spring.orm-4.0.0.jar lib.Java.spring
+ .common-4.0.0.jar spring-context-support-5.0.3.RELEASE.jar quartz-2.2.1
+ .jar lib.Java.hibernate.core-4.0.0.jar hibernate-core-5.2.12.Final.jar 
+ jboss-logging-3.3.0.Final.jar jboss-transaction-api_1.2_spec-1.0.1.Fina
+ l.jar jandex-2.0.3.Final.jar classmate-1.3.0.jar hibernate-commons-anno
+ tations-5.0.1.Final.jar spring-orm-5.0.3.RELEASE.jar spring-jdbc-5.0.3.
+ RELEASE.jar javax.annotation-api-1.3.1.jar jsr305-3.0.2.jar lib.Java.sp
+ ring.web-4.0.0.jar jackson-core-2.9.0.jar jackson-databind-2.9.0.jar ja
+ ckson-annotations-2.9.0.jar jackson-dataformat-xml-2.9.0.jar jackson-mo
+ dule-jaxb-annotations-2.9.0.jar woodstox-core-5.0.3.jar spring-web-5.0.
+ 3.RELEASE.jar spring-beans-5.0.3.RELEASE.jar spring-core-5.0.3.RELEASE.
+ jar spring-jcl-5.0.3.RELEASE.jar spring-webmvc-5.0.3.RELEASE.jar spring
+ -aop-5.0.3.RELEASE.jar spring-context-5.0.3.RELEASE.jar spring-expressi
+ on-5.0.3.RELEASE.jar lib.Java.common.resmng-4.0.0.jar lib.Java.common.c
+ ommon-4.0.0.jar lib.Java.common.util-4.0.0.jar commons-beanutils-1.9.3.
+ jar lib.Java.common.commonto-4.0.0.jar spring-tx-5.0.3.RELEASE.jar spri
+ ng-oxm-5.0.3.RELEASE.jar commons-collections-3.2.2.jar lib.Java.spring.
+ security-4.0.0.jar spring-security-core-5.0.1.RELEASE.jar spring-securi
+ ty-config-5.0.1.RELEASE.jar lib.Customers.psadesso-4.0.0.jar lib.Java.s
+ pring.orm-4.0.3-SNAPSHOT.jar lib.Java.spring.common-4.0.3-SNAPSHOT.jar 
+ jasypt-1.9.2.jar lib.Java.hibernate.core-4.0.3-SNAPSHOT.jar lib.Java.sp
+ ring.web-4.0.3-SNAPSHOT.jar lib.Java.common.resmng-4.0.3-SNAPSHOT.jar l
+ ib.Java.common.common-4.0.3-SNAPSHOT.jar lib.Java.common.util-4.0.3-SNA
+ PSHOT.jar lib.Java.common.commonto-4.0.3-SNAPSHOT.jar prj.PSAFleetSales
+ .blcommonimpl-1.2.10-SNAPSHOT.jar lib.Java.spring.security-4.0.3-SNAPSH
+ OT.jar sshj-0.26.0.jar bcprov-jdk15on-1.60.jar bcpkix-jdk15on-1.60.jar 
+ jzlib-1.1.3.jar eddsa-0.2.0.jar lib.Fonts.jasperextensionpsafsfonts-1.0
+ .2.jar lib.Java.spring.orm-4.0.3.jar lib.Java.spring.common-4.0.3.jar l
+ ib.Java.hibernate.core-4.0.3.jar lib.Java.spring.web-4.0.3.jar lib.Java
+ .common.resmng-4.0.3.jar lib.Java.common.common-4.0.3.jar lib.Java.comm
+ on.util-4.0.3.jar lib.Java.common.commonto-4.0.3.jar aspectjweaver-1.9.
+ 1.jar lib.Java.spring.security-4.0.3.jar lib.Java.common.resmng-4.0.4-S
+ NAPSHOT.jar lib.Java.common.common-4.0.4-SNAPSHOT.jar lib.Java.common.u
+ til-4.0.4-SNAPSHOT.jar lib.Java.common.commonto-4.0.4-SNAPSHOT.jar lib.
+ Java.spring.orm-4.0.4-SNAPSHOT.jar lib.Java.spring.common-4.0.4-SNAPSHO
+ T.jar lib.Java.hibernate.core-4.0.4-SNAPSHOT.jar lib.Java.spring.web-4.
+ 0.4-SNAPSHOT.jar lib.Java.spring.security-4.0.4-SNAPSHOT.jar lib.Custom
+ ers.psadesso-4.0.4-SNAPSHOT.jar lib.Java.spring.orm-4.0.5.jar lib.Java.
+ spring.common-4.0.5.jar lib.Java.hibernate.core-4.0.5.jar lib.Java.spri
+ ng.web-4.0.5.jar lib.Java.common.resmng-4.0.5.jar lib.Java.common.commo
+ n-4.0.5.jar lib.Java.common.util-4.0.5.jar lib.Java.common.commonto-4.0
+ .5.jar lib.Java.spring.security-4.0.5.jar lib.Customers.psadesso-4.0.5.
+ jar lib.Java.spring.orm-4.0.6-SNAPSHOT.jar lib.Java.spring.common-4.0.6
+ -SNAPSHOT.jar lib.Java.hibernate.core-4.0.6-SNAPSHOT.jar lib.Java.sprin
+ g.web-4.0.6-SNAPSHOT.jar lib.Java.common.resmng-4.0.6-SNAPSHOT.jar lib.
+ Java.common.common-4.0.6-SNAPSHOT.jar lib.Java.common.commonto-4.0.6-SN
+ APSHOT.jar lib.Java.spring.security-4.0.6-SNAPSHOT.jar lib.Customers.ps
+ adesso-4.0.6-SNAPSHOT.jar lib.Java.common.util-4.0.6-SNAPSHOT.jar groov
+ y-3.0.0.jar lib.Java.spring.orm-4.5.1.jar lib.Java.spring.common-4.5.1.
+ jar spring-context-support-5.2.0.RELEASE.jar quartz-2.3.1.jar HikariCP-
+ java7-2.4.13.jar jasypt-1.9.3.jar lib.Java.hibernate.core-4.5.1.jar hib
+ ernate-core-5.4.6.Final.jar jboss-logging-3.3.2.Final.jar javax.persist
+ ence-api-2.2.jar byte-buddy-1.9.11.jar jboss-transaction-api_1.2_spec-1
+ .1.1.Final.jar jandex-2.0.5.Final.jar classmate-1.3.4.jar javax.activat
+ ion-api-1.2.0.jar dom4j-2.1.1.jar hibernate-commons-annotations-5.1.0.F
+ inal.jar jaxb-runtime-2.3.1.jar txw2-2.3.1.jar istack-commons-runtime-3
+ .0.7.jar stax-ex-1.8.jar FastInfoset-1.2.15.jar hibernate-validator-6.0
+ .17.Final.jar validation-api-2.0.1.Final.jar hibernate-validator-cdi-6.
+ 0.17.Final.jar spring-orm-5.2.0.RELEASE.jar spring-jdbc-5.2.0.RELEASE.j
+ ar javax.annotation-api-1.3.2.jar c3p0-0.9.5.4.jar mchange-commons-java
+ -0.2.15.jar lib.Java.spring.web-4.5.1.jar jackson-core-2.10.0.jar jacks
+ on-databind-2.10.0.jar jackson-annotations-2.10.0.jar jackson-dataforma
+ t-xml-2.10.0.jar jackson-module-jaxb-annotations-2.10.0.jar jakarta.xml
+ .bind-api-2.3.2.jar jakarta.activation-api-1.2.1.jar stax2-api-4.2.jar 
+ woodstox-core-6.0.1.jar gson-2.8.5.jar spring-web-5.2.0.RELEASE.jar spr
+ ing-beans-5.2.0.RELEASE.jar spring-core-5.2.0.RELEASE.jar spring-jcl-5.
+ 2.0.RELEASE.jar spring-webmvc-5.2.0.RELEASE.jar spring-aop-5.2.0.RELEAS
+ E.jar spring-context-5.2.0.RELEASE.jar spring-expression-5.2.0.RELEASE.
+ jar mssql-jdbc-7.4.1.jre11.jar lib.Java.common.resmng-4.5.1.jar lib.Jav
+ a.common.common-4.5.1.jar commons-lang3-3.9.jar lib.Java.common.util-4.
+ 5.1.jar commons-beanutils-1.9.4.jar javax.mail-api-1.6.2.jar commons-co
+ dec-1.13.jar lib.Java.common.commonto-4.5.1.jar spring-tx-5.2.0.RELEASE
+ .jar spring-oxm-5.2.0.RELEASE.jar javax.mail-1.6.2.jar commons-lang-2.6
+ .jar lib.Java.spring.security-4.5.1.jar spring-security-core-5.2.0.RELE
+ ASE.jar spring-security-config-5.2.0.RELEASE.jar lib.Customers.psadesso
+ -4.5.1.jar prj.PSAFleetSales.blcommon-1.3.1-SNAPSHOT.jar prj.PSAFleetSa
+ les.dal-1.3.1-SNAPSHOT.jar prj.PSAFleetSales.blcommonto-1.3.1-SNAPSHOT.
+ jar prj.PSAFleetSales.blcoreintf-1.3.1-SNAPSHOT.jar prj.PSAFleetSales.b
+ lcoreimpl-1.3.1-SNAPSHOT.jar prj.PSAFleetSales.blcommonimpl-1.3.1-SNAPS
+ HOT.jar prj.PSAFleetSales.blfacadeto-1.3.1-SNAPSHOT.jar prj.PSAFleetSal
+ es.blfacadeintf-1.3.1-SNAPSHOT.jar prj.PSAFleetSales.blfacadeimpl-1.3.1
+ -SNAPSHOT.jar prj.PSAFleetSales.webclientto-1.3.1-SNAPSHOT.jar prj.PSAF
+ leetSales.blcommon-1.3.2-SNAPSHOT.jar prj.PSAFleetSales.dal-1.3.2-SNAPS
+ HOT.jar prj.PSAFleetSales.blcommonto-1.3.2-SNAPSHOT.jar prj.PSAFleetSal
+ es.blcoreintf-1.3.2-SNAPSHOT.jar prj.PSAFleetSales.blcoreimpl-1.3.2-SNA
+ PSHOT.jar prj.PSAFleetSales.blcommonimpl-1.3.2-SNAPSHOT.jar poi-ooxml-3
+ .16.jar poi-3.16.jar commons-collections4-4.1.jar poi-ooxml-schemas-3.1
+ 6.jar curvesapi-1.04.jar prj.PSAFleetSales.blfacadeto-1.3.2-SNAPSHOT.ja
+ r prj.PSAFleetSales.blfacadeintf-1.3.2-SNAPSHOT.jar prj.PSAFleetSales.b
+ lfacadeimpl-1.3.2-SNAPSHOT.jar jasperreports-6.7.1.jar itext-2.1.7.js6.
+ jar ecj-4.4.2.jar prj.PSAFleetSales.webclientto-1.3.2-SNAPSHOT.jar prj.
+ PSAFleetSales.blcommon-1.3.3-SNAPSHOT.jar prj.PSAFleetSales.dal-1.3.3-S
+ NAPSHOT.jar prj.PSAFleetSales.blcommonto-1.3.3-SNAPSHOT.jar prj.PSAFlee
+ tSales.blcoreintf-1.3.3-SNAPSHOT.jar prj.PSAFleetSales.blcoreimpl-1.3.3
+ -SNAPSHOT.jar prj.PSAFleetSales.blcommonimpl-1.3.3-SNAPSHOT.jar prj.PSA
+ FleetSales.blfacadeto-1.3.3-SNAPSHOT.jar prj.PSAFleetSales.blfacadeintf
+ -1.3.3-SNAPSHOT.jar prj.PSAFleetSales.blfacadeimpl-1.3.3-SNAPSHOT.jar p
+ rj.PSAFleetSales.webclientto-1.3.3-SNAPSHOT.jar com.bcpraha.prj.psafs-p
+ om.xml sshj-0.29.0.jar bcprov-jdk15on-1.65.jar bcpkix-jdk15on-1.65.jar 
+ eddsa-0.3.0.jar prj.PSAFleetSalesInternational.blcommon-1.0.0-SNAPSHOT.
+ jar prj.PSAFleetSalesInternational.dal-1.0.0-SNAPSHOT.jar prj.PSAFleetS
+ alesInternational.blcommonto-1.0.0-SNAPSHOT.jar prj.PSAFleetSalesIntern
+ ational.blcoreintf-1.0.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.bl
+ coreimpl-1.0.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.blcommonimpl
+ -1.0.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.blfacadeto-1.0.0-SNA
+ PSHOT.jar prj.PSAFleetSalesInternational.blfacadeintf-1.0.0-SNAPSHOT.ja
+ r prj.PSAFleetSalesInternational.blfacadeimpl-1.0.0-SNAPSHOT.jar prj.PS
+ AFleetSalesInternational.webclientto-1.0.0-SNAPSHOT.jar postgresql-42.2
+ .9.jar lib.Java.spring.orm-4.5.2-SNAPSHOT.jar lib.Java.spring.common-4.
+ 5.2-SNAPSHOT.jar lib.Java.hibernate.core-4.5.2-SNAPSHOT.jar lib.Java.sp
+ ring.web-4.5.2-SNAPSHOT.jar lib.Java.common.resmng-4.5.2-SNAPSHOT.jar l
+ ib.Java.common.common-4.5.2-SNAPSHOT.jar lib.Java.common.util-4.5.2-SNA
+ PSHOT.jar activation-1.1.1.jar lib.Java.common.commonto-4.5.2-SNAPSHOT.
+ jar lib.Java.hibernate.querydsl-4.5.2-SNAPSHOT.jar querydsl-apt-4.3.1.j
+ ar querydsl-codegen-4.3.1.jar codegen-0.6.8.jar reflections-0.9.9.jar a
+ nnotations-2.0.1.jar querydsl-jpa-4.3.1.jar querydsl-core-4.3.1.jar gua
+ va-18.0.jar mysema-commons-lang-0.2.4.jar bridge-method-annotation-1.13
+ .jar lib.Java.spring.security-4.5.2-SNAPSHOT.jar poi-ooxml-4.1.1.jar po
+ i-4.1.1.jar commons-collections4-4.4.jar commons-math3-3.6.1.jar poi-oo
+ xml-schemas-4.1.1.jar xmlbeans-3.1.0.jar commons-compress-1.19.jar curv
+ esapi-1.06.jar lib.Customers.psadesso-4.5.2-SNAPSHOT.jar jasperreports-
+ 6.12.2.jar itext-2.1.7.js7.jar castor-xml-1.4.1.jar castor-core-1.4.1.j
+ ar lib.Java.spring.orm-4.5.3-SNAPSHOT.jar lib.Java.spring.common-4.5.3-
+ SNAPSHOT.jar lib.Java.hibernate.core-4.5.3-SNAPSHOT.jar lib.Java.spring
+ .web-4.5.3-SNAPSHOT.jar lib.Java.common.resmng-4.5.3-SNAPSHOT.jar lib.J
+ ava.common.common-4.5.3-SNAPSHOT.jar lib.Java.common.util-4.5.3-SNAPSHO
+ T.jar lib.Java.common.commonto-4.5.3-SNAPSHOT.jar lib.Java.hibernate.qu
+ erydsl-4.5.3-SNAPSHOT.jar lib.Java.spring.security-4.5.3-SNAPSHOT.jar l
+ ib.Customers.psadesso-4.5.3-SNAPSHOT.jar spring-context-support-5.2.6.R
+ ELEASE.jar hibernate-core-5.4.18.Final.jar byte-buddy-1.10.10.jar jande
+ x-2.1.3.Final.jar classmate-1.5.1.jar dom4j-2.1.3.jar hibernate-validat
+ or-6.1.5.Final.jar jakarta.validation-api-2.0.2.jar hibernate-validator
+ -cdi-6.1.5.Final.jar spring-orm-5.2.6.RELEASE.jar spring-jdbc-5.2.6.REL
+ EASE.jar spring-web-5.2.6.RELEASE.jar spring-beans-5.2.6.RELEASE.jar sp
+ ring-core-5.2.6.RELEASE.jar spring-jcl-5.2.6.RELEASE.jar spring-webmvc-
+ 5.2.6.RELEASE.jar spring-aop-5.2.6.RELEASE.jar spring-context-5.2.6.REL
+ EASE.jar spring-expression-5.2.6.RELEASE.jar spring-tx-5.2.6.RELEASE.ja
+ r spring-oxm-5.2.6.RELEASE.jar spring-security-core-5.3.3.RELEASE.jar s
+ pring-security-config-5.3.3.RELEASE.jar hibernate-core-5.4.19.Final.jar
+  spring-security-web-5.3.3.RELEASE.jar spring-security-oauth2-client-5.
+ 3.3.RELEASE.jar oauth2-oidc-sdk-7.5.jar jcip-annotations-1.0-1.jar cont
+ ent-type-2.0.jar lang-tag-1.4.4.jar spring-security-oauth2-core-5.3.3.R
+ ELEASE.jar spring-security-oauth2-jose-5.3.3.RELEASE.jar nimbus-jose-jw
+ t-8.18.1.jar json-smart-2.3.jar accessors-smart-1.2.jar commons-fileupl
+ oad-1.4.jar commons-lang3-3.4.jar lib.Customers.psasso-4.5.3-SNAPSHOT.j
+ ar lib.Customers.quartz.blcommon-4.5.3-SNAPSHOT.jar lib.Customers.quart
+ z.blfacadeto-4.5.3-SNAPSHOT.jar lib.Customers.quartz.blfacadeimpl-4.5.3
+ -SNAPSHOT.jar spring-session-jdbc-2.3.0.RELEASE.jar spring-session-core
+ -2.3.0.RELEASE.jar fst-2.56.jar objenesis-2.5.1.jar lib.Customers.psass
+ o-4.5.3-20201112.180658-41.jar spring-ldap-core-2.3.3.RELEASE.jar lib.C
+ ustomers.psa.ws.rest.custcli2c1sf.wscliblfacadeimpl-1.0.0-SNAPSHOT.jar 
+ lib.Customers.psa.ws.custcli2c1sf.wsclifacadeintf-1.0.0-SNAPSHOT.jar li
+ b.Customers.psa.ws.custcli2c1sf.wsclifacadeintfto-1.0.0-SNAPSHOT.jar li
+ b.Customers.psa.ws.common.wscommonto-1.0.0-SNAPSHOT.jar lib.Customers.p
+ sa.ws.common.wscommon-1.0.0-SNAPSHOT.jar lib.Customers.psa.ws.common.co
+ mmon-1.0.0-SNAPSHOT.jar httpclient-4.5.3.jar httpcore-4.4.6.jar xws-sec
+ urity-3.0.jar mail-1.4.jar stax-api-1.0.jar jaxws-api-2.1.jar spring-ws
+ -core-3.0.10.RELEASE.jar spring-xml-3.0.10.RELEASE.jar spring-ws-securi
+ ty-3.0.10.RELEASE.jar ehcache-2.10.6.jar wss4j-ws-security-dom-2.2.3.ja
+ r wss4j-ws-security-common-2.2.3.jar opensaml-saml-impl-3.3.0.jar opens
+ aml-profile-api-3.3.0.jar opensaml-core-3.3.0.jar metrics-core-3.1.2.ja
+ r opensaml-saml-api-3.3.0.jar opensaml-xmlsec-api-3.3.0.jar opensaml-so
+ ap-api-3.3.0.jar opensaml-security-impl-3.3.0.jar opensaml-security-api
+ -3.3.0.jar cryptacular-1.1.1.jar opensaml-xmlsec-impl-3.3.0.jar java-su
+ pport-7.3.0.jar joda-time-2.9.jar opensaml-xacml-impl-3.3.0.jar opensam
+ l-xacml-api-3.3.0.jar opensaml-xacml-saml-impl-3.3.0.jar opensaml-xacml
+ -saml-api-3.3.0.jar geronimo-javamail_1.4_mail-1.8.4.jar xmlsec-2.1.4.j
+ ar spring-integration-ws-5.4.1.jar spring-integration-core-5.4.1.jar sp
+ ring-messaging-5.3.1.jar spring-retry-1.3.0.jar wsdl4j-1.6.3.jar jaxb-i
+ mpl-2.2.7.jar jaxb-core-2.2.7.jar saaj-api-1.3.5.jar saaj-impl-1.4.0.ja
+ r javax.xml.soap-api-1.4.0.jar mimepull-1.9.7.jar spring-webflux-5.2.6.
+ RELEASE.jar reactor-core-3.4.2.jar reactive-streams-1.0.3.jar reactor-n
+ etty-1.0.2.jar reactor-netty-core-1.0.2.jar netty-handler-4.1.54.Final.
+ jar netty-common-4.1.54.Final.jar netty-resolver-4.1.54.Final.jar netty
+ -buffer-4.1.54.Final.jar netty-transport-4.1.54.Final.jar netty-codec-4
+ .1.54.Final.jar netty-handler-proxy-4.1.54.Final.jar netty-codec-socks-
+ 4.1.54.Final.jar netty-resolver-dns-4.1.54.Final.jar netty-codec-dns-4.
+ 1.54.Final.jar netty-transport-native-epoll-4.1.54.Final-linux-x86_64.j
+ ar netty-transport-native-unix-common-4.1.54.Final.jar reactor-netty-ht
+ tp-1.0.2.jar netty-codec-http-4.1.54.Final.jar netty-codec-http2-4.1.54
+ .Final.jar reactor-netty-http-brave-1.0.2.jar brave-instrumentation-htt
+ p-5.13.2.jar brave-5.13.2.jar zipkin-reporter-brave-2.16.1.jar zipkin-r
+ eporter-2.16.1.jar zipkin-2.23.0.jar log4j-over-slf4j-1.7.7.jar lib.Cus
+ tomers.psa.incidmgmt-1.0.0-SNAPSHOT.jar bcprov-jdk15on-1.54.jar jmimema
+ gic-0.1.5.jar lib.Java.spring.orm-4.5.3.jar lib.Java.spring.common-4.5.
+ 3.jar lib.Java.hibernate.core-4.5.3.jar lib.Java.spring.web-4.5.3.jar l
+ ib.Java.common.resmng-4.5.3.jar lib.Java.common.common-4.5.3.jar lib.Ja
+ va.common.util-4.5.3.jar lib.Java.common.commonto-4.5.3.jar lib.Java.hi
+ bernate.querydsl-4.5.3.jar lib.Customers.quartz.blcommon-4.5.3.jar lib.
+ Java.spring.security-4.5.3.jar lib.Customers.quartz.blfacadeto-4.5.3.ja
+ r lib.Customers.quartz.blfacadeimpl-4.5.3.jar lib.Customers.psa.ws.rest
+ .custcli2c1sf.wscliblfacadeimpl-1.0.0.jar lib.Customers.psa.ws.custcli2
+ c1sf.wsclifacadeintf-1.0.0.jar lib.Customers.psa.ws.custcli2c1sf.wsclif
+ acadeintfto-1.0.0.jar lib.Customers.psa.ws.common.wscommonto-1.0.0.jar 
+ lib.Customers.psa.ws.common.wscommon-1.0.0.jar lib.Customers.psa.ws.com
+ mon.common-1.0.0.jar prj.PSAFleetSalesInternational.blcommon-1.1.0-SNAP
+ SHOT.jar lib.Customers.psasso-1.0.0.jar prj.PSAFleetSalesInternational.
+ dal-1.1.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.blcommonto-1.1.0-
+ SNAPSHOT.jar prj.PSAFleetSalesInternational.blcoreintf-1.1.0-SNAPSHOT.j
+ ar prj.PSAFleetSalesInternational.blcoreimpl-1.1.0-SNAPSHOT.jar lib.Cus
+ tomers.psa.incidmgmt-1.0.0.jar prj.PSAFleetSalesInternational.blcommoni
+ mpl-1.1.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.blfacadeto-1.1.0-
+ SNAPSHOT.jar prj.PSAFleetSalesInternational.blfacadeintf-1.1.0-SNAPSHOT
+ .jar prj.PSAFleetSalesInternational.blfacadeimpl-1.1.0-SNAPSHOT.jar prj
+ .PSAFleetSalesInternational.webclientto-1.1.0-SNAPSHOT.jar lib.Java.spr
+ ing.orm-4.5.4-SNAPSHOT.jar lib.Java.spring.common-4.5.4-SNAPSHOT.jar li
+ b.Java.hibernate.core-4.5.4-SNAPSHOT.jar lib.Java.spring.web-4.5.4-SNAP
+ SHOT.jar lib.Customers.psa.ws.rest.custcli2c1sf.wscliblfacadeimpl-1.0.1
+ -SNAPSHOT.jar lib.Customers.psa.ws.custcli2c1sf.wsclifacadeintf-1.0.1-S
+ NAPSHOT.jar lib.Customers.psa.ws.custcli2c1sf.wsclifacadeintfto-1.0.1-S
+ NAPSHOT.jar lib.Customers.psa.ws.common.wscommonto-1.0.1-SNAPSHOT.jar l
+ ib.Customers.psa.ws.common.wscommon-1.0.1-SNAPSHOT.jar lib.Customers.ps
+ a.ws.common.common-1.0.1-SNAPSHOT.jar lib.Java.common.resmng-4.5.4-SNAP
+ SHOT.jar lib.Java.common.common-4.5.4-SNAPSHOT.jar lib.Java.common.util
+ -4.5.4-SNAPSHOT.jar lib.Java.common.commonto-4.5.4-SNAPSHOT.jar lib.Cus
+ tomers.psasso-1.0.1-SNAPSHOT.jar lib.Java.hibernate.querydsl-4.5.4-SNAP
+ SHOT.jar lib.Customers.quartz.blcommon-4.5.4-SNAPSHOT.jar lib.Java.spri
+ ng.security-4.5.4-SNAPSHOT.jar lib.Customers.psa.incidmgmt-1.0.1-SNAPSH
+ OT.jar lib.Customers.quartz.blfacadeto-4.5.4-SNAPSHOT.jar pdfbox-1.8.9.
+ jar fontbox-1.8.9.jar jempbox-1.8.9.jar lib.Customers.quartz.blfacadeim
+ pl-4.5.4-SNAPSHOT.jar pdfbox-2.0.22.jar fontbox-2.0.22.jar lib.Java.spr
+ ing.orm-4.5.4.jar lib.Java.spring.common-4.5.4.jar lib.Java.hibernate.c
+ ore-4.5.4.jar lib.Java.spring.web-4.5.4.jar lib.Customers.psa.ws.rest.c
+ ustcli2c1sf.wscliblfacadeimpl-1.0.1.jar lib.Customers.psa.ws.custcli2c1
+ sf.wsclifacadeintf-1.0.1.jar lib.Customers.psa.ws.custcli2c1sf.wsclifac
+ adeintfto-1.0.1.jar lib.Customers.psa.ws.common.wscommonto-1.0.1.jar li
+ b.Customers.psa.ws.common.wscommon-1.0.1.jar lib.Customers.psa.ws.commo
+ n.common-1.0.1.jar lib.Java.common.resmng-4.5.4.jar lib.Java.common.com
+ mon-4.5.4.jar lib.Java.common.util-4.5.4.jar lib.Java.common.commonto-4
+ .5.4.jar lib.Customers.psasso-1.0.1.jar lib.Java.hibernate.querydsl-4.5
+ .4.jar lib.Customers.quartz.blcommon-4.5.4.jar lib.Java.spring.security
+ -4.5.4.jar lib.Customers.psa.incidmgmt-1.0.1.jar lib.Customers.quartz.b
+ lfacadeto-4.5.4.jar lib.Customers.quartz.blfacadeimpl-4.5.4.jar prj.PSA
+ FleetSalesInternational.blcommon-1.2.0-SNAPSHOT.jar prj.PSAFleetSalesIn
+ ternational.dal-1.2.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.blcom
+ monto-1.2.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.blcoreintf-1.2.
+ 0-SNAPSHOT.jar prj.PSAFleetSalesInternational.blcoreimpl-1.2.0-SNAPSHOT
+ .jar prj.PSAFleetSalesInternational.blcommonimpl-1.2.0-SNAPSHOT.jar prj
+ .PSAFleetSalesInternational.blfacadeto-1.2.0-SNAPSHOT.jar prj.PSAFleetS
+ alesInternational.blfacadeintf-1.2.0-SNAPSHOT.jar prj.PSAFleetSalesInte
+ rnational.blfacadeimpl-1.2.0-SNAPSHOT.jar prj.PSAFleetSalesInternationa
+ l.webclientto-1.2.0-SNAPSHOT.jar lib.Customers.psa.ws.rest.custcli2c1sf
+ .wscliblfacadeimpl-11.2.0-SNAPSHOT.jar lib.Customers.psa.ws.custcli2c1s
+ f.wsclifacadeintf-11.2.0-SNAPSHOT.jar lib.Customers.common.salesforce-1
+ 1.2.0-SNAPSHOT.jar lib.Customers.common.ws.spring.rest.clientbundle-11.
+ 2.0-SNAPSHOT.jar lib.Customers.common.ws.spring.rest.client-11.2.0-SNAP
+ SHOT.jar lib.Customers.common.ws.rest.client-11.2.0-SNAPSHOT.jar lib.Cu
+ stomers.common.ws.rest.common-11.2.0-SNAPSHOT.jar lib.Customers.common.
+ ws.spring.rest.common-11.2.0-SNAPSHOT.jar lib.Customers.common.ws.commo
+ n.common-11.2.0-SNAPSHOT.jar lib.Customers.common.ws.spring.common-11.2
+ .0-SNAPSHOT.jar lib.Customers.common.ws.common.clientbundle-11.2.0-SNAP
+ SHOT.jar lib.Customers.common.ws.common.client-11.2.0-SNAPSHOT.jar lib.
+ Customers.common.ws.common.to-11.2.0-SNAPSHOT.jar lib.Customers.common.
+ ws.soap.client-11.2.0-SNAPSHOT.jar lib.Customers.common.ws.soap.common-
+ 11.2.0-SNAPSHOT.jar lib.Customers.psa.ws.custcli2c1sf.wsclifacadeto-11.
+ 2.0-SNAPSHOT.jar lib.Customers.psa.ws.common.wscommonto-11.2.0-SNAPSHOT
+ .jar lib.Customers.psa.ws.common.wscommon-11.2.0-SNAPSHOT.jar lib.Custo
+ mers.common.ws.spring.soap.clientbundle-11.2.0-SNAPSHOT.jar lib.Custome
+ rs.common.ws.spring.soap.client-11.2.0-SNAPSHOT.jar lib.Customers.commo
+ n.ws.spring.soap.server-11.2.0-SNAPSHOT.jar lib.Customers.common.ws.com
+ mon.server-11.2.0-SNAPSHOT.jar lib.Customers.common.ws.soap.server-11.2
+ .0-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.so.common-11.2.0-SN
+ APSHOT.jar lib.Customers.common.ws.spring.soap.common-11.2.0-SNAPSHOT.j
+ ar lib.Customers.psa.ws.soap.cli2contrib.wsclifacadeimpl-11.2.0-SNAPSHO
+ T.jar lib.Customers.psa.ws.soap.common.wscommonimpl-11.2.0-SNAPSHOT.jar
+  lib.Customers.psa.ws.common.wscommonintf-11.2.0-SNAPSHOT.jar lib.Custo
+ mers.psa.ws.soap.so.common-11.2.0-SNAPSHOT.jar lib.Customers.psa.ws.soa
+ p.common.xmldefs-11.2.0-SNAPSHOT.jar lib.Customers.psa.ws.soap.so.cli2c
+ ontrib-11.2.0-SNAPSHOT.jar lib.Customers.psa.ws.soap.xmldefs.svc4contri
+ b-11.2.0-SNAPSHOT.jar lib.Customers.psa.ws.soap.xmldefs.common-11.2.0-S
+ NAPSHOT.jar lib.Customers.common.ws.soap.xmldefs.common-11.2.0-SNAPSHOT
+ .jar lib.Customers.psa.ws.cli2contrib.wsclifacadeto-11.2.0-SNAPSHOT.jar
+  lib.Customers.psa.ws.cli2contrib.wsclifacadeintf-11.2.0-SNAPSHOT.jar l
+ ib.Customers.common.salesforce-11.2.0-20210804.073143-26.jar lib.Custom
+ ers.common.ws.spring.rest.clientbundle-11.2.0-20210804.073105-25.jar li
+ b.Customers.common.ws.spring.rest.client-11.2.0-20210804.073105-23.jar 
+ lib.Customers.common.ws.rest.client-11.2.0-20210804.073102-25.jar lib.C
+ ustomers.common.ws.rest.common-11.2.0-20210804.073103-25.jar lib.Custom
+ ers.common.ws.spring.rest.common-11.2.0-20210804.073105-29.jar lib.Cust
+ omers.common.ws.spring.common-11.2.0-20210804.073104-30.jar lib.Custome
+ rs.common.ws.common.clientbundle-11.2.0-20210804.073101-24.jar lib.Cust
+ omers.common.ws.common.client-11.2.0-20210804.073059-25.jar lib.Custome
+ rs.common.ws.soap.client-11.2.0-20210804.073103-28.jar lib.Customers.co
+ mmon.ws.spring.soap.clientbundle-11.2.0-20210804.073106-25.jar lib.Cust
+ omers.common.ws.spring.soap.client-11.2.0-20210804.073106-23.jar lib.Cu
+ stomers.common.ws.spring.soap.server-11.2.0-20210804.073107-29.jar lib.
+ Customers.common.ws.common.server-11.2.0-20210804.073101-25.jar lib.Cus
+ tomers.common.ws.soap.server-11.2.0-20210804.073104-28.jar lib.Customer
+ s.common.ws.spring.soap.common-11.2.0-20210804.073106-29.jar lib.Custom
+ ers.common.ws.spring.soap.so.common-11.2.0-20210804.073107-25.jar lib.C
+ ustomers.common.ws.soap.common-11.2.0-20210804.073104-29.jar lib.Custom
+ ers.common.ws.common.common-11.2.0-20210804.073101-25.jar lib.Customers
+ .common.ws.common.to-11.2.0-20210804.073102-25.jar lib.Customers.common
+ .ws.soap.xmldefs.common-11.2.0-20210804.073104-25.jar lib.Customers.psa
+ .ws.common.client-11.2.0-SNAPSHOT.jar lib.Customers.common.ws.spring.cl
+ ient-11.2.0-SNAPSHOT.jar lib.Customers.common.ws.spring.server-11.2.0-S
+ NAPSHOT.jar lib.Customers.common.ws.spring.rest.clientbundle-11.2.0.jar
+  lib.Customers.common.ws.spring.rest.client-11.2.0.jar lib.Customers.co
+ mmon.ws.rest.client-11.2.0.jar lib.Customers.common.ws.rest.common-11.2
+ .0.jar lib.Customers.common.ws.spring.rest.common-11.2.0.jar lib.Custom
+ ers.common.ws.common.clientbundle-11.2.0.jar lib.Customers.common.ws.co
+ mmon.client-11.2.0.jar lib.Customers.common.ws.spring.soap.server-11.2.
+ 0.jar lib.Customers.common.ws.spring.server-11.2.0.jar lib.Customers.co
+ mmon.ws.common.server-11.2.0.jar lib.Customers.common.ws.soap.server-11
+ .2.0.jar lib.Customers.common.ws.spring.soap.so.common-11.2.0-20210826.
+ 200038-43.jar lib.Customers.common.ws.soap.common-11.2.0-20210826.20003
+ 0-47.jar lib.Customers.common.ws.common.common-11.2.0-20210826.200019-4
+ 3.jar lib.Customers.common.ws.common.to-11.2.0-20210826.200024-43.jar l
+ ib.Customers.common.ws.soap.xmldefs.common-11.2.0-20210826.200031-43.ja
+ r lib.Customers.common.ws.spring.soap.clientbundle-11.2.0-20210826.2000
+ 36-43.jar lib.Customers.common.ws.spring.soap.client-11.2.0-20210826.20
+ 0035-41.jar lib.Customers.common.ws.soap.client-11.2.0-20210826.200029-
+ 46.jar lib.Customers.common.ws.spring.client-11.2.0-20210826.200032-5.j
+ ar lib.Customers.common.ws.spring.soap.common-11.2.0-20210826.200037-47
+ .jar lib.Customers.common.ws.spring.soap.so.common-11.2.0.jar lib.Custo
+ mers.common.ws.soap.common-11.2.0.jar lib.Customers.common.ws.common.co
+ mmon-11.2.0.jar lib.Customers.common.ws.common.to-11.2.0.jar lib.Custom
+ ers.common.ws.soap.xmldefs.common-11.2.0.jar lib.Customers.common.ws.sp
+ ring.soap.clientbundle-11.2.0.jar lib.Customers.common.ws.spring.soap.c
+ lient-11.2.0.jar lib.Customers.common.ws.soap.client-11.2.0.jar lib.Cus
+ tomers.common.ws.spring.client-11.2.0.jar lib.Customers.common.ws.sprin
+ g.soap.common-11.2.0.jar lib.Fonts.jasperextensionpsafsfonts-1.0.3-SNAP
+ SHOT.jar lib.Customers.psa.ws.rest.custcli2c1sf.wscliblfacadeimpl-11.2.
+ 0.jar lib.Customers.psa.ws.custcli2c1sf.wsclifacadeintf-11.2.0.jar lib.
+ Customers.common.salesforce-11.2.0.jar lib.Customers.psa.ws.custcli2c1s
+ f.wsclifacadeto-11.2.0.jar lib.Customers.psa.ws.common.wscommonto-11.2.
+ 0.jar lib.Customers.psa.ws.common.wscommon-11.2.0.jar lib.Customers.psa
+ .ws.soap.cli2contrib.wsclifacadeimpl-11.2.0.jar lib.Customers.psa.ws.so
+ ap.common.wscommonimpl-11.2.0.jar lib.Customers.psa.ws.common.wscommoni
+ ntf-11.2.0.jar lib.Customers.psa.ws.soap.so.common-11.2.0.jar lib.Custo
+ mers.psa.ws.soap.xmldefs.common-11.2.0.jar lib.Customers.psa.ws.soap.so
+ .cli2contrib-11.2.0.jar lib.Customers.psa.ws.soap.xmldefs.svc4contrib-1
+ 1.2.0.jar lib.Customers.psa.ws.cli2contrib.wsclifacadeto-11.2.0.jar lib
+ .Customers.psa.ws.cli2contrib.wsclifacadeintf-11.2.0.jar lib.Customers.
+ psa.ws.common.client-11.2.0.jar lib.Fonts.jasperextensionpsafsfonts-1.0
+ .3.jar lib.Customers.common.salesforce-11.2.0-20210828.154912-52.jar li
+ b.Customers.psa.ws.common.wscommonto-11.2.0-20210831.102009-75.jar lib.
+ Customers.psa.ws.common.wscommon-11.2.0-20210831.102008-75.jar lib.Cust
+ omers.psa.ws.soap.cli2contrib.wsclifacadeimpl-11.2.0-20210831.102020-53
+ .jar lib.Customers.psa.ws.soap.common.wscommonimpl-11.2.0-20210831.1020
+ 21-75.jar lib.Customers.psa.ws.common.wscommonintf-11.2.0-20210831.1020
+ 09-75.jar lib.Customers.psa.ws.soap.so.common-11.2.0-20210831.102022-67
+ .jar lib.Customers.psa.ws.soap.so.cli2contrib-11.2.0-20210831.102021-54
+ .jar lib.Customers.psa.ws.soap.xmldefs.svc4contrib-11.2.0-20210831.1020
+ 27-67.jar lib.Customers.psa.ws.soap.xmldefs.common-11.2.0-20210831.1020
+ 27-67.jar lib.Customers.psa.ws.cli2contrib.wsclifacadeto-11.2.0-2021083
+ 1.102005-54.jar lib.Customers.psa.ws.cli2contrib.wsclifacadeintf-11.2.0
+ -20210831.102004-54.jar lib.Customers.psa.ws.common.client-11.2.0-20210
+ 831.102006-53.jar prj.PSAFleetSalesInternational.blcommon-1.2.1-SNAPSHO
+ T.jar prj.PSAFleetSalesInternational.dal-1.2.1-SNAPSHOT.jar prj.PSAFlee
+ tSalesInternational.blcommonto-1.2.1-SNAPSHOT.jar prj.PSAFleetSalesInte
+ rnational.blcoreintf-1.2.1-SNAPSHOT.jar prj.PSAFleetSalesInternational.
+ blcoreimpl-1.2.1-SNAPSHOT.jar prj.PSAFleetSalesInternational.blcommonim
+ pl-1.2.1-SNAPSHOT.jar prj.PSAFleetSalesInternational.blfacadeto-1.2.1-S
+ NAPSHOT.jar prj.PSAFleetSalesInternational.blfacadeintf-1.2.1-SNAPSHOT.
+ jar prj.PSAFleetSalesInternational.blfacadeimpl-1.2.1-SNAPSHOT.jar prj.
+ PSAFleetSalesInternational.webclientto-1.2.1-SNAPSHOT.jar prj.PSAFleetS
+ alesInternational.blcommon-1.3.0-SNAPSHOT.jar prj.PSAFleetSalesInternat
+ ional.dal-1.3.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.blcommonto-
+ 1.3.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.blcoreintf-1.3.0-SNAP
+ SHOT.jar prj.PSAFleetSalesInternational.blcoreimpl-1.3.0-SNAPSHOT.jar p
+ rj.PSAFleetSalesInternational.blcommonimpl-1.3.0-SNAPSHOT.jar prj.PSAFl
+ eetSalesInternational.blfacadeto-1.3.0-SNAPSHOT.jar prj.PSAFleetSalesIn
+ ternational.blfacadeintf-1.3.0-SNAPSHOT.jar prj.PSAFleetSalesInternatio
+ nal.blfacadeimpl-1.3.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.webc
+ lientto-1.3.0-SNAPSHOT.jar lib.Java.spring.orm-4.5.5-SNAPSHOT.jar lib.J
+ ava.spring.common-4.5.5-SNAPSHOT.jar lib.Java.hibernate.core-4.5.5-SNAP
+ SHOT.jar lib.Java.spring.web-4.5.5-SNAPSHOT.jar lib.Customers.psa.ws.re
+ st.custcli2c1sf.wscliblfacadeimpl-11.2.1-SNAPSHOT.jar lib.Customers.psa
+ .ws.custcli2c1sf.wsclifacadeintf-11.2.1-SNAPSHOT.jar lib.Customers.comm
+ on.salesforce-11.2.1-SNAPSHOT.jar httpclient-4.5.13.jar httpcore-4.4.13
+ .jar lib.Customers.common.ws.spring.rest.clientbundle-11.2.1-SNAPSHOT.j
+ ar lib.Customers.common.ws.spring.rest.client-11.2.1-SNAPSHOT.jar lib.C
+ ustomers.common.ws.rest.client-11.2.1-SNAPSHOT.jar lib.Customers.common
+ .ws.rest.common-11.2.1-SNAPSHOT.jar lib.Customers.common.ws.spring.rest
+ .common-11.2.1-SNAPSHOT.jar lib.Customers.psa.ws.custcli2c1sf.wsclifaca
+ deto-11.2.1-SNAPSHOT.jar lib.Customers.psa.ws.common.wscommonto-11.2.1-
+ SNAPSHOT.jar lib.Customers.psa.ws.common.wscommon-11.2.1-SNAPSHOT.jar l
+ ib.Customers.common.ws.spring.soap.server-11.2.1-SNAPSHOT.jar lib.Custo
+ mers.common.ws.spring.server-11.2.1-SNAPSHOT.jar lib.Customers.common.w
+ s.common.server-11.2.1-SNAPSHOT.jar lib.Customers.common.ws.soap.server
+ -11.2.1-SNAPSHOT.jar lib.Customers.psa.ws.soap.cli2contrib.wsclifacadei
+ mpl-11.2.1-SNAPSHOT.jar lib.Customers.psa.ws.soap.common.wscommonimpl-1
+ 1.2.1-SNAPSHOT.jar guava-19.0.jar lib.Customers.psa.ws.common.wscommoni
+ ntf-11.2.1-SNAPSHOT.jar lib.Customers.psa.ws.soap.so.psadefs.common-11.
+ 2.1-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.common-11.2.1-SNAP
+ SHOT.jar lib.Customers.common.ws.spring.soap.so.common-11.2.1-SNAPSHOT.
+ jar lib.Customers.common.ws.soap.common-11.2.1-SNAPSHOT.jar jakarta.xml
+ .soap-api-1.4.2.jar lib.Customers.psa.ws.soap.xmldefs.psadefs.common-11
+ .2.1-SNAPSHOT.jar lib.Customers.common.ws.soap.xmldefs.common-11.2.1-SN
+ APSHOT.jar lib.Customers.common.ws.common.common-11.2.1-SNAPSHOT.jar li
+ b.Customers.common.ws.common.to-11.2.1-SNAPSHOT.jar lib.Customers.psa.w
+ s.soap.so.psadefs.cli2contrib-11.2.1-SNAPSHOT.jar lib.Customers.psa.ws.
+ cli2contrib.wsclifacadeto-11.2.1-SNAPSHOT.jar lib.Customers.psa.ws.cli2
+ contrib.wsclifacadeintf-11.2.1-SNAPSHOT.jar lib.Customers.psa.ws.common
+ .client-11.2.1-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.clientb
+ undle-11.2.1-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.client-11
+ .2.1-SNAPSHOT.jar lib.Customers.common.ws.soap.client-11.2.1-SNAPSHOT.j
+ ar lib.Customers.common.ws.common.client-11.2.1-SNAPSHOT.jar lib.Custom
+ ers.common.ws.spring.client-11.2.1-SNAPSHOT.jar lib.Java.common.resmng-
+ 4.5.5-SNAPSHOT.jar lib.Java.common.common-4.5.5-SNAPSHOT.jar lib.Java.c
+ ommon.util-4.5.5-SNAPSHOT.jar lib.Java.common.commonto-4.5.5-SNAPSHOT.j
+ ar lib.Java.hibernate.querydsl-4.5.5-SNAPSHOT.jar querydsl-jpa-5.0.0.ja
+ r querydsl-core-5.0.0.jar lib.Customers.quartz.blcommon-4.5.5-SNAPSHOT.
+ jar lib.Java.spring.security-4.5.5-SNAPSHOT.jar lib.Customers.quartz.bl
+ facadeto-4.5.5-SNAPSHOT.jar lib.Customers.quartz.blfacadeimpl-4.5.5-SNA
+ PSHOT.jar lib.Java.spring.orm-4.5.5.jar lib.Java.spring.common-4.5.5.ja
+ r lib.Java.hibernate.core-4.5.5.jar jaxb-api-2.3.1.jar lib.Java.spring.
+ web-4.5.5.jar lib.Customers.common.ws.spring.rest.clientbundle-11.2.1.j
+ ar lib.Customers.common.ws.spring.rest.client-11.2.1.jar lib.Customers.
+ common.ws.rest.client-11.2.1.jar lib.Customers.common.ws.rest.common-11
+ .2.1.jar lib.Customers.common.ws.spring.rest.common-11.2.1.jar lib.Cust
+ omers.common.ws.spring.soap.server-11.2.1.jar lib.Customers.common.ws.s
+ pring.server-11.2.1.jar lib.Customers.common.ws.common.server-11.2.1.ja
+ r lib.Customers.common.ws.soap.server-11.2.1.jar lib.Customers.psa.ws.s
+ oap.co.psadefs.common-11.2.1-SNAPSHOT.jar lib.Customers.common.ws.sprin
+ g.soap.common-11.2.1.jar lib.Customers.common.ws.spring.soap.co.common-
+ 11.2.1.jar lib.Customers.common.ws.soap.common-11.2.1.jar lib.Customers
+ .common.ws.soap.xmldefs.common-11.2.1.jar lib.Customers.common.ws.commo
+ n.common-11.2.1.jar lib.Customers.common.ws.common.to-11.2.1.jar lib.Cu
+ stomers.psa.ws.soap.co.psadefs.cli2contrib-11.2.1-SNAPSHOT.jar lib.Cust
+ omers.common.ws.spring.soap.clientbundle-11.2.1.jar lib.Customers.commo
+ n.ws.spring.soap.client-11.2.1.jar lib.Customers.common.ws.soap.client-
+ 11.2.1.jar lib.Customers.common.ws.common.client-11.2.1.jar lib.Custome
+ rs.common.ws.spring.client-11.2.1.jar lib.Java.common.resmng-4.5.5.jar 
+ lib.Java.common.common-4.5.5.jar logback-classic-1.2.9.jar logback-core
+ -1.2.9.jar lib.Java.common.util-4.5.5.jar lib.Java.common.commonto-4.5.
+ 5.jar lib.Java.hibernate.querydsl-4.5.5.jar lib.Customers.quartz.blcomm
+ on-4.5.5.jar lib.Java.spring.security-4.5.5.jar lib.Customers.quartz.bl
+ facadeto-4.5.5.jar lib.Customers.quartz.blfacadeimpl-4.5.5.jar saaj-imp
+ l-1.5.3.jar jakarta.activation-1.2.2.jar lib.Customers.psa.ws.soap.co.b
+ cdefs.common-11.2.1-SNAPSHOT.jar lib.Customers.psa.ws.soap.xmldefs.bcde
+ fs.common-11.2.1-SNAPSHOT.jar lib.Customers.common.salesforce-11.2.1.ja
+ r lib.Customers.psa.ws.soap.cli2ppas.wsclifacadeimpl-11.2.1-SNAPSHOT.ja
+ r lib.Customers.psa.ws.soap.co.bcdefs.cli2ppas-11.2.1-SNAPSHOT.jar lib.
+ Customers.psa.ws.soap.co.bcdefs.ppascommon-11.2.1-SNAPSHOT.jar lib.Cust
+ omers.psa.ws.soap.xmldefs.bcdefs.ppascommon-11.2.1-SNAPSHOT.jar lib.Cus
+ tomers.psa.ws.soap.xmldefs.bcdefs.pmscommon-11.2.1-SNAPSHOT.jar lib.Cus
+ tomers.psa.ws.soap.co.bcdefs.pmscommon-11.2.1-SNAPSHOT.jar lib.Customer
+ s.psa.ws.soap.xmldefs.bcdefs.cli2ppas-11.2.1-SNAPSHOT.jar lib.Customers
+ .psa.ws.cli2ppas.wsclifacadeintf-11.2.1-SNAPSHOT.jar prj.PSAFleetSalesI
+ nternational.cmlintf-1.3.0-SNAPSHOT.jar lib.Customers.psa.ws.cli2c1sf.w
+ sclifacadeto-11.2.1-SNAPSHOT.jar lib.Customers.psa.ws.cli2ppas.wsclifac
+ adeto-11.2.1-SNAPSHOT.jar lib.Customers.psa.ws.soap.cli2contrib.wsclifa
+ cadeimpl-11.2.1.jar lib.Customers.psa.ws.common.wscommon-11.2.1.jar lib
+ .Customers.psa.ws.soap.common.wscommonimpl-11.2.1.jar lib.Customers.psa
+ .ws.common.wscommonintf-11.2.1.jar lib.Customers.psa.ws.soap.co.psadefs
+ .common-11.2.1.jar lib.Customers.psa.ws.soap.xmldefs.psadefs.common-11.
+ 2.1.jar lib.Customers.psa.ws.soap.co.psadefs.cli2contrib-11.2.1.jar lib
+ .Customers.psa.ws.cli2contrib.wsclifacadeintf-11.2.1.jar lib.Customers.
+ psa.ws.common.client-11.2.1.jar lib.Customers.psa.ws.soap.co.bcdefs.com
+ mon-11.2.1.jar lib.Customers.psa.ws.soap.xmldefs.bcdefs.common-11.2.1.j
+ ar lib.Customers.psa.ws.soap.cli2ppas.wsclifacadeimpl-11.2.1.jar lib.Cu
+ stomers.psa.ws.soap.co.bcdefs.cli2ppas-11.2.1.jar lib.Customers.psa.ws.
+ soap.co.bcdefs.ppascommon-11.2.1.jar lib.Customers.psa.ws.soap.xmldefs.
+ bcdefs.ppascommon-11.2.1.jar lib.Customers.psa.ws.soap.xmldefs.bcdefs.p
+ mscommon-11.2.1.jar lib.Customers.psa.ws.soap.co.bcdefs.pmscommon-11.2.
+ 1.jar lib.Customers.psa.ws.soap.xmldefs.bcdefs.cli2ppas-11.2.1.jar lib.
+ Customers.psa.ws.cli2ppas.wsclifacadeintf-11.2.1.jar lib.Customers.psa.
+ ws.cli2c1sf.wsclifacadeto-11.2.1.jar lib.Customers.psa.ws.common.wscomm
+ onto-11.2.1.jar lib.Customers.psa.ws.cli2contrib.wsclifacadeto-11.2.1.j
+ ar lib.Customers.psa.ws.cli2ppas.wsclifacadeto-11.2.1.jar lib.Customers
+ .psa.ws.cli2c1sf.wsclifacadeintf-11.2.1.jar lib.Customers.psa.ws.rest.c
+ li2c1sf.wscliblfacadeimpl-11.2.1.jar lib.Java.spring.orm-4.5.6-SNAPSHOT
+ .jar lib.Java.spring.common-4.5.6-SNAPSHOT.jar lib.Java.hibernate.core-
+ 4.5.6-SNAPSHOT.jar lib.Java.spring.web-4.5.6-SNAPSHOT.jar lib.Customers
+ .psa.ws.rest.cli2c1sf.wscliblfacadeimpl-11.3.0-SNAPSHOT.jar lib.Custome
+ rs.psa.ws.cli2c1sf.wsclifacadeintf-11.3.0-SNAPSHOT.jar lib.Customers.co
+ mmon.salesforce-11.3.0-SNAPSHOT.jar lib.Customers.common.ws.spring.rest
+ .clientbundle-11.3.0-SNAPSHOT.jar lib.Customers.common.ws.spring.rest.c
+ lient-11.3.0-SNAPSHOT.jar lib.Customers.common.ws.common.calldef.common
+ -11.3.0-SNAPSHOT.jar lib.Customers.common.ws.rest.client-11.3.0-SNAPSHO
+ T.jar lib.Customers.common.ws.common.calldef.client-11.3.0-SNAPSHOT.jar
+  lib.Customers.common.ws.rest.common-11.3.0-SNAPSHOT.jar lib.Customers.
+ common.ws.spring.rest.common-11.3.0-SNAPSHOT.jar lib.Customers.psa.ws.s
+ oap.cli2contrib.wsclifacadeimpl-11.3.0-SNAPSHOT.jar lib.Customers.psa.w
+ s.common.wscommon-11.3.0-SNAPSHOT.jar lib.Customers.common.ws.spring.so
+ ap.clientbundle-11.3.0-SNAPSHOT.jar lib.Customers.common.ws.common.clie
+ ntbundle-11.3.0-SNAPSHOT.jar lib.Customers.common.ws.common.client-11.3
+ .0-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.client-11.3.0-SNAPS
+ HOT.jar lib.Customers.common.ws.soap.client-11.3.0-SNAPSHOT.jar lib.Cus
+ tomers.common.ws.spring.client-11.3.0-SNAPSHOT.jar lib.Customers.common
+ .ws.spring.soap.server-11.3.0-SNAPSHOT.jar lib.Customers.common.ws.spri
+ ng.server-11.3.0-SNAPSHOT.jar lib.Customers.common.ws.spring.common-11.
+ 3.0-SNAPSHOT.jar lib.Customers.common.ws.common.server-11.3.0-SNAPSHOT.
+ jar lib.Customers.common.ws.soap.server-11.3.0-SNAPSHOT.jar lib.Custome
+ rs.common.ws.soap.common-11.3.0-SNAPSHOT.jar lib.Customers.common.ws.sp
+ ring.soap.co.common-11.3.0-SNAPSHOT.jar lib.Customers.common.ws.spring.
+ soap.common-11.3.0-SNAPSHOT.jar lib.Customers.psa.ws.soap.common.wscomm
+ onimpl-11.3.0-SNAPSHOT.jar lib.Customers.psa.ws.common.wscommonintf-11.
+ 3.0-SNAPSHOT.jar lib.Customers.psa.ws.soap.co.psadefs.common-11.3.0-SNA
+ PSHOT.jar lib.Customers.psa.ws.soap.xmldefs.psadefs.common-11.3.0-SNAPS
+ HOT.jar lib.Customers.common.ws.soap.xmldefs.common-11.3.0-SNAPSHOT.jar
+  lib.Customers.common.ws.common.common-11.3.0-SNAPSHOT.jar lib.Customer
+ s.common.ws.common.to-11.3.0-SNAPSHOT.jar lib.Customers.psa.ws.soap.co.
+ psadefs.cli2contrib-11.3.0-SNAPSHOT.jar lib.Customers.psa.ws.cli2contri
+ b.wsclifacadeintf-11.3.0-SNAPSHOT.jar lib.Customers.psa.ws.common.clien
+ t-11.3.0-SNAPSHOT.jar lib.Customers.psa.ws.soap.co.bcdefs.common-11.3.0
+ -SNAPSHOT.jar lib.Customers.psa.ws.soap.xmldefs.bcdefs.common-11.3.0-SN
+ APSHOT.jar lib.Customers.psa.ws.soap.cli2ppas.wsclifacadeimpl-11.3.0-SN
+ APSHOT.jar lib.Customers.psa.ws.soap.co.bcdefs.cli2ppas-11.3.0-SNAPSHOT
+ .jar lib.Customers.psa.ws.soap.co.bcdefs.ppascommon-11.3.0-SNAPSHOT.jar
+  lib.Customers.psa.ws.soap.xmldefs.bcdefs.ppascommon-11.3.0-SNAPSHOT.ja
+ r lib.Customers.psa.ws.soap.xmldefs.bcdefs.pmscommon-11.3.0-SNAPSHOT.ja
+ r lib.Customers.psa.ws.soap.co.bcdefs.pmscommon-11.3.0-SNAPSHOT.jar lib
+ .Customers.psa.ws.soap.xmldefs.bcdefs.cli2ppas-11.3.0-SNAPSHOT.jar lib.
+ Customers.psa.ws.cli2ppas.wsclifacadeintf-11.3.0-SNAPSHOT.jar lib.Java.
+ common.resmng-4.5.6-SNAPSHOT.jar lib.Java.common.common-4.5.6-SNAPSHOT.
+ jar lib.Java.common.util-4.5.6-SNAPSHOT.jar lib.Java.common.commonto-4.
+ 5.6-SNAPSHOT.jar lib.Java.hibernate.querydsl-4.5.6-SNAPSHOT.jar lib.Cus
+ tomers.psa.ws.cli2c1sf.wsclifacadeto-11.3.0-SNAPSHOT.jar lib.Customers.
+ psa.ws.common.wscommonto-11.3.0-SNAPSHOT.jar lib.Customers.psa.ws.cli2c
+ ontrib.wsclifacadeto-11.3.0-SNAPSHOT.jar lib.Customers.psa.ws.cli2ppas.
+ wsclifacadeto-11.3.0-SNAPSHOT.jar lib.Customers.quartz.blcommon-4.5.6-S
+ NAPSHOT.jar lib.Java.spring.security-4.5.6-SNAPSHOT.jar lib.Customers.q
+ uartz.blfacadeto-4.5.6-SNAPSHOT.jar lib.Customers.quartz.blfacadeimpl-4
+ .5.6-SNAPSHOT.jar lib.Java.spring.orm-11.0.0-SNAPSHOT.jar lib.Java.spri
+ ng.common-11.0.0-SNAPSHOT.jar spring-context-support-5.2.22.RELEASE.jar
+  quartz-2.3.2.jar javax.el-api-3.0.0.jar javax.el-3.0.0.jar lib.Java.hi
+ bernate.core-11.0.0-SNAPSHOT.jar hibernate-core-5.4.33.Final.jar jboss-
+ logging-3.4.1.Final.jar byte-buddy-1.11.12.jar jandex-2.2.3.Final.jar h
+ ibernate-commons-annotations-5.1.2.Final.jar jaxb-runtime-2.3.5.jar txw
+ 2-2.3.5.jar istack-commons-runtime-3.0.12.jar hibernate-validator-6.0.2
+ 3.Final.jar hibernate-validator-cdi-6.0.23.Final.jar spring-orm-5.2.22.
+ RELEASE.jar c3p0-0.9.5.5.jar mchange-commons-java-0.2.19.jar lib.Java.s
+ pring.web-11.0.0-SNAPSHOT.jar jackson-core-2.13.3.jar jackson-databind-
+ 2.13.3.jar jackson-annotations-2.13.3.jar jackson-dataformat-xml-2.13.3
+ .jar stax2-api-4.2.1.jar woodstox-core-6.2.7.jar lib.Java.spring.securi
+ ty-11.0.0-SNAPSHOT.jar spring-core-5.2.22.RELEASE.jar spring-jcl-5.2.22
+ .RELEASE.jar spring-aop-5.2.22.RELEASE.jar spring-security-core-5.3.13.
+ RELEASE.jar lib.Customers.psa.ws.rest.cli2c1sf.wscliblfacadeimpl-11.3.1
+ -SNAPSHOT.jar lib.Customers.psa.ws.cli2c1sf.wsclifacadeintf-11.3.1-SNAP
+ SHOT.jar lib.Customers.common.salesforce-11.3.1-SNAPSHOT.jar spring-web
+ flux-5.2.22.RELEASE.jar reactor-core-3.4.16.jar reactor-netty-1.0.17.ja
+ r reactor-netty-core-1.0.17.jar netty-handler-4.1.77.Final.jar netty-co
+ mmon-4.1.77.Final.jar netty-resolver-4.1.77.Final.jar netty-buffer-4.1.
+ 77.Final.jar netty-transport-4.1.77.Final.jar netty-codec-4.1.77.Final.
+ jar netty-handler-proxy-4.1.75.Final.jar netty-codec-socks-4.1.75.Final
+ .jar netty-resolver-dns-4.1.75.Final.jar netty-codec-dns-4.1.75.Final.j
+ ar netty-resolver-dns-native-macos-4.1.75.Final-osx-x86_64.jar netty-re
+ solver-dns-classes-macos-4.1.75.Final.jar netty-transport-native-epoll-
+ 4.1.75.Final-linux-x86_64.jar netty-transport-native-unix-common-4.1.75
+ .Final.jar netty-transport-classes-epoll-4.1.75.Final.jar reactor-netty
+ -http-1.0.17.jar netty-codec-http-4.1.75.Final.jar netty-codec-http2-4.
+ 1.75.Final.jar reactor-netty-incubator-quic-0.0.6.jar netty-incubator-c
+ odec-native-quic-0.0.26.Final-linux-x86_64.jar netty-incubator-codec-cl
+ asses-quic-0.0.26.Final.jar reactor-netty-http-brave-1.0.17.jar brave-i
+ nstrumentation-http-5.13.7.jar brave-5.13.7.jar zipkin-reporter-brave-2
+ .16.3.jar zipkin-reporter-2.16.3.jar zipkin-2.23.2.jar lib.Customers.co
+ mmon.ws.spring.rest.clientbundle-11.3.1-SNAPSHOT.jar lib.Customers.comm
+ on.ws.common.clientbundle-11.3.1-SNAPSHOT.jar lib.Customers.common.ws.c
+ ommon.client-11.3.1-SNAPSHOT.jar lib.Customers.common.ws.spring.rest.cl
+ ient-11.3.1-SNAPSHOT.jar lib.Customers.common.ws.common.calldef.common-
+ 11.3.1-SNAPSHOT.jar lib.Customers.common.ws.rest.client-11.3.1-SNAPSHOT
+ .jar lib.Customers.common.ws.common.calldef.client-11.3.1-SNAPSHOT.jar 
+ lib.Customers.common.ws.rest.common-11.3.1-SNAPSHOT.jar lib.Customers.c
+ ommon.ws.spring.rest.common-11.3.1-SNAPSHOT.jar jcl-over-slf4j-1.7.36.j
+ ar slf4j-api-1.7.36.jar lib.Customers.psa.ws.soap.cli2contrib.wsclifaca
+ deimpl-11.3.1-SNAPSHOT.jar lib.Customers.psa.ws.common.wscommon-11.3.1-
+ SNAPSHOT.jar lib.Customers.common.ws.spring.soap.clientbundle-11.3.1-SN
+ APSHOT.jar stax-ex-1.8.3.jar lib.Customers.common.ws.soap.clientbundle-
+ 11.3.1-SNAPSHOT.jar lib.Customers.common.ws.soap.client-11.3.1-SNAPSHOT
+ .jar lib.Customers.common.ws.spring.soap.client-11.3.1-SNAPSHOT.jar htt
+ pcore-4.4.15.jar lib.Customers.common.ws.spring.client-11.3.1-SNAPSHOT.
+ jar lib.Customers.common.ws.spring.soap.server-11.3.1-SNAPSHOT.jar spri
+ ng-xml-3.0.12.RELEASE.jar lib.Customers.common.ws.spring.server-11.3.1-
+ SNAPSHOT.jar lib.Customers.common.ws.spring.common-11.3.1-SNAPSHOT.jar 
+ lib.Customers.common.ws.common.server-11.3.1-SNAPSHOT.jar lib.Customers
+ .common.ws.soap.server-11.3.1-SNAPSHOT.jar lib.Customers.common.ws.soap
+ .common-11.3.1-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.co.comm
+ on-11.3.1-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.xmldefs.jaxb
+ utils-11.3.1-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.common-11
+ .3.1-SNAPSHOT.jar lib.Customers.psa.ws.soap.common.wscommonimpl-11.3.1-
+ SNAPSHOT.jar spring-test-5.2.22.RELEASE.jar spring-ws-core-3.0.12.RELEA
+ SE.jar spring-ws-security-3.0.12.RELEASE.jar xmlsec-2.1.7.jar spring-in
+ tegration-ws-5.4.13.jar spring-integration-core-5.4.13.jar spring-messa
+ ging-5.2.22.RELEASE.jar spring-retry-1.3.1.jar lib.Customers.psa.ws.com
+ mon.wscommonintf-11.3.1-SNAPSHOT.jar lib.Customers.psa.ws.soap.co.psade
+ fs.common-11.3.1-SNAPSHOT.jar saaj-api-1.3.jar jakarta.activation-api-1
+ .2.2.jar lib.Customers.psa.ws.soap.xmldefs.psadefs.common-11.3.1-SNAPSH
+ OT.jar lib.Customers.common.ws.soap.xmldefs.common-11.3.1-SNAPSHOT.jar 
+ lib.Customers.common.ws.common.common-11.3.1-SNAPSHOT.jar logback-class
+ ic-1.2.11.jar logback-core-1.2.11.jar lib.Customers.common.ws.common.to
+ -11.3.1-SNAPSHOT.jar jakarta.xml.bind-api-2.3.3.jar lib.Customers.psa.w
+ s.soap.co.psadefs.cli2contrib-11.3.1-SNAPSHOT.jar lib.Customers.psa.ws.
+ cli2contrib.wsclifacadeintf-11.3.1-SNAPSHOT.jar lib.Customers.psa.ws.co
+ mmon.client-11.3.1-SNAPSHOT.jar lib.Customers.psa.ws.soap.co.bcdefs.com
+ mon-11.3.1-SNAPSHOT.jar lib.Customers.psa.ws.soap.xmldefs.bcdefs.common
+ -11.3.1-SNAPSHOT.jar lib.Customers.psa.ws.soap.cli2ppas.wsclifacadeimpl
+ -11.3.1-SNAPSHOT.jar lib.Customers.psa.ws.soap.co.bcdefs.cli2ppas-11.3.
+ 1-SNAPSHOT.jar lib.Customers.psa.ws.soap.co.bcdefs.ppascommon-11.3.1-SN
+ APSHOT.jar lib.Customers.psa.ws.soap.xmldefs.bcdefs.ppascommon-11.3.1-S
+ NAPSHOT.jar lib.Customers.psa.ws.soap.xmldefs.bcdefs.pmscommon-11.3.1-S
+ NAPSHOT.jar lib.Customers.psa.ws.soap.co.bcdefs.pmscommon-11.3.1-SNAPSH
+ OT.jar lib.Customers.psa.ws.soap.xmldefs.bcdefs.cli2ppas-11.3.1-SNAPSHO
+ T.jar lib.Customers.psa.ws.cli2ppas.wsclifacadeintf-11.3.1-SNAPSHOT.jar
+  spring-security-web-5.3.13.RELEASE.jar spring-beans-5.2.22.RELEASE.jar
+  spring-context-5.2.22.RELEASE.jar spring-expression-5.2.22.RELEASE.jar
+  spring-security-config-5.3.13.RELEASE.jar spring-security-oauth2-clien
+ t-5.3.13.RELEASE.jar spring-security-oauth2-core-5.3.13.RELEASE.jar spr
+ ing-security-oauth2-jose-5.3.13.RELEASE.jar nimbus-jose-jwt-8.23.jar js
+ on-smart-2.3.1.jar accessors-smart-2.3.1.jar spring-web-5.2.22.RELEASE.
+ jar spring-webmvc-5.2.22.RELEASE.jar spring-session-jdbc-2.3.3.RELEASE.
+ jar spring-session-core-2.3.3.RELEASE.jar spring-jdbc-5.2.22.RELEASE.ja
+ r jstl-api-1.2.jar jsp-api-2.1.jar jstl-impl-1.2.jar javassist-3.28.0-G
+ A.jar commons-io-2.11.0.jar postgresql-42.2.25.jar checker-qual-3.5.0.j
+ ar prj.PSAFleetSalesInternational.blcommon-1.4.0-SNAPSHOT.jar lib.Java.
+ common.resmng-11.0.0-SNAPSHOT.jar lib.Java.common.common-11.0.0-SNAPSHO
+ T.jar commons-lang3-3.12.0.jar lib.Java.common.util-11.0.0-SNAPSHOT.jar
+  commons-codec-1.15.jar poi-ooxml-4.1.2.jar poi-4.1.2.jar SparseBitSet-
+ 1.2.jar poi-ooxml-schemas-4.1.2.jar commons-compress-1.21.jar lib.Java.
+ common.commonto-11.0.0-SNAPSHOT.jar lib.Customers.psa.sso.int-11.0.0-SN
+ APSHOT.jar prj.PSAFleetSalesInternational.dal-1.4.0-SNAPSHOT.jar lib.Ja
+ va.hibernate.querydsl-11.0.0-SNAPSHOT.jar prj.PSAFleetSalesInternationa
+ l.blcommonto-1.4.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.cmlintf-
+ 1.4.0-SNAPSHOT.jar lib.Customers.psa.ws.cli2c1sf.wsclifacadeto-11.3.1-S
+ NAPSHOT.jar lib.Customers.psa.ws.common.wscommonto-11.3.1-SNAPSHOT.jar 
+ lib.Customers.psa.ws.cli2contrib.wsclifacadeto-11.3.1-SNAPSHOT.jar lib.
+ Customers.psa.ws.cli2ppas.wsclifacadeto-11.3.1-SNAPSHOT.jar prj.PSAFlee
+ tSalesInternational.blcoreintf-1.4.0-SNAPSHOT.jar prj.PSAFleetSalesInte
+ rnational.blcoreimpl-1.4.0-SNAPSHOT.jar spring-tx-5.2.22.RELEASE.jar sp
+ ring-oxm-5.2.22.RELEASE.jar jackcess-2.0.9.jar lib.Customers.psa.incidm
+ gmt-11.2.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.blcommonimpl-1.4
+ .0-SNAPSHOT.jar prj.PSAFleetSalesInternational.blfacadeto-1.4.0-SNAPSHO
+ T.jar prj.PSAFleetSalesInternational.blfacadeintf-1.4.0-SNAPSHOT.jar li
+ b.Customers.common.quartz.blfacadeto-11.0.0-SNAPSHOT.jar lib.Customers.
+ common.quartz.blcommon-11.0.0-SNAPSHOT.jar prj.PSAFleetSalesInternation
+ al.blfacadeimpl-1.4.0-SNAPSHOT.jar aspectjweaver-1.9.9.1.jar jasperrepo
+ rts-6.19.1.jar itext-2.1.7.js9.jar ecj-3.21.0.jar pdfbox-2.0.26.jar fon
+ tbox-2.0.26.jar lib.Customers.common.quartz.blfacadeimpl-11.0.0-SNAPSHO
+ T.jar prj.PSAFleetSalesInternational.webclientto-1.4.0-SNAPSHOT.jar rea
+ ctor-core-3.4.18.jar reactor-netty-1.0.19.jar reactor-netty-core-1.0.19
+ .jar netty-handler-proxy-4.1.77.Final.jar netty-codec-socks-4.1.77.Fina
+ l.jar netty-resolver-dns-4.1.77.Final.jar netty-codec-dns-4.1.77.Final.
+ jar netty-resolver-dns-native-macos-4.1.77.Final-osx-x86_64.jar netty-r
+ esolver-dns-classes-macos-4.1.77.Final.jar netty-transport-native-epoll
+ -4.1.77.Final-linux-x86_64.jar netty-transport-native-unix-common-4.1.7
+ 7.Final.jar netty-transport-classes-epoll-4.1.77.Final.jar reactor-nett
+ y-http-1.0.19.jar netty-codec-http-4.1.77.Final.jar netty-codec-http2-4
+ .1.77.Final.jar reactor-netty-incubator-quic-0.0.8.jar reactor-netty-ht
+ tp-brave-1.0.19.jar brave-instrumentation-http-5.13.9.jar brave-5.13.9.
+ jar lib.Customers.psa.sso.int-11.3.1-SNAPSHOT.jar lib.Customers.psa.inc
+ idmgmt-11.3.1-SNAPSHOT.jar lib.Customers.common.quartz.blfacadeto-11.3.
+ 1-SNAPSHOT.jar lib.Customers.common.quartz.blcommon-11.3.1-SNAPSHOT.jar
+  lib.Customers.common.quartz.blfacadeimpl-11.3.1-SNAPSHOT.jar json-smar
+ t-2.4.8.jar accessors-smart-2.4.8.jar asm-9.1.jar taglibs-standard-impl
+ -1.2.5.jar prj.PSAFleetSalesInternational.blcommon-1.3.1-SNAPSHOT.jar p
+ rj.PSAFleetSalesInternational.dal-1.3.1-SNAPSHOT.jar prj.PSAFleetSalesI
+ nternational.blcommonto-1.3.1-SNAPSHOT.jar prj.PSAFleetSalesInternation
+ al.cmlintf-1.3.1-SNAPSHOT.jar prj.PSAFleetSalesInternational.blcoreintf
+ -1.3.1-SNAPSHOT.jar prj.PSAFleetSalesInternational.blcoreimpl-1.3.1-SNA
+ PSHOT.jar prj.PSAFleetSalesInternational.blcommonimpl-1.3.1-SNAPSHOT.ja
+ r prj.PSAFleetSalesInternational.blfacadeto-1.3.1-SNAPSHOT.jar prj.PSAF
+ leetSalesInternational.blfacadeintf-1.3.1-SNAPSHOT.jar prj.PSAFleetSale
+ sInternational.blfacadeimpl-1.3.1-SNAPSHOT.jar prj.PSAFleetSalesInterna
+ tional.webclientto-1.3.1-SNAPSHOT.jar lib.Java.spring.orm-11.0.0.jar li
+ b.Java.spring.common-11.0.0.jar lib.Java.hibernate.core-11.0.0.jar lib.
+ Java.spring.web-11.0.0.jar lib.Java.spring.security-11.0.0.jar lib.Cust
+ omers.psa.ws.rest.cli2c1sf.wscliblfacadeimpl-11.3.1.jar lib.Customers.p
+ sa.ws.cli2c1sf.wsclifacadeintf-11.3.1.jar lib.Customers.common.salesfor
+ ce-11.3.1.jar lib.Customers.common.ws.spring.rest.clientbundle-11.3.1.j
+ ar lib.Customers.common.ws.common.clientbundle-11.3.1.jar lib.Customers
+ .common.ws.common.client-11.3.1.jar lib.Customers.common.ws.spring.rest
+ .client-11.3.1.jar lib.Customers.common.ws.common.calldef.common-11.3.1
+ .jar lib.Customers.common.ws.rest.client-11.3.1.jar lib.Customers.commo
+ n.ws.common.calldef.client-11.3.1.jar lib.Customers.common.ws.rest.comm
+ on-11.3.1.jar lib.Customers.common.ws.spring.rest.common-11.3.1.jar lib
+ .Customers.psa.ws.soap.cli2contrib.wsclifacadeimpl-11.3.1.jar lib.Custo
+ mers.psa.ws.common.wscommon-11.3.1.jar lib.Customers.common.ws.spring.s
+ oap.clientbundle-11.3.1.jar lib.Customers.common.ws.soap.clientbundle-1
+ 1.3.1.jar lib.Customers.common.ws.soap.client-11.3.1.jar lib.Customers.
+ common.ws.spring.soap.client-11.3.1.jar lib.Customers.common.ws.spring.
+ client-11.3.1.jar lib.Customers.common.ws.spring.soap.server-11.3.1.jar
+  lib.Customers.common.ws.spring.server-11.3.1.jar lib.Customers.common.
+ ws.spring.common-11.3.1.jar lib.Customers.common.ws.common.server-11.3.
+ 1.jar lib.Customers.common.ws.soap.server-11.3.1.jar lib.Customers.comm
+ on.ws.soap.common-11.3.1.jar lib.Customers.common.ws.spring.soap.co.com
+ mon-11.3.1.jar lib.Customers.common.ws.spring.soap.xmldefs.jaxbutils-11
+ .3.1.jar lib.Customers.common.ws.spring.soap.common-11.3.1.jar lib.Cust
+ omers.psa.ws.soap.common.wscommonimpl-11.3.1.jar lib.Customers.psa.ws.c
+ ommon.wscommonintf-11.3.1.jar lib.Customers.psa.ws.soap.co.psadefs.comm
+ on-11.3.1.jar lib.Customers.psa.ws.soap.xmldefs.psadefs.common-11.3.1.j
+ ar lib.Customers.common.ws.soap.xmldefs.common-11.3.1.jar lib.Customers
+ .common.ws.common.common-11.3.1.jar lib.Customers.common.ws.common.to-1
+ 1.3.1.jar lib.Customers.psa.ws.soap.co.psadefs.cli2contrib-11.3.1.jar l
+ ib.Customers.psa.ws.cli2contrib.wsclifacadeintf-11.3.1.jar lib.Customer
+ s.psa.ws.common.client-11.3.1.jar lib.Customers.psa.ws.soap.co.bcdefs.c
+ ommon-11.3.1.jar lib.Customers.psa.ws.soap.xmldefs.bcdefs.common-11.3.1
+ .jar lib.Customers.psa.ws.soap.cli2ppas.wsclifacadeimpl-11.3.1.jar lib.
+ Customers.psa.ws.soap.co.bcdefs.cli2ppas-11.3.1.jar lib.Customers.psa.w
+ s.soap.co.bcdefs.ppascommon-11.3.1.2.jar lib.Customers.psa.ws.soap.xmld
+ efs.bcdefs.ppascommon-11.3.1.2.jar lib.Customers.psa.ws.soap.xmldefs.bc
+ defs.pmscommon-11.3.1.jar lib.Customers.psa.ws.soap.co.bcdefs.pmscommon
+ -11.3.1.jar lib.Customers.psa.ws.soap.xmldefs.bcdefs.cli2ppas-11.3.1.ja
+ r lib.Customers.psa.ws.cli2ppas.wsclifacadeintf-11.3.1.jar prj.PSAFleet
+ SalesInternational.blcommon-1.3.2-SNAPSHOT.jar lib.Java.common.resmng-1
+ 1.0.0.jar lib.Java.common.common-11.0.0.jar lib.Java.common.util-11.0.0
+ .jar lib.Java.common.commonto-11.0.0.jar lib.Customers.psa.sso.int-11.3
+ .1.jar prj.PSAFleetSalesInternational.dal-1.3.2-SNAPSHOT.jar lib.Java.h
+ ibernate.querydsl-11.0.0.jar prj.PSAFleetSalesInternational.blcommonto-
+ 1.3.2-SNAPSHOT.jar prj.PSAFleetSalesInternational.cmlintf-1.3.2-SNAPSHO
+ T.jar lib.Customers.psa.ws.cli2c1sf.wsclifacadeto-11.3.1.jar lib.Custom
+ ers.psa.ws.common.wscommonto-11.3.1.jar lib.Customers.psa.ws.cli2contri
+ b.wsclifacadeto-11.3.1.jar lib.Customers.psa.ws.cli2ppas.wsclifacadeto-
+ 11.3.1.jar prj.PSAFleetSalesInternational.blcoreintf-1.3.2-SNAPSHOT.jar
+  lib.Customers.common.quartz.blcommon-11.3.1.jar prj.PSAFleetSalesInter
+ national.blcoreimpl-1.3.2-SNAPSHOT.jar lib.Customers.psa.incidmgmt-11.3
+ .1.jar prj.PSAFleetSalesInternational.blcommonimpl-1.3.2-SNAPSHOT.jar p
+ rj.PSAFleetSalesInternational.blfacadeto-1.3.2-SNAPSHOT.jar prj.PSAFlee
+ tSalesInternational.blfacadeintf-1.3.2-SNAPSHOT.jar lib.Customers.commo
+ n.quartz.blfacadeto-11.3.1.jar prj.PSAFleetSalesInternational.blfacadei
+ mpl-1.3.2-SNAPSHOT.jar lib.Customers.common.quartz.blfacadeimpl-11.3.1.
+ jar prj.PSAFleetSalesInternational.webclientto-1.3.2-SNAPSHOT.jar lib.C
+ ustomers.psa.ws.soap.co.bcdefs.ppascommon-11.3.1.jar lib.Customers.psa.
+ ws.soap.xmldefs.bcdefs.ppascommon-11.3.1.jar spring-session-hazelcast-2
+ .7.0.jar spring-session-core-2.7.0.jar hazelcast-5.1.3.jar jakarta.anno
+ tation-api-1.3.5.jar hazelcast-spring-5.1.3.jar lib.Customers.common.ws
+ .spring.client-11.3.1-proxy-dns-fix.jar lib.Java.common.util-11.0.0.1.j
+ ar jsoup-1.15.2.jar lib.Fonts.jasperextensionpsafsfonts-1.0.4.jar lib.J
+ ava.spring.orm-11.0.1-SNAPSHOT.jar lib.Java.spring.common-11.0.1-SNAPSH
+ OT.jar lib.Java.hibernate.core-11.0.1-SNAPSHOT.jar lib.Java.spring.web-
+ 11.0.1-SNAPSHOT.jar lib.Java.spring.security-11.0.1-SNAPSHOT.jar lib.Cu
+ stomers.psa.ws.rest.cli2c1sf.cbfimpl-11.3.2-SNAPSHOT.jar lib.Customers.
+ psa.ws.cli2c1sf.cbfintf-11.3.2-SNAPSHOT.jar lib.Customers.common.salesf
+ orce-11.3.2-SNAPSHOT.jar lib.Customers.psa.ws.rest.cli2c1sf.ccf-11.3.2-
+ SNAPSHOT.jar lib.Customers.psa.ws.rest.cli2c1sf.ccutils-11.3.2-SNAPSHOT
+ .jar lib.Customers.common.ws.spring.rest.ccutils-11.3.2-SNAPSHOT.jar li
+ b.Customers.common.ws.common.calldef.common-11.3.2-SNAPSHOT.jar lib.Cus
+ tomers.common.ws.rest.ccutils-11.3.2-SNAPSHOT.jar lib.Customers.common.
+ ws.common.calldef.ccutils-11.3.2-SNAPSHOT.jar lib.Customers.common.ws.r
+ est.common-11.3.2-SNAPSHOT.jar lib.Customers.common.ws.spring.rest.comm
+ on-11.3.2-SNAPSHOT.jar lib.Customers.common.ws.spring.ccutils-11.3.2-SN
+ APSHOT.jar lib.Customers.psa.ws.rest.cli2c1sf.co-11.3.2-SNAPSHOT.jar li
+ b.Customers.common.ws.spring.rest.ccf-11.3.2-SNAPSHOT.jar lib.Customers
+ .common.ws.common.ccf-11.3.2-SNAPSHOT.jar lib.Customers.common.ws.commo
+ n.ccutils-11.3.2-SNAPSHOT.jar lib.Customers.psa.ws.soap.cli2contrib.cbf
+ impl-11.3.2-SNAPSHOT.jar lib.Customers.psa.ws.common.wscommon-11.3.2-SN
+ APSHOT.jar lib.Customers.common.ws.spring.soap.ccf-11.3.2-SNAPSHOT.jarl
+ ib.Customers.common.ws.soap.ccf-11.3.2-SNAPSHOT.jar lib.Customers.commo
+ n.ws.soap.ccutils-11.3.2-SNAPSHOT.jar lib.Customers.common.ws.spring.so
+ ap.ccutils-11.3.2-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.serv
+ er-11.3.2-SNAPSHOT.jar lib.Customers.common.ws.spring.server-11.3.2-SNA
+ PSHOT.jar lib.Customers.common.ws.spring.common-11.3.2-SNAPSHOT.jar lib
+ .Customers.common.ws.common.server-11.3.2-SNAPSHOT.jar lib.Customers.co
+ mmon.ws.soap.server-11.3.2-SNAPSHOT.jar lib.Customers.common.ws.soap.co
+ mmon-11.3.2-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.co.common-
+ 11.3.2-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.xmldefs.jaxbuti
+ ls-11.3.2-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.common-11.3.
+ 2-SNAPSHOT.jar lib.Customers.psa.ws.soap.common.wscommonimpl-11.3.2-SNA
+ PSHOT.jar lib.Customers.psa.ws.common.wscommonintf-11.3.2-SNAPSHOT.jar 
+ lib.Customers.psa.ws.soap.co.psadefs.common-11.3.2-SNAPSHOT.jar lib.Cus
+ tomers.psa.ws.soap.xmldefs.psadefs.common-11.3.2-SNAPSHOT.jar lib.Custo
+ mers.common.ws.soap.xmldefs.common-11.3.2-SNAPSHOT.jar lib.Customers.co
+ mmon.ws.common.common-11.3.2-SNAPSHOT.jar lib.Customers.common.ws.commo
+ n.to-11.3.2-SNAPSHOT.jar lib.Customers.psa.ws.soap.co.psadefs.cli2contr
+ ib-11.3.2-SNAPSHOT.jar lib.Customers.psa.ws.cli2contrib.cbfintf-11.3.2-
+ SNAPSHOT.jar lib.Customers.psa.ws.common.ccutils-11.3.2-SNAPSHOT.jar li
+ b.Customers.psa.ws.soap.co.bcdefs.common-11.3.2-SNAPSHOT.jar lib.Custom
+ ers.psa.ws.soap.xmldefs.bcdefs.common-11.3.2-SNAPSHOT.jar lib.Customers
+ .psa.ws.soap.cli2ppas.cbfimpl-11.3.2-SNAPSHOT.jar lib.Customers.psa.ws.
+ soap.co.bcdefs.cli2ppas-11.3.2-SNAPSHOT.jar lib.Customers.psa.ws.soap.c
+ o.bcdefs.ppascommon-11.3.2-SNAPSHOT.jar lib.Customers.psa.ws.soap.xmlde
+ fs.bcdefs.ppascommon-11.3.2-SNAPSHOT.jar lib.Customers.psa.ws.soap.xmld
+ efs.bcdefs.pmscommon-11.3.2-SNAPSHOT.jar lib.Customers.psa.ws.soap.co.b
+ cdefs.pmscommon-11.3.2-SNAPSHOT.jar lib.Customers.psa.ws.soap.xmldefs.b
+ cdefs.cli2ppas-11.3.2-SNAPSHOT.jar lib.Customers.psa.ws.cli2ppas.cbfint
+ f-11.3.2-SNAPSHOT.jar lib.Java.common.resmng-11.0.1-SNAPSHOT.jar lib.Ja
+ va.common.common-11.0.1-SNAPSHOT.jar lib.Java.common.util-11.0.1-SNAPSH
+ OT.jar reflections-0.10.2.jar lib.Java.common.commonto-11.0.1-SNAPSHOT.
+ jar lib.Customers.psa.sso.int-11.3.2-SNAPSHOT.jar lib.Java.hibernate.qu
+ erydsl-11.0.1-SNAPSHOT.jar lib.Customers.psa.ws.cli2c1sf.cbfto-11.3.2-S
+ NAPSHOT.jar lib.Customers.psa.ws.cli2c1sf.common-11.3.2-SNAPSHOT.jar li
+ b.Customers.psa.ws.cli2contrib.cbfto-11.3.2-SNAPSHOT.jar lib.Customers.
+ psa.ws.common.wscommonto-11.3.2-SNAPSHOT.jar lib.Customers.psa.ws.cli2p
+ pas.cbfto-11.3.2-SNAPSHOT.jar lib.Customers.common.quartz.blcommon-11.3
+ .2-SNAPSHOT.jar lib.Customers.psa.incidmgmt-11.3.2-SNAPSHOT.jar lib.Cus
+ tomers.common.quartz.blfacadeto-11.3.2-SNAPSHOT.jar lib.Customers.commo
+ n.quartz.blfacadeimpl-11.3.2-SNAPSHOT.jar lib.Customers.common.ws.sprin
+ g.soap.ccf-11.3.2-SNAPSHOT.jar lib.Customers.common.ws.soap.ccf-11.3.2-
+ SNAPSHOT.jar prj.PSAFleetSalesInternational.blcommon-1.5.0-SNAPSHOT.jar
+  prj.PSAFleetSalesInternational.dal-1.5.0-SNAPSHOT.jar prj.PSAFleetSale
+ sInternational.blcommonto-1.5.0-SNAPSHOT.jar prj.PSAFleetSalesInternati
+ onal.cmlintf-1.5.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.blcorein
+ tf-1.5.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.blcoreimpl-1.5.0-S
+ NAPSHOT.jar prj.PSAFleetSalesInternational.blcommonimpl-1.5.0-SNAPSHOT.
+ jar prj.PSAFleetSalesInternational.blfacadeto-1.5.0-SNAPSHOT.jar prj.PS
+ AFleetSalesInternational.blfacadeintf-1.5.0-SNAPSHOT.jar prj.PSAFleetSa
+ lesInternational.blfacadeimpl-1.5.0-SNAPSHOT.jar prj.PSAFleetSalesInter
+ national.webclientto-1.5.0-SNAPSHOT.jar jackson-datatype-jsr310-2.13.3.
+ jar jackson-core-2.13.4.jar jackson-databind-2.13.4.jar jackson-annotat
+ ions-2.13.4.jar jackson-dataformat-xml-2.13.4.jar woodstox-core-6.2.8.j
+ ar reactor-netty-1.0.26.jar reactor-netty-core-1.0.26.jar netty-handler
+ -4.1.86.Final.jar netty-common-4.1.86.Final.jar netty-resolver-4.1.86.F
+ inal.jar netty-buffer-4.1.86.Final.jar netty-transport-4.1.86.Final.jar
+  netty-transport-native-unix-common-4.1.86.Final.jar netty-codec-4.1.86
+ .Final.jar netty-handler-proxy-4.1.86.Final.jar netty-codec-socks-4.1.8
+ 6.Final.jar netty-resolver-dns-4.1.86.Final.jar netty-codec-dns-4.1.86.
+ Final.jar netty-resolver-dns-native-macos-4.1.86.Final-osx-x86_64.jar n
+ etty-resolver-dns-classes-macos-4.1.86.Final.jar netty-transport-native
+ -epoll-4.1.86.Final-linux-x86_64.jar netty-transport-classes-epoll-4.1.
+ 86.Final.jar reactor-netty-http-1.0.26.jar netty-codec-http-4.1.86.Fina
+ l.jar netty-codec-http2-4.1.86.Final.jar reactor-netty-incubator-quic-0
+ .0.15.jar netty-incubator-codec-native-quic-0.0.34.Final-linux-x86_64.j
+ ar netty-incubator-codec-classes-quic-0.0.34.Final.jar reactor-netty-ht
+ tp-brave-1.0.26.jar brave-instrumentation-http-5.14.1.jar brave-5.14.1.
+ jar jackson-datatype-jsr310-2.13.4.jar commons-text-1.10.0.jar prj.PSAF
+ leetSalesInternational.blcommon-1.6.0-SNAPSHOT.jar prj.PSAFleetSalesInt
+ ernational.dal-1.6.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.blcomm
+ onto-1.6.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.cmlintf-1.6.0-SN
+ APSHOT.jar prj.PSAFleetSalesInternational.blcoreintf-1.6.0-SNAPSHOT.jar
+  prj.PSAFleetSalesInternational.blcoreimpl-1.6.0-SNAPSHOT.jar prj.PSAFl
+ eetSalesInternational.blcommonimpl-1.6.0-SNAPSHOT.jar prj.PSAFleetSales
+ International.blfacadeto-1.6.0-SNAPSHOT.jar prj.PSAFleetSalesInternatio
+ nal.blfacadeintf-1.6.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.blfa
+ cadeimpl-1.6.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.webclientto-
+ 1.6.0-SNAPSHOT.jar lib.Java.spring.orm-11.0.1.jar lib.Java.spring.commo
+ n-11.0.1.jar lib.Java.hibernate.core-11.0.1.jar lib.Java.spring.web-11.
+ 0.1.jar lib.Java.spring.security-11.0.1.jar lib.Customers.psa.ws.rest.c
+ li2c1sf.cbfimpl-11.3.2.jar lib.Customers.psa.ws.cli2c1sf.cbfintf-11.3.2
+ .jar lib.Customers.common.salesforce-11.3.2.jar lib.Customers.psa.ws.re
+ st.cli2c1sf.ccf-11.3.2.jar lib.Customers.psa.ws.rest.cli2c1sf.ccutils-1
+ 1.3.2.jar lib.Customers.common.ws.spring.rest.ccutils-11.3.2.jar lib.Cu
+ stomers.common.ws.common.calldef.common-11.3.2.jar lib.Customers.common
+ .ws.rest.ccutils-11.3.2.jar lib.Customers.common.ws.common.calldef.ccut
+ ils-11.3.2.jar lib.Customers.common.ws.rest.common-11.3.2.jar lib.Custo
+ mers.common.ws.spring.rest.common-11.3.2.jar lib.Customers.common.ws.sp
+ ring.ccutils-11.3.2.jar lib.Customers.psa.ws.rest.cli2c1sf.co-11.3.2.ja
+ r lib.Customers.common.ws.spring.rest.ccf-11.3.2.jar lib.Customers.comm
+ on.ws.common.ccf-11.3.2.jar lib.Customers.common.ws.common.ccutils-11.3
+ .2.jar lib.Customers.psa.ws.soap.cli2contrib.cbfimpl-11.3.2.jar lib.Cus
+ tomers.psa.ws.common.wscommon-11.3.2.jar lib.Customers.common.ws.spring
+ .soap.ccf-11.3.2.jar lib.Customers.common.ws.soap.ccf-11.3.2.jar lib.Cu
+ stomers.common.ws.soap.ccutils-11.3.2.jar lib.Customers.common.ws.sprin
+ g.soap.ccutils-11.3.2.jar lib.Customers.common.ws.spring.soap.server-11
+ .3.2.jar lib.Customers.common.ws.spring.server-11.3.2.jar lib.Customers
+ .common.ws.spring.common-11.3.2.jar lib.Customers.common.ws.common.serv
+ er-11.3.2.jar lib.Customers.common.ws.soap.server-11.3.2.jar lib.Custom
+ ers.common.ws.soap.common-11.3.2.jar lib.Customers.common.ws.spring.soa
+ p.co.common-11.3.2.jar lib.Customers.common.ws.spring.soap.xmldefs.jaxb
+ utils-11.3.2.jar lib.Customers.common.ws.spring.soap.common-11.3.2.jar 
+ lib.Customers.psa.ws.soap.common.wscommonimpl-11.3.2.jar lib.Customers.
+ psa.ws.common.wscommonintf-11.3.2.jar lib.Customers.psa.ws.soap.co.psad
+ efs.common-11.3.2.jar lib.Customers.psa.ws.soap.xmldefs.psadefs.common-
+ 11.3.2.jar lib.Customers.common.ws.soap.xmldefs.common-11.3.2.jar lib.C
+ ustomers.common.ws.common.common-11.3.2.jar lib.Customers.common.ws.com
+ mon.to-11.3.2.jar lib.Customers.psa.ws.soap.co.psadefs.cli2contrib-11.3
+ .2.jar lib.Customers.psa.ws.cli2contrib.cbfintf-11.3.2.jar lib.Customer
+ s.psa.ws.common.ccutils-11.3.2.jar lib.Customers.psa.ws.soap.co.bcdefs.
+ common-11.3.2.jar lib.Customers.psa.ws.soap.xmldefs.bcdefs.common-11.3.
+ 2.jar lib.Customers.psa.ws.soap.cli2ppas.cbfimpl-11.3.2.jar lib.Custome
+ rs.psa.ws.soap.co.bcdefs.cli2ppas-11.3.2.jar lib.Customers.psa.ws.soap.
+ co.bcdefs.ppascommon-11.3.2.jar lib.Customers.psa.ws.soap.xmldefs.bcdef
+ s.ppascommon-11.3.2.jar lib.Customers.psa.ws.soap.xmldefs.bcdefs.pmscom
+ mon-11.3.2.jar lib.Customers.psa.ws.soap.co.bcdefs.pmscommon-11.3.2.jar
+  lib.Customers.psa.ws.soap.xmldefs.bcdefs.cli2ppas-11.3.2.jar lib.Custo
+ mers.psa.ws.cli2ppas.cbfintf-11.3.2.jar lib.Java.common.resmng-11.0.1.j
+ ar lib.Java.common.common-11.0.1.jar lib.Java.common.util-11.0.1.jar li
+ b.Java.common.commonto-11.0.1.jar lib.Customers.psa.sso.int-11.3.2.jar 
+ lib.Java.hibernate.querydsl-11.0.1.jar lib.Customers.psa.ws.cli2contrib
+ .cbfto-11.3.2.jar lib.Customers.psa.ws.common.wscommonto-11.3.2.jar lib
+ .Customers.psa.ws.cli2ppas.cbfto-11.3.2.jar lib.Customers.common.quartz
+ .blcommon-11.3.2.jar lib.Customers.psa.incidmgmt-11.3.2.jar lib.Custome
+ rs.common.quartz.blfacadeto-11.3.2.jar lib.Customers.common.quartz.blfa
+ cadeimpl-11.3.2.jar lib.Customers.psa.ws.cli2c1sf.cbfto-11.3.2.jar lib.
+ Customers.psa.ws.cli2c1sf.common-11.3.2.jar lib.Java.spring.orm-11.104.
+ 0.jar lib.Java.spring.common-11.104.0.jar lib.Java.hibernate.core-11.10
+ 4.0.jar lib.Java.spring.web-11.104.0.jar jackson-core-2.13.5.jar jackso
+ n-databind-2.13.5.jar jackson-annotations-2.13.5.jar jackson-dataformat
+ -xml-2.13.5.jar gson-2.8.9.jar lib.Java.spring.security-11.104.0.jar sp
+ ring-security-core-5.4.10.jar lib.Customers.psa.ws.rest.cli2c1sf.cbfimp
+ l-11.103.2.jar lib.Customers.psa.ws.cli2c1sf.cbfintf-11.103.2.jar lib.C
+ ustomers.common.salesforce-11.103.2.jar reactor-core-3.4.26.jar reactiv
+ e-streams-1.0.4.jar reactor-netty-1.0.27.jar reactor-netty-core-1.0.27.
+ jar reactor-netty-http-1.0.27.jar reactor-netty-incubator-quic-0.0.16.j
+ ar netty-incubator-codec-native-quic-0.0.35.Final-linux-x86_64.jar nett
+ y-incubator-codec-classes-quic-0.0.35.Final.jar reactor-netty-http-brav
+ e-1.0.27.jar lib.Customers.psa.ws.rest.cli2c1sf.ccf-11.103.2.jar lib.Cu
+ stomers.psa.ws.rest.cli2c1sf.ccutils-11.103.2.jar lib.Customers.common.
+ ws.spring.rest.ccutils-11.103.2.jar lib.Customers.common.ws.common.call
+ def.common-11.103.2.jar jackson-datatype-jsr310-2.13.5.jar lib.Customer
+ s.common.ws.rest.ccutils-11.103.2.jar lib.Customers.common.ws.common.ca
+ lldef.ccutils-11.103.2.jar lib.Customers.common.ws.rest.common-11.103.2
+ .jar lib.Customers.common.ws.spring.rest.common-11.103.2.jar lib.Custom
+ ers.common.ws.spring.ccutils-11.103.2.jar lib.Customers.psa.ws.rest.cli
+ 2c1sf.co-11.103.2.jar lib.Customers.common.ws.spring.rest.ccf-11.103.2.
+ jar lib.Customers.common.ws.common.ccf-11.103.2.jar lib.Customers.commo
+ n.ws.common.ccutils-11.103.2.jar lib.Customers.psa.ws.soap.cli2contrib.
+ cbfimpl-11.103.2.jar lib.Customers.psa.ws.common.wscommon-11.103.2.jar 
+ lib.Customers.common.ws.spring.soap.ccf-11.103.2.jar lib.Customers.comm
+ on.ws.soap.ccf-11.103.2.jar lib.Customers.common.ws.soap.ccutils-11.103
+ .2.jar lib.Customers.common.ws.spring.soap.ccutils-11.103.2.jar lib.Cus
+ tomers.common.ws.spring.soap.server-11.103.2.jar lib.Customers.common.w
+ s.spring.server-11.103.2.jar lib.Customers.common.ws.spring.common-11.1
+ 03.2.jar lib.Customers.common.ws.common.server-11.103.2.jar lib.Custome
+ rs.common.ws.soap.server-11.103.2.jar lib.Customers.common.ws.soap.comm
+ on-11.103.2.jar lib.Customers.common.ws.spring.soap.co.common-11.103.2.
+ jar lib.Customers.common.ws.spring.soap.xmldefs.jaxbutils-11.103.2.jar 
+ lib.Customers.common.ws.spring.soap.common-11.103.2.jar lib.Customers.p
+ sa.ws.soap.common.wscommonimpl-11.103.2.jar lib.Customers.psa.ws.common
+ .wscommonintf-11.103.2.jar lib.Customers.psa.ws.soap.co.psadefs.common-
+ 11.103.2.jar lib.Customers.psa.ws.soap.xmldefs.psadefs.common-11.103.2.
+ jar lib.Customers.common.ws.soap.xmldefs.common-11.103.2.jar lib.Custom
+ ers.common.ws.common.common-11.103.2.jar lib.Customers.common.ws.common
+ .to-11.103.2.jar lib.Customers.psa.ws.soap.co.psadefs.cli2contrib-11.10
+ 3.2.jar lib.Customers.psa.ws.cli2contrib.cbfintf-11.103.2.jar lib.Custo
+ mers.psa.ws.common.ccutils-11.103.2.jar lib.Customers.psa.ws.soap.co.bc
+ defs.common-11.103.2.jar lib.Customers.psa.ws.soap.xmldefs.bcdefs.commo
+ n-11.103.2.jar lib.Customers.psa.ws.soap.cli2ppas.cbfimpl-11.103.2.jar 
+ lib.Customers.psa.ws.soap.co.bcdefs.cli2ppas-11.103.2.jar lib.Customers
+ .psa.ws.soap.co.bcdefs.ppascommon-11.103.2.jar lib.Customers.psa.ws.soa
+ p.xmldefs.bcdefs.ppascommon-11.103.2.jar lib.Customers.psa.ws.soap.xmld
+ efs.bcdefs.pmscommon-11.103.2.jar lib.Customers.psa.ws.soap.co.bcdefs.p
+ mscommon-11.103.2.jar lib.Customers.psa.ws.soap.xmldefs.bcdefs.cli2ppas
+ -11.103.2.jar lib.Customers.psa.ws.cli2ppas.cbfintf-11.103.2.jar spring
+ -security-web-5.4.10.jar spring-security-config-5.4.10.jar spring-secur
+ ity-oauth2-client-5.4.10.jar oauth2-oidc-sdk-8.36.2.jar content-type-2.
+ 1.jar spring-security-oauth2-core-5.4.10.jar spring-security-oauth2-jos
+ e-5.4.10.jar lib.Java.common.resmng-11.104.0.jar lib.Java.common.common
+ -11.104.0.jar lib.Java.common.util-11.104.0.jar bcprov-jdk15on-1.70.jar
+  lib.Java.common.commonto-11.104.0.jar lib.Customers.psa.sso.int-11.103
+ .2.jar lib.Java.hibernate.querydsl-11.104.0.jar lib.Customers.psa.ws.cl
+ i2contrib.cbfto-11.103.2.jar lib.Customers.psa.ws.common.wscommonto-11.
+ 103.2.jar lib.Customers.psa.ws.cli2ppas.cbfto-11.103.2.jar lib.Customer
+ s.common.quartz.blcommon-11.103.2.jar lib.Customers.psa.incidmgmt-11.10
+ 3.2.jar lib.Customers.common.quartz.blfacadeto-11.103.2.jar aspectjweav
+ er-1.9.19.jar lib.Customers.common.quartz.blfacadeimpl-11.103.2.jar lib
+ .Customers.psa.ws.cli2c1sf.cbfto-11.103.2.jar lib.Customers.psa.ws.cli2
+ c1sf.common-11.103.2.jar lib.Java.spring.orm-11.105.1.jar lib.Java.spri
+ ng.common-11.105.1.jar lib.Java.hibernate.core-11.105.1.jar lib.Java.sp
+ ring.web-11.105.1.jar lib.Java.spring.security-11.105.1.jar lib.Custome
+ rs.common.salesforce-11.104.0.jar lib.Customers.common.ws.spring.rest.c
+ cutils-11.104.0.jar lib.Customers.common.ws.common.calldef.common-11.10
+ 4.0.jar lib.Customers.common.ws.rest.ccutils-11.104.0.jar lib.Customers
+ .common.ws.common.calldef.ccutils-11.104.0.jar lib.Customers.common.ws.
+ rest.common-11.104.0.jar lib.Customers.common.ws.spring.rest.common-11.
+ 104.0.jar lib.Customers.common.ws.spring.ccutils-11.104.0.jar lib.Custo
+ mers.psa.ws.rest.cli2c1sf.co-11.104.0.jar lib.Customers.common.ws.sprin
+ g.rest.ccf-11.104.0.jar lib.Customers.common.ws.common.ccf-11.104.0.jar
+  lib.Customers.common.ws.common.ccutils-11.104.0.jar lib.Customers.psa.
+ ws.soap.cli2contrib.cbfimpl-11.104.0.jar lib.Customers.common.ws.spring
+ .soap.ccf-11.104.0.jar lib.Customers.common.ws.soap.ccf-11.104.0.jar li
+ b.Customers.common.ws.soap.ccutils-11.104.0.jar lib.Customers.common.ws
+ .spring.soap.ccutils-11.104.0.jar lib.Customers.common.ws.spring.soap.s
+ erver-11.104.0.jar lib.Customers.common.ws.spring.server-11.104.0.jar l
+ ib.Customers.common.ws.spring.common-11.104.0.jar lib.Customers.common.
+ ws.common.server-11.104.0.jar lib.Customers.common.ws.soap.server-11.10
+ 4.0.jar lib.Customers.common.ws.soap.common-11.104.0.jar lib.Customers.
+ common.ws.spring.soap.co.common-11.104.0.jar lib.Customers.common.ws.sp
+ ring.soap.xmldefs.jaxbutils-11.104.0.jar lib.Customers.common.ws.spring
+ .soap.common-11.104.0.jar lib.Customers.psa.ws.soap.common.wscommonimpl
+ -11.104.0.jar lib.Customers.psa.ws.common.wscommonintf-11.104.0.jar lib
+ .Customers.psa.ws.soap.co.psadefs.common-11.104.0.jar lib.Customers.psa
+ .ws.soap.xmldefs.psadefs.common-11.104.0.jar lib.Customers.common.ws.so
+ ap.xmldefs.common-11.104.0.jar lib.Customers.common.ws.common.common-11
+ .104.0.jar lib.Customers.common.ws.common.to-11.104.0.jar lib.Customers
+ .psa.ws.soap.co.psadefs.cli2contrib-11.104.0.jar lib.Customers.psa.ws.c
+ li2contrib.cbfintf-11.104.0.jar lib.Customers.psa.ws.common.ccutils-11.
+ 104.0.jar lib.Customers.psa.ws.soap.co.bcdefs.common-11.104.0.jar lib.C
+ ustomers.psa.ws.soap.xmldefs.bcdefs.common-11.104.0.jar lib.Customers.p
+ sa.ws.soap.cli2ppas.cbfimpl-11.104.0.jar lib.Customers.psa.ws.soap.co.b
+ cdefs.cli2ppas-11.104.0.jar lib.Customers.psa.ws.soap.co.bcdefs.ppascom
+ mon-11.104.0.jar lib.Customers.psa.ws.soap.xmldefs.bcdefs.ppascommon-11
+ .104.0.jar lib.Customers.psa.ws.soap.xmldefs.bcdefs.pmscommon-11.104.0.
+ jar lib.Customers.psa.ws.soap.co.bcdefs.pmscommon-11.104.0.jar lib.Cust
+ omers.psa.ws.soap.xmldefs.bcdefs.cli2ppas-11.104.0.jar lib.Customers.ps
+ a.ws.cli2ppas.cbfintf-11.104.0.jar spring-security-saml2-service-provid
+ er-5.4.10.jar opensaml-saml-api-3.4.6.jar opensaml-xmlsec-api-3.4.6.jar
+  opensaml-security-api-3.4.6.jar cryptacular-1.1.4.jar opensaml-soap-ap
+ i-3.4.6.jar opensaml-messaging-api-3.4.6.jar opensaml-profile-api-3.4.6
+ .jar opensaml-storage-api-3.4.6.jar java-support-7.5.2.jar guava-20.0.j
+ ar lib.Java.common.resmng-11.105.1.jar lib.Java.common.common-11.105.1.
+ jar lib.Java.common.util-11.105.1.jar lib.Java.common.commonto-11.105.1
+ .jar lib.Customers.psa.sso.int-11.104.0.jar lib.Java.hibernate.querydsl
+ -11.105.1.jar lib.Customers.psa.ws.cli2contrib.cbfto-11.104.0.jar lib.C
+ ustomers.psa.ws.common.wscommonto-11.104.0.jar lib.Customers.psa.ws.cli
+ 2ppas.cbfto-11.104.0.jar lib.Customers.common.quartz.blcommon-11.104.0.
+ jar commons-pool2-2.11.1.jar lib.Customers.psa.incidmgmt-11.104.0.jar l
+ ib.Customers.common.quartz.blfacadeto-11.104.0.jar lib.Customers.common
+ .quartz.blfacadeimpl-11.104.0.jar lib.Customers.psa.ws.cli2c1sf.common-
+ 11.104.0.jar lib.Java.spring.orm-11.106.0.jar lib.Java.spring.common-11
+ .106.0.jar lib.Java.hibernate.core-11.106.0.jar lib.Java.spring.web-11.
+ 106.0.jar lib.Java.spring.security-11.106.0.jar lib.Customers.stellanti
+ s.ws.cli2c1sf.cbfimpl-11.105.10-SNAPSHOT.jar lib.Customers.stellantis.w
+ s.cli2c1sf.cbfintf-11.105.10-SNAPSHOT.jar lib.Customers.common.salesfor
+ ce-11.105.10-SNAPSHOT.jar spring-ws-core-3.1.5.jar spring-xml-3.1.5.jar
+  spring-ws-security-3.1.5.jar wss4j-ws-security-dom-2.4.1.jar wss4j-ws-
+ security-common-2.4.1.jar opensaml-saml-impl-3.4.6.jar opensaml-securit
+ y-impl-3.4.6.jar opensaml-xmlsec-impl-3.4.6.jar opensaml-core-3.4.6.jar
+  metrics-core-3.1.5.jar opensaml-xacml-impl-3.4.6.jar opensaml-xacml-ap
+ i-3.4.6.jar opensaml-xacml-saml-impl-3.4.6.jar opensaml-xacml-saml-api-
+ 3.4.6.jar ehcache-3.9.6.jar jakarta.xml.ws-api-2.3.3.jar jakarta.jws-ap
+ i-2.1.0.jar lib.Customers.stellantis.ws.cli2c1sf.ccf-11.105.10-SNAPSHOT
+ .jar lib.Customers.stellantis.ws.cli2c1sf.ccutils-11.105.10-SNAPSHOT.ja
+ r lib.Customers.common.ws.spring.rest.ccutils-11.105.10-SNAPSHOT.jar li
+ b.Customers.common.ws.common.calldef.common-11.105.10-SNAPSHOT.jar lib.
+ Customers.common.ws.common.common-11.105.10-SNAPSHOT.jar lib.Customers.
+ common.ws.rest.ccutils-11.105.10-SNAPSHOT.jar lib.Customers.common.ws.c
+ ommon.calldef.ccutils-11.105.10-SNAPSHOT.jar lib.Customers.common.ws.re
+ st.common-11.105.10-SNAPSHOT.jar lib.Customers.common.ws.spring.rest.co
+ mmon-11.105.10-SNAPSHOT.jar lib.Customers.common.ws.spring.ccutils-11.1
+ 05.10-SNAPSHOT.jar lib.Customers.common.ws.spring.common-11.105.10-SNAP
+ SHOT.jar lib.Customers.stellantis.ws.cli2c1sf.co-11.105.10-SNAPSHOT.jar
+  lib.Customers.common.ws.spring.rest.ccf-11.105.10-SNAPSHOT.jar lib.Cus
+ tomers.common.ws.common.ccf-11.105.10-SNAPSHOT.jar lib.Customers.common
+ .ws.common.cutils-11.105.10-SNAPSHOT.jar lib.Customers.stellantis.ws.cl
+ i2contrib.cbfimpl-11.105.10-SNAPSHOT.jar lib.Customers.stellantis.ws.cl
+ i2contrib.co-11.105.10-SNAPSHOT.jar lib.Customers.stellantis.ws.common.
+ psadef.common.co-11.105.10-SNAPSHOT.jar lib.Customers.common.ws.spring.
+ soap.common-11.105.10-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.
+ co.common-11.105.10-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.xm
+ ldefs.jaxbutils-11.105.10-SNAPSHOT.jar lib.Customers.stellantis.ws.comm
+ on.psadef.common.xmldefs-11.105.10-SNAPSHOT.jar lib.Customers.common.ws
+ .soap.xmldefs.common-11.105.10-SNAPSHOT.jar lib.Customers.stellantis.ws
+ .cli2contrib.xmldefs-11.105.10-SNAPSHOT.jar lib.Customers.stellantis.ws
+ .cli2contrib.cbfintf-11.105.10-SNAPSHOT.jar lib.Customers.stellantis.ws
+ .common.to-11.105.10-SNAPSHOT.jar lib.Customers.common.ws.common.to-11.
+ 105.10-SNAPSHOT.jar lib.Customers.stellantis.ws.common.common-11.105.10
+ -SNAPSHOT.jar lib.Customers.common.ws.spring.soap.server-11.105.10-SNAP
+ SHOT.jar lib.Customers.common.ws.spring.sbutils-11.105.10-SNAPSHOT.jar 
+ lib.Customers.common.ws.common.sutils-11.105.10-SNAPSHOT.jar lib.Custom
+ ers.common.ws.soap.scutils-11.105.10-SNAPSHOT.jar lib.Customers.stellan
+ tis.ws.common.ccutils-11.105.10-SNAPSHOT.jar lib.Customers.common.ws.sp
+ ring.soap.ccf-11.105.10-SNAPSHOT.jar lib.Customers.common.ws.soap.ccf-1
+ 1.105.10-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.ccutils-11.10
+ 5.10-SNAPSHOT.jar lib.Customers.common.ws.soap.ccutils-11.105.10-SNAPSH
+ OT.jar lib.Customers.common.ws.soap.common-11.105.10-SNAPSHOT.jar lib.C
+ ustomers.stellantis.ws.common.bcdef.common.co-11.105.10-SNAPSHOT.jar li
+ b.Customers.stellantis.ws.common.bcdef.common.xmldefs-11.105.10-SNAPSHO
+ T.jar lib.Customers.stellantis.ws.cli2ppas.cbfimpl-11.105.10-SNAPSHOT.j
+ ar lib.Customers.stellantis.ws.cli2ppas.co-11.105.10-SNAPSHOT.jar lib.C
+ ustomers.stellantis.ws.common.bcdef.ppascommon.co-11.105.10-SNAPSHOT.ja
+ r lib.Customers.stellantis.ws.common.bcdef.ppascommon.xmldefs-11.105.10
+ -SNAPSHOT.jar lib.Customers.stellantis.ws.common.bcdef.pmscommon.xmldef
+ s-11.105.10-SNAPSHOT.jar lib.Customers.stellantis.ws.common.bcdef.pmsco
+ mmon.co-11.105.10-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2ppas.xml
+ defs-11.105.10-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2ppas.cbfint
+ f-11.105.10-SNAPSHOT.jar lib.Java.common.resmng-11.106.0.jar lib.Java.c
+ ommon.common-11.106.0.jar lib.Java.common.util-11.106.0.jar lib.Java.co
+ mmon.commonto-11.106.0.jar lib.Customers.stellantis.sso.int-11.105.10-S
+ NAPSHOT.jar lib.Java.hibernate.querydsl-11.106.0.jar lib.Customers.stel
+ lantis.ws.cli2contrib.cbfto-11.105.10-SNAPSHOT.jar lib.Customers.stella
+ ntis.ws.cli2ppas.cbfto-11.105.10-SNAPSHOT.jar lib.Customers.common.quar
+ tz.blcommon-11.105.10-SNAPSHOT.jar lib.Customers.stellantis.incidmgmt-1
+ 1.105.10-SNAPSHOT.jar lib.Customers.common.quartz.blfacadeto-11.105.10-
+ SNAPSHOT.jar lib.Customers.common.quartz.blfacadeimpl-11.105.10-SNAPSHO
+ T.jar lib.Customers.stellantis.ws.cli2c1sf.cbfto-11.105.10-SNAPSHOT.jar
+  lib.Customers.stellantis.ws.cli2c1sf.common-11.105.10-SNAPSHOT.jar lib
+ .Java.spring.orm-11.107.0-SNAPSHOT.jar lib.Java.spring.common-11.107.0-
+ SNAPSHOT.jar lib.Java.hibernate.core-11.107.0-SNAPSHOT.jar lib.Java.spr
+ ing.web-11.107.0-SNAPSHOT.jar lib.Java.spring.security-11.107.0-SNAPSHO
+ T.jar spring-security-core-5.4.11.jar lib.Customers.stellantis.ws.cli2c
+ 1sf.cbfimpl-11.105.11-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2c1sf
+ .cbfintf-11.105.11-SNAPSHOT.jar lib.Customers.common.salesforce-11.105.
+ 11-SNAPSHOT.jar wss4j-ws-security-dom-3.0.0.jar wss4j-ws-security-commo
+ n-3.0.0.jar jakarta.mail-api-2.1.0.jar opensaml-xacml-impl-4.2.0.jar op
+ ensaml-xacml-api-4.2.0.jar opensaml-xacml-saml-impl-4.2.0.jar opensaml-
+ xacml-saml-api-4.2.0.jar ehcache-3.10.1-jakarta.jar cache-api-1.1.0.jar
+  lib.Customers.stellantis.ws.cli2c1sf.ccf-11.105.11-SNAPSHOT.jar lib.Cu
+ stomers.stellantis.ws.cli2c1sf.ccutils-11.105.11-SNAPSHOT.jar lib.Custo
+ mers.common.ws.spring.rest.ccutils-11.105.11-SNAPSHOT.jar lib.Customers
+ .common.ws.common.calldef.common-11.105.11-SNAPSHOT.jar lib.Customers.c
+ ommon.ws.common.common-11.105.11-SNAPSHOT.jar lib.Customers.common.ws.r
+ est.ccutils-11.105.11-SNAPSHOT.jar lib.Customers.common.ws.common.calld
+ ef.ccutils-11.105.11-SNAPSHOT.jar lib.Customers.common.ws.rest.common-1
+ 1.105.11-SNAPSHOT.jar lib.Customers.common.ws.spring.rest.common-11.105
+ .11-SNAPSHOT.jar lib.Customers.common.ws.spring.ccutils-11.105.11-SNAPS
+ HOT.jar lib.Customers.common.ws.spring.common-11.105.11-SNAPSHOT.jar li
+ b.Customers.stellantis.ws.cli2c1sf.co-11.105.11-SNAPSHOT.jar lib.Custom
+ ers.common.ws.spring.rest.ccf-11.105.11-SNAPSHOT.jar lib.Customers.comm
+ on.ws.common.ccf-11.105.11-SNAPSHOT.jar lib.Customers.common.ws.common.
+ cutils-11.105.11-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2contrib.c
+ bfimpl-11.105.11-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2contrib.c
+ o-11.105.11-SNAPSHOT.jar lib.Customers.stellantis.ws.common.psadef.comm
+ on.co-11.105.11-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.common
+ -11.105.11-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.co.common-1
+ 1.105.11-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.xmldefs.jaxbu
+ tils-11.105.11-SNAPSHOT.jar lib.Customers.stellantis.ws.common.psadef.c
+ ommon.xmldefs-11.105.11-SNAPSHOT.jar lib.Customers.common.ws.soap.xmlde
+ fs.common-11.105.11-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2contri
+ b.xmldefs-11.105.11-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2contri
+ b.cbfintf-11.105.11-SNAPSHOT.jar lib.Customers.stellantis.ws.common.to-
+ 11.105.11-SNAPSHOT.jar lib.Customers.common.ws.common.to-11.105.11-SNAP
+ SHOT.jar lib.Customers.stellantis.ws.common.common-11.105.11-SNAPSHOT.j
+ ar lib.Customers.common.ws.spring.soap.server-11.105.11-SNAPSHOT.jar li
+ b.Customers.common.ws.spring.sbutils-11.105.11-SNAPSHOT.jar lib.Custome
+ rs.common.ws.common.sutils-11.105.11-SNAPSHOT.jar lib.Customers.common.
+ ws.soap.scutils-11.105.11-SNAPSHOT.jar lib.Customers.stellantis.ws.comm
+ on.ccutils-11.105.11-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.c
+ cf-11.105.11-SNAPSHOT.jar lib.Customers.common.ws.soap.ccf-11.105.11-SN
+ APSHOT.jar lib.Customers.common.ws.spring.soap.ccutils-11.105.11-SNAPSH
+ OT.jar lib.Customers.common.ws.soap.ccutils-11.105.11-SNAPSHOT.jar lib.
+ Customers.common.ws.soap.common-11.105.11-SNAPSHOT.jar lib.Customers.st
+ ellantis.ws.common.bcdef.common.co-11.105.11-SNAPSHOT.jar lib.Customers
+ .stellantis.ws.common.bcdef.common.xmldefs-11.105.11-SNAPSHOT.jar lib.C
+ ustomers.stellantis.ws.cli2ppas.cbfimpl-11.105.11-SNAPSHOT.jar lib.Cust
+ omers.stellantis.ws.cli2ppas.co-11.105.11-SNAPSHOT.jar lib.Customers.st
+ ellantis.ws.common.bcdef.ppascommon.co-11.105.11-SNAPSHOT.jar lib.Custo
+ mers.stellantis.ws.common.bcdef.ppascommon.xmldefs-11.105.11-SNAPSHOT.j
+ ar lib.Customers.stellantis.ws.common.bcdef.pmscommon.xmldefs-11.105.11
+ -SNAPSHOT.jar lib.Customers.stellantis.ws.common.bcdef.pmscommon.co-11.
+ 105.11-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2ppas.xmldefs-11.105
+ .11-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2ppas.cbfintf-11.105.11
+ -SNAPSHOT.jar spring-security-web-5.4.11.jar spring-security-config-5.4
+ .11.jar spring-security-oauth2-client-5.4.11.jar spring-security-oauth2
+ -core-5.4.11.jar spring-security-oauth2-jose-5.4.11.jar spring-security
+ -saml2-service-provider-5.4.11.jar opensaml-soap-impl-3.4.6.jar velocit
+ y-1.7.jar lib.Java.common.resmng-11.107.0-SNAPSHOT.jar lib.Java.common.
+ common-11.107.0-SNAPSHOT.jar lib.Java.common.util-11.107.0-SNAPSHOT.jar
+  lib.Java.common.commonto-11.107.0-SNAPSHOT.jar lib.Customers.stellanti
+ s.sso.int-11.105.11-SNAPSHOT.jar lib.Java.hibernate.querydsl-11.107.0-S
+ NAPSHOT.jar lib.Customers.stellantis.ws.cli2contrib.cbfto-11.105.11-SNA
+ PSHOT.jar lib.Customers.stellantis.ws.cli2ppas.cbfto-11.105.11-SNAPSHOT
+ .jar lib.Customers.common.quartz.blcommon-11.105.11-SNAPSHOT.jar lib.Cu
+ stomers.stellantis.incidmgmt-11.105.11-SNAPSHOT.jar lib.Customers.commo
+ n.quartz.blfacadeto-11.105.11-SNAPSHOT.jar lib.Customers.common.quartz.
+ blfacadeimpl-11.105.11-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2c1s
+ f.cbfto-11.105.11-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2c1sf.com
+ mon-11.105.11-SNAPSHOT.jar lib.Java.spring.orm-11.109.5.jar lib.Java.sp
+ ring.common-11.109.5.jar spring-context-support-5.2.24.RELEASE.jar lib.
+ Java.hibernate.core-11.109.5.jar spring-orm-5.2.24.RELEASE.jar spring-j
+ dbc-5.2.24.RELEASE.jar lib.Java.spring.web-11.109.5.jar lib.Java.spring
+ .security-11.109.5.jar spring-core-5.2.24.RELEASE.jar spring-jcl-5.2.24
+ .RELEASE.jar spring-aop-5.2.24.RELEASE.jar lib.Customers.stellantis.ws.
+ cli2c1sf.cbfimpl-11.106.15-SNAPSHOT.jar lib.Customers.stellantis.ws.cli
+ 2c1sf.cbfintf-11.106.15-SNAPSHOT.jar lib.Customers.common.salesforce-11
+ .106.15-SNAPSHOT.jar spring-ws-core-3.1.6.jar spring-xml-3.1.6.jar spri
+ ng-ws-security-3.1.6.jar spring-messaging-5.2.24.RELEASE.jar spring-web
+ flux-5.2.24.RELEASE.jar lib.Customers.stellantis.ws.cli2c1sf.ccf-11.106
+ .15-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2c1sf.ccutils-11.106.15
+ -SNAPSHOT.jar lib.Customers.common.ws.spring.rest.ccutils-11.106.15-SNA
+ PSHOT.jar lib.Customers.common.ws.common.calldef.common-11.106.15-SNAPS
+ HOT.jar lib.Customers.common.ws.common.common-11.106.15-SNAPSHOT.jar li
+ b.Customers.common.ws.rest.ccutils-11.106.15-SNAPSHOT.jar lib.Customers
+ .common.ws.common.calldef.ccutils-11.106.15-SNAPSHOT.jar lib.Customers.
+ common.ws.rest.common-11.106.15-SNAPSHOT.jar lib.Customers.common.ws.sp
+ ring.rest.common-11.106.15-SNAPSHOT.jar lib.Customers.common.ws.spring.
+ ccutils-11.106.15-SNAPSHOT.jar lib.Customers.common.ws.spring.common-11
+ .106.15-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2c1sf.co-11.106.15-
+ SNAPSHOT.jar lib.Customers.common.ws.spring.rest.ccf-11.106.15-SNAPSHOT
+ .jar lib.Customers.common.ws.common.ccf-11.106.15-SNAPSHOT.jar lib.Cust
+ omers.common.ws.common.cutils-11.106.15-SNAPSHOT.jar lib.Customers.stel
+ lantis.ws.cli2contrib.cbfimpl-11.106.15-SNAPSHOT.jar lib.Customers.stel
+ lantis.ws.cli2contrib.co-11.106.15-SNAPSHOT.jar lib.Customers.stellanti
+ s.ws.common.psadef.common.co-11.106.15-SNAPSHOT.jar lib.Customers.prodl
+ ine.car.ws.spring.soap.co-11.106.15-SNAPSHOT.jar lib.Customers.prodline
+ .car.ws.soap.xmldefs-11.106.15-SNAPSHOT.jar lib.Customers.common.ws.spr
+ ing.soap.common-11.106.15-SNAPSHOT.jar lib.Customers.stellantis.ws.comm
+ on.psadef.common.xmldefs-11.106.15-SNAPSHOT.jar lib.Customers.stellanti
+ s.ws.cli2contrib.xmldefs-11.106.15-SNAPSHOT.jar lib.Customers.stellanti
+ s.ws.cli2contrib.cbfintf-11.106.15-SNAPSHOT.jar lib.Customers.stellanti
+ s.ws.common.to-11.106.15-SNAPSHOT.jar lib.Customers.common.ws.common.to
+ -11.106.15-SNAPSHOT.jar lib.Customers.stellantis.ws.common.common-11.10
+ 6.15-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.server-11.106.15-
+ SNAPSHOT.jar lib.Customers.common.ws.spring.sbutils-11.106.15-SNAPSHOT.
+ jar lib.Customers.common.ws.common.sutils-11.106.15-SNAPSHOT.jar lib.Cu
+ stomers.common.ws.soap.scutils-11.106.15-SNAPSHOT.jar lib.Customers.ste
+ llantis.ws.common.ccutils-11.106.15-SNAPSHOT.jar lib.Customers.common.w
+ s.spring.soap.ccf-11.106.15-SNAPSHOT.jar lib.Customers.common.ws.soap.c
+ cf-11.106.15-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.ccutils-1
+ 1.106.15-SNAPSHOT.jar lib.Customers.common.ws.soap.ccutils-11.106.15-SN
+ APSHOT.jar lib.Customers.common.ws.soap.common-11.106.15-SNAPSHOT.jar l
+ ib.Customers.common.ws.spring.soap.co.common-11.106.15-SNAPSHOT.jar lib
+ .Customers.common.ws.spring.soap.xmldefs.jaxbutils-11.106.15-SNAPSHOT.j
+ ar lib.Customers.stellantis.ws.common.bcdef.common.co-11.106.15-SNAPSHO
+ T.jar lib.Customers.stellantis.ws.common.bcdef.common.xmldefs-11.106.15
+ -SNAPSHOT.jar lib.Customers.stellantis.ws.cli2ppas.cbfimpl-11.106.15-SN
+ APSHOT.jar lib.Customers.stellantis.ws.cli2ppas.co-11.106.15-SNAPSHOT.j
+ ar lib.Customers.stellantis.ws.common.bcdef.ppascommon.co-11.106.15-SNA
+ PSHOT.jar lib.Customers.stellantis.ws.common.bcdef.ppascommon.xmldefs-1
+ 1.106.15-SNAPSHOT.jar lib.Customers.stellantis.ws.common.bcdef.pmscommo
+ n.xmldefs-11.106.15-SNAPSHOT.jar lib.Customers.stellantis.ws.common.bcd
+ ef.pmscommon.co-11.106.15-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2
+ ppas.xmldefs-11.106.15-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2ppa
+ s.cbfintf-11.106.15-SNAPSHOT.jar spring-beans-5.2.24.RELEASE.jar spring
+ -context-5.2.24.RELEASE.jar spring-expression-5.2.24.RELEASE.jar spring
+ -security-ldap-5.4.11.jar spring-tx-5.2.24.RELEASE.jar spring-ldap-core
+ -2.3.8.RELEASE.jar spring-web-5.2.24.RELEASE.jar spring-webmvc-5.2.24.R
+ ELEASE.jar javassist-3.29.2-GA.jar postgresql-42.6.0.jar checker-qual-3
+ .31.0.jar prj.PSAFleetSalesInternational.blcommon-1.7.0-SNAPSHOT.jar li
+ b.Java.common.resmng-11.109.5.jar lib.Java.common.common-11.109.5.jar l
+ ib.Java.common.util-11.109.5.jar lib.Java.common.commonto-11.109.5.jar 
+ lib.Customers.stellantis.sso.int-11.106.15-SNAPSHOT.jar prj.PSAFleetSal
+ esInternational.dal-1.7.0-SNAPSHOT.jar lib.Java.hibernate.querydsl-11.1
+ 09.5.jar HikariCP-5.0.1.jar prj.PSAFleetSalesInternational.blcommonto-1
+ .7.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.cmlintf-1.7.0-SNAPSHOT
+ .jar lib.Customers.stellantis.ws.cli2contrib.cbfto-11.106.15-SNAPSHOT.j
+ ar lib.Customers.stellantis.ws.cli2ppas.cbfto-11.106.15-SNAPSHOT.jar pr
+ j.PSAFleetSalesInternational.blcoreintf-1.7.0-SNAPSHOT.jar lib.Customer
+ s.common.quartz.blcommon-11.106.15-SNAPSHOT.jar prj.PSAFleetSalesIntern
+ ational.blcoreimpl-1.7.0-SNAPSHOT.jar spring-oxm-5.2.24.RELEASE.jar lib
+ .Customers.stellantis.incidmgmt-11.106.15-SNAPSHOT.jar prj.PSAFleetSale
+ sInternational.blcommonimpl-1.7.0-SNAPSHOT.jar prj.PSAFleetSalesInterna
+ tional.blfacadeto-1.7.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.blf
+ acadeintf-1.7.0-SNAPSHOT.jar lib.Customers.common.quartz.blfacadeto-11.
+ 106.15-SNAPSHOT.jar prj.PSAFleetSalesInternational.blfacadeimpl-1.7.0-S
+ NAPSHOT.jar lib.Customers.common.quartz.blfacadeimpl-11.106.15-SNAPSHOT
+ .jar lib.Customers.stellantis.ws.cli2c1sf.cbfto-11.106.15-SNAPSHOT.jar 
+ lib.Customers.stellantis.ws.cli2c1sf.common-11.106.15-SNAPSHOT.jar prj.
+ PSAFleetSalesInternational.webclientto-1.7.0-SNAPSHOT.jar lib.Customers
+ .stellantis.ws.cli2c1sf.cbfimpl-11.106.17-SNAPSHOT.jar lib.Customers.st
+ ellantis.ws.cli2c1sf.cbfintf-11.106.17-SNAPSHOT.jar lib.Customers.commo
+ n.salesforce-11.106.17-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2c1s
+ f.ccf-11.106.17-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2c1sf.ccuti
+ ls-11.106.17-SNAPSHOT.jar lib.Customers.common.ws.spring.rest.ccutils-1
+ 1.106.17-SNAPSHOT.jar lib.Customers.common.ws.common.calldef.common-11.
+ 106.17-SNAPSHOT.jar lib.Customers.common.ws.common.common-11.106.17-SNA
+ PSHOT.jar lib.Customers.common.ws.rest.ccutils-11.106.17-SNAPSHOT.jar l
+ ib.Customers.common.ws.common.calldef.ccutils-11.106.17-SNAPSHOT.jar li
+ b.Customers.common.ws.rest.common-11.106.17-SNAPSHOT.jar lib.Customers.
+ common.ws.spring.rest.common-11.106.17-SNAPSHOT.jar lib.Customers.commo
+ n.ws.spring.ccutils-11.106.17-SNAPSHOT.jar lib.Customers.common.ws.spri
+ ng.common-11.106.17-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2c1sf.c
+ o-11.106.17-SNAPSHOT.jar lib.Customers.common.ws.spring.rest.ccf-11.106
+ .17-SNAPSHOT.jar lib.Customers.common.ws.common.ccf-11.106.17-SNAPSHOT.
+ jar lib.Customers.common.ws.common.cutils-11.106.17-SNAPSHOT.jar lib.Cu
+ stomers.stellantis.ws.cli2contrib.cbfimpl-11.106.17-SNAPSHOT.jar lib.Cu
+ stomers.stellantis.ws.cli2contrib.co-11.106.17-SNAPSHOT.jar lib.Custome
+ rs.stellantis.ws.common.psadef.common.co-11.106.17-SNAPSHOT.jar lib.Cus
+ tomers.prodline.car.ws.spring.soap.co-11.106.17-SNAPSHOT.jar lib.Custom
+ ers.prodline.car.ws.soap.xmldefs-11.106.17-SNAPSHOT.jar lib.Customers.c
+ ommon.ws.soap.xmldefs.common-11.106.17-SNAPSHOT.jar lib.Customers.commo
+ n.ws.spring.soap.common-11.106.17-SNAPSHOT.jar lib.Customers.stellantis
+ .ws.common.psadef.common.xmldefs-11.106.17-SNAPSHOT.jar lib.Customers.s
+ tellantis.ws.cli2contrib.xmldefs-11.106.17-SNAPSHOT.jar lib.Customers.s
+ tellantis.ws.cli2contrib.cbfintf-11.106.17-SNAPSHOT.jar lib.Customers.s
+ tellantis.ws.common.to-11.106.17-SNAPSHOT.jar lib.Customers.common.ws.c
+ ommon.to-11.106.17-SNAPSHOT.jar lib.Customers.stellantis.ws.common.comm
+ on-11.106.17-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.server-11
+ .106.17-SNAPSHOT.jar lib.Customers.common.ws.spring.sbutils-11.106.17-S
+ NAPSHOT.jar lib.Customers.common.ws.common.sutils-11.106.17-SNAPSHOT.ja
+ r lib.Customers.common.ws.soap.scutils-11.106.17-SNAPSHOT.jar lib.Custo
+ mers.stellantis.ws.common.ccutils-11.106.17-SNAPSHOT.jar lib.Customers.
+ common.ws.spring.soap.ccf-11.106.17-SNAPSHOT.jar lib.Customers.common.w
+ s.soap.ccf-11.106.17-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.c
+ cutils-11.106.17-SNAPSHOT.jar lib.Customers.common.ws.soap.ccutils-11.1
+ 06.17-SNAPSHOT.jar lib.Customers.common.ws.soap.common-11.106.17-SNAPSH
+ OT.jar lib.Customers.common.ws.spring.soap.co.common-11.106.17-SNAPSHOT
+ .jar lib.Customers.common.ws.spring.soap.xmldefs.jaxbutils-11.106.17-SN
+ APSHOT.jar lib.Customers.stellantis.ws.common.bcdef.common.co-11.106.17
+ -SNAPSHOT.jar lib.Customers.stellantis.ws.common.bcdef.common.xmldefs-1
+ 1.106.17-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2ppas.cbfimpl-11.1
+ 06.17-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2ppas.co-11.106.17-SN
+ APSHOT.jar lib.Customers.stellantis.ws.common.bcdef.ppascommon.co-11.10
+ 6.17-SNAPSHOT.jar lib.Customers.stellantis.ws.common.bcdef.ppascommon.x
+ mldefs-11.106.17-SNAPSHOT.jar lib.Customers.stellantis.ws.common.bcdef.
+ pmscommon.xmldefs-11.106.17-SNAPSHOT.jar lib.Customers.stellantis.ws.co
+ mmon.bcdef.pmscommon.co-11.106.17-SNAPSHOT.jar lib.Customers.stellantis
+ .ws.cli2ppas.xmldefs-11.106.17-SNAPSHOT.jar lib.Customers.stellantis.ws
+ .cli2ppas.cbfintf-11.106.17-SNAPSHOT.jar lib.Customers.stellantis.sso.i
+ nt-11.106.17-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2contrib.cbfto
+ -11.106.17-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2ppas.cbfto-11.1
+ 06.17-SNAPSHOT.jar lib.Customers.common.quartz.blcommon-11.106.17-SNAPS
+ HOT.jar lib.Customers.stellantis.incidmgmt-11.106.17-SNAPSHOT.jar lib.C
+ ustomers.common.quartz.blfacadeto-11.106.17-SNAPSHOT.jar lib.Customers.
+ common.quartz.blfacadeimpl-11.106.17-SNAPSHOT.jar lib.Customers.stellan
+ tis.ws.cli2c1sf.cbfto-11.106.17-SNAPSHOT.jar lib.Customers.stellantis.w
+ s.cli2c1sf.common-11.106.17-SNAPSHOT.jar lib.Java.spring.orm-11.110.1.j
+ ar lib.Java.spring.common-11.110.1.jar spring-context-support-5.2.25.RE
+ LEASE.jar lib.Java.hibernate.core-11.110.1.jar spring-orm-5.2.25.RELEAS
+ E.jar spring-jdbc-5.2.25.RELEASE.jar lib.Java.spring.web-11.110.1.jar l
+ ib.Java.spring.security-11.110.1.jar spring-core-5.2.25.RELEASE.jar spr
+ ing-jcl-5.2.25.RELEASE.jar spring-aop-5.2.25.RELEASE.jar lib.Customers.
+ stellantis.ws.cli2c1sf.cbfimpl-11.107.0-SNAPSHOT.jar lib.Customers.stel
+ lantis.ws.cli2c1sf.cbfintf-11.107.0-SNAPSHOT.jar lib.Customers.common.s
+ alesforce-11.107.0-SNAPSHOT.jar spring-messaging-5.2.25.RELEASE.jar spr
+ ing-webflux-5.2.25.RELEASE.jar lib.Customers.stellantis.ws.cli2c1sf.ccf
+ -11.107.0-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2c1sf.ccutils-11.
+ 107.0-SNAPSHOT.jar lib.Customers.common.ws.spring.rest.ccutils-11.107.0
+ -SNAPSHOT.jar lib.Customers.common.ws.common.calldef.common-11.107.0-SN
+ APSHOT.jar lib.Customers.common.ws.common.common-11.107.0-SNAPSHOT.jar 
+ lib.Customers.common.ws.rest.ccutils-11.107.0-SNAPSHOT.jar lib.Customer
+ s.common.ws.common.calldef.ccutils-11.107.0-SNAPSHOT.jar lib.Customers.
+ common.ws.rest.common-11.107.0-SNAPSHOT.jar lib.Customers.common.ws.spr
+ ing.rest.common-11.107.0-SNAPSHOT.jar lib.Customers.common.ws.spring.cc
+ utils-11.107.0-SNAPSHOT.jar lib.Customers.common.ws.spring.common-11.10
+ 7.0-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2c1sf.co-11.107.0-SNAPS
+ HOT.jar lib.Customers.common.ws.spring.rest.ccf-11.107.0-SNAPSHOT.jar l
+ ib.Customers.common.ws.common.ccf-11.107.0-SNAPSHOT.jar lib.Customers.c
+ ommon.ws.common.cutils-11.107.0-SNAPSHOT.jar lib.Customers.stellantis.w
+ s.cli2contrib.cbfimpl-11.107.0-SNAPSHOT.jar lib.Customers.stellantis.ws
+ .cli2contrib.co-11.107.0-SNAPSHOT.jar lib.Customers.stellantis.ws.commo
+ n.psadef.common.co-11.107.0-SNAPSHOT.jar lib.Customers.prodline.car.ws.
+ spring.soap.co-11.107.0-SNAPSHOT.jar lib.Customers.prodline.car.ws.soap
+ .xmldefs-11.107.0-SNAPSHOT.jar lib.Customers.common.ws.soap.xmldefs.com
+ mon-11.107.0-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.common-11
+ .107.0-SNAPSHOT.jar lib.Customers.stellantis.ws.common.psadef.common.xm
+ ldefs-11.107.0-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2contrib.xml
+ defs-11.107.0-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2contrib.cbfi
+ ntf-11.107.0-SNAPSHOT.jar lib.Customers.stellantis.ws.common.to-11.107.
+ 0-SNAPSHOT.jar lib.Customers.common.ws.common.to-11.107.0-SNAPSHOT.jar 
+ lib.Customers.stellantis.ws.common.common-11.107.0-SNAPSHOT.jar lib.Cus
+ tomers.common.ws.spring.soap.server-11.107.0-SNAPSHOT.jar lib.Customers
+ .common.ws.spring.sbutils-11.107.0-SNAPSHOT.jar lib.Customers.common.ws
+ .common.sutils-11.107.0-SNAPSHOT.jar lib.Customers.common.ws.soap.scuti
+ ls-11.107.0-SNAPSHOT.jar lib.Customers.stellantis.ws.common.ccutils-11.
+ 107.0-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.ccf-11.107.0-SNA
+ PSHOT.jar lib.Customers.common.ws.soap.ccf-11.107.0-SNAPSHOT.jar lib.Cu
+ stomers.common.ws.spring.soap.ccutils-11.107.0-SNAPSHOT.jar lib.Custome
+ rs.common.ws.soap.ccutils-11.107.0-SNAPSHOT.jar lib.Customers.common.ws
+ .soap.common-11.107.0-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.
+ co.common-11.107.0-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.xml
+ defs.jaxbutils-11.107.0-SNAPSHOT.jar lib.Customers.stellantis.ws.common
+ .bcdef.common.co-11.107.0-SNAPSHOT.jar lib.Customers.stellantis.ws.comm
+ on.bcdef.common.xmldefs-11.107.0-SNAPSHOT.jar lib.Customers.stellantis.
+ ws.cli2ppas.cbfimpl-11.107.0-SNAPSHOT.jar lib.Customers.stellantis.ws.c
+ li2ppas.co-11.107.0-SNAPSHOT.jar lib.Customers.stellantis.ws.common.bcd
+ ef.ppascommon.co-11.107.0-SNAPSHOT.jar lib.Customers.stellantis.ws.comm
+ on.bcdef.ppascommon.xmldefs-11.107.0-SNAPSHOT.jar lib.Customers.stellan
+ tis.ws.common.bcdef.pmscommon.xmldefs-11.107.0-SNAPSHOT.jar lib.Custome
+ rs.stellantis.ws.common.bcdef.pmscommon.co-11.107.0-SNAPSHOT.jar lib.Cu
+ stomers.stellantis.ws.cli2ppas.xmldefs-11.107.0-SNAPSHOT.jar lib.Custom
+ ers.stellantis.ws.cli2ppas.cbfintf-11.107.0-SNAPSHOT.jar spring-beans-5
+ .2.25.RELEASE.jar spring-context-5.2.25.RELEASE.jar spring-expression-5
+ .2.25.RELEASE.jar spring-tx-5.2.25.RELEASE.jar spring-web-5.2.25.RELEAS
+ E.jar spring-webmvc-5.2.25.RELEASE.jar prj.PSAFleetSalesInternational.b
+ lcommon-1.9.0-SNAPSHOT.jar lib.Java.common.resmng-11.110.1.jar lib.Java
+ .common.common-11.110.1.jar lib.Java.common.util-11.110.1.jar lib.Java.
+ common.commonto-11.110.1.jar lib.Customers.stellantis.sso.int-11.107.0-
+ SNAPSHOT.jar prj.PSAFleetSalesInternational.dal-1.9.0-SNAPSHOT.jar lib.
+ Java.hibernate.querydsl-11.110.1.jar prj.PSAFleetSalesInternational.blc
+ ommonto-1.9.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.cmlintf-1.9.0
+ -SNAPSHOT.jar lib.Customers.stellantis.ws.cli2contrib.cbfto-11.107.0-SN
+ APSHOT.jar lib.Customers.stellantis.ws.cli2ppas.cbfto-11.107.0-SNAPSHOT
+ .jar prj.PSAFleetSalesInternational.blcoreintf-1.9.0-SNAPSHOT.jar lib.C
+ ustomers.common.quartz.blcommon-11.107.0-SNAPSHOT.jar prj.PSAFleetSales
+ International.blcoreimpl-1.9.0-SNAPSHOT.jar spring-oxm-5.2.25.RELEASE.j
+ ar lib.Customers.stellantis.incidmgmt-11.107.0-SNAPSHOT.jar prj.PSAFlee
+ tSalesInternational.blcommonimpl-1.9.0-SNAPSHOT.jar prj.PSAFleetSalesIn
+ ternational.blfacadeto-1.9.0-SNAPSHOT.jar prj.PSAFleetSalesInternationa
+ l.blfacadeintf-1.9.0-SNAPSHOT.jar lib.Customers.common.quartz.blfacadet
+ o-11.107.0-SNAPSHOT.jar prj.PSAFleetSalesInternational.blfacadeimpl-1.9
+ .0-SNAPSHOT.jar lib.Customers.common.quartz.blfacadeimpl-11.107.0-SNAPS
+ HOT.jar lib.Customers.stellantis.ws.cli2c1sf.cbfto-11.107.0-SNAPSHOT.ja
+ r lib.Customers.stellantis.ws.cli2c1sf.common-11.107.0-SNAPSHOT.jar prj
+ .PSAFleetSalesInternational.webclientto-1.9.0-SNAPSHOT.jar lib.Java.spr
+ ing.orm-11.110.8.jar lib.Java.spring.common-11.110.8.jar lib.Java.hiber
+ nate.core-11.110.8.jar lib.Java.spring.web-11.110.8.jar lib.Java.spring
+ .security-11.110.8.jar lib.Customers.stellantis.ws.cli2c1sf.cbfimpl-11.
+ 107.5-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2c1sf.cbfintf-11.107.
+ 5-SNAPSHOT.jar lib.Customers.common.salesforce-11.107.5-SNAPSHOT.jar li
+ b.Customers.stellantis.ws.cli2c1sf.ccf-11.107.5-SNAPSHOT.jar lib.Custom
+ ers.stellantis.ws.cli2c1sf.ccutils-11.107.5-SNAPSHOT.jar lib.Customers.
+ common.ws.spring.rest.ccutils-11.107.5-SNAPSHOT.jar lib.Customers.commo
+ n.ws.common.calldef.common-11.107.5-SNAPSHOT.jar lib.Customers.common.w
+ s.common.common-11.107.5-SNAPSHOT.jar lib.Customers.common.ws.rest.ccut
+ ils-11.107.5-SNAPSHOT.jar lib.Customers.common.ws.common.calldef.ccutil
+ s-11.107.5-SNAPSHOT.jar lib.Customers.common.ws.rest.common-11.107.5-SN
+ APSHOT.jar lib.Customers.common.ws.spring.rest.common-11.107.5-SNAPSHOT
+ .jar lib.Customers.common.ws.spring.ccutils-11.107.5-SNAPSHOT.jar lib.C
+ ustomers.common.ws.spring.common-11.107.5-SNAPSHOT.jar lib.Customers.st
+ ellantis.ws.cli2c1sf.co-11.107.5-SNAPSHOT.jar lib.Customers.common.ws.s
+ pring.rest.ccf-11.107.5-SNAPSHOT.jar lib.Customers.common.ws.common.ccf
+ -11.107.5-SNAPSHOT.jar lib.Customers.common.ws.common.cutils-11.107.5-S
+ NAPSHOT.jar lib.Customers.stellantis.ws.cli2contrib.cbfimpl-11.107.5-SN
+ APSHOT.jar lib.Customers.stellantis.ws.cli2contrib.co-11.107.5-SNAPSHOT
+ .jar lib.Customers.stellantis.ws.common.psadef.common.co-11.107.5-SNAPS
+ HOT.jar lib.Customers.prodline.car.ws.spring.soap.co-11.107.5-SNAPSHOT.
+ jar lib.Customers.prodline.car.ws.soap.xmldefs-11.107.5-SNAPSHOT.jar li
+ b.Customers.common.ws.soap.xmldefs.common-11.107.5-SNAPSHOT.jar lib.Cus
+ tomers.common.ws.spring.soap.common-11.107.5-SNAPSHOT.jar lib.Customers
+ .stellantis.ws.common.psadef.common.xmldefs-11.107.5-SNAPSHOT.jar lib.C
+ ustomers.stellantis.ws.cli2contrib.xmldefs-11.107.5-SNAPSHOT.jar lib.Cu
+ stomers.stellantis.ws.cli2contrib.cbfintf-11.107.5-SNAPSHOT.jar lib.Cus
+ tomers.stellantis.ws.common.to-11.107.5-SNAPSHOT.jar lib.Customers.comm
+ on.ws.common.to-11.107.5-SNAPSHOT.jar lib.Customers.stellantis.ws.commo
+ n.common-11.107.5-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.serv
+ er-11.107.5-SNAPSHOT.jar lib.Customers.common.ws.spring.sbutils-11.107.
+ 5-SNAPSHOT.jar lib.Customers.common.ws.common.sutils-11.107.5-SNAPSHOT.
+ jar lib.Customers.common.ws.soap.scutils-11.107.5-SNAPSHOT.jar lib.Cust
+ omers.stellantis.ws.common.ccutils-11.107.5-SNAPSHOT.jar lib.Customers.
+ common.ws.spring.soap.ccf-11.107.5-SNAPSHOT.jar lib.Customers.common.ws
+ .soap.ccf-11.107.5-SNAPSHOT.jar lib.Customers.common.ws.spring.soap.ccu
+ tils-11.107.5-SNAPSHOT.jar lib.Customers.common.ws.soap.ccutils-11.107.
+ 5-SNAPSHOT.jar lib.Customers.common.ws.soap.common-11.107.5-SNAPSHOT.ja
+ r lib.Customers.common.ws.spring.soap.co.common-11.107.5-SNAPSHOT.jar l
+ ib.Customers.common.ws.spring.soap.xmldefs.jaxbutils-11.107.5-SNAPSHOT.
+ jar lib.Customers.stellantis.ws.common.bcdef.common.co-11.107.5-SNAPSHO
+ T.jar lib.Customers.stellantis.ws.common.bcdef.common.xmldefs-11.107.5-
+ SNAPSHOT.jar lib.Customers.stellantis.ws.cli2ppas.cbfimpl-11.107.5-SNAP
+ SHOT.jar lib.Customers.stellantis.ws.cli2ppas.co-11.107.5-SNAPSHOT.jar 
+ lib.Customers.stellantis.ws.common.bcdef.ppascommon.co-11.107.5-SNAPSHO
+ T.jar lib.Customers.stellantis.ws.common.bcdef.ppascommon.xmldefs-11.10
+ 7.5-SNAPSHOT.jar lib.Customers.stellantis.ws.common.bcdef.pmscommon.xml
+ defs-11.107.5-SNAPSHOT.jar lib.Customers.stellantis.ws.common.bcdef.pms
+ common.co-11.107.5-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2ppas.xm
+ ldefs-11.107.5-SNAPSHOT.jar lib.Customers.stellantis.ws.cli2ppas.cbfint
+ f-11.107.5-SNAPSHOT.jar lib.Java.common.resmng-11.110.8.jar lib.Java.co
+ mmon.common-11.110.8.jar lib.Java.common.util-11.110.8.jar lib.Java.com
+ mon.reflect-11.110.8.jar lib.Java.common.commonto-11.110.8.jar lib.Cust
+ omers.stellantis.sso.int-11.107.5-SNAPSHOT.jar lib.Java.hibernate.query
+ dsl-11.110.8.jar lib.Customers.stellantis.ws.cli2contrib.cbfto-11.107.5
+ -SNAPSHOT.jar lib.Customers.stellantis.ws.cli2ppas.cbfto-11.107.5-SNAPS
+ HOT.jar lib.Customers.common.quartz.blcommon-11.107.5-SNAPSHOT.jar lib.
+ Customers.stellantis.incidmgmt-11.107.5-SNAPSHOT.jar lib.Customers.stel
+ lantis.ws.cli2sirweb.cbfintf-11.107.5-SNAPSHOT.jar lib.Customers.stella
+ ntis.ws.cli2sirweb.cbfto-11.107.5-SNAPSHOT.jar lib.Customers.stellantis
+ .ws.cli2sirweb.cbfimpl-11.107.5-SNAPSHOT.jar lib.Customers.stellantis.w
+ s.cli2sirweb.ccf-11.107.5-SNAPSHOT.jar spring-test-5.2.25.RELEASE.jar l
+ ib.Customers.stellantis.ws.cli2sirweb.co-11.107.5-SNAPSHOT.jar swagger-
+ annotations-2.2.6.jar lib.Customers.common.quartz.blfacadeto-11.107.5-S
+ NAPSHOT.jar lib.Customers.common.quartz.blfacadeimpl-11.107.5-SNAPSHOT.
+ jar lib.Customers.stellantis.ws.cli2c1sf.cbfto-11.107.5-SNAPSHOT.jar li
+ b.Customers.stellantis.ws.cli2c1sf.common-11.107.5-SNAPSHOT.jar
+

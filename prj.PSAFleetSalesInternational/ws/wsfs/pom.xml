@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.bcpraha.prj.psafs</groupId>
+		<artifactId>prj.PSAFleetSalesInternational.parentpom</artifactId>
+		<version>1.11.0-SNAPSHOT</version>
+		<relativePath>../../parentpom</relativePath>
+	</parent>
+
+	<artifactId>prj.PSAFleetSalesInternational.ws.wsfs</artifactId>
+	<version>1.11.0-SNAPSHOT</version>
+	<packaging>war</packaging>
+	<name>prj.PSAFleetSalesInternational.ws.wsfs</name>
+
+	<description>
+		Implementation of the services war, implementing
+		the PSA FleetSales Web Services implementation of the PSA SolicitationQuery
+		(consultationSollicitations) and Solicitation Consumer (soumissionSollicitations)
+		services functionality, used for the production purpose of the service communications,
+		defined by ws.solsubsvc4sdh and ws.svc4sdh module groups
+	</description>
+
+	<scm>
+		<developerConnection>scm:git:https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</developerConnection>
+		<url>https://gitlab.bcpraha.com/java/prj.PSAFleetSalesInternational.git</url>
+		<tag>prj.PSAFleetSalesInternational.aggregator-1.10.0</tag>
+	</scm>
+
+	<properties>
+		<war-plugin-version>3.3.1</war-plugin-version>
+		<!-- Dirs & configuration -->
+		<!--
+		<lib.Customers.stellantis.ws.version>11.4.0-SNAPSHOT</lib.Customers.stellantis.ws.version>
+		-->
+		<warDirectory>${project.basedir}/war</warDirectory>
+		<warName>${ws-webapp-name-fs}</warName>
+		<cargo-container-id>tomcat9x</cargo-container-id>
+		<cargo-container-zip-url>https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/9.0.36/tomcat-9.0.36.zip</cargo-container-zip-url>
+		<cargo-container-start-jvmargs>-Xmx1284m</cargo-container-start-jvmargs>
+		<!-- Following port settings should enable the parallel build of this artifact
+		     and of the wssimfs artifact on jenkins: -->
+		<cargo-container-http-port>8778</cargo-container-http-port>
+		<cargo-container-ajp-port>8777</cargo-container-ajp-port>
+		<cargo-container-rmi-port>8776</cargo-container-rmi-port>
+
+		<cfg.dir>${warDirectory}/WEB-INF/config</cfg.dir>
+		<cfgtpl.dir>${project.basedir}/../../environments/tpl</cfgtpl.dir>
+	</properties>
+	<build>
+		<finalName>${warName}</finalName>
+		<resources>
+			<resource>
+				<directory>src/product/config</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+			<resource>
+				<directory>src/develop/config</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+		</resources>
+		<plugins>
+			<!-- Disabled - No tests are available
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<configuration>
+					<suiteXmlFiles>
+						<suiteXmlFile>src/develop/config/testng.xml</suiteXmlFile>
+					</suiteXmlFiles>
+					<testFailureIgnore>false</testFailureIgnore>
+				</configuration>
+				<executions>
+					<execution>
+						<id>default-test</id>
+						<goals>
+							<goal>test</goal>
+						</goals>
+						<phase>test</phase>
+						<configuration>
+							<skip>true</skip>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			-->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>filter-constants</id>
+						<goals>
+							<goal>copy-resources</goal>
+						</goals>
+						<phase>generate-sources</phase>
+						<configuration>
+							<!-- outputDirectory is overridden by targetPath in resource definition -->
+							<outputDirectory>${project.basedir}</outputDirectory>
+							<resources>
+								<resource>
+									<directory>${cfgtpl.dir}</directory>
+									<targetPath>${cfg.dir}</targetPath>
+									<filtering>true</filtering>
+								</resource>
+							</resources>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-war-plugin</artifactId>
+				<configuration>
+					<packagingExcludes>
+						.keep,
+						WEB-INF/lib/org.apache.batik*.jar,
+						WEB-INF/lib/org.eclipse*.jar,
+						WEB-INF/lib/com.ibm*.jar,
+						WEB-INF/lib/xmlbeans-2.5.0.jar,
+						WEB-INF/lib/com.iowagie*.jar,
+						WEB-INF/lib/commons-logging-1.1.1.jar,
+						WEB-INF/lib/derby*.jar,
+						<!-- theese libraries are shared across all web services:
+												WEB-INF/lib/lib.Customers.stellantis*.jar,
+												WEB-INF/lib/lib.Java.common.util*.jar,
+												WEB-INF/lib/lib.Java.common.resmng*.jar,
+												WEB-INF/lib/lib.Java.common.common*.jar,
+												WEB-INF/lib/lib.Java.axis.axis2*.jar,
+						-->
+					</packagingExcludes>
+					<workDirectory>${project.build.directory}/overlayed-wars</workDirectory>
+					<overlays>
+						<overlay>
+							<groupId>com.bcpraha.lib.customer.stellantis</groupId>
+							<artifactId>lib.Customers.stellantis.ws.svcwarframe</artifactId>
+							<includes>
+								<include>services/**</include>
+								<include>WEB-INF/classes/com/bcpraha/lib/customer/psa/**</include>
+								<include>WEB-INF/jsp/**</include>
+								<include>WEB-INF/lib/**</include>
+								<include>WEB-INF/tld/**</include>
+								<include>WEB-INF/config/**</include>
+								<include>WEB-INF/web.xml</include>
+								<include>index.jsp</include>
+							</includes>
+							<excludes>
+								<exclude>WEB-INF/lib/**.jar</exclude>
+							</excludes>
+						</overlay>
+					</overlays>
+				</configuration>
+			</plugin>
+
+			<!-- Deployment disabled - a problem with the database (there should be used the same database as for the unit tests
+			<plugin>
+				<groupId>org.codehaus.cargo</groupId>
+				<artifactId>cargo-maven3-plugin</artifactId>
+				<configuration>
+					<deployables>
+						<deployable>
+							<groupId>${project.groupId}</groupId>
+							<artifactId>${project.artifactId}</artifactId>
+							<pingURL>http://localhost:${cargo-container-http-port}/${ws-webapp-name-fs}/services/listServices</pingURL>
+							<pingTimeout>900000</pingTimeout>
+							<location>${project.build.directory}/${warName}.war</location>
+							<properties>
+								<context>/${ws-webapp-name-fs}</context>
+							</properties>
+
+						</deployable>
+					</deployables>
+				</configuration>
+			</plugin>
+			-->
+		</plugins>
+	</build>
+
+	<dependencies>
+		<!-- DB -->
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+
+		<!-- Other libraries -->
+
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-web</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-config</artifactId>
+		</dependency>
+
+<!--
+		<dependency>
+			<groupId>javax.servlet</groupId>
+			<artifactId>jstl</artifactId>
+			<version>1.2</version>
+			<type>jar</type>
+			<scope>compile</scope>
+		</dependency>
+		-->
+		<dependency>
+			<groupId>javax.servlet.jsp.jstl</groupId>
+			<artifactId>jstl-api</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>javax.servlet</groupId>
+			<artifactId>javax.servlet-api</artifactId>
+			<type>jar</type>
+			<scope>provided</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.glassfish.web</groupId>
+			<artifactId>jstl-impl</artifactId>
+		</dependency>
+
+		<!-- war overlay dependency: -->
+		<dependency>
+			<groupId>com.bcpraha.lib.customer.stellantis</groupId>
+			<artifactId>lib.Customers.stellantis.ws.svcwarframe</artifactId>
+			<!--
+			<version>${lib.Customers.stellantis.ws.version}</version>
+			-->
+			<type>war</type>
+			<scope>provided</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>com.bcpraha.lib.customer.stellantis</groupId>
+			<artifactId>lib.Customers.stellantis.ws.svcwarframe-bom</artifactId>
+			<type>pom</type>
+			<!--
+			<version>${lib.Customers.stellantis.ws.version}</version>
+			<scope>compile</scope>
+			-->
+		</dependency>
+
+		<!-- Project modules: compile scope - bl implementation -->
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.ws.common.sbeimpl</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.ws.svc4sdh.sbeimpl</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.ws.svc4contrib.sbeimpl</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.ws.svc4pms.sbeimpl</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.ws.svc4ppas.sbeimpl</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.ws.svc4omni.sbeimpl</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.ws.svc4omni.sceimpl</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.ws.svc4c1st.sbeimpl</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>com.bcpraha.prj.psafs</groupId>
+			<artifactId>prj.PSAFleetSalesInternational.ws.svc4c1st.sceimpl</artifactId>
+			<version>1.11.0-SNAPSHOT</version>
+		</dependency>
+
+		<!-- Project modules: test scope -->
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.testng</groupId>
+			<artifactId>testng</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+	</dependencies>
+</project>
